@@ -18,7 +18,7 @@
 
 import { resolveCloudAIConfig } from "@/lib/cloud-ai-config";
 import { getApiStyle } from "@/lib/ai-providers";
-import { submitToGemini } from "@/lib/ai-provider";
+import { getGeminiFallbackModels, submitToGemini } from "@/lib/ai-provider";
 import { submitToOpenAI } from "@/lib/ai-openai";
 import { submitToAnthropic } from "@/lib/ai-anthropic";
 import { isPlaceholderKey } from "@/lib/env";
@@ -338,12 +338,14 @@ async function translateWithCloudAI(
         config: cfg,
         maxTokens,
         maxChars,
+        timeoutMs: 60_000,
       });
     } else if (style === "openai-chat") {
       result = await submitToOpenAI(messages, {
         config: cfg,
         maxTokens,
         maxChars,
+        timeoutMs: 60_000,
       });
     } else {
       const combinedPrompt = `${systemPrompt}\n\nText to translate:\n${userPrompt}`;
@@ -351,6 +353,9 @@ async function translateWithCloudAI(
         config: cfg,
         maxOutputTokens: maxTokens,
         maxChars,
+        fallbackModels: getGeminiFallbackModels(cfg.model),
+        timeoutMs: 60_000,
+        rawOutput: true,
       });
     }
 

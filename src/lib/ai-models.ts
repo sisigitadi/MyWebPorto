@@ -34,7 +34,8 @@ const ANTHROPIC_VERSION = "2023-06-01";
 export async function listCloudModels(
   provider: CloudProvider,
   apiKey: string,
-  baseUrl: string
+  baseUrl: string,
+  authMode: "api_key" | "oauth" = "api_key"
 ): Promise<ModelListResult> {
   const style = getApiStyle(provider);
   if (style === "off") return { models: [], error: "Provider dimatikan." };
@@ -47,9 +48,16 @@ export async function listCloudModels(
 
   try {
     if (style === "gemini") {
-      const res = await fetch(`${GEMINI_BASE}/models?key=${encodeURIComponent(key)}`, {
+      const geminiUrl =
+        authMode === "oauth"
+          ? `${GEMINI_BASE}/models`
+          : `${GEMINI_BASE}/models?key=${encodeURIComponent(key)}`;
+      const res = await fetch(geminiUrl, {
         method: "GET",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(authMode === "oauth" ? { Authorization: `Bearer ${key}` } : {}),
+        },
         signal: AbortSignal.timeout(12_000),
       });
       if (!res.ok) {

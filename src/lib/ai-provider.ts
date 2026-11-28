@@ -321,7 +321,15 @@ function trimAnswer(text: string, maxChars: number): string {
 /** Panggil Gemini via REST (tanpa SDK). Tidak pernah throw. */
 export async function submitToGemini(
   prompt: string,
-  options: { config?: ResolvedCloudAIConfig; maxOutputTokens?: number; maxChars?: number } = {}
+  options: {
+    config?: ResolvedCloudAIConfig;
+    maxOutputTokens?: number;
+    maxChars?: number;
+    fallbackModels?: string[];
+    timeoutMs?: number;
+    responseMimeType?: string;
+    rawOutput?: boolean;
+  } = {}
 ): Promise<CloudAIResult> {
   // Key & model bisa datang dari pengaturan admin (tabel settings) atau env.
   const cfg = options.config ?? (await resolveCloudAIConfig());
@@ -338,58 +346,74 @@ export async function submitToGemini(
   // pemanggilan yang sudah ada.
   const maxOutputTokens = options.maxOutputTokens ?? 300;
   const maxChars = options.maxChars ?? 2000;
-  // Catat permintaan keluar untuk rolling window RPM/RPD estimasi quota
-  // (dipanggil sebelum fetch: permintaan yang ditolak tetap dihitung).
-  recordGeminiRequest(model);
-  try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(cfg.authMode === "oauth"
-            ? { Authorization: `Bearer ${apiKey}` }
-            : { "x-goog-api-key": apiKey}),
-        },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { maxOutputTokens, temperature: 0.4 },
-        }),
-        signal: AbortSignal.timeout(30_000),
-      }
-    );
-    if (!response.ok) {
-      // Pelajari batas quota asli dari error 429 (sebelum return) agar estimasi
-      // sisa quota di /admin/cloud-ai akurat setelah kejadian nyata.
-      const errorBody = await response.text().catch(() => "");
-      recordGeminiRateLimit(model, {
-        status: response.status,
-        body: errorBody,
-        retryAfter: response.headers.get("retry-after"),
-      });
-      // Sebar status HTTP ke pemanggil (mis. status_429 = quota habis) lewat
-      // reason, supaya badge fallback RetroBot diagnostik, bukan generik.
-      return {
-        success: false,
-        text: "",
-        reason: `status_${response.status}`,
-        // errorBody sudah dibaca di atas untuk recordGeminiRateLimit; kirim juga
-        // ke pemanggil supaya "kuota habis" vs "model tidak dikenal" bisa
-        // dibedakan admin tanpa membuka devtools.
-        detail: sanitizeProviderError(errorBody, apiKey),
-      };
-    }
-    const data = (await response.json()) as {
-      candidates?: { content?: { parts?: { text?: string }[] } }[];
-    };
-    const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
-    if (!text.trim()) return { success: false, text: "", reason: "empty_cloud" };
-    return { success: true, text: trimAnswer(text, maxChars) };
-  } catch {
-    // Timeout (AbortSignal 30s) / gangguan jaringan → reason "network".
-    return { success: false, text: "", reason: "network" };
+  const timeoutMs = options.timeoutMs ?? 30_000;
+  const generationConfig: Record<string, unknown> = {
+    maxOutputTokens,
+    temperature: 0.4,
+  };
+  if (options.responseMimeType) {
+    generationConfig.responseMimeType = options.responseMimeType;
   }
+
+  const tryModels = [model, ...(options.fallbackModels ?? [])];
+  let lastReason = "network";
+  let lastDetail: string | undefined;
+
+  for (const tryModel of tryModels) {
+    // Catat permintaan keluar untuk rolling window RPM/RPD estimasi quota
+    // (dipanggil sebelum fetch: permintaan yang ditolak tetap dihitung).
+    recordGeminiRequest(tryModel);
+    try {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(tryModel)}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(cfg.authMode === "oauth"
+              ? { Authorization: `Bearer ${apiKey}` }
+              : { "x-goog-api-key": apiKey }),
+          },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig,
+          }),
+          signal: AbortSignal.timeout(timeoutMs),
+        }
+      );
+      if (!response.ok) {
+        lastReason = `status_${response.status}`;
+        // Pelajari batas quota asli dari error 429 (sebelum return) agar estimasi
+        // sisa quota di /admin/cloud-ai akurat setelah kejadian nyata.
+        const errorBody = await response.text().catch(() => "");
+        recordGeminiRateLimit(tryModel, {
+          status: response.status,
+          body: errorBody,
+          retryAfter: response.headers.get("retry-after"),
+        });
+        lastDetail = sanitizeProviderError(errorBody, apiKey);
+        if (response.status !== 429 && response.status !== 503 && response.status !== 404) {
+          break;
+        }
+        continue;
+      }
+      const data = (await response.json()) as {
+        candidates?: { content?: { parts?: { text?: string }[] } }[];
+      };
+      const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+      if (!text.trim()) {
+        lastReason = "empty_cloud";
+        break;
+      }
+      const out = options.rawOutput ? text.trim().slice(0, maxChars) : trimAnswer(text, maxChars);
+      return { success: true, text: out, model: tryModel };
+    } catch {
+      // Timeout / gangguan jaringan untuk endpoint yang sama → hentikan retry.
+      lastReason = "network";
+      break;
+    }
+  }
+  return { success: false, text: "", reason: lastReason, detail: lastDetail };
 }
 
 /**

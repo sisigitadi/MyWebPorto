@@ -52,12 +52,13 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ImageUpload } from "@/components/admin/image-upload";
+import { ContentAIToolbar } from "@/components/admin/content-ai-toolbar";
 import { DUMMY_ARTICLES, ArticleData } from "@/lib/dummy-data";
 import { ContentEditor } from "@/components/admin/content-editor";
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
 import { isScheduled, localInputToUtcIso, utcIsoToLocalInput } from "@/lib/publish";
 import { toast } from "sonner";
-import { isTranslationErrorPayload } from "@/lib/content-edit";
+import { isTranslationErrorPayload, slugifySeo } from "@/lib/content-edit";
 import {
   getArticles,
   saveArticle,
@@ -266,42 +267,39 @@ export default function AdminArticlesPage() {
     if (isTranslationErrorPayload(formTitleEn)) setFormTitleEn("");
     if (isTranslationErrorPayload(formSummaryEn)) setFormSummaryEn("");
     if (isTranslationErrorPayload(formContentEn)) setFormContentEn("");
-    let anySuccess = false;
-    let errorMessage = "";
 
     try {
-      if (formTitle) {
-        const resTitle = await translateFieldAction(formTitle, "id", "en");
-        if (resTitle.success && resTitle.text && !isTranslationErrorPayload(resTitle.text)) {
-          setFormTitleEn(resTitle.text);
+      const jobs: Array<{ field: "title" | "summary" | "content"; text: string }> = [];
+      if (formTitle) jobs.push({ field: "title", text: formTitle });
+      if (formSummary) jobs.push({ field: "summary", text: formSummary });
+      if (formContent) jobs.push({ field: "content", text: formContent });
+
+      const results = await Promise.all(
+        jobs.map(async (job) => ({
+          field: job.field,
+          res: await translateFieldAction(job.text, "id", "en"),
+        }))
+      );
+
+      let anySuccess = false;
+      let errMsg = "";
+      for (const item of results) {
+        if (item.res.success && item.res.text && !isTranslationErrorPayload(item.res.text)) {
           anySuccess = true;
-        } else if (resTitle.error) {
-          errorMessage = resTitle.error;
-        }
-      }
-      if (formSummary) {
-        const resSum = await translateFieldAction(formSummary, "id", "en");
-        if (resSum.success && resSum.text && !isTranslationErrorPayload(resSum.text)) {
-          setFormSummaryEn(resSum.text);
-          anySuccess = true;
-        } else if (resSum.error) {
-          errorMessage = resSum.error;
-        }
-      }
-      if (formContent) {
-        const resContent = await translateFieldAction(formContent, "id", "en");
-        if (resContent.success && resContent.text && !isTranslationErrorPayload(resContent.text)) {
-          setFormContentEn(resContent.text);
-          anySuccess = true;
-        } else if (resContent.error) {
-          errorMessage = resContent.error;
+          if (item.field === "title") setFormTitleEn(item.res.text);
+          else if (item.field === "summary") setFormSummaryEn(item.res.text);
+          else setFormContentEn(item.res.text);
+        } else if (item.res.error) {
+          errMsg = item.res.error;
         }
       }
 
-      if (anySuccess) {
+      if (anySuccess && !errMsg) {
         toast.success("Berhasil menerjemahkan ke bahasa Inggris!");
-      } else if (errorMessage) {
-        toast.error("Gagal menerjemahkan", { description: errorMessage });
+      } else if (anySuccess) {
+        toast.warning("Sebagian field berhasil diterjemahkan", { description: errMsg });
+      } else if (errMsg) {
+        toast.error("Gagal menerjemahkan", { description: errMsg });
       }
     } catch (e: unknown) {
       console.error("Auto-translate error:", e);
@@ -331,12 +329,7 @@ export default function AdminArticlesPage() {
     const tagsArray = formTags;
 
     startTransition(async () => {
-      const generatedSlug =
-        formSlug.trim() ||
-        formTitle
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/(^-|-$)/g, "");
+      const generatedSlug = slugifySeo(formSlug.trim() || formTitle, 6) || "artikel-baru";
 
       const payload = {
         id: isEditing && selectedArticle ? selectedArticle.id : undefined,
@@ -745,6 +738,24 @@ export default function AdminArticlesPage() {
           )}
 
           <form onSubmit={handleSaveArticle} className="space-y-5 py-2">
+            <ContentAIToolbar
+              type="article"
+              title={formTitle}
+              slug={formSlug}
+              summary={formSummary}
+              body={formContent}
+              onApplyDraft={(d) => {
+                if (d.title) setFormTitle(d.title);
+                if (d.slug) setFormSlug(d.slug);
+                if (d.summary) setFormSummary(d.summary);
+                if (d.body) setFormContent(d.body);
+                if (d.items && d.items.length > 0) setFormTags(d.items);
+              }}
+              onApplyTitle={(v) => setFormTitle(v)}
+              onApplySlug={(v) => setFormSlug(v)}
+              onApplySummary={(v) => setFormSummary(v)}
+            />
+
             <div className="flex items-center justify-between pb-1 border-b border-border">
               <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                 Bahasa & Konten
@@ -785,12 +796,7 @@ export default function AdminArticlesPage() {
                       onChange={(e) => {
                         setFormTitle(e.target.value);
                         if (!isEditing && !formSlug) {
-                          setFormSlug(
-                            e.target.value
-                              .toLowerCase()
-                              .replace(/[^a-z0-9]+/g, "-")
-                              .replace(/(^-|-$)/g, "")
-                          );
+                          setFormSlug(slugifySeo(e.target.value, 6));
                         }
                       }}
                     />

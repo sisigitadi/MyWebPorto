@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils";
 import { ContentEditor } from "@/components/admin/content-editor";
 import { SeoAnalyzerPanel } from "@/components/admin/seo-analyzer-panel";
 import { buildCoverImagePrompt } from "@/lib/cover-prompt";
+import { slugifySeo } from "@/lib/content-edit";
 import { uploadImageLocal } from "@/lib/local-upload";
 import type { SeoAnalysis } from "@/lib/seo-keywords";
 import type { DraftSeoReport } from "@/lib/seo-remediate";
@@ -39,6 +40,7 @@ import {
   saveProduct,
   saveTestimonial,
   saveArticle,
+  translateFieldAction,
   updateProfile,
 } from "@/lib/actions";
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
@@ -80,18 +82,30 @@ function initialFormValues(
 ): Record<string, unknown> {
   switch (type) {
     case "article":
-      return { title: "", slug: "", summary: "", content: "", tags: [], published: false, publishAt: "" };
+      return {
+        title: "", titleEn: "", slug: "", summary: "", summaryEn: "",
+        content: "", contentEn: "", tags: [], imageUrl: "", featured: false,
+        published: false, publishAt: "",
+      };
     case "project":
       return {
-        title: "", slug: "", summary: "", description: "", techStacks: [],
-        imageUrl: "", demoUrl: "", repoUrl: "", published: false, publishAt: "",
+        title: "", titleEn: "", slug: "", summary: "", summaryEn: "",
+        description: "", descriptionEn: "", techStacks: [],
+        imageUrl: "", demoUrl: "", repoUrl: "", featured: false,
+        published: false, publishAt: "",
       };
     case "service":
-      return { title: "", description: "", published: false };
+      return { title: "", titleEn: "", description: "", descriptionEn: "", published: false };
     case "product":
-      return { title: "", slug: "", description: "", imageUrl: "", priceLabel: "", category: "", published: false };
+      return {
+        title: "", titleEn: "", slug: "", description: "", descriptionEn: "",
+        imageUrl: "", priceLabel: "", category: "", published: false,
+      };
     case "testimonial":
-      return { clientName: "", clientRole: "", content: "", rating: 5, published: false };
+      return {
+        clientName: "", clientRole: "", clientRoleEn: "",
+        content: "", contentEn: "", rating: 5, published: false,
+      };
     case "profile":
       // Profil tunggal: prefilled dari data ada; hanya field editorial yang
       // diedit. Field lain (email, socialLinks, dst.) digabung ulang saat simpan.
@@ -104,17 +118,9 @@ function initialFormValues(
   }
 }
 
-/** Slug kebab-case dari judul (sama konsep dengan halaman kelola). */
+/** Slug kebab-case dari judul (maks 6 kata agar sesuai batas SEO dan Zod regex). */
 function slugify(input: string): string {
-  return input
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-")
-    .slice(0, 100);
+  return slugifySeo(input, 6);
 }
 
 const COMPOSER_FIELDS: Record<RedaksiContentType, FieldDef[]> = {
@@ -130,6 +136,7 @@ const COMPOSER_FIELDS: Record<RedaksiContentType, FieldDef[]> = {
     // untuk artikel, padahal generateRedaksiImageAction jelas mengizinkan
     // tipe "article".
     { key: "imageUrl", label: "Cover Artikel", kind: "text" },
+    { key: "featured", label: "Tandai sebagai unggulan (featured)", kind: "toggle" },
     { key: "published", label: "Langsung tayang (published)", kind: "toggle" },
     { key: "publishAt", label: "Jadwal tayang (kosong = ikut published)", kind: "datetime" },
   ],
@@ -142,6 +149,7 @@ const COMPOSER_FIELDS: Record<RedaksiContentType, FieldDef[]> = {
     { key: "imageUrl", label: "URL Gambar (wajib)", kind: "text", required: true },
     { key: "demoUrl", label: "URL Demo", kind: "text" },
     { key: "repoUrl", label: "URL Repository", kind: "text" },
+    { key: "featured", label: "Tandai sebagai unggulan (featured)", kind: "toggle" },
     { key: "published", label: "Langsung tayang (published)", kind: "toggle" },
     { key: "publishAt", label: "Jadwal tayang", kind: "datetime" },
   ],
@@ -276,6 +284,7 @@ function ChipInput({
 interface RedaksiComposerProps {
   cloudProvider: CloudProvider;
   cloudModel: string;
+  cloudHasKey?: boolean;
   staged: StagedDraft[];
   /** Profil penuh (dibutuhkan untuk merge saat menyimpan tipe Profil). */
   profile: ProfileData;
@@ -305,12 +314,14 @@ async function saveByType(type: RedaksiContentType, payload: unknown): Promise<S
 export function RedaksiComposer({
   cloudProvider,
   cloudModel,
+  cloudHasKey = true,
   staged,
   profile,
 }: RedaksiComposerProps) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [drafting, startDrafting] = useTransition();
+  const [translating, setTranslating] = useState(false);
   const [type, setType] = useState<RedaksiContentType>("article");
   const [brief, setBrief] = useState("");
   const [values, setValues] = useState<Record<string, unknown>>(() =>
@@ -410,8 +421,74 @@ export function RedaksiComposer({
     setValues(initialFormValues(next, profile));
     setBrief("");
     setError("");
+    setAiImageUrl("");
     setSeoAnalysis(null);
     setSeoReport(null);
+  };
+
+  /** Terjemahkan field utama ID -> EN via translateFieldAction. */
+  const handleTranslateEn = async (): Promise<void> => {
+    const bodyKey = tdef?.bodyField ?? "content";
+    const pairs: Array<{ src: string; dest: string }> =
+      type === "testimonial"
+        ? [
+            { src: "clientRole", dest: "clientRoleEn" },
+            { src: "content", dest: "contentEn" },
+          ]
+        : type === "article" || type === "project"
+          ? [
+              { src: "title", dest: "titleEn" },
+              { src: "summary", dest: "summaryEn" },
+              { src: bodyKey, dest: `${bodyKey}En` },
+            ]
+          : [
+              { src: "title", dest: "titleEn" },
+              { src: bodyKey, dest: `${bodyKey}En` },
+            ];
+
+    const jobs = pairs
+      .map((p) => ({ ...p, text: typeof values[p.src] === "string" ? String(values[p.src]).trim() : "" }))
+      .filter((p) => p.text.length > 0);
+
+    if (jobs.length === 0) {
+      toast.error("Isi konten Bahasa Indonesia terlebih dahulu sebelum menerjemahkan.");
+      return;
+    }
+
+    setTranslating(true);
+    try {
+      const results = await Promise.all(
+        jobs.map(async (job) => ({
+          dest: job.dest,
+          res: await translateFieldAction(job.text, "id", "en"),
+        }))
+      );
+
+      let anyOk = false;
+      let errMsg = "";
+      setValues((prev) => {
+        const next = { ...prev };
+        for (const item of results) {
+          if (item.res.success && item.res.text) {
+            next[item.dest] = item.res.text;
+            anyOk = true;
+          } else if (item.res.error) {
+            errMsg = item.res.error;
+          }
+        }
+        return next;
+      });
+
+      if (anyOk && !errMsg) {
+        toast.success("Terjemahan English (EN) berhasil dibuat.");
+      } else if (anyOk) {
+        toast.warning("Sebagian field berhasil diterjemahkan.", { description: errMsg });
+      } else {
+        toast.error(errMsg || "Gagal menerjemahkan ke Bahasa Inggris.");
+      }
+    } finally {
+      setTranslating(false);
+    }
   };
 
   /** Minta draf AI (server action: verifyAdmin + rate-limit + validasi draf). */
@@ -468,6 +545,8 @@ export function RedaksiComposer({
     const titleKey = tdef?.titleField ?? "title";
     if (!payload.slug && typeof payload[titleKey] === "string") {
       payload.slug = slugify(String(payload[titleKey]));
+    } else if (typeof payload.slug === "string" && payload.slug.trim()) {
+      payload.slug = slugify(payload.slug);
     }
     if (payload.publishAt === "") payload.publishAt = undefined;
     return payload;
@@ -485,7 +564,9 @@ export function RedaksiComposer({
       }
       const res = await saveByType(type, payload);
       if (!res.success) {
-        setError(res.error || "Gagal menyimpan. Periksa kembali isian.");
+        const msg = res.error || "Gagal menyimpan. Periksa kembali isian.";
+        setError(msg);
+        toast.error(msg);
         return;
       }
       toast.success(`${tdef?.label ?? "Konten"} berhasil disimpan.`);
@@ -1016,7 +1097,7 @@ export function RedaksiComposer({
             onChange={(e) => setBrief(e.target.value)}
             rows={3}
             disabled={drafting || pending}
-            placeholder="Contoh: artikel tentang optimasi gambar di Next.js 15; fokus praktik, 5 bagian."
+            placeholder="Contoh: elaborasi https://glossary.sigitadi.id/ atau tulis artikel tentang optimasi gambar di Next.js."
           />
           <div className="flex items-center gap-3 flex-wrap">
             <Button
@@ -1024,7 +1105,7 @@ export function RedaksiComposer({
               variant="outline"
               size="sm"
               onClick={handleDraft}
-              disabled={drafting || pending || cloudProvider === "off"}
+              disabled={drafting || pending || cloudProvider === "off" || !cloudHasKey}
               className="h-8 gap-1.5"
             >
               {drafting ? (
@@ -1037,7 +1118,9 @@ export function RedaksiComposer({
             <span className="text-[11px] text-muted-foreground">
               {cloudProvider === "off"
                 ? "Cloud AI OFF. Aktifkan di Kecerdasan & Bot -> Pengaturan Cloud AI."
-                : `Provider: ${cloudProvider} · model: ${cloudModel}`}
+                : !cloudHasKey
+                  ? `Provider ${cloudProvider} dipilih, tetapi API Key belum diisi di Pengaturan Cloud AI.`
+                  : `Provider: ${cloudProvider} · model: ${cloudModel}`}
             </span>
             <Button
               type="button"
@@ -1059,6 +1142,84 @@ export function RedaksiComposer({
         </div>
 
         {fields.map(renderField)}
+
+        {type !== "profile" && (
+          <div className="space-y-3 border-2 rounded-md p-3" style={{ borderColor: "var(--border)" }}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-xs font-semibold">Versi English (Opsional / Dwibahasa)</p>
+                <p className="text-[11px] text-muted-foreground">
+                  Isi manual atau gunakan Auto Translate (ID ke EN) sebelum menyimpan.
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleTranslateEn}
+                disabled={translating || pending}
+                className="h-8 text-xs gap-1.5"
+              >
+                {translating ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Sparkles className="h-3.5 w-3.5" />
+                )}
+                {translating ? "Menerjemahkan..." : "Auto Translate (ID -> EN)"}
+              </Button>
+            </div>
+
+            {type === "testimonial" ? (
+              <div className="space-y-1.5">
+                <Label htmlFor={`redaksi-${type}-clientRoleEn`}>Peran Klien (EN)</Label>
+                <Input
+                  id={`redaksi-${type}-clientRoleEn`}
+                  value={typeof values.clientRoleEn === "string" ? values.clientRoleEn : ""}
+                  onChange={(e) => setField("clientRoleEn", e.target.value)}
+                  disabled={pending}
+                  maxLength={100}
+                />
+              </div>
+            ) : (
+              <div className="space-y-1.5">
+                <Label htmlFor={`redaksi-${type}-titleEn`}>Judul (EN)</Label>
+                <Input
+                  id={`redaksi-${type}-titleEn`}
+                  value={typeof values.titleEn === "string" ? values.titleEn : ""}
+                  onChange={(e) => setField("titleEn", e.target.value)}
+                  disabled={pending}
+                  maxLength={200}
+                />
+              </div>
+            )}
+
+            {(type === "article" || type === "project") && (
+              <div className="space-y-1.5">
+                <Label htmlFor={`redaksi-${type}-summaryEn`}>Ringkasan (EN)</Label>
+                <Textarea
+                  id={`redaksi-${type}-summaryEn`}
+                  value={typeof values.summaryEn === "string" ? values.summaryEn : ""}
+                  onChange={(e) => setField("summaryEn", e.target.value)}
+                  rows={2}
+                  disabled={pending}
+                  maxLength={500}
+                />
+              </div>
+            )}
+
+            <ContentEditor
+              id={`redaksi-${type}-${tdef?.bodyField ?? "content"}En`}
+              label="Isi Lengkap (EN)"
+              value={
+                typeof values[`${tdef?.bodyField ?? "content"}En`] === "string"
+                  ? String(values[`${tdef?.bodyField ?? "content"}En`])
+                  : ""
+              }
+              onChange={(v) => setField(`${tdef?.bodyField ?? "content"}En`, v)}
+              rows={6}
+            />
+          </div>
+        )}
 
         {seoReport ? (
           <div

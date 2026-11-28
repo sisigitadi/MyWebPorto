@@ -62,3 +62,24 @@ export function isTranslationErrorPayload(text: string | null | undefined): bool
     upper.includes("IS NOT A VALID LANGPAIR")
   );
 }
+
+/**
+ * Normalisasi teks judul/slug menjadi kebab-case aman untuk URL & validasi Zod,
+ * dibatasi maksimal `maxWords` kata (default 6 sesuai batas SEO_RULES).
+ */
+export function slugifySeo(input: string, maxWords = 6): string {
+  return (input || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .split("-")
+    .filter(Boolean)
+    .slice(0, maxWords)
+    .join("-")
+    .slice(0, 100)
+    .replace(/^-+|-+$/g, "");
+}

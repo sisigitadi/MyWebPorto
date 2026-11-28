@@ -49,12 +49,14 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ImageUpload } from "@/components/admin/image-upload";
+import { ContentAIToolbar } from "@/components/admin/content-ai-toolbar";
 import { DUMMY_PROJECTS, ProjectData } from "@/lib/dummy-data";
 import { ContentEditor } from "@/components/admin/content-editor";
 import { isScheduled, localInputToUtcIso, utcIsoToLocalInput } from "@/lib/publish";
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
 import { toast } from "sonner";
 import { isTranslationErrorPayload } from "@/lib/content-edit";
+import { slugifySeo } from "@/lib/content-edit";
 import {
   getProjects,
   saveProject,
@@ -275,42 +277,39 @@ export default function AdminProjectsPage() {
     if (isTranslationErrorPayload(formTitleEn)) setFormTitleEn("");
     if (isTranslationErrorPayload(formSummaryEn)) setFormSummaryEn("");
     if (isTranslationErrorPayload(formDescriptionEn)) setFormDescriptionEn("");
-    let anySuccess = false;
-    let errorMessage = "";
 
     try {
-      if (formTitle) {
-        const resTitle = await translateFieldAction(formTitle, "id", "en");
-        if (resTitle.success && resTitle.text && !isTranslationErrorPayload(resTitle.text)) {
-          setFormTitleEn(resTitle.text);
+      const jobs: Array<{ field: "title" | "summary" | "description"; text: string }> = [];
+      if (formTitle) jobs.push({ field: "title", text: formTitle });
+      if (formSummary) jobs.push({ field: "summary", text: formSummary });
+      if (formDescription) jobs.push({ field: "description", text: formDescription });
+
+      const results = await Promise.all(
+        jobs.map(async (job) => ({
+          field: job.field,
+          res: await translateFieldAction(job.text, "id", "en"),
+        }))
+      );
+
+      let anySuccess = false;
+      let errMsg = "";
+      for (const item of results) {
+        if (item.res.success && item.res.text && !isTranslationErrorPayload(item.res.text)) {
           anySuccess = true;
-        } else if (resTitle.error) {
-          errorMessage = resTitle.error;
-        }
-      }
-      if (formSummary) {
-        const resSum = await translateFieldAction(formSummary, "id", "en");
-        if (resSum.success && resSum.text && !isTranslationErrorPayload(resSum.text)) {
-          setFormSummaryEn(resSum.text);
-          anySuccess = true;
-        } else if (resSum.error) {
-          errorMessage = resSum.error;
-        }
-      }
-      if (formDescription) {
-        const resDesc = await translateFieldAction(formDescription, "id", "en");
-        if (resDesc.success && resDesc.text && !isTranslationErrorPayload(resDesc.text)) {
-          setFormDescriptionEn(resDesc.text);
-          anySuccess = true;
-        } else if (resDesc.error) {
-          errorMessage = resDesc.error;
+          if (item.field === "title") setFormTitleEn(item.res.text);
+          else if (item.field === "summary") setFormSummaryEn(item.res.text);
+          else setFormDescriptionEn(item.res.text);
+        } else if (item.res.error) {
+          errMsg = item.res.error;
         }
       }
 
-      if (anySuccess) {
+      if (anySuccess && !errMsg) {
         toast.success("Berhasil menerjemahkan ke bahasa Inggris!");
-      } else if (errorMessage) {
-        toast.error("Gagal menerjemahkan", { description: errorMessage });
+      } else if (anySuccess) {
+        toast.warning("Sebagian field berhasil diterjemahkan", { description: errMsg });
+      } else if (errMsg) {
+        toast.error("Gagal menerjemahkan", { description: errMsg });
       }
     } catch (e: unknown) {
       console.error("Auto-translate error:", e);
@@ -348,11 +347,13 @@ export default function AdminProjectsPage() {
       const finalDescription = formDescription.trim() || formSummary.trim();
       const finalDescriptionEn = formDescriptionEn.trim() || formSummaryEn.trim() || undefined;
 
+      const cleanSlugSource = slugifySeo(formSlug || formTitle, 6);
+
       const payload = {
         id: isEditing && selectedProject ? selectedProject.id : undefined,
         title: formTitle,
         titleEn: formTitleEn || undefined,
-        slug: formSlug || formTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        slug: cleanSlugSource || "proyek-baru",
         summary: formSummary.trim() || finalDescription.slice(0, 120),
         summaryEn: formSummaryEn.trim() || (finalDescriptionEn ? finalDescriptionEn.slice(0, 120) : undefined),
         description: finalDescription,
@@ -735,13 +736,13 @@ export default function AdminProjectsPage() {
 
       {/* Modal Dialog Form Tambah / Sunting Proyek */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-base font-semibold">
               {isEditing ? "Sunting Data Proyek" : "Tambah Proyek Portofolio Baru"}
             </DialogTitle>
             <DialogDescription className="text-xs">
-              Isi formulir dalam Bahasa Indonesia atau Inggris. Kolom English dibiarkan apa adanya saat disimpan; gunakan tombol Terjemahkan (ID → EN) bila ingin diisi otomatis.
+              Isi formulir secara manual atau gunakan Bantuan AI untuk mengelaborasi brief/URL serta memeriksa kesiapan SEO+GEO.
             </DialogDescription>
           </DialogHeader>
 
@@ -753,6 +754,23 @@ export default function AdminProjectsPage() {
           )}
 
           <form onSubmit={handleSaveProject} className="space-y-4 pt-2">
+            <ContentAIToolbar
+              type="project"
+              title={formTitle}
+              slug={formSlug}
+              summary={formSummary}
+              body={formDescription}
+              onApplyDraft={(d) => {
+                if (d.title) setFormTitle(d.title);
+                if (d.slug) setFormSlug(d.slug);
+                if (d.summary) setFormSummary(d.summary);
+                if (d.body) setFormDescription(d.body);
+                if (d.items && d.items.length > 0) setFormTechStack(d.items);
+              }}
+              onApplyTitle={(v) => setFormTitle(v)}
+              onApplySlug={(v) => setFormSlug(v)}
+              onApplySummary={(v) => setFormSummary(v)}
+            />
             {/* Tabs Dwibahasa ID & EN */}
             <Tabs defaultValue="id" className="w-full">
               <TabsList className="grid grid-cols-2 mb-3">
@@ -779,12 +797,7 @@ export default function AdminProjectsPage() {
                       onChange={(e) => {
                         setFormTitle(e.target.value);
                         if (!isEditing) {
-                          setFormSlug(
-                            e.target.value
-                              .toLowerCase()
-                              .replace(/[^a-z0-9]+/g, "-")
-                              .replace(/^-|-$/g, "")
-                          );
+                          setFormSlug(slugifySeo(e.target.value, 6));
                         }
                       }}
                       className="text-xs"
