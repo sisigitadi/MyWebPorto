@@ -67,23 +67,50 @@ export interface OpenAICallOptions {
   timeoutMs?: number;
 }
 
+interface ExtractedChatPayload {
+  text: string;
+  errorDetail?: string;
+}
+
+function readContentField(content: unknown): string {
+  if (typeof content === "string") return content;
+  if (Array.isArray(content)) {
+    return content
+      .map((part) => {
+        if (typeof part === "string") return part;
+        if (part && typeof part === "object" && "text" in part) {
+          return typeof (part as { text?: unknown }).text === "string"
+            ? ((part as { text: string }).text)
+            : "";
+        }
+        return "";
+      })
+      .join("");
+  }
+  return "";
+}
+
 /**
- * Ekstrak teks jawaban dari respons /v1/chat/completions. Mendukung DUA bentuk:
- *  1. JSON utuh: choices[].message.content (OpenAI & mayoritas kompatibel).
+ * Ekstrak teks jawaban dari respons /v1/chat/completions. Mendukung TIGA bentuk:
+ *  1. JSON utuh: choices[].message.content (string atau array blok teks).
  *  2. SSE `data: {...}` per baris berisi choices[].delta.content — beberapa
- *     gateway/relay mengabaikan `stream:false` dan SELALU memakai SSE. Tanpa
- *     toleransi ini, pemanggil non-streaming (terminal/Redaksi) melihat parse
- *     JSON gagal → dianggap "cloud gagal" dan salah jatuh ke lokal.
+ *     gateway/relay mengabaikan non-stream dan SELALU memakai SSE.
+ *  3. HTTP 200 berisi payload error `{"error":{"message":...}}` tanpa choices.
  */
-function extractChatContent(raw: string): string {
+function extractChatContent(raw: string): ExtractedChatPayload {
   try {
     const data = JSON.parse(raw) as {
-      choices?: { message?: { content?: string } }[];
+      error?: { message?: string; code?: string | number };
+      choices?: { message?: { content?: unknown } }[];
     };
-    return data.choices?.[0]?.message?.content || "";
+    if (data.error?.message && (!data.choices || data.choices.length === 0)) {
+      return { text: "", errorDetail: String(data.error.message).slice(0, 200) };
+    }
+    return { text: readContentField(data.choices?.[0]?.message?.content) };
   } catch {
     // Bentuk SSE: rangkai delta.content dari tiap baris data: {...}.
     let out = "";
+    let errorDetail: string | undefined;
     for (const line of raw.split("\n")) {
       const trimmed = line.trim();
       if (!trimmed.startsWith("data:")) continue;
@@ -91,14 +118,20 @@ function extractChatContent(raw: string): string {
       if (payload === "[DONE]") continue;
       try {
         const chunk = JSON.parse(payload) as {
-          choices?: { delta?: { content?: string } }[];
+          error?: { message?: string };
+          choices?: { delta?: { content?: unknown }; message?: { content?: unknown } }[];
         };
-        out += chunk.choices?.[0]?.delta?.content ?? "";
+        if (chunk.error?.message && !errorDetail) {
+          errorDetail = String(chunk.error.message).slice(0, 200);
+        }
+        out +=
+          readContentField(chunk.choices?.[0]?.delta?.content) ||
+          readContentField(chunk.choices?.[0]?.message?.content);
       } catch {
         // Baris parsial / bukan JSON — dilewati.
       }
     }
-    return out;
+    return { text: out, errorDetail };
   }
 }
 
@@ -159,41 +192,58 @@ export async function submitToOpenAI(
           ...prompt.filter((m) => m.role !== "system").slice(-9),
         ];
 
-  try {
+  const runAttempt = async (withStream: boolean): Promise<OpenAIResult> => {
+    const payloadBody: Record<string, unknown> = {
+      model,
+      messages,
+      max_tokens: maxTokens,
+      temperature: 0.4,
+    };
+    if (withStream) payloadBody.stream = true;
+
     const response = await fetch(`${baseUrl}/chat/completions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
-      body: JSON.stringify({
-        model,
-        messages,
-        max_tokens: maxTokens,
-        temperature: 0.4,
-      }),
+      body: JSON.stringify(payloadBody),
       signal: AbortSignal.timeout(timeoutMs),
     });
 
     if (!response.ok) {
-      // Status + pesan provider WAJIB diteruskan. Tanpa ini, HTTP 403
-      // (tagihan belum aktif) tidak dapat dibedakan dari HTTP 401
-      // (kunci salah) oleh admin: keduanya hanya terlihat sebagai
-      // "gagal", sehingga berganti kunci tidak pernah menolong ketika
-      // masalahnya sebenarnya ada di sisi tagihan akun.
       const detail = sanitizeProviderError(await response.text().catch(() => ""), apiKey);
       return { success: false, text: "", reason: `status_${response.status}`, detail };
     }
 
-    // Beberapa gateway/relay OpenAI-compatible mengabaikan `stream:false` dan
-    // SELALU membalas SSE (`data: {...}` per baris). extractChatContent menang
-    // ani kedua bentuk (JSON utuh maupun SSE) agar jalur non-streaming
-    // (terminal/Redaksi) tidak keliru menganggap cloud gagal.
-    const text = extractChatContent(await response.text());
-    if (!text.trim()) {
-      return { success: false, text: "", reason: "empty_cloud" };
+    const extracted = extractChatContent(await response.text());
+    if (!extracted.text.trim()) {
+      return {
+        success: false,
+        text: "",
+        reason: "empty_cloud",
+        detail: extracted.errorDetail
+          ? sanitizeProviderError(extracted.errorDetail, apiKey)
+          : undefined,
+      };
     }
-    return { success: true, text: text.trim().slice(0, maxChars) };
+    return { success: true, text: extracted.text.trim().slice(0, maxChars) };
+  };
+
+  try {
+    const first = await runAttempt(false);
+    if (first.success) return first;
+    // Sejumlah relay OpenAI-compatible (mis. gateway SSE-only) membalas HTTP 200
+    // dengan `choices: []` / completion_tokens 0 jika `stream: true` tidak dikirim.
+    // Retry otomatis sekali dengan `stream: true` sebelum menyerah sebagai empty_cloud.
+    if (first.reason === "empty_cloud" && !first.detail) {
+      const streamed = await runAttempt(true);
+      if (streamed.success || streamed.reason !== "empty_cloud") {
+        return streamed;
+      }
+      return streamed;
+    }
+    return first;
   } catch {
     return { success: false, text: "", reason: "network" };
   }

@@ -398,12 +398,18 @@ export async function submitToGemini(
         continue;
       }
       const data = (await response.json()) as {
-        candidates?: { content?: { parts?: { text?: string }[] } }[];
+        promptFeedback?: { blockReason?: string };
+        candidates?: { finishReason?: string; content?: { parts?: { text?: string }[] } }[];
       };
       const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
       if (!text.trim()) {
         lastReason = "empty_cloud";
-        break;
+        const reasonHint =
+          data.candidates?.[0]?.finishReason || data.promptFeedback?.blockReason;
+        if (reasonHint) {
+          lastDetail = `${tryModel}: ${reasonHint}`;
+        }
+        continue;
       }
       const out = options.rawOutput ? text.trim().slice(0, maxChars) : trimAnswer(text, maxChars);
       return { success: true, text: out, model: tryModel };

@@ -99,6 +99,45 @@ describe("submitToOpenAI (non-streaming)", () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(OK({ choices: [] }));
     expect((await submitToOpenAI("halo", { config: CFG })).success).toBe(false);
   });
+
+  it("relay HTTP 200 dengan choices kosong saat non-stream → otomatis retry dengan stream:true dan berhasil", async () => {
+    const emptySse = 'data: {"choices":[],"usage":{"completion_tokens":0}}\n\ndata: [DONE]\n\n';
+    const validSse = [
+      'data: {"choices":[{"delta":{"content":"Hasil"}}]}',
+      'data: {"choices":[{"delta":{"content":" lengkap"}}]}',
+      "data: [DONE]",
+      "",
+    ].join("\n");
+
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(emptySse, { status: 200, headers: { "Content-Type": "text/event-stream" } })
+      )
+      .mockResolvedValueOnce(
+        new Response(validSse, { status: 200, headers: { "Content-Type": "text/event-stream" } })
+      );
+
+    const res = await submitToOpenAI("halo", { config: CFG });
+    expect(res.success).toBe(true);
+    expect(res.text).toBe("Hasil lengkap");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const secondBody = JSON.parse(String(fetchMock.mock.calls[1][1]?.body)) as { stream?: boolean };
+    expect(secondBody.stream).toBe(true);
+    fetchMock.mockRestore();
+  });
+
+  it("relay HTTP 200 dengan payload error JSON → meneruskan detail tanpa retry sia-sia", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      OK({ error: { message: "quota exceeded for this channel" } })
+    );
+    const res = await submitToOpenAI("halo", { config: CFG });
+    expect(res.success).toBe(false);
+    expect(res.reason).toBe("empty_cloud");
+    expect(res.detail).toContain("quota exceeded");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    fetchMock.mockRestore();
+  });
 });
 
 
