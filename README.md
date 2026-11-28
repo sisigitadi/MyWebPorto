@@ -38,7 +38,7 @@ Tampilan publik memakai konsep retro desktop "SigitOS" dengan window manager int
 - **Manajemen Pesanan Toko** di `/admin/orders`: pantau pesanan masuk, filter status transaksi (menunggu, dibayar, diproses, selesai, dibatalkan), quick action "Verifikasi & Tandai Lunas" 1-klik, perbarui tautan pengiriman/workspace, catatan admin, pratinjau bukti transfer, toggle kontrol storage upload bukti transfer mandiri, dan integrasi WhatsApp follow-up.
 - **WhatsApp Bot & Integrasi Toko** di `/admin/whatsapp-bot`: koneksi sesi Baileys WhatsApp via QR code, kustomisasi nomor toko tujuan order, auto-reply chat, serta sinkronisasi knowledge base katalog produk.
 - **Sistem & Logs** di `/admin/system`: kelayakan deploy (validasi env terpusat), tracing `x-request-id`, dan audit log mutasi.
-- **Redaksi** di `/admin/redaksi`: composer draf untuk 6 tipe konten (artikel, proyek, layanan, produk, testimoni, profil) dengan tombol **"Bantuan AI"** (Cloud AI) dan **"Analisis SEO"**. Draf AI selalu melewati sinkronisasi otomatis terhadap aturan yang sama persis dengan analyzer: judul/slug/deskripsi dirapikan, lead GEO dan internal link disisipkan dari halaman terbit, lalu laporan menampilkan skor, apa yang diperbaiki, dan sisa masalah yang hanya bisa ditulis manusia. Kelengkapan kontrak ini dijelaskan di **`SEO_GEO_SYNC.md`**.
+- **Redaksi** di `/admin/redaksi`: composer draf untuk 6 tipe konten (artikel, proyek, layanan, produk, testimoni, profil) dengan tombol **"Bantuan AI"** (Cloud AI, mendukung pembacaan konteks URL publik anti-SSRF via `src/lib/url-context.ts`), **"Analisis SEO"**, kolom **English (EN)** + tombol **Auto Translate (ID -> EN)**, serta generator prompt/gambar cover. Draf AI selalu melewati sinkronisasi otomatis terhadap aturan yang sama persis dengan analyzer: judul/slug/deskripsi dirapikan, lead GEO dan internal link disisipkan dari halaman terbit, lalu laporan menampilkan skor, apa yang diperbaiki, dan sisa masalah yang hanya bisa ditulis manusia. Kelengkapan kontrak ini dijelaskan di **`SEO_GEO_SYNC.md`**. Fitur Bantuan AI (elaborasi brief/URL), Analisis SEO + GEO, dan Salin Prompt Cover juga tersedia langsung di modal **Tambah/Sunting Proyek** (`/admin/projects`) dan **Artikel** (`/admin/articles`) melalui `ContentAIToolbar`.
 - **Media Library & Optimasi Gambar** di `/admin/media`: daftar gambar di database (tabel `media`, bytea Postgres) dengan konversi otomatis ke format efisien (WebP, AVIF, SVG) untuk menghemat kapasitas storage tanpa mengurangi kualitas tampilan.
 - **SEO & SEM** di `/admin/seo`: token verifikasi **Google Search Console** & **Bing Webmaster**, key **IndexNow** + ping manual semua URL, dan override **Open Graph** (judul/deskripsi/gambar) dengan pratinjau kartu sosial. Disimpan di tabel `settings` (key `"seo"`): ganti token/key/OG tanpa redeploy.
 - **Konfigurasi Cloud AI** di `/admin/cloud-ai`: pilih 1 dari 10 provider (OFF 100% lokal TF-IDF, Gemini, OpenAI-compatible custom, Anthropic Claude, DeepSeek, Groq, OpenRouter, Together, Mistral, xAI Grok), isi API key (+ base URL untuk gaya OpenAI-compatible/Anthropic), **ambil daftar model otomatis & realtime** dari endpoint provider, serta atur **prompt & cara menjawab** (concise / detailed / friendly). Disimpan di tabel `settings` (key `cloud_ai`), menimpa env per-field: ganti provider/model tanpa redeploy.
@@ -133,8 +133,10 @@ src/
 |-- components/
 |   |-- admin/             # Komponen admin
 |   |   |-- cloud-ai-config-form.tsx  # Form Cloud AI + auto-fetch model
+|   |   |-- content-ai-toolbar.tsx    # Toolbar Bantuan AI (brief/URL) + SEO+GEO di modal Proyek/Artikel
 |   |   |-- content-editor.tsx        # Toolbar sintaks + pratinjau
 |   |   |-- media-list.tsx            # Media Library
+|   |   |-- redaksi-composer.tsx      # Composer terpadu 6 tipe + dwibahasa ID/EN
 |   |   `-- seo-config-form.tsx       # Form SEO/SEM (GSC/Bing/IndexNow/OG)
 |   |-- public/            # Komponen halaman publik
 |   |   |-- os/            # Komponen SigitOS / retro desktop
@@ -187,7 +189,8 @@ src/
     |-- seo-keywords.ts    # analyzeSeo(): analyzer SEO+GEO (deterministik, murni)
     |-- seo-remediate.ts   # remediateDraft(): perbaikan draf AI + laporan temuan
     |-- redaksi-meta.ts    # Registry tipe Redaksi + seoFieldsFor() pemetaan field
-    |-- redaksi-draft.ts   # Prompt draf AI, applySeoSync(), kerangka lokal
+    |-- redaksi-draft.ts   # Prompt draf AI, JSON mode, applySeoSync(), kerangka lokal
+    |-- url-context.ts     # Pengambil konteks URL referensi aman (anti-SSRF) untuk brief AI
     |-- json-ld.ts         # safeJsonLd() (escape </script>)
     |-- content-edit.ts    # Parser sintaks konten (H2/H3/quote/kode)
     |-- os-sound.ts        # SFX retro (WebAudio)
@@ -203,7 +206,7 @@ src/
 
 # Di luar src/:
 drizzle/                   # Migrasi SQL 0000–0013 + meta snapshot
-tests/                     # Unit test Vitest (51 file, 645 test)
+tests/                     # Unit test Vitest (52 file, 654 test)
 e2e/                       # E2E Playwright area publik
 scripts/                   # seed.mjs, package-deploy.mjs, dll
 data/                      # Local store: local-store.json, local-settings.json
@@ -347,7 +350,7 @@ npm run lint            # ESLint (flat config)
 npm run docs:check      # cek dokumentasi vs kode (angka README & daftar env var)
 ```
 
-Unit test Vitest mencakup **51 file / 645 test** (`npx vitest run`): AI engine (TF-IDF), provider & config Cloud AI, daftar model & quota Gemini, validasi env, IndexNow, helper slug & host produk, logika publish/schedule, validasi storage & audit URL media, stok keranjang, builder pesan WhatsApp, unsaved-changes guard, analyzer & remediator SEO/GEO, redaksi-draft & otomasi Redaksi, serta config God Mode (`settings.os_apps`, `ui_strings`, `features`, `settings_history`). Test yang butuh `DATABASE_URL` (audit URL media) otomatis di-skip tanpa DB, jadi CI tanpa DB tetap hijau; test metadata OG sengaja hermetik (fetch di-stub) sehingga tidak menyentuh jaringan. E2E `test:e2e:godmode` memverifikasi utas penuh config → props → DOM. CI (`.github/workflows/ci.yml`) menjalankan **lint + typecheck + unit test + build** otomatis di setiap PR ke `main` — jadikan *required status check* sebelum merge.
+Unit test Vitest mencakup **52 file / 654 test** (`npx vitest run`): AI engine (TF-IDF), provider & config Cloud AI, daftar model & quota Gemini, validasi env, IndexNow, helper slug & host produk, logika publish/schedule, validasi storage & audit URL media, stok keranjang, builder pesan WhatsApp, unsaved-changes guard, analyzer & remediator SEO/GEO, redaksi-draft & otomasi Redaksi, serta config God Mode (`settings.os_apps`, `ui_strings`, `features`, `settings_history`). Test yang butuh `DATABASE_URL` (audit URL media) otomatis di-skip tanpa DB, jadi CI tanpa DB tetap hijau; test metadata OG sengaja hermetik (fetch di-stub) sehingga tidak menyentuh jaringan. E2E `test:e2e:godmode` memverifikasi utas penuh config → props → DOM. CI (`.github/workflows/ci.yml`) menjalankan **lint + typecheck + unit test + build** otomatis di setiap PR ke `main` — jadikan *required status check* sebelum merge.
 
 ### Penjaga drift dokumentasi
 

@@ -4,6 +4,22 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed & Upgraded: Audit Menyeluruh Fitur AI, Pembaca Konteks URL Aman, Redaksi Dwibahasa, & Integrasi Tambah Proyek/Artikel
+
+- **Provider AI, Fallback Model, & Terjemahan (`src/lib/ai-provider.ts`, `src/lib/ai-openai.ts`, `src/lib/ai-anthropic.ts`, `src/lib/ai-models.ts`, `src/lib/translate.ts`, `src/lib/actions.ts`)**:
+  - Menambahkan dukungan `fallbackModels` (`getGeminiFallbackModels`), `timeoutMs` dinamis (hingga 90 detik untuk draf panjang), `responseMimeType: "application/json"`, dan `rawOutput` pada `submitToGemini`, serta meneruskannya dari Redaksi, `translateWithCloudAI`, dan `askSigitBot`.
+  - Menambahkan `timeoutMs` pada `submitToOpenAI` dan `submitToAnthropic`, pembacaan `detail` error pada Anthropic, serta dukungan `authMode` (`oauth` Bearer vs `api_key`) pada `listCloudModels` dan `listCloudModelsAction`.
+- **Pembaca Konteks URL Referensi Anti-SSRF (`src/lib/url-context.ts`)**:
+  - Menambahkan `resolveBriefUrlContexts` dan `formatUrlContextsForPrompt` agar AI di Redaksi dan modal Proyek/Artikel dapat membaca judul, meta deskripsi, heading, dan teks bersih dari hingga 2 URL publik yang disebut di brief (contoh: `https://glossary.sigitadi.id/`).
+  - Melindungi fetch URL dari SSRF: hanya `http:`/`https:`, menolak hostname lokal/internal dan rentang IP privat/loopback/link-local/CGNAT setelah resolusi DNS, memeriksa redirect manual maks. 2 hop, timeout 6 detik, dan batas baca 2 MB.
+- **Perbaikan Generator Redaksi & Remediator SEO+GEO (`src/lib/redaksi-draft.ts`, `src/lib/seo-remediate.ts`)**:
+  - Menaikkan plafon output Redaksi (`8192` token / `32.000` karakter untuk konten panjang, `2048` / `8.000` untuk pendek), menambahkan sanitasi karakter kontrol JSON mentah di `parseDraft`, menyelaraskan `contextLine` agar tidak menyuntikkan nama pemilik ke badan tulisan teknis, serta merapikan kerangka fallback `project`, `service`, dan `product`.
+  - Memperbaiki `ensureAnswerFirst` agar mempertahankan paragraf pembuka yang sudah ada, memperbarui `ensureQuestionHeadings` agar tidak merusak heading `##` asli, dan menambahkan `splitLongParagraphs` untuk memecah paragraf di atas 120 kata.
+- **Integrasi AI & SEO+GEO di Tambah Proyek, Artikel, & Redaksi (`src/components/admin/content-ai-toolbar.tsx`, `src/app/admin/projects/page.tsx`, `src/app/admin/articles/page.tsx`, `src/components/admin/redaksi-composer.tsx`, `src/app/admin/redaksi/page.tsx`, `src/lib/content-edit.ts`)**:
+  - Menambahkan `ContentAIToolbar` terpadu di modal Tambah/Sunting Proyek dan Artikel untuk menyusun draf AI dari brief/URL, menjalankan Analisis SEO + GEO dengan 1-klik terapkan saran, dan menyalin prompt cover 16:9.
+  - Melengkapi `RedaksiComposer` dengan kolom English (`titleEn`, `summaryEn`, `descriptionEn`/`contentEn`, `clientRoleEn`) + tombol **Auto Translate (ID -> EN)** paralel, toggle `featured`, pengecekan `cloudHasKey`, dan toast error simpan.
+  - Mengekstrak helper bersama `slugifySeo` di `src/lib/content-edit.ts` (maks. 6 kata, bebas trailing `-`) agar validasi Zod pada Proyek, Artikel, dan Redaksi konsisten, serta menambah unit test di `tests/url-context.test.ts`, `tests/redaksi-draft.test.ts`, `tests/ai-provider.test.ts`, dan `tests/seo-rules.test.ts` (total `52 file / 654 test`).
+
 ### Fixed, Hardened & Upgraded: 6-Phase Audit Remediation, Live DB Normalization & UX/SEO Upgrades
 
 - **Integritas Data Live Postgres & Transaksi DB (`src/lib/text-normalize.ts`, `src/lib/local-store.ts`, `src/lib/actions.ts`, `src/lib/audit.ts`, `src/lib/seo-remediate.ts`)**:

@@ -440,20 +440,37 @@ function ensureAnswerFirst(
   meta: string,
   title: string
 ): { value: string; changed: boolean; note?: string } {
+  const countPlainWords = (text: string): number =>
+    text.trim().split(/\s+/).filter(Boolean).length;
   const beforeHeading = body.split(/^#{1,6}\s+\S/m)[0] || "";
-  if (wordCount(beforeHeading) >= GEO_RULES.answerFirstMinWords) {
+  if (countPlainWords(beforeHeading) >= GEO_RULES.answerFirstMinWords) {
     return { value: body, changed: false };
   }
   const summarySource = meta.trim();
   if (summarySource.length < 40) return { value: body, changed: false };
-  const lead = `${title ? `${title} adalah` : "Halaman ini menyajikan"} ulasan komprehensif mengenai implementasi teknis, langkah praktis di lingkungan produksi, serta analisis mendalam seputar topik terkait. ${summarySource}`;
-  // Bila beforeHeading sudah ada tapi terlalu pendek, ganti bagian beforeHeading tersebut
-  // dengan lead tunggal agar tidak terjadi penumpukan kata kunci dan lead tidak membludak.
+
+  const existingIntro = beforeHeading.trim();
+  const parts: string[] = [];
+  if (existingIntro) {
+    parts.push(existingIntro);
+  }
+  if (
+    summarySource &&
+    !existingIntro.toLowerCase().includes(summarySource.slice(0, 32).toLowerCase())
+  ) {
+    parts.push(summarySource);
+  }
+  let lead = parts.join(" ").trim();
+  if (countPlainWords(lead) < GEO_RULES.answerFirstMinWords) {
+    const contextSentence = `${title ? `${title} membahas` : "Halaman ini membahas"} latar belakang masalah, susunan sistem, serta langkah penerapan praktis yang dapat langsung diikuti oleh pembaca secara bertahap.`;
+    lead = lead ? `${lead} ${contextSentence}` : contextSentence;
+  }
+
   const restOfBody = body.slice(beforeHeading.length).trimStart();
   const value = tidy(restOfBody ? `${lead}\n\n${restOfBody}` : `${lead}\n\n${body}`);
   return {
     value,
-    changed: true,
+    changed: value !== body,
     note: "Ringkasan pembuka (GEO answer-first) ditambahkan sebelum sub-judul pertama",
   };
 }
@@ -525,7 +542,8 @@ function ensureQuotableFacts(
 }
 
 /**
- * Pastikan ada minimal 2 sub-judul berbentuk pertanyaan untuk aturan GEO.
+ * Pastikan ada minimal 2 sub-judul berbentuk pertanyaan untuk aturan GEO
+ * tanpa merusak judul bagian (H2) yang sudah jelas.
  */
 function ensureQuestionHeadings(
   body: string,
@@ -539,51 +557,88 @@ function ensureQuestionHeadings(
 
   const topic = keyword || title || "topik ini";
   const needed = GEO_RULES.questionHeadingsMin - current;
+  const hasFaq = /^##\s+.*(?:faq|pertanyaan\s+umum|pertanyaan\s+yang\s+sering|tanya[\s-]jawab)/im.test(
+    body
+  );
 
-  const lines = body.split("\n");
-  let converted = 0;
-
-  for (let i = 0; i < lines.length && converted < needed; i++) {
-    const line = lines[i];
-    if (/^##\s+/.test(line)) {
-      const headingText = line.replace(/^##\s+/, "").trim();
-      const isQuestion =
-        headingText.endsWith("?") ||
-        (QUESTION_WORDS as readonly string[]).some((w) =>
-          headingText.toLowerCase().startsWith(w)
-        );
-      if (
-        !isQuestion &&
-        !/kesimpulan|penutup|langkah praktis|rekomendasi|pertanyaan\s+umum|faq/i.test(headingText)
-      ) {
-        lines[i] = `## Mengapa ${headingText.toLowerCase()} penting untuk diperhatikan?`;
-        converted++;
-      }
-    }
-  }
-
-  let resultBody = lines.join("\n");
-  if (converted < needed) {
-    // Sisipkan pertanyaan kontekstual sebelum kesimpulan jika ada, atau di akhir
-    const extraQ = [
+  const questionsPool = [
+    [
       `### Apa aspek kunci yang perlu diperhatikan saat menerapkan ${topic}?`,
-      `Fokus utama adalah menjaga keselarasan antara tujuan yang ingin dicapai, konsistensi eksekusi, serta evaluasi hasil secara berkala untuk meminimalkan kendala operasional.`,
-      ``,
+      `Fokus utama adalah menjaga keselarasan antara tujuan proyek, konsistensi eksekusi, dan evaluasi berkala agar kendala operasional cepat terdeteksi.`,
+    ].join("\n"),
+    [
       `### Bagaimana cara memastikan keberhasilan penerapan ${topic}?`,
-      `Keberhasilan dapat diukur dari konsistensi mutu, kejelasan dokumentasi, serta kemudahan kolaborasi tim dalam jangka panjang.`,
-    ].join("\n");
+      `Keberhasilan diukur dari kejelasan dokumentasi, ketepatan hasil terhadap kebutuhan pengguna, serta kemudahan pemeliharaan sistem dalam jangka panjang.`,
+    ].join("\n"),
+  ];
 
-    const kesimpulanIdx = resultBody.search(/##\s+(?:Kesimpulan|Penutup|Ringkasan)\b/i);
-    if (kesimpulanIdx > 0) {
-      const before = resultBody.slice(0, kesimpulanIdx).trimEnd();
-      const after = resultBody.slice(kesimpulanIdx).trimStart();
-      resultBody = `${before}\n\n${extraQ}\n\n${after}`;
-    } else {
-      resultBody = `${resultBody}\n\n${extraQ}`;
-    }
+  const addedQuestions = questionsPool.slice(0, needed).join("\n\n");
+  const extraBlock = hasFaq
+    ? addedQuestions
+    : `## Pertanyaan Umum Seputar ${topic}\n\n${addedQuestions}`;
+
+  const kesimpulanIdx = body.search(/##\s+(?:Kesimpulan|Penutup|Ringkasan)\b/i);
+  let resultBody = body;
+  if (kesimpulanIdx > 0) {
+    const before = body.slice(0, kesimpulanIdx).trimEnd();
+    const after = body.slice(kesimpulanIdx).trimStart();
+    resultBody = `${before}\n\n${extraBlock}\n\n${after}`;
+  } else {
+    resultBody = `${body}\n\n${extraBlock}`;
   }
 
   return { value: tidy(resultBody), changed: true };
+}
+
+/**
+ * Pecah paragraf prosa yang melebihi batas GEO (`maxParagraphWords`, 120 kata)
+ * di batas kalimat terdekat dengan titik tengah agar mudah dipindai.
+ */
+function splitLongParagraphs(body: string): { value: string; changed: boolean } {
+  const blocks = body.split(/\n{2,}/);
+  let changed = false;
+  const out: string[] = [];
+
+  for (const rawBlock of blocks) {
+    const block = rawBlock.trim();
+    if (
+      !block ||
+      block.startsWith("#") ||
+      block.startsWith(">") ||
+      block.startsWith("```") ||
+      /^\s*(?:[-*+]|\d+\.)\s/.test(block) ||
+      wordCount(block) <= GEO_RULES.maxParagraphWords
+    ) {
+      out.push(rawBlock);
+      continue;
+    }
+
+    const sentences = block.split(/(?<=[.!?])\s+/).filter(Boolean);
+    if (sentences.length < 2) {
+      out.push(rawBlock);
+      continue;
+    }
+
+    const total = wordCount(block);
+    let acc = 0;
+    let splitIdx = 1;
+    for (let i = 0; i < sentences.length - 1; i++) {
+      acc += wordCount(sentences[i]);
+      splitIdx = i + 1;
+      if (acc >= total / 2) break;
+    }
+
+    const firstHalf = sentences.slice(0, splitIdx).join(" ").trim();
+    const secondHalf = sentences.slice(splitIdx).join(" ").trim();
+    if (firstHalf && secondHalf) {
+      out.push(firstHalf, secondHalf);
+      changed = true;
+    } else {
+      out.push(rawBlock);
+    }
+  }
+
+  return { value: changed ? tidy(out.join("\n\n")) : body, changed };
 }
 
 /**
@@ -882,6 +937,15 @@ export function remediateDraft(input: RemediationInput): RemediationResult {
           `Konten diperluas dengan contoh penerapan, langkah praktis, dan FAQ pembaca agar mencapai batas minimal ${scope.minWords} kata`
         );
       }
+    }
+  }
+
+  // 5b. Pecah paragraf raksasa (> 120 kata) agar mudah dipindai
+  if (scope.geo !== "none") {
+    const splitRes = splitLongParagraphs(body);
+    if (splitRes.changed) {
+      body = splitRes.value;
+      applied.push("Paragraf panjang dipecah agar tetap nyaman dipindai");
     }
   }
 

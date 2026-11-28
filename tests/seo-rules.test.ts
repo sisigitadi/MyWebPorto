@@ -484,4 +484,23 @@ describe("draf hasil remisi benar-benar lebih bersih", () => {
     // Tidak boleh ada link markdown eksternal (http/https) sama sekali di body
     expect(fixed.body).not.toMatch(/\]\(https?:\/\//i);
   });
+
+  it("tidak merusak judul H2 yang sudah ada dan memecah paragraf lebih dari 120 kata", () => {
+    const longParagraph = Array.from({ length: 15 }, (_, idx) =>
+      `Kalimat kesekian nomor ${idx + 1} menjelaskan komponen arsitektur sistem dengan ringkas dan terukur.`
+    ).join(" ");
+    const fixed = remediateDraft({
+      title: "Arsitektur Aplikasi Web Modern untuk Tim Produk",
+      slug: "arsitektur-aplikasi-web-modern",
+      meta: "Ulasan arsitektur aplikasi web modern meliputi pemecahan komponen, caching, dan pengujian otomatis untuk tim produk.",
+      body: `Ringkasan pembuka yang cukup panjang lebih dari empat puluh kata untuk memastikan mesin answer dapat mengutip intinya secara utuh sebelum sub-judul pertama muncul pada halaman artikel atau studi kasus proyek ini.\n\n## Arsitektur Sistem\n\n${longParagraph}`,
+      bodyField: "description",
+      type: "project",
+      expandThin: true,
+      related: [{ title: "Optimasi Web", href: "/artikel/optimasi-web" }],
+    });
+    expect(fixed.body).toContain("## Arsitektur Sistem");
+    expect(fixed.body).not.toContain("penting untuk diperhatikan");
+    expect(longestParagraphWords(fixed.body)).toBeLessThanOrEqual(GEO_RULES.maxParagraphWords);
+  });
 });

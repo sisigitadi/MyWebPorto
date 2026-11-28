@@ -17,6 +17,7 @@
  */
 
 import { isPlaceholderKey } from "@/lib/env";
+import { sanitizeProviderError } from "@/lib/ai-provider";
 import type { ResolvedCloudAIConfig } from "@/lib/cloud-ai-config";
 import type { ChatMessage } from "@/lib/ai-openai";
 
@@ -28,6 +29,8 @@ export interface AnthropicResult {
   text: string;
   /** Alasan gagal generik: status_429, network, empty_cloud (lihat CloudAIResult). */
   reason?: string;
+  /** Cuplikan pesan error provider, sudah diredaksi & dipangkas. */
+  detail?: string;
 }
 
 export interface AnthropicCallOptions {
@@ -40,6 +43,8 @@ export interface AnthropicCallOptions {
   maxTokens?: number;
   /** Batas panjang karakter hasil sebelum dikembalikan (default 2000). */
   maxChars?: number;
+  /** Timeout permintaan HTTP dalam milidetik (default 30_000). */
+  timeoutMs?: number;
 }
 
 function anthropicBaseUrl(cfg?: ResolvedCloudAIConfig): string {
@@ -148,6 +153,7 @@ export async function submitToAnthropic(
   // lebih besar lewat opsi (draft konten panjang) — pemanggil lama tak terpengaruh.
   const maxTokens = options.maxTokens ?? 300;
   const maxChars = options.maxChars ?? 2000;
+  const timeoutMs = options.timeoutMs ?? 30_000;
 
   try {
     const response = await fetch(`${baseUrl}/messages`, {
@@ -158,10 +164,13 @@ export async function submitToAnthropic(
         "anthropic-version": ANTHROPIC_VERSION,
       },
       body: JSON.stringify(buildPayload(prompt, model, maxTokens)),
-      signal: AbortSignal.timeout(30_000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
 
-    if (!response.ok) return { success: false, text: "", reason: `status_${response.status}` };
+    if (!response.ok) {
+      const detail = sanitizeProviderError(await response.text().catch(() => ""), apiKey);
+      return { success: false, text: "", reason: `status_${response.status}`, detail };
+    }
 
     const data = (await response.json()) as {
       content?: { type?: string; text?: string }[];

@@ -4,6 +4,7 @@ import {
   buildCloudMessages,
   getGeminiFallbackModels,
   isCloudAIEnabled,
+  submitToGemini,
   submitToGeminiMessages,
   type LiveContext,
 } from "@/lib/ai-provider";
@@ -517,5 +518,34 @@ describe("pelacakan quota (wiring gemini-quota)", () => {
     expect(snap.models[0].limitSource).toBe("learned");
     expect(snap.models[0].status).toBe("limited");
     vi.restoreAllMocks();
+  });
+});
+
+describe("submitToGemini — fallbackModels & rawOutput JSON", () => {
+  it("429 di model aktif → retry ke cadangan dan menjaga JSON utuh saat rawOutput=true", async () => {
+    const jsonPayload = '{"title":"Uji","content":"Isi cukup panjang"}';
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const model = String(input).split("/models/")[1]?.split(":")[0];
+      if (model === "gemini-2.5-flash") {
+        return new Response(JSON.stringify({ error: { code: 429, message: "quota" } }), { status: 429 });
+      }
+      return GEMINI_OK({ candidates: [{ content: { parts: [{ text: jsonPayload }] } }] });
+    });
+
+    const res = await submitToGemini("buat json", {
+      config: GEMINI_CFG,
+      fallbackModels: ["gemini-3.8-flash"],
+      responseMimeType: "application/json",
+      rawOutput: true,
+      maxChars: 1000,
+    });
+    expect(res.success).toBe(true);
+    expect(res.text).toBe(jsonPayload);
+    expect(res.model).toBe("gemini-3.8-flash");
+    const body = JSON.parse(String(fetchMock.mock.calls[0][1]?.body)) as {
+      generationConfig: Record<string, unknown>;
+    };
+    expect(body.generationConfig.responseMimeType).toBe("application/json");
+    fetchMock.mockRestore();
   });
 });

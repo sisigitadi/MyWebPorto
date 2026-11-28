@@ -63,6 +63,8 @@ export interface OpenAICallOptions {
   maxTokens?: number;
   /** Batas panjang karakter hasil sebelum dikembalikan (default 2000). */
   maxChars?: number;
+  /** Timeout permintaan HTTP dalam milidetik (default 30_000). */
+  timeoutMs?: number;
 }
 
 /**
@@ -140,6 +142,7 @@ export async function submitToOpenAI(
   // besar lewat opsi (draft konten panjang) — pemanggil lama tak terpengaruh.
   const maxTokens = options.maxTokens ?? 300;
   const maxChars = options.maxChars ?? 2000;
+  const timeoutMs = options.timeoutMs ?? 30_000;
 
   const messages: ChatMessage[] =
     typeof prompt === "string"
@@ -169,7 +172,7 @@ export async function submitToOpenAI(
         max_tokens: maxTokens,
         temperature: 0.4,
       }),
-      signal: AbortSignal.timeout(30_000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
 
     if (!response.ok) {

@@ -420,4 +420,24 @@ describe("buildPrompt — prompt mengikuti aturan yang berlaku untuk tipenya", (
     expect(prompt).toContain("Topik yang sangat spesifik");
     expect(prompt).toContain(PROFILE_CONTEXT_MARKER);
   });
+
+  it("parseDraft menoleransi newline mentah di dalam string JSON dari model", () => {
+    const raw = `{"title":"Proyek Glosarium AI","slug":"proyek-glosarium-ai","summary":"Ringkasan proyek glosarium AI satu berkas HTML.","description":"Paragraf satu.
+
+## Apa Itu Proyek Ini?
+
+Paragraf dua.","techStacks":["HTML5","CSS3"]}`;
+    const r = parseDraft("project", raw);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect((r.draft.data as { description: string }).description).toContain("## Apa Itu Proyek Ini?");
+  });
+
+  it("generateLocalFallbackDraft proyek menghasilkan kerangka GEO terstruktur bebas slop", () => {
+    const d = generateLocalFallbackDraft("project", "Glosarium AI");
+    const data = d.data as { summary: string; description: string };
+    expect(data.summary).not.toMatch(/inovatif/i);
+    expect(data.description).toContain("## Apa Masalah yang Diselesaikan");
+    expect(data.description).toContain("- ");
+  });
 });

@@ -38,7 +38,7 @@ import { catalogUrl, detailUrl, getIndexNowBaseUrl, submitUrlsToIndexNow } from 
 import { isLivePublished, normalizePublishAt } from "@/lib/publish";
 import { isPlaceholderKey } from "@/lib/env";
 import { queryAIEngine, detectLanguage, type EngineContext } from "@/lib/ai-engine";
-import { buildCloudPrompt, buildCloudMessages, submitToGemini } from "@/lib/ai-provider";
+import { buildCloudPrompt, buildCloudMessages, getGeminiFallbackModels, submitToGemini } from "@/lib/ai-provider";
 import {
   resolveCloudAIConfig,
   saveCloudAIConfig,
@@ -2284,6 +2284,7 @@ async function submitToCloud(
     config: cfg,
     maxOutputTokens: budget.tokens,
     maxChars: budget.chars,
+    fallbackModels: getGeminiFallbackModels(cfg.model),
   });
 }
 
@@ -2529,13 +2530,12 @@ export async function listCloudModelsAction(
   try {
     let key = (apiKey || "").trim();
     let base = (baseUrl || "").trim();
+    const cfg = await resolveCloudAIConfig();
     // Key kosong di form = "pakai yang tersimpan" (sama seperti saveCloudAIConfig).
-    if (!key || !base) {
-      const cfg = await resolveCloudAIConfig();
-      if (!key) key = cfg.apiKey;
-      if (!base) base = cfg.baseUrl;
-    }
-    const result = await listCloudModels(provider, key, base);
+    if (!key) key = cfg.apiKey;
+    if (!base) base = cfg.baseUrl;
+    const authMode = provider === cfg.provider ? cfg.authMode : "api_key";
+    const result = await listCloudModels(provider, key, base, authMode);
     if (result.error) return { ok: false, error: result.error };
     return { ok: true, models: result.models };
   } catch (err) {

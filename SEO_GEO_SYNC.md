@@ -19,8 +19,10 @@ keduanya membaca **satu sumber kebenaran**.
 | `src/lib/seo-keywords.ts` | `analyzeSeo()` — analyzer SEO + GEO | Mengimpor`seo-rules` |
 | `src/lib/seo-remediate.ts` | `remediateDraft()` — perbaikan otomatis draf | Mengimpor`seo-rules` **dan** `seo-keywords` |
 | `src/lib/redaksi-meta.ts` | Registry tipe konten +`seoFieldsFor()` pemetaan field | Murni, aman di bundle browser |
-| `src/lib/redaksi-draft.ts` | `buildPrompt()` + `applySeoSync()` + jalur provider | Server-only |
+| `src/lib/url-context.ts` | Pengambil konteks URL referensi aman (anti-SSRF) dari brief | Server-only |
+| `src/lib/redaksi-draft.ts` | `buildPrompt()` + `applySeoSync()` + jalur provider & fallback model | Server-only |
 | `src/lib/actions.ts` | `analyzeContentSeoAction()` meneruskan `type` | Server-only |
+| `src/components/admin/content-ai-toolbar.tsx` | Toolbar Bantuan AI + Analisis SEO+GEO di modal Proyek & Artikel | Client component |
 
 Tidak ada siklus import: `seo-keywords` hanya tahu `seo-rules`, dan
 `seo-remediate` boleh tahu keduanya.
@@ -85,13 +87,15 @@ KRITIS (`title-empty`, `slug-empty`, `meta-empty`) yang mustahil diperbaiki.
 ```
 draftContentWithAI (server)
   |
+  |-- (bila brief memuat URL publik) --> resolveBriefUrlContexts (anti-SSRF)
+  |
   |-- provider gagal / teks kosong --> kerangka lokal  ---+
   |                                                      |
   +-- provider menjawab --> parseDraft (Zod) ------------+--> applySeoSync
                                                               |
                                           remediateDraft (judul, slug, panjang
                                             deskripsi, lead GEO, internal link,
-                                            suntik kata kunci)
+                                            pecah paragraf >120 kata, density)
                                                               |
                                           analyzeSeo  -->  { draft, seoReport }
 ```

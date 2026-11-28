@@ -24,11 +24,20 @@
  */
 import { z } from "zod";
 import { resolveCloudAIConfig } from "@/lib/cloud-ai-config";
-import { submitToGemini, sanitizeProviderError, type CloudAIResult } from "@/lib/ai-provider";
+import {
+  submitToGemini,
+  getGeminiFallbackModels,
+  sanitizeProviderError,
+  type CloudAIResult,
+} from "@/lib/ai-provider";
 import { submitToOpenAI } from "@/lib/ai-openai";
 import { submitToAnthropic } from "@/lib/ai-anthropic";
 import { getApiStyle } from "@/lib/ai-providers";
 import { isPlaceholderKey } from "@/lib/env";
+import {
+  formatUrlContextsForPrompt,
+  resolveBriefUrlContexts,
+} from "@/lib/url-context";
 import {
   INTERNAL_LINKS_MARKER,
   internalLinksPromptBlock,
@@ -175,10 +184,10 @@ export interface DraftPublicContext {
 function contextLine(ctx?: DraftPublicContext, type?: RedaksiContentType): string {
   if (!ctx) return "Konteks pemilik situs tidak tersedia; andalkan brief pengguna.";
   const skills = (ctx.skills || []).slice(0, 10).join(", ");
-  if (type === "article") {
-    return `Konteks keahlian teknis materi: ${skills}. (PERINGATAN KERAS: DILARANG menyebut atau memasukkan nama orang atau pemilik situs ke dalam tubuh artikel).`;
+  if (type === "profile") {
+    return `Konteks pemilik situs (publik): nama="${ctx.name || ""}", headline="${ctx.headline || ""}", keahlian=${skills}.`;
   }
-  return `Konteks pemilik situs (publik): nama="${ctx.name || ""}", headline="${ctx.headline || ""}", keahlian=${skills}.`;
+  return `Konteks keahlian dan fokus portofolio: headline="${ctx.headline || ""}", keahlian=${skills}. (PERINGATAN KERAS: DILARANG menyebut atau memasukkan nama personal pemilik situs ke dalam tubuh tulisan).`;
 }
 
 export const PROFILE_CONTEXT_MARKER = "PROFILE_CONTEXT_MARKER";
@@ -352,6 +361,58 @@ function coerceStringArray(value: unknown): string[] {
   return [];
 }
 
+/**
+ * Escape karakter kontrol mentah (\n, \r, \t) yang sering dikirim model di dalam
+ * nilai string JSON tanpa escaping ketika menulis artikel markdown panjang.
+ */
+function escapeUnescapedControlCharsInJson(jsonText: string): string {
+  let out = "";
+  let inString = false;
+  let escaped = false;
+  for (let i = 0; i < jsonText.length; i++) {
+    const ch = jsonText[i];
+    if (inString) {
+      if (escaped) {
+        out += ch;
+        escaped = false;
+        continue;
+      }
+      if (ch === "\\") {
+        out += ch;
+        escaped = true;
+        continue;
+      }
+      if (ch === '"') {
+        out += ch;
+        inString = false;
+        continue;
+      }
+      if (ch === "\n") {
+        out += "\\n";
+        continue;
+      }
+      if (ch === "\r") {
+        out += "\\r";
+        continue;
+      }
+      if (ch === "\t") {
+        out += "\\t";
+        continue;
+      }
+      const code = ch.charCodeAt(0);
+      if (code < 0x20) {
+        out += " ";
+        continue;
+      }
+      out += ch;
+    } else {
+      if (ch === '"') inString = true;
+      out += ch;
+    }
+  }
+  return out;
+}
+
 export function parseDraft(type: RedaksiContentType, raw: string): DraftResult {
   const jsonText = extractJsonObject(raw);
   if (!jsonText) {
@@ -361,7 +422,11 @@ export function parseDraft(type: RedaksiContentType, raw: string): DraftResult {
   try {
     parsed = JSON.parse(jsonText);
   } catch {
-    return { ok: false, error: "JSON dari AI tidak valid (syntax error). Silakan coba lagi." };
+    try {
+      parsed = JSON.parse(escapeUnescapedControlCharsInJson(jsonText));
+    } catch {
+      return { ok: false, error: "JSON dari AI tidak valid (syntax error). Silakan coba lagi." };
+    }
   }
   if (!parsed || typeof parsed !== "object") {
     return { ok: false, error: "Hasil AI bukan objek." };
@@ -471,8 +536,28 @@ export function generateLocalFallbackDraft(type: RedaksiContentType, brief: stri
         data: {
           title: briefTrim,
           slug: slug || "proyek-baru",
-          summary: `Proyek inovatif: ${briefTrim}`,
-          description: `Deskripsi lengkap mengenai proyek ${briefTrim}. Dibangun dengan teknologi modern, berfokus pada performa, skalabilitas, dan pengalaman pengguna yang optimal.`,
+          summary: `Studi kasus proyek ${briefTrim} mencakup latar belakang masalah, arsitektur sistem, fitur utama, dan catatan implementasi teknis.`,
+          description: [
+            `${briefTrim} adalah proyek pengembangan perangkat lunak yang dibangun untuk menjawab kebutuhan spesifik pengguna. Tulis ringkasan mandiri minimal 40 kata di pembuka ini sebelum sub-judul pertama, dan sertakan satu fakta berangka nyata (misalnya waktu muat 120 ms, ukuran berkas 1,6 MB, atau penghematan 40%).`,
+            ``,
+            `## Apa Masalah yang Diselesaikan ${briefTrim}?`,
+            ``,
+            `Jelaskan masalah nyata yang dihadapi pengguna atau tim sebelum proyek ini dibuat, serta batasan teknis yang harus ditangani.`,
+            ``,
+            `## Bagaimana Arsitektur dan Fitur Utama ${briefTrim} Bekerja?`,
+            ``,
+            `- Komponen antarmuka atau alur kerja pertama yang dibangun.`,
+            `- Cara pengelolaan data, penyimpanan, atau integrasi antar modul.`,
+            `- Pengujian, keamanan, atau ukuran kinerja yang terukur.`,
+            ``,
+            `### Apa tantangan teknis utama dalam proyek ini?`,
+            ``,
+            `Uraikan satu keputusan arsitektur atau kompromi teknis beserta alasan pemilihannya.`,
+            ``,
+            `## Kesimpulan`,
+            ``,
+            `Ringkas hasil penerapan proyek dan tautkan ke halaman terkait di portofolio bila relevan.`,
+          ].join("\n"),
           techStacks: ["TypeScript", "Next.js", "Tailwind CSS"],
         },
       };
@@ -481,7 +566,14 @@ export function generateLocalFallbackDraft(type: RedaksiContentType, brief: stri
         type,
         data: {
           title: briefTrim,
-          description: `Layanan profesional dalam bidang ${briefTrim}. Solusi handal dan terukur untuk kebutuhan digital Anda.`,
+          description: [
+            `Layanan ${briefTrim} membantu tim atau pemilik bisnis merancang dan membangun sistem web yang rapi, aman, dan mudah dirawat.`,
+            ``,
+            `## Apa Saja Cakupan Layanan ${briefTrim}?`,
+            ``,
+            `- Analisis kebutuhan teknis dan perancangan arsitektur sistem.`,
+            `- Implementasi bertahap dengan pengujian otomatis dan dokumentasi serah terima.`,
+          ].join("\n"),
         },
       };
     case "product":
@@ -490,7 +582,14 @@ export function generateLocalFallbackDraft(type: RedaksiContentType, brief: stri
         data: {
           title: briefTrim,
           slug: slug || "produk-baru",
-          description: `Produk digital unggulan: ${briefTrim}. Siap pakai dan dirancang dengan standar kualitas tinggi.`,
+          description: [
+            `${briefTrim} adalah paket produk digital siap pakai dengan dokumentasi langkah pemasangan dan konfigurasi.`,
+            ``,
+            `## Apa yang Didapat di Dalam ${briefTrim}?`,
+            ``,
+            `- Kode sumber terstruktur atau berkas template siap pakai.`,
+            `- Panduan instalasi, penyesuaian konfigurasi, dan contoh penggunaan.`,
+          ].join("\n"),
           priceLabel: "Hubungi untuk Harga",
           category: "Software",
         },
@@ -561,25 +660,29 @@ export async function draftContentWithAI(
   }
 
   const ctx = contextLine(publicCtx, type);
-  const prompt = buildPrompt(type, briefTrim, lang)
+  const urlContexts = await resolveBriefUrlContexts(briefTrim).catch(() => []);
+  const urlBlock = formatUrlContextsForPrompt(urlContexts);
+  const basePrompt = buildPrompt(type, briefTrim, lang)
     .replace(PROFILE_CONTEXT_MARKER, ctx)
     .replace(INTERNAL_LINKS_MARKER, internalLinksPromptBlock(related || []));
-  // Isi panjang butuh token jauh lebih besar daripada jawaban pendek. Batas
-  // lamanya (2.400) hampir tidak menyisakan ruang untuk amplop JSON di sekitar
-  // 600 kata isi: begitu terpotong, `extractJsonObject` tidak menemukan kurung
-  // penutup dan SELURUH draf dibuang dengan pesan "AI tidak mengembalikan JSON".
-  // Ini plafon, bukan biaya: model hanya memakai yang benar-benar perlu.
+  const prompt = urlBlock ? `${basePrompt}\n\n${urlBlock}` : basePrompt;
+
+  // Model thinking (Gemini 2.5+/3.x, reasoning models) memakai sebagian besar
+  // maxOutputTokens untuk internal thinking. Naikkan plafon agar JSON panjang
+  // (800-1000 kata + formatting) tidak terpotong di tengah.
   const scope = seoScopeFor(type);
   const isLong = scope.minWords >= 400;
-  const maxOutputTokens = isLong ? 4096 : 900;
-  const maxChars = isLong ? 24000 : 6000;
+  const maxOutputTokens = isLong ? 8192 : 2048;
+  const maxChars = isLong ? 32000 : 8000;
+  const timeoutMs = isLong ? 90_000 : 45_000;
 
-  // Instruksi redaksi sama untuk semua gaya API; hanya format pesan yang beda.
   const redaksiMessages = [
     {
       role: "system" as const,
       content:
-        "Anda adalah asisten redaksi untuk situs portofolio. Tulis konten orisinal sesuai brief. Output HANYA JSON valid.",
+        lang === "en"
+          ? "You are an editorial assistant for a software portfolio website. Write original, grounded content matching the brief. Output ONLY one valid JSON object."
+          : "Anda adalah asisten redaksi untuk situs portofolio. Tulis konten orisinal yang faktual sesuai brief. Output HANYA satu objek JSON yang valid.",
     },
     { role: "user" as const, content: prompt },
   ];
@@ -594,6 +697,7 @@ export async function draftContentWithAI(
           config: cfg,
           maxTokens: maxOutputTokens,
           maxChars,
+          timeoutMs,
         });
       }
       if (style === "openai-chat") {
@@ -601,9 +705,18 @@ export async function draftContentWithAI(
           config: cfg,
           maxTokens: maxOutputTokens,
           maxChars,
+          timeoutMs,
         });
       }
-      return submitToGemini(prompt, { config: cfg, maxOutputTokens, maxChars });
+      return submitToGemini(prompt, {
+        config: cfg,
+        maxOutputTokens,
+        maxChars,
+        fallbackModels: getGeminiFallbackModels(cfg.model),
+        timeoutMs,
+        responseMimeType: "application/json",
+        rawOutput: true,
+      });
     };
     const res = await run();
     text = res.success ? res.text : "";

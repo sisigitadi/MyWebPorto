@@ -51,6 +51,7 @@ export default async function AdminRedaksiPage() {
       <RedaksiComposer
         cloudProvider={cloudAI.provider}
         cloudModel={cloudAI.model}
+        cloudHasKey={cloudAI.hasKey}
         staged={staged}
         profile={profile}
       />
