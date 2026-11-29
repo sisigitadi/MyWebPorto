@@ -9,6 +9,7 @@ import { resolveCloudAIConfig, isCloudAIConfigEnabled, getAnswerStyleBudget } fr
 import { getApiStyle } from "@/lib/ai-providers";
 import { resolveFeatures } from "@/lib/features-config";
 import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
+import { PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
 import {
   buildWhatsAppBotKnowledge,
   detectAndLookupInvoice,
@@ -230,7 +231,7 @@ export async function POST(req: NextRequest) {
         .map((s) => s.titleEn || s.title),
       projects: projects
         .filter((p) => p.published)
-        .slice(0, 8)
+        .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
         .map((p) => ({
           title: effectiveLang === "en" ? p.titleEn || p.title : p.title,
           titleEn: p.titleEn,
@@ -238,7 +239,7 @@ export async function POST(req: NextRequest) {
         })),
       articles: articles
         .filter((a) => a.published)
-        .slice(0, 8)
+        .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
         .map((a) => ({
           title: effectiveLang === "en" ? a.titleEn || a.title : a.title,
           titleEn: a.titleEn,
@@ -246,7 +247,7 @@ export async function POST(req: NextRequest) {
         })),
       products: products
         .filter((p) => p.published)
-        .slice(0, 8)
+        .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
         .map((p) => ({
           title: effectiveLang === "en" ? p.titleEn || p.title : p.title,
           titleEn: p.titleEn || undefined,

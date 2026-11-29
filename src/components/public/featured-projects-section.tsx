@@ -7,6 +7,7 @@ import { ProjectData } from "@/lib/dummy-data";
 import { useTranslation } from "@/lib/i18n";
 import { OSWindow } from "@/components/public/os/os-window";
 import { ShareButton } from "@/components/public/share-button";
+import { getVisibleProjects } from "@/lib/public-catalog";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -28,10 +29,8 @@ export function FeaturedProjectsSection({
   const { t, language } = useTranslation();
   const sectionRef = useRef<HTMLElement>(null);
 
-  // Tanpa fallback dummy: tanpa proyek unggulan, tampil empty state jujur
-  const featuredProjects = ((projects && Array.isArray(projects)) ? projects : []).filter(
-    (p) => p.published !== false && p.featured
-  );
+  // Tampilkan semua proyek terbit (featured lebih dulu) agar tidak terpotong di beranda
+  const visibleProjects = getVisibleProjects(projects);
 
   useGSAP(
     () => {
@@ -68,7 +67,7 @@ export function FeaturedProjectsSection({
               <span className="truncate">https://sigitadi.id/#proyek</span>
             </div>
             <span className="hidden sm:inline-flex px-2.5 py-1 vt-btn vt-btn-chrome text-xs font-bold shrink-0">
-              [{featuredProjects.length} {language === "en" ? "ITEMS" : "ITEM"}]
+              [{visibleProjects.length} {language === "en" ? "ITEMS" : "ITEM"}]
             </span>
           </div>
 
@@ -104,14 +103,14 @@ export function FeaturedProjectsSection({
         </div>
 
         {/* Projects Grid */}
-        {featuredProjects.length === 0 ? (
+        {visibleProjects.length === 0 ? (
           <div className="text-center py-10 vt-card-inset bg-[var(--vt-card)] rounded-xs border border-dashed border-border font-mono text-xs">
             <FolderGit2 className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
             <p className="font-bold text-sm text-[var(--vt-ink)]">{t.projects_empty}</p>
           </div>
         ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredProjects.map((project, index) => {
+          {visibleProjects.map((project, index) => {
             const title = (language === "en" && project.titleEn) ? project.titleEn : project.title;
             const summary = (language === "en" && project.summaryEn)
               ? project.summaryEn
@@ -120,7 +119,7 @@ export function FeaturedProjectsSection({
             return (
               <div key={project.id} className="sigit-project-card flex flex-col h-full">
                 <OSWindow
-                  title={`Project_0${index + 1}.exe`}
+                  title={`Project_${String(index + 1).padStart(2, "0")}.exe`}
                   icon={<FolderGit2 className="h-3 w-3 text-[#ffd400]" />}
                   className="h-full flex-1"
                   bodyClassName="flex flex-col justify-between h-full space-y-4"
@@ -138,9 +137,11 @@ export function FeaturedProjectsSection({
                         height={300}
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                       />
-                      <span className="absolute top-2 right-2 font-pixel text-[10px] bg-[var(--vt-pink)] text-white px-2 py-0.5 shadow-md font-bold">
-                        {language === "en" ? "FEATURED" : "UNGGULAN"}
-                      </span>
+                      {project.featured && (
+                        <span className="absolute top-2 right-2 font-pixel text-[10px] bg-[var(--vt-pink)] text-white px-2 py-0.5 shadow-md font-bold">
+                          {language === "en" ? "FEATURED" : "UNGGULAN"}
+                        </span>
+                      )}
                     </div>
 
                     {/* Title */}
@@ -198,6 +199,24 @@ export function FeaturedProjectsSection({
             );
           })}
         </div>
+        )}
+
+        {visibleProjects.length > 0 && (
+          <div className="mt-8 pt-4 border-t-2 border-[var(--vt-edge-hi-2)] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
+            <span className="text-[var(--vt-ink)] text-xs font-medium">
+              {language === "en"
+                ? `Showing all ${visibleProjects.length} published projects`
+                : `Menampilkan seluruh ${visibleProjects.length} proyek terbit`}
+            </span>
+
+            <Link
+              href="/proyek"
+              className="vt-btn vt-btn-pink px-4 py-2 text-xs font-bold font-mono inline-flex items-center gap-1.5 shadow-sm"
+            >
+              <span>{t.projects_view_all}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         )}
       </div>
     </section>

@@ -4,6 +4,11 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: Tampilkan Semua Proyek Terbit di Publik & Sinkronisasi Sitemap/Feed Runtime
+
+- **Seluruh proyek terbit tampil di beranda & terminal (`src/lib/public-catalog.ts`, `src/components/public/featured-projects-section.tsx`, `src/components/public/os/os-crt-terminal.tsx`, `src/lib/translations.ts`)**: `FeaturedProjectsSection` (`Proyek.exe` desktop & mobile) kini menampilkan seluruh proyek dengan `published !== false` (proyek `featured` diurutkan lebih dulu, badge `UNGGULAN`/`FEATURED` hanya muncul pada proyek unggulan) beserta tautan ke `/proyek`. Perintah terminal `projects` / `proyek` / `cat proyek.txt` tidak lagi terpotong `.slice(0, 6)`. Bagian Artikel & Toko di beranda tetap memakai awal 6 + tombol *Muat Lagi*, sedangkan Layanan & Testimoni sudah tampil penuh.
+- **Sitemap, `llms.txt`, & `feed.xml` dinamis + revalidation (`src/app/sitemap.ts`, `src/app/llms.txt/route.ts`, `src/app/feed.xml/route.ts`, `src/lib/actions.ts`, `src/app/api/retrobot/route.ts`)**: menandai rute feed/sitemap sebagai `force-dynamic` agar tidak membekukan fallback 6 proyek `DUMMY_PROJECTS` saat `next build` (`isDbConnected = false`), memanggil `revalidateCatalogFeeds()` pada mutasi proyek/layanan/produk/artikel, serta menaikkan batas konteks RetroBOT dari 8 ke `PUBLIC_AI_CONTEXT_LIMIT` (20). Unit test: `tests/public-catalog.test.ts`.
+
 ### Fixed: Audit GSC (Alternate page, Crawled - not indexed, Page with redirect) — JSON-LD dipisah per cakupan
 
 - **JSON-LD tidak lagi duplikat & salah konteks (`src/components/public/json-ld.tsx`, `src/app/layout.tsx`, `src/app/(public)/(home)/page.tsx`)**: `JsonLdSchema` kini wajib `scope`. `"site"` (root layout, semua halaman) hanya Person + WebSite; `"home"` (hanya `/`) ProfilePage + ProfessionalService. Sebelumnya keempat blok dirender di layout **dan** di homepage (Person/WebSite muncul dobel di `/`), dan `ProfilePage` berurl homepage ikut menempel di setiap artikel/proyek/toko. Unit test: `tests/json-ld-scope.test.ts`.

@@ -1,7 +1,18 @@
 # DRAF REVISI & RENCANA KERJA TEKNIS
 
 **Status:** Selesai & Terverifikasi — Siap Dideploy ke Produksi  
-**Terakhir Diperbarui:** 2026-11-01 (Iterasi 11: Resolusi Rute & Header Preview Open Graph (OG) Share Proyek, Toko, dan Artikel)
+**Terakhir Diperbarui:** 2026-11-29 (Iterasi 12: Tampilkan Semua Proyek Terbit di Publik & Sinkronisasi Sitemap/Feed Runtime)
+
+---
+
+## Riwayat Eksekusi Iterasi 12 (Tampilkan Semua Proyek Terbit di Publik & Sinkronisasi Sitemap/Feed Runtime)
+- **Pekerjaan:**
+  1. Audit seluruh batas/filter jumlah konten publik pada komponen beranda, katalog, terminal CRT, konteks RetroBOT, serta endpoint feed/sitemap.
+  2. Menghapus filter `p.featured` pada `FeaturedProjectsSection` (`src/components/public/featured-projects-section.tsx`) via helper bersama `getVisibleProjects()` (`src/lib/public-catalog.ts`), sehingga semua proyek dengan `published !== false` tampil di `Proyek.exe` (dengan proyek unggulan diurutkan lebih dulu, badge `UNGGULAN`/`FEATURED` hanya untuk proyek unggulan, serta tautan ke `/proyek`).
+  3. Menghapus pemotongan `.slice(0, 6)` pada perintah `projects` / `proyek` / `cat proyek.txt` di `OSCrtTerminal` (`src/components/public/os/os-crt-terminal.tsx`), menyelaraskan label default di `src/lib/translations.ts`, dan menaikkan batas konteks RetroBOT dari `8` menjadi `PUBLIC_AI_CONTEXT_LIMIT` (`20`) di `src/app/api/retrobot/route.ts`, `src/lib/actions.ts`, dan `os-crt-terminal.tsx`.
+  4. Menandai `src/app/sitemap.ts`, `src/app/llms.txt/route.ts`, dan `src/app/feed.xml/route.ts` sebagai `force-dynamic` dan menambahkan `revalidateCatalogFeeds()` pada mutasi proyek, layanan, produk, dan artikel di `src/lib/actions.ts` agar proyek baru dari PostgreSQL tidak tertinggal oleh fallback build-time (`isDbConnected = false`).
+  5. Menambahkan unit test `tests/public-catalog.test.ts` serta memperbarui `CHANGELOG.md` dan `README.md`.
+- **Catatan Bagian Lain:** `ArticlesSection` dan `ProductsSection` di beranda tetap menggunakan `INITIAL_LIMIT = 6` + tombol muat lagi (katalog `/artikel` dan `/toko` sudah penuh); `ServicesSection` dan `TestimonialsSection` sudah menampilkan semua item terbit.
 
 ---
 

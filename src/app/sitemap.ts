@@ -3,6 +3,11 @@ import { getProjects, getArticles, getProducts } from "@/lib/actions";
 import { getProductSlug } from "@/lib/product-link";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 
+// Wajib dynamic: saat `next build`, isDbConnected sengaja false sehingga build-time
+// fallback ke DUMMY_* (proyek baru dari DB tidak ikut). Runtime dynamic memastikan
+// sitemap selalu memuat seluruh konten terbit dari database.
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // PENTING: harus sama dengan domain di Vercel env & GSC property (tanpa trailing slash)
   const baseUrl = canonicalBaseUrl();
