@@ -50,7 +50,7 @@ export default async function HomePage() {
 
   return (
     <div className="flex-1 flex-col h-full w-full overflow-hidden relative">
-      <JsonLdSchema profile={profile} />
+      <JsonLdSchema profile={profile} scope="home" />
 
       {/* 
         Search Engine Optimization (SEO) & Web Accessibility (A11y) SSR Fallback

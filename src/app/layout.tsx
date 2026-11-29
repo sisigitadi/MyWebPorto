@@ -137,7 +137,7 @@ export default async function RootLayout({
         className={`${inter.variable} ${silkscreen.variable} ${azeretMono.variable} ${spaceGrotesk.variable} ${unbounded.variable}`}
       >
         <head>
-          <JsonLdSchema profile={profile} />
+          <JsonLdSchema profile={profile} scope="site" />
         </head>
         <body className="font-sans antialiased selection:bg-primary selection:text-primary-foreground">
           {children}

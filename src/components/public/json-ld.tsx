@@ -3,7 +3,13 @@ import { safeJsonLd } from "@/lib/json-ld";
 import { SITE_BRAND } from "@/lib/seo-config";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 
-export function JsonLdSchema({ profile }: { profile: ProfileData }) {
+export function JsonLdSchema({
+  profile,
+  scope,
+}: {
+  profile: ProfileData;
+  scope: "site" | "home";
+}) {
   const baseUrl = canonicalBaseUrl();
 
   const personId = `${baseUrl}/#sigitadi`;
@@ -147,24 +153,37 @@ export function JsonLdSchema({ profile }: { profile: ProfileData }) {
     },
   };
 
+  // "site": entitas global (Person + WebSite) di <head> root layout, ada di
+  // setiap halaman. "home": ProfilePage + ProfessionalService, hanya
+  // homepage — ProfilePage bermakna "halaman ini profil si X", salah bila ikut
+  // ter-render di artikel/proyek/toko. Pemisahan juga menghapus duplikat
+  // Person/WebSite yang dulu muncul dua kali di "/" (layout + page).
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(personSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(profilePageSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(websiteSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(professionalServiceSchema) }}
-      />
+      {scope === "site" && (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: safeJsonLd(personSchema) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: safeJsonLd(websiteSchema) }}
+          />
+        </>
+      )}
+      {scope === "home" && (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: safeJsonLd(profilePageSchema) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: safeJsonLd(professionalServiceSchema) }}
+          />
+        </>
+      )}
     </>
   );
 }
