@@ -57,6 +57,28 @@ describe("buildLlmsTxt", () => {
       articles: [],
     });
     expect(out).not.toContain("## Toko");
+    expect(out).not.toContain("## Sertifikat & Kredensial");
+  });
+
+  it("memasukkan section sertifikat bila ada kredensial publish", () => {
+    const out = buildLlmsTxt({
+      baseUrl: "https://sigitadi.id",
+      profile: { name: "Sigit Adi", headline: "AI Engineer", bio: "Membangun web.", skills: [] },
+      services: [],
+      projects: [],
+      articles: [],
+      certificates: [
+        {
+          title: "Workshop Keamanan Aplikasi Web",
+          issuer: "Universitas Indonesia",
+          category: "speaker",
+          role: "Narasumber",
+          issuedDate: "2025-10",
+        },
+      ],
+    });
+    expect(out).toContain("## Sertifikat & Kredensial");
+    expect(out).toContain("[Workshop Keamanan Aplikasi Web [Narasumber]](https://sigitadi.id/sertifikat): Universitas Indonesia (2025-10)");
   });
 });
 

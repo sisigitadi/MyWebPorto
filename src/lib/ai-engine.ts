@@ -41,6 +41,15 @@ export interface EngineContext {
   projects: { title: string; titleEn?: string | null; slug?: string | null }[];
   articles: { title: string; titleEn?: string | null; slug?: string | null }[];
   products?: { title: string; titleEn?: string | null; priceIdr?: number; priceUsd?: number; slug?: string | null }[];
+  certificates?: {
+    title: string;
+    titleEn?: string | null;
+    category: string;
+    role?: string | null;
+    issuer: string;
+    issuedDate: string;
+    topic?: string | null;
+  }[];
   bankAccounts?: { bankName: string; accountNumber: string; accountHolder: string }[];
   socialLinks?: {
     github?: string | null;
@@ -244,6 +253,53 @@ const INTENTS: IntentDef[] = [
           ]
         : [
             `Beberapa karya pilihan ${name}:\n${numbered}\n\nKetik 'proyek' di terminal atau klik Proyek.exe di taskbar untuk melihat katalog lengkap! Dirancang rapi dan bebas bug gentayangan.`,
+          ];
+    },
+  },
+  {
+    intent: "certificates",
+    keywords: [
+      "sertifikat",
+      "sertifikasi",
+      "narasumber",
+      "pembicara",
+      "speaker",
+      "kompetensi",
+      "bnsp",
+      "lisensi",
+      "kredensial",
+      "certificate",
+      "certificates",
+      "certification",
+      "credentials",
+      "juri",
+      "award",
+    ],
+    patterns: [
+      /(daftar|lihat|punya)? sertifikat/i,
+      /(pengalaman|sertifikat) (narasumber|pembicara|kompetensi)/i,
+      /(what|show|any) certificates?/i,
+      /speaking (experience|credentials)/i,
+    ],
+    build: (ctx, lang) => {
+      const { name } = localized(ctx, lang);
+      const list = (ctx.certificates || []).slice(0, 6);
+      if (list.length === 0) {
+        return lang === "en"
+          ? [`No certificates are published yet. You can check Profile.exe or Projects.exe to see ${name}'s engineering track record.`]
+          : [`Belum ada sertifikat yang dipublikasikan. Anda dapat memeriksa Profil.exe atau Proyek.exe untuk melihat rekam jejak karya ${name}.`];
+      }
+      const lines = list.map((c, i) => {
+        const title = lang === "en" ? c.titleEn?.trim() || c.title : c.title;
+        const rolePart = c.role ? ` (${c.role})` : "";
+        return `${i + 1}. ${title}${rolePart} - ${c.issuer} (${c.issuedDate})`;
+      });
+      return lang === "en"
+        ? [
+            `Verified certificates and speaking credentials for ${name}:\n${lines.join("\n")}\n\nType 'certs' or open Certificates.exe to inspect details and official verification links.`,
+          ]
+        : [
+            `Sertifikat dan kredensial terverifikasi milik ${name}:\n${lines.join("\n")}\n\nKetik 'certs' atau buka Sertifikat.exe untuk melihat pratinjau piagam dan tautan verifikasi resmi.`,
           ];
     },
   },

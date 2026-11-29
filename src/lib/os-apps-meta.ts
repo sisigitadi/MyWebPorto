@@ -17,6 +17,7 @@ export const APP_IDS = [
   "profil",
   "layanan",
   "proyek",
+  "sertifikat",
   "toko",
   "artikel",
   "terminal",
@@ -54,6 +55,8 @@ export function appHumanLabel(id: AppId, lang: "id" | "en"): string {
       return lang === "en" ? "Services" : "Layanan";
     case "proyek":
       return lang === "en" ? "Projects" : "Proyek";
+    case "sertifikat":
+      return lang === "en" ? "Certificates" : "Sertifikat";
     case "toko":
       return lang === "en" ? "Store" : "Toko";
     case "artikel":
@@ -78,6 +81,8 @@ export function appFilename(id: AppId, lang: "id" | "en"): string {
       return lang === "en" ? "Services.exe" : "Layanan.exe";
     case "proyek":
       return lang === "en" ? "Projects.exe" : "Proyek.exe";
+    case "sertifikat":
+      return lang === "en" ? "Certificates.exe" : "Sertifikat.exe";
     case "toko":
       return lang === "en" ? "Store.zip" : "Toko.zip";
     case "testimoni":
@@ -146,6 +151,18 @@ export function getAppShareMeta(
           : "Jelajahi kumpulan karya, studi kasus aplikasi web full-stack, integrasi model AI, dan solusi rekayasa perangkat lunak modern karya Sigit Adi Irianto.",
         badge: isEn ? "PROJECTS" : "PROYEK",
         ogImageUrl: "/proyek/opengraph-image",
+      };
+    case "sertifikat":
+      return {
+        title: isEn
+          ? `Certificates, Speaking & Credentials: ${ownerName}`
+          : `Sertifikat Narasumber & Kompetensi: ${ownerName}`,
+        url: "/sertifikat",
+        summary: isEn
+          ? "Verified speaking engagements, competency certifications, judging roles, and professional credentials of Sigit Adi Irianto."
+          : "Rekam jejak sertifikat narasumber, sertifikasi kompetensi resmi, peran juri, dan kredensial profesional Sigit Adi Irianto.",
+        badge: isEn ? "CERTIFICATES" : "SERTIFIKAT",
+        ogImageUrl: "/sertifikat/opengraph-image",
       };
     case "toko":
       return {

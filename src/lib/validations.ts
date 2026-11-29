@@ -197,12 +197,51 @@ export const ArticleSchema = z.object({
   order: z.number().int().min(0).max(9999).default(0),
 });
 
+export const CERTIFICATE_CATEGORIES = [
+  "speaker",
+  "competency",
+  "award",
+  "training",
+] as const;
+
+export const CertificateSchema = z.object({
+  id: z.string().optional(),
+  title: z.string().min(2, "Judul sertifikat minimal 2 karakter").max(200, "Judul maksimal 200 karakter"),
+  titleEn: z.string().max(200, "Judul EN maksimal 200 karakter").optional().or(z.literal("")),
+  slug: z
+    .string()
+    .min(2, "Slug minimal 2 karakter")
+    .max(120, "Slug maksimal 120 karakter")
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug hanya huruf kecil, angka, dan tanda hubung"),
+  category: z.enum(CERTIFICATE_CATEGORIES).default("competency"),
+  role: z.string().max(120, "Peran maksimal 120 karakter").optional().or(z.literal("")),
+  roleEn: z.string().max(120, "Peran EN maksimal 120 karakter").optional().or(z.literal("")),
+  issuer: z.string().min(2, "Penerbit / penyelenggara minimal 2 karakter").max(160, "Penerbit maksimal 160 karakter"),
+  issuerEn: z.string().max(160, "Penerbit EN maksimal 160 karakter").optional().or(z.literal("")),
+  eventName: z.string().max(200, "Nama acara maksimal 200 karakter").optional().or(z.literal("")),
+  eventNameEn: z.string().max(200, "Nama acara EN maksimal 200 karakter").optional().or(z.literal("")),
+  topic: z.string().max(240, "Topik materi maksimal 240 karakter").optional().or(z.literal("")),
+  topicEn: z.string().max(240, "Topik materi EN maksimal 240 karakter").optional().or(z.literal("")),
+  issuedDate: z.string().min(4, "Tanggal atau tahun terbit wajib diisi (mis. 2025-10)").max(40),
+  expiryDate: z.string().max(40, "Masa berlaku maksimal 40 karakter").optional().or(z.literal("")),
+  credentialId: z.string().max(120, "Nomor kredensial maksimal 120 karakter").optional().or(z.literal("")),
+  showCredentialId: z.boolean().default(false),
+  credentialUrl: safeUrlSchema.optional().or(z.literal("")),
+  imageUrl: imageOrUrlSchema.optional().or(z.literal("")),
+  description: z.string().max(5000, "Deskripsi maksimal 5000 karakter").optional().or(z.literal("")),
+  descriptionEn: z.string().max(5000, "Deskripsi EN maksimal 5000 karakter").optional().or(z.literal("")),
+  featured: z.boolean().default(false),
+  published: z.boolean().default(true),
+  order: z.number().int().min(0).max(9999).default(0),
+});
+
 export type ProfileFormValues = z.infer<typeof ProfileSchema>;
 export type ProjectFormValues = z.infer<typeof ProjectSchema>;
 export type ServiceFormValues = z.infer<typeof ServiceSchema>;
 export type ProductFormValues = z.infer<typeof ProductSchema>;
 export type TestimonialFormValues = z.infer<typeof TestimonialSchema>;
 export type ArticleFormValues = z.infer<typeof ArticleSchema>;
+export type CertificateFormValues = z.infer<typeof CertificateSchema>;
 
 export const OrderItemSchema = z.object({
   productId: z.string(),

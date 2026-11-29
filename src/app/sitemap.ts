@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { getProjects, getArticles, getProducts } from "@/lib/actions";
+import { getProjects, getArticles, getProducts, getCertificates } from "@/lib/actions";
 import { getProductSlug } from "@/lib/product-link";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 
@@ -18,7 +18,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const absolute = /^https?:\/\//i.test(url) ? url : `${baseUrl}${url.startsWith("/") ? "" : "/"}${url}`;
     return absolute.replace(/&/g, "&amp;");
   };
-  const [projects, articles, products] = await Promise.all([getProjects(), getArticles(), getProducts()]);
+  const [projects, articles, products, certificates] = await Promise.all([
+    getProjects(),
+    getArticles(),
+    getProducts(),
+    getCertificates().catch(() => []),
+  ]);
 
   // SEO: varian "?lang=id" / "?lang=en" TIDAK diiklankan sebagai alternate di
   // sitemap. i18n 100% client-side, sehingga HTML kedua varian identik dengan
@@ -48,8 +53,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const latestProjectDate = getLatestTimestamp(projects.filter((p) => p.published));
   const latestArticleDate = getLatestTimestamp(articles.filter((a) => a.published));
   const latestProductDate = getLatestTimestamp(products.filter((p) => p.published));
+  const latestCertificateDate = getLatestTimestamp(certificates.filter((c) => c.published));
 
-  const allTimestamps = [latestProjectDate, latestArticleDate, latestProductDate]
+  const allTimestamps = [latestProjectDate, latestArticleDate, latestProductDate, latestCertificateDate]
     .filter((d): d is Date => Boolean(d))
     .map((d) => d.getTime());
   const latestGlobalDate = allTimestamps.length > 0 ? new Date(Math.max(...allTimestamps)) : undefined;
@@ -67,6 +73,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: latestProjectDate,
       changeFrequency: "weekly" as const,
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/sertifikat`,
+      lastModified: latestCertificateDate,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+      images: [`${baseUrl}/sertifikat/opengraph-image`],
     },
     {
       url: `${baseUrl}/artikel`,

@@ -406,6 +406,53 @@ export type NewProduct = typeof products.$inferInsert;
 export type Testimonial = typeof testimonials.$inferSelect;
 export type NewTestimonial = typeof testimonials.$inferInsert;
 
+/** Sertifikat narasumber, kompetensi, penghargaan, dan pelatihan */
+export const certificates = pgTable(
+  "certificates",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    slug: text("slug").notNull().unique(),
+    title: text("title").notNull(),
+    titleEn: text("title_en"),
+    category: text("category").notNull().default("competency"),
+    role: text("role"),
+    roleEn: text("role_en"),
+    issuer: text("issuer").notNull(),
+    issuerEn: text("issuer_en"),
+    eventName: text("event_name"),
+    eventNameEn: text("event_name_en"),
+    topic: text("topic"),
+    topicEn: text("topic_en"),
+    issuedDate: text("issued_date").notNull(),
+    expiryDate: text("expiry_date"),
+    credentialId: text("credential_id"),
+    showCredentialId: boolean("show_credential_id").notNull().default(false),
+    credentialUrl: text("credential_url"),
+    imageUrl: text("image_url"),
+    description: text("description"),
+    descriptionEn: text("description_en"),
+    featured: boolean("featured").notNull().default(false),
+    published: boolean("published").notNull().default(true),
+    order: integer("order").notNull().default(0),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("certificates_slug_idx").on(table.slug),
+    index("certificates_published_idx").on(table.published),
+    index("certificates_category_idx").on(table.category),
+  ]
+).enableRLS();
+
+export type Certificate = typeof certificates.$inferSelect;
+export type NewCertificate = typeof certificates.$inferInsert;
+
 export type Article = typeof articles.$inferSelect;
 export type NewArticle = typeof articles.$inferInsert;
 

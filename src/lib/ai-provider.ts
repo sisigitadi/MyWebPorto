@@ -39,6 +39,14 @@ export interface LiveContext {
   projects: { title: string; slug?: string | null }[];
   articles: { title: string; slug?: string | null }[];
   products?: { title: string; priceIdr?: number; priceUsd?: number }[];
+  certificates?: {
+    title: string;
+    category: string;
+    role?: string | null;
+    issuer: string;
+    issuedDate: string;
+    topic?: string | null;
+  }[];
   bankAccounts?: Array<string | { bankName: string; accountNumber: string; accountHolder: string }>;
 }
 
@@ -113,13 +121,16 @@ export function buildCloudPrompt(
     `Services: ${services}.`,
     `Projects: ${projects}.`,
     `Articles: ${articles}.`,
+    ...(ctx.certificates && ctx.certificates.length
+      ? [`Certificates & speaking credentials: ${ctx.certificates.slice(0, 10).map((c) => `${c.title}${c.role ? ` (${c.role})` : ""} - ${c.issuer} [${c.issuedDate}]`).join("; ")}.`]
+      : []),
     ...(ctx.products && ctx.products.length
       ? [`Digital products: ${ctx.products.map((p) => `${p.title}${p.priceIdr ? ` (Rp ${p.priceIdr.toLocaleString("id-ID")})` : ""}${p.priceUsd ? ` ($${p.priceUsd})` : ""}`).join("; ")}.`]
       : []),
     ...(ctx.bankAccounts && ctx.bankAccounts.length
       ? [`Official payment accounts: ${ctx.bankAccounts.map((b) => (typeof b === "string" ? b : `${b.bankName} ${b.accountNumber} a.n ${b.accountHolder}`)).join("; ")}.`]
       : []),
-    "Only answer questions about the owner, skills, services, projects, articles, products, payment, hiring contact, or general technology topics. For anything else, politely redirect to those topics.",
+    "Only answer questions about the owner, skills, services, projects, certificates, articles, products, payment, hiring contact, or general technology topics. For anything else, politely redirect to those topics.",
     langLine,
     `Visitor question: ${q}`,
   ].join("\n");
@@ -185,13 +196,16 @@ export function buildCloudMessages(
     `Services: ${services}.`,
     `Projects: ${projects}.`,
     `Articles: ${articles}.`,
+    ...(ctx.certificates && ctx.certificates.length
+      ? [`Certificates & speaking credentials: ${ctx.certificates.slice(0, 10).map((c) => `${c.title}${c.role ? ` (${c.role})` : ""} - ${c.issuer} [${c.issuedDate}]`).join("; ")}.`]
+      : []),
     ...(ctx.products && ctx.products.length
       ? [`Digital products: ${ctx.products.map((p) => `${p.title}${p.priceIdr ? ` (Rp ${p.priceIdr.toLocaleString("id-ID")})` : ""}${p.priceUsd ? ` ($${p.priceUsd})` : ""}`).join("; ")}.`]
       : []),
     ...(ctx.bankAccounts && ctx.bankAccounts.length
       ? [`Official payment accounts: ${ctx.bankAccounts.map((b) => (typeof b === "string" ? b : `${b.bankName} ${b.accountNumber} a.n ${b.accountHolder}`)).join("; ")}.`]
       : []),
-    "Only answer questions about the owner, skills, services, projects, articles, products, payment, hiring contact, or general technology topics. For anything else, politely redirect to those topics.",
+    "Only answer questions about the owner, skills, services, projects, certificates, articles, products, payment, hiring contact, or general technology topics. For anything else, politely redirect to those topics.",
     langLine,
   ].join("\n");
   return [
@@ -286,9 +300,9 @@ export function getGeminiFallbackModels(activeModel: string): string[] {
   const list =
     fromEnv && fromEnv.trim()
       ? fromEnv
-          .split(",")
-          .map((m) => m.trim())
-          .filter(Boolean)
+        .split(",")
+        .map((m) => m.trim())
+        .filter(Boolean)
       : DEFAULT_GEMINI_FALLBACK_MODELS;
   const active = (activeModel || "").trim().toLowerCase();
   // Hilangkan duplikat & model aktif (sudah dicoba pertama kali).

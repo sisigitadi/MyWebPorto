@@ -14,6 +14,7 @@ import {
   ProductSchema,
   TestimonialSchema,
   ArticleSchema,
+  CertificateSchema,
 } from "@/lib/validations";
 import {
   DUMMY_PROFILE,
@@ -22,13 +23,16 @@ import {
   DUMMY_PRODUCTS,
   DUMMY_TESTIMONIALS,
   DUMMY_ARTICLES,
+  DUMMY_CERTIFICATES,
   type ProjectData,
   type ServiceData,
   type ProductData,
   type TestimonialData,
   type ArticleData,
+  type CertificateData,
   type ProfileData,
 } from "@/lib/dummy-data";
+import { normalizeCertificateCategory } from "@/lib/certificates";
 import { translateText, isExternalTranslateEnabled, isTranslationErrorPayload } from "@/lib/translate";
 import { getProductSlug, normalizePurchaseType, slugifyProduct } from "@/lib/product-link";
 import { sanitizeError } from "@/lib/error-utils";
@@ -120,7 +124,7 @@ function revalidateCatalogFeeds() {
 // Slug adalah kunci URL publik (/proyek/[slug], /artikel/[slug], /toko/[slug]).
 // Dua entri dengan slug sama membuat salah satunya tidak bisa diakses sama sekali,
 // dan di mode database memicu unique-constraint violation yang membingungkan.
-type SlugEntity = "projects" | "articles" | "products";
+type SlugEntity = "projects" | "articles" | "products" | "certificates";
 
 interface SlugCandidate {
   id: string;
@@ -132,6 +136,7 @@ function localSlugCandidates(entity: SlugEntity): SlugCandidate[] {
   const store = getLocalStore();
   if (entity === "projects") return (store?.projects as ProjectData[]) || DUMMY_PROJECTS;
   if (entity === "articles") return (store?.articles as ArticleData[]) || DUMMY_ARTICLES;
+  if (entity === "certificates") return (store?.certificates as CertificateData[]) || DUMMY_CERTIFICATES;
   return (store?.products as ProductData[]) || DUMMY_PRODUCTS;
 }
 
@@ -141,6 +146,9 @@ async function dbSlugCandidates(entity: SlugEntity): Promise<SlugCandidate[]> {
   }
   if (entity === "articles") {
     return db.select({ id: schema.articles.id, slug: schema.articles.slug }).from(schema.articles);
+  }
+  if (entity === "certificates") {
+    return db.select({ id: schema.certificates.id, slug: schema.certificates.slug }).from(schema.certificates);
   }
   return db
     .select({ id: schema.products.id, slug: schema.products.slug, title: schema.products.title })
@@ -187,7 +195,14 @@ async function findSlugConflict(
 }
 
 function slugConflictMessage(entity: SlugEntity, slug: string, source: string): string {
-  const path = entity === "projects" ? "proyek" : entity === "articles" ? "artikel" : "toko";
+  const path =
+    entity === "projects"
+      ? "proyek"
+      : entity === "articles"
+        ? "artikel"
+        : entity === "certificates"
+          ? "sertifikat"
+          : "toko";
   return `Slug "${slug}" sudah dipakai entri lain (terdeteksi di ${source}). Pilih slug lain agar URL /${path}/${slug} tidak saling menimpa.`;
 }
 
@@ -1835,6 +1850,292 @@ export async function reorderTestimonials(items: { id: string; order: number }[]
 }
 
 // ==========================================
+// SERTIFIKAT & KREDENSIAL SERVER ACTIONS
+// ==========================================
+const getCertificatesInternal = cache(async (): Promise<CertificateData[]> => {
+  const store = getLocalStore();
+  const baseCerts = (store?.certificates as CertificateData[]) || DUMMY_CERTIFICATES;
+  const sortCerts = (list: CertificateData[]) =>
+    [...list]
+      .map((c, idx) => ({
+        ...c,
+        category: normalizeCertificateCategory(c.category),
+        order: c.order ?? idx + 1,
+        showCredentialId: Boolean(c.showCredentialId),
+        featured: Boolean(c.featured),
+        published: c.published ?? true,
+      }))
+      .sort((a, b) => {
+        const orderDiff = (a.order ?? 0) - (b.order ?? 0);
+        if (orderDiff !== 0) return orderDiff;
+        return (b.issuedDate || "").localeCompare(a.issuedDate || "");
+      });
+
+  if (!isDbConnected) return sortCerts(baseCerts);
+  try {
+    const list = await db.query.certificates.findMany({
+      orderBy: [asc(schema.certificates.order), desc(schema.certificates.issuedDate)],
+    });
+    if (!list || list.length === 0) {
+      return [];
+    }
+    return list.map((c) => ({
+      id: c.id,
+      slug: c.slug,
+      title: c.title,
+      titleEn: c.titleEn && !isTranslationErrorPayload(c.titleEn) ? c.titleEn : null,
+      category: normalizeCertificateCategory(c.category),
+      role: c.role || null,
+      roleEn: c.roleEn && !isTranslationErrorPayload(c.roleEn) ? c.roleEn : null,
+      issuer: c.issuer,
+      issuerEn: c.issuerEn && !isTranslationErrorPayload(c.issuerEn) ? c.issuerEn : null,
+      eventName: c.eventName || null,
+      eventNameEn: c.eventNameEn && !isTranslationErrorPayload(c.eventNameEn) ? c.eventNameEn : null,
+      topic: c.topic || null,
+      topicEn: c.topicEn && !isTranslationErrorPayload(c.topicEn) ? c.topicEn : null,
+      issuedDate: c.issuedDate,
+      expiryDate: c.expiryDate || null,
+      credentialId: c.credentialId || null,
+      showCredentialId: Boolean(c.showCredentialId),
+      credentialUrl: c.credentialUrl || null,
+      imageUrl: c.imageUrl || null,
+      description: c.description || null,
+      descriptionEn: c.descriptionEn && !isTranslationErrorPayload(c.descriptionEn) ? c.descriptionEn : null,
+      featured: Boolean(c.featured),
+      published: c.published ?? true,
+      order: c.order ?? 0,
+      createdAt: c.createdAt?.toISOString(),
+      updatedAt: c.updatedAt?.toISOString(),
+    }));
+  } catch (error) {
+    console.warn("Database query getCertificates gagal, menggunakan data lokal:", error);
+    return sortCerts(baseCerts);
+  }
+});
+
+export async function getCertificates(): Promise<CertificateData[]> {
+  return getCertificatesInternal();
+}
+
+export async function saveCertificate(data: unknown) {
+  try {
+    await verifyAdmin();
+  } catch (authErr: unknown) {
+    return {
+      success: false,
+      error: sanitizeError(authErr),
+    };
+  }
+
+  const parsed = CertificateSchema.safeParse(data);
+  if (!parsed.success) {
+    return { success: false, error: parsed.error.issues[0]?.message || "Validasi sertifikat gagal" };
+  }
+
+  const cleanOpt = (val?: string | null) => {
+    const trimmed = val?.trim();
+    return trimmed && !isTranslationErrorPayload(trimmed) ? trimmed : null;
+  };
+
+  const { id, ...rest } = parsed.data;
+  const targetId = id || crypto.randomUUID();
+
+  const slugConflict = await findSlugConflict("certificates", rest.slug, id);
+  if (slugConflict) {
+    return { success: false, error: slugConflictMessage("certificates", rest.slug, slugConflict) };
+  }
+
+  const certRecord = {
+    slug: rest.slug.trim(),
+    title: rest.title.trim(),
+    titleEn: cleanOpt(rest.titleEn),
+    category: normalizeCertificateCategory(rest.category),
+    role: cleanOpt(rest.role),
+    roleEn: cleanOpt(rest.roleEn),
+    issuer: rest.issuer.trim(),
+    issuerEn: cleanOpt(rest.issuerEn),
+    eventName: cleanOpt(rest.eventName),
+    eventNameEn: cleanOpt(rest.eventNameEn),
+    topic: cleanOpt(rest.topic),
+    topicEn: cleanOpt(rest.topicEn),
+    issuedDate: rest.issuedDate.trim(),
+    expiryDate: cleanOpt(rest.expiryDate),
+    credentialId: cleanOpt(rest.credentialId),
+    showCredentialId: Boolean(rest.showCredentialId),
+    credentialUrl: cleanOpt(rest.credentialUrl),
+    imageUrl: cleanOpt(rest.imageUrl),
+    description: cleanOpt(rest.description),
+    descriptionEn: cleanOpt(rest.descriptionEn),
+    featured: Boolean(rest.featured),
+    published: rest.published ?? true,
+    order: rest.order ?? 0,
+  };
+
+  if (isDbConnected) {
+    try {
+      await db
+        .insert(schema.certificates)
+        .values({
+          id: targetId,
+          ...certRecord,
+        })
+        .onConflictDoUpdate({
+          target: schema.certificates.id,
+          set: {
+            ...certRecord,
+            updatedAt: new Date(),
+          },
+        });
+    } catch (error: unknown) {
+      const errMsg = error instanceof Error ? error.message : String(error);
+      console.error("Sinkronisasi database saveCertificate gagal:", errMsg);
+      if (errMsg.includes("does not exist") || errMsg.includes("relation")) {
+        return {
+          success: false,
+          error: "Tabel 'certificates' belum ada di database PostgreSQL (Supabase). Harap jalankan migrasi 'drizzle/0014_certificates.sql' atau 'npm run db:migrate'.",
+        };
+      }
+      if (errMsg.includes("unique") || errMsg.includes("duplicate")) {
+        return {
+          success: false,
+          error: `Slug "${certRecord.slug}" sudah dipakai sertifikat lain di database.`,
+        };
+      }
+      return {
+        success: false,
+        error: "Gagal menyimpan sertifikat ke database. Periksa log server untuk detail teknis.",
+      };
+    }
+  }
+
+  const nowIso = new Date().toISOString();
+  const localItem: CertificateData = {
+    id: targetId,
+    ...certRecord,
+    createdAt: nowIso,
+    updatedAt: nowIso,
+  };
+
+  const store = getLocalStore();
+  const currentList = (store?.certificates as CertificateData[]) || [];
+  const existingIdx = currentList.findIndex((c) => c.id === targetId || (id && c.id === id));
+  if (existingIdx >= 0) {
+    currentList[existingIdx] = {
+      ...currentList[existingIdx],
+      ...localItem,
+      id: currentList[existingIdx].id,
+      createdAt: currentList[existingIdx].createdAt || nowIso,
+    };
+  } else {
+    currentList.push(localItem);
+  }
+  updateLocalStore("certificates", currentList);
+
+  void logAudit({ action: "save", entity: "certificates", entityId: targetId, detail: certRecord.title });
+  revalidatePath("/");
+  revalidatePath("/(public)", "layout");
+  revalidatePath("/sertifikat");
+  revalidatePath("/admin/certificates");
+  revalidateCatalogFeeds();
+  return { success: true, message: "Sertifikat berhasil disimpan!" };
+}
+
+export async function deleteCertificate(id: string) {
+  try {
+    await verifyAdmin();
+  } catch (authErr: unknown) {
+    return {
+      success: false,
+      error: sanitizeError(authErr),
+    };
+  }
+
+  if (isDbConnected) {
+    try {
+      await db.delete(schema.certificates).where(eq(schema.certificates.id, id));
+    } catch (error: unknown) {
+      const errMsg = error instanceof Error ? error.message : String(error);
+      console.error("Sinkronisasi database deleteCertificate gagal:", errMsg);
+      return {
+        success: false,
+        error: "Gagal menghapus sertifikat dari database. Periksa log server untuk detail teknis.",
+      };
+    }
+  }
+
+  const store = getLocalStore();
+  if (store?.certificates) {
+    const updated = (store.certificates as CertificateData[]).filter((c) => c.id !== id);
+    updateLocalStore("certificates", updated);
+  }
+
+  void logAudit({ action: "delete", entity: "certificates", entityId: id });
+  revalidatePath("/");
+  revalidatePath("/(public)", "layout");
+  revalidatePath("/sertifikat");
+  revalidatePath("/admin/certificates");
+  revalidateCatalogFeeds();
+  return { success: true, message: "Sertifikat berhasil dihapus!" };
+}
+
+export async function reorderCertificates(items: { id: string; order: number }[]) {
+  try {
+    await verifyAdmin();
+  } catch (authErr: unknown) {
+    return {
+      success: false,
+      error: sanitizeError(authErr),
+    };
+  }
+
+  if (!Array.isArray(items) || items.length === 0) {
+    return { success: false, error: "Daftar urutan sertifikat tidak valid" };
+  }
+
+  if (isDbConnected) {
+    try {
+      await db.transaction(async (tx) => {
+        for (const item of items) {
+          if (!item.id || !Number.isFinite(item.order)) continue;
+          await tx
+            .update(schema.certificates)
+            .set({ order: Math.trunc(item.order), updatedAt: new Date() })
+            .where(eq(schema.certificates.id, item.id));
+        }
+      });
+    } catch (error) {
+      console.error("Gagal memperbarui urutan sertifikat di DB:", error);
+      return { success: false, error: "Gagal memperbarui urutan sertifikat di database." };
+    }
+  }
+
+  const store = getLocalStore();
+  const currentList = (store?.certificates as CertificateData[]) || [];
+  const orderMap = new Map(items.map((i) => [i.id, i.order]));
+  const updatedList = currentList.map((c, idx) => {
+    if (orderMap.has(c.id)) {
+      return { ...c, order: orderMap.get(c.id)! };
+    }
+    return { ...c, order: c.order ?? idx + 1 };
+  });
+  updatedList.sort((a, b) => a.order - b.order);
+  updateLocalStore("certificates", updatedList);
+
+  void logAudit({
+    action: "save",
+    entity: "certificates",
+    entityId: "reorder",
+    detail: `Mengatur ulang urutan ${items.length} sertifikat`,
+  });
+
+  revalidatePath("/");
+  revalidatePath("/(public)", "layout");
+  revalidatePath("/sertifikat");
+  revalidatePath("/admin/certificates");
+  return { success: true, message: "Urutan sertifikat berhasil diperbarui!" };
+}
+
+// ==========================================
 // ARTIKEL SERVER ACTIONS
 // ==========================================
 const getArticlesInternal = cache(async (
@@ -2391,12 +2692,13 @@ export async function askSigitBot(
   // Konteks live terpadu: dipakai BOTH jalur lokal (TF-IDF) dan cloud (Gemini/OpenAI/Anthropic)
   let ctx: EngineContext;
   try {
-    const [profile, services, projects, articles, products, storeConfig] = await Promise.all([
+    const [profile, services, projects, articles, products, certificates, storeConfig] = await Promise.all([
       getProfile(),
       getServices(),
       getProjects(),
       getArticles(),
       getProducts().catch(() => []),
+      getCertificates().catch(() => []),
       import("@/lib/order-actions").then((m) => m.getStoreConfig()).catch(() => null),
     ]);
     ctx = {
@@ -2442,6 +2744,18 @@ export async function askSigitBot(
           priceIdr: (typeof p.priceAmount === "number" && p.priceAmount > 0) ? p.priceAmount : undefined,
           priceUsd: undefined,
           slug: p.slug || undefined,
+        })),
+      certificates: certificates
+        .filter((c) => c.published)
+        .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
+        .map((c) => ({
+          title: lang === "en" ? c.titleEn || c.title : c.title,
+          titleEn: c.titleEn,
+          category: c.category,
+          role: lang === "en" ? c.roleEn || c.role : c.role,
+          issuer: lang === "en" ? c.issuerEn || c.issuer : c.issuer,
+          issuedDate: c.issuedDate,
+          topic: lang === "en" ? c.topicEn || c.topic : c.topic,
         })),
       bankAccounts: (storeConfig?.bankAccounts || []).filter((b) => b.isActive !== false),
     };

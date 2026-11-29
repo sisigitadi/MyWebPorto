@@ -6,6 +6,7 @@ import {
   getProducts,
   getTestimonials,
   getArticles,
+  getCertificates,
 } from "@/lib/actions";
 import { resolveProfileCards } from "@/lib/profile-cards-config";
 import { OSDesktopManager } from "@/components/public/os/os-desktop-manager";
@@ -34,7 +35,7 @@ export const metadata = {
 
 export default async function HomePage() {
   const { isEnabled: isPreview } = await draftMode();
-  const [profile, profileCards, services, projects, rawProducts, testimonials, articles, appsResult] = await Promise.all([
+  const [profile, profileCards, services, projects, rawProducts, testimonials, articles, certificates, appsResult] = await Promise.all([
     getProfile(),
     resolveProfileCards({ preview: isPreview }),
     getServices(),
@@ -42,6 +43,7 @@ export default async function HomePage() {
     getProducts(),
     getTestimonials(),
     getArticles(),
+    getCertificates(),
     resolveOSApps({ preview: isPreview }),
   ]);
 
@@ -69,6 +71,7 @@ export default async function HomePage() {
         </header>
         <nav aria-label="Navigasi Akses Cepat Portofolio">
           <Link href="/proyek">Katalog Proyek Digital</Link>
+          <Link href="/sertifikat">Sertifikat Narasumber &amp; Kompetensi</Link>
           <Link href="/artikel">Artikel & Publikasi Teknik</Link>
           <Link href="/toko">Produk & Template Digital</Link>
         </nav>
@@ -111,6 +114,24 @@ export default async function HomePage() {
               ))}
           </ul>
         </section>
+        {certificates.filter((c) => c.published).length > 0 && (
+          <section aria-label="Daftar Sertifikat Narasumber dan Kompetensi">
+            <h2>Sertifikat Narasumber &amp; Kompetensi</h2>
+            <ul>
+              {certificates
+                .filter((c) => c.published)
+                .map((c) => (
+                  <li key={c.id}>
+                    <Link href="/sertifikat">{c.title}</Link>
+                    <span>
+                      {" "}
+                      - {c.issuer} ({c.issuedDate})
+                    </span>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        )}
       </div>
 
       {/* True Single-Page Retro Desktop Window Manager */}
@@ -119,6 +140,7 @@ export default async function HomePage() {
         profileCards={profileCards}
         services={services}
         projects={projects}
+        certificates={certificates}
         products={products}
         testimonials={testimonials}
         articles={articles}

@@ -27,8 +27,9 @@ import {
   Globe,
   FileText,
   Share2,
+  Award,
 } from "lucide-react";
-import { ProfileData, ServiceData, ProjectData, ProductData, TestimonialData, ArticleData } from "@/lib/dummy-data";
+import { ProfileData, ServiceData, ProjectData, ProductData, TestimonialData, ArticleData, CertificateData } from "@/lib/dummy-data";
 import { ProfileCardsConfig } from "@/lib/profile-cards-meta";
 import { useTranslation } from "@/lib/i18n";
 import { appFilename, appHumanLabel, getAppShareMeta, type AppId, type OSAppConfig } from "@/lib/os-apps-meta";
@@ -40,6 +41,7 @@ import { toast } from "sonner";
 import { HeroSection } from "@/components/public/hero-section";
 import { ServicesSection } from "@/components/public/services-section";
 import { FeaturedProjectsSection } from "@/components/public/featured-projects-section";
+import { CertificatesSection } from "@/components/public/certificates-section";
 import { ProductsSection } from "@/components/public/products-section";
 import { TestimonialsSection } from "@/components/public/testimonials-section";
 import { ArticlesSection } from "@/components/public/articles-section";
@@ -55,6 +57,7 @@ interface OSDesktopManagerProps {
   profileCards?: ProfileCardsConfig;
   services: ServiceData[];
   projects: ProjectData[];
+  certificates?: CertificateData[];
   products: ProductData[];
   testimonials: TestimonialData[];
   articles: ArticleData[];
@@ -105,9 +108,16 @@ const APPS: AppItem[] = [
     activeClass: "text-[#0891b2] dark:text-[#22d3ee] bg-[#0891b2]/15 dark:bg-[#22d3ee]/15 ring-[#0891b2]/50 dark:ring-[#22d3ee]/50",
   },
   {
+    id: "sertifikat",
+    icon: <Award className="h-[22px] w-[22px] text-[#0f766e] dark:text-[#2dd4bf] shrink-0 transition-transform group-hover:scale-110" strokeWidth={2.2} />,
+    number: 4,
+    colorClass: "hover:bg-[#0f766e]/10 hover:text-[#0f766e] dark:hover:bg-[#2dd4bf]/10 dark:hover:text-[#2dd4bf]",
+    activeClass: "text-[#0f766e] dark:text-[#2dd4bf] bg-[#0f766e]/15 dark:bg-[#2dd4bf]/15 ring-[#0f766e]/50 dark:ring-[#2dd4bf]/50",
+  },
+  {
     id: "toko",
     icon: <Package className="h-[22px] w-[22px] text-[#c026d3] dark:text-[#e879f9] shrink-0 transition-transform group-hover:scale-110" strokeWidth={2.2} />,
-    number: 4,
+    number: 5,
     colorClass: "hover:bg-[#c026d3]/10 hover:text-[#c026d3] dark:hover:bg-[#e879f9]/10 dark:hover:text-[#e879f9]",
     activeClass: "text-[#c026d3] dark:text-[#e879f9] bg-[#c026d3]/15 dark:bg-[#e879f9]/15 ring-[#c026d3]/50 dark:ring-[#e879f9]/50",
   },
@@ -146,6 +156,7 @@ export function OSDesktopManager({
   profileCards,
   services,
   projects,
+  certificates = [],
   products,
   testimonials,
   articles,
@@ -226,6 +237,7 @@ export function OSDesktopManager({
   // (titik-titik lain digate di task masing-masing).
   const enableTerminal = useFeature("enable_terminal");
   const enableArticles = useFeature("enable_articles");
+  const enableCertificates = useFeature("enable_certificates");
 
   // App yang BENAR-BENAR ditampilkan: filter feature flag + filter enabled +
   // urut dari appsConfig, digabung dengan metadata visual (ikon/warna) dari
@@ -240,6 +252,7 @@ export function OSDesktopManager({
     const gated = appsConfig.filter((c) => {
       if (c.id === "terminal" && !enableTerminal) return false;
       if (c.id === "artikel" && !enableArticles) return false;
+      if (c.id === "sertifikat" && !enableCertificates) return false;
       return true;
     });
     const list = gated
@@ -254,9 +267,10 @@ export function OSDesktopManager({
     return APPS.filter(
       (a) =>
         (a.id !== "terminal" || enableTerminal) &&
-        (a.id !== "artikel" || enableArticles)
+        (a.id !== "artikel" || enableArticles) &&
+        (a.id !== "sertifikat" || enableCertificates)
     );
-  }, [appsConfig, enableTerminal, enableArticles]);
+  }, [appsConfig, enableTerminal, enableArticles, enableCertificates]);
 
   // Urutan section mode mobile = urutan app aktif. Sebelumnya daftar ini
   // hardcode terpisah (SCROLL_SECTIONS) sehingga bisa beda dengan urutan
@@ -349,7 +363,7 @@ export function OSDesktopManager({
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (active instanceof HTMLElement && active.isContentEditable) return;
 
-      if (e.key >= "1" && e.key <= "8") {
+      if (e.key >= "1" && e.key <= "9") {
         const idx = parseInt(e.key, 10) - 1;
         // Posisi mengikuti urutan app aktif (bisa diatur admin), bukan APPS
         // statis — angka 3 tidak selalu = "proyek".
@@ -384,6 +398,7 @@ export function OSDesktopManager({
       profil: "profil", profile: "profil", hero: "profil", about: "profil",
       layanan: "layanan", services: "layanan",
       proyek: "proyek", projects: "proyek",
+      sertifikat: "sertifikat", certificates: "sertifikat", credentials: "sertifikat", certs: "sertifikat",
       toko: "toko", produk: "toko", store: "toko", products: "toko",
       testimoni: "testimoni", testimonials: "testimoni", reviews: "testimoni",
       artikel: "artikel", articles: "artikel", blog: "artikel",
@@ -658,9 +673,10 @@ export function OSDesktopManager({
                 }}
                 className={`scroll-mt-1 ${idx > 0 ? "[content-visibility:auto] [contain-intrinsic-size:auto_500px]" : ""}`}
               >
-                {id === "profil" && <HeroSection profile={profile} profileCards={profileCards} />}
+                {id === "profil" && <HeroSection profile={profile} profileCards={profileCards} certificates={enableCertificates ? certificates : []} />}
                 {id === "layanan" && <ServicesSection services={services} profile={profile} />}
                 {id === "proyek" && <FeaturedProjectsSection projects={projects} />}
+                {id === "sertifikat" && <CertificatesSection certificates={certificates} />}
                 {id === "toko" && <ProductsSection products={products} profile={profile} />}
                 {id === "artikel" && <ArticlesSection articles={articles} />}
                 {id === "terminal" && (
@@ -687,6 +703,7 @@ export function OSDesktopManager({
                         services={services}
                         projects={projects}
                         articles={articles}
+                        certificates={enableCertificates ? certificates : []}
                         fullscreen
                       />
                     </div>
@@ -1103,6 +1120,7 @@ export function OSDesktopManager({
                     services={services}
                     projects={projects}
                     articles={articles}
+                    certificates={enableCertificates ? certificates : []}
                     fullscreen
                   />
                 </div>
@@ -1113,12 +1131,15 @@ export function OSDesktopManager({
                     data-gsap-scroller="desktop"
                     className="flex-1 overflow-y-auto vt-scrollbar bg-[var(--vt-paper)] text-[var(--vt-ink)] p-2 sm:p-3 md:p-6"
                   >
-                    {activeApp === "profil" && <HeroSection profile={profile} profileCards={profileCards} bare />}
+                    {activeApp === "profil" && <HeroSection profile={profile} profileCards={profileCards} certificates={enableCertificates ? certificates : []} bare />}
                     {activeApp === "layanan" && (
                       <ServicesSection services={services} profile={profile} compact />
                     )}
                     {activeApp === "proyek" && (
                       <FeaturedProjectsSection projects={projects} compact />
+                    )}
+                    {activeApp === "sertifikat" && (
+                      <CertificatesSection certificates={certificates} compact />
                     )}
                     {activeApp === "toko" && <ProductsSection products={products} profile={profile} compact />}
                     {activeApp === "testimoni" && (
@@ -1172,6 +1193,17 @@ export function OSDesktopManager({
               subtitle: p.category || undefined,
               href: `/toko/${getProductSlug(p)}`,
             })),
+          ...(enableCertificates
+            ? certificates
+                .filter((c) => c.published)
+                .map((c): PaletteContentItem => ({
+                  id: c.id,
+                  kind: "certificate",
+                  label: language === "en" && c.titleEn ? c.titleEn : c.title,
+                  subtitle: language === "en" && c.issuerEn ? c.issuerEn : c.issuer,
+                  href: "/sertifikat",
+                }))
+            : []),
         ]}
         language={language}
         onSelectApp={(id) => switchApp(id as AppId)}

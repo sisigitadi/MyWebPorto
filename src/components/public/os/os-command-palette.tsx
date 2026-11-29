@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { CornerDownLeft, FileText, FolderGit2, Package, Search } from "lucide-react";
+import { Award, CornerDownLeft, FileText, FolderGit2, Package, Search } from "lucide-react";
 
 export interface PaletteApp {
   id: string;
@@ -18,7 +18,7 @@ export interface PaletteAction {
 
 export interface PaletteContentItem {
   id: string;
-  kind: "project" | "article" | "product";
+  kind: "project" | "article" | "product" | "certificate";
   label: string;
   subtitle?: string;
   href: string;
@@ -97,9 +97,13 @@ export function OSCommandPalette({
                 ? language === "en"
                   ? "Article"
                   : "Artikel"
-                : language === "en"
-                  ? "Store"
-                  : "Produk",
+                : c.kind === "certificate"
+                  ? language === "en"
+                    ? "Certificate"
+                    : "Sertifikat"
+                  : language === "en"
+                    ? "Store"
+                    : "Produk",
           href: c.href,
         }))
       : [];
@@ -205,6 +209,8 @@ export function OSCommandPalette({
                     <FolderGit2 className="h-4 w-4" />
                   ) : item.contentKind === "article" ? (
                     <FileText className="h-4 w-4" />
+                  ) : item.contentKind === "certificate" ? (
+                    <Award className="h-4 w-4" />
                   ) : (
                     <Package className="h-4 w-4" />
                   )}

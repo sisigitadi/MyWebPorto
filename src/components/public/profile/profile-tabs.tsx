@@ -13,17 +13,23 @@ import {
   CheckCircle2,
   Briefcase,
   Layers,
+  Award,
+  ArrowUpRight,
 } from "lucide-react";
+import { CertificateData } from "@/lib/dummy-data";
+import { CERTIFICATE_CATEGORY_META, getVisibleCertificates } from "@/lib/certificates";
 import { ProfileCardsConfig } from "@/lib/profile-cards-meta";
 import { useTranslation } from "@/lib/i18n";
 
 export interface ProfileCardProps {
   cards: ProfileCardsConfig;
+  certificates?: CertificateData[];
 }
 
-export function ProfileCard({ cards }: ProfileCardProps) {
-  const { language } = useTranslation();
+export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
+  const { t, language } = useTranslation();
   const isEn = language === "en";
+  const highlightCerts = getVisibleCertificates(certificates).slice(0, 3);
 
   const getCategoryIcon = (iconName: string) => {
     switch (iconName) {
@@ -182,6 +188,57 @@ export function ProfileCard({ cards }: ProfileCardProps) {
               )}
             </div>
           </div>
+
+          {/* Sorotan Kredensial & Sertifikat (hanya tampil jika ada sertifikat terbit) */}
+          {highlightCerts.length > 0 && (
+            <div className="pt-2.5 border-t border-[var(--vt-edge-lo-2)] space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--vt-ink)]">
+                  <Award className="h-3.5 w-3.5 text-primary shrink-0" />
+                  <span>{t.certs_profile_title}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    window.dispatchEvent(new CustomEvent("switch-os-app", { detail: "sertifikat" }));
+                  }}
+                  className="text-[10px] font-mono font-bold text-primary hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+                >
+                  <span>{t.certs_profile_cta}</span>
+                  <ArrowUpRight className="h-3 w-3 shrink-0" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {highlightCerts.map((cert) => {
+                  const certTitle = isEn && cert.titleEn ? cert.titleEn : cert.title;
+                  const certIssuer = isEn && cert.issuerEn ? cert.issuerEn : cert.issuer;
+                  const catMeta = CERTIFICATE_CATEGORY_META[cert.category];
+                  return (
+                    <div
+                      key={cert.id}
+                      className="p-2 vt-card-inset bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs flex flex-col justify-between gap-1"
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-[9px] font-mono font-bold uppercase text-primary truncate">
+                          {isEn ? catMeta.shortTagEn : catMeta.shortTagId}
+                        </span>
+                        <span className="text-[9px] font-mono text-muted-foreground shrink-0">
+                          {cert.issuedDate}
+                        </span>
+                      </div>
+                      <p className="text-[11px] font-sans font-bold text-[var(--vt-ink)] leading-snug line-clamp-2">
+                        {certTitle}
+                      </p>
+                      <p className="text-[10px] font-mono text-muted-foreground truncate">
+                        {certIssuer}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* Footer Card: Jaminan Konsultasi & SLA */}
           <div className="pt-2 border-t border-[var(--vt-edge-lo-2)] flex items-center justify-between text-[10px] text-muted-foreground gap-2">

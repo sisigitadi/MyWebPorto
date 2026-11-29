@@ -130,6 +130,30 @@ export const translations: Record<Language, Translations> = {
       "Kepuasan kolaborasi nyata dari berbagai proyek pengembangan website dan solusi digital.",
     testi_verified: "Klien Terverifikasi",
 
+    // Certificates Section
+    certs_badge: "CREDENTIALS // NARASUMBER & KOMPETENSI",
+    certs_title: "Sertifikat Narasumber & Kompetensi",
+    certs_subtitle:
+      "Bukti peran sebagai pembicara, sertifikasi kompetensi resmi, keterlibatan juri, serta lisensi profesional yang terverifikasi.",
+    certs_empty: "Belum ada sertifikat yang dipublikasikan.",
+    certs_filter_empty: "Belum ada sertifikat pada kategori ini.",
+    certs_featured_title: "Sorotan Utama",
+    certs_archive_title: "Arsip Kredensial",
+    certs_filter_all: "Semua",
+    certs_verify_btn: "Verifikasi Resmi",
+    certs_view_btn: "Lihat Piagam",
+    certs_id_label: "ID Kredensial",
+    certs_id_hidden: "Nomor kredensial disembunyikan untuk privasi dokumen.",
+    certs_issued_label: "Diterbitkan",
+    certs_expiry_lifetime: "Berlaku Seumur Hidup",
+    certs_expiry_until: "Berlaku hingga",
+    certs_expiry_expired: "Masa berlaku berakhir",
+    certs_topic_label: "Topik Materi",
+    certs_event_label: "Acara",
+    certs_profile_title: "SOROTAN KREDENSIAL & NARASUMBER",
+    certs_profile_cta: "Lihat Semua Sertifikat",
+    certs_catalog_back_desktop: "Kembali ke Desktop OS",
+
     // Articles Section
     articles_eyebrow: "PUBLIKASI & ARSIP // CATATAN TEKNIS",
     articles_badge: "KUMPULAN ARTIKEL",
@@ -341,6 +365,7 @@ export const translations: Record<Language, Translations> = {
     retrobot_context_profil: "Kamu sedang membuka Profil.exe: tanyakan tentang Sigit, keahlian, atau pengalaman.",
     retrobot_context_layanan: "Kamu sedang membuka Layanan.exe: tanyakan layanan web development atau AI/automation.",
     retrobot_context_proyek: "Kamu sedang membuka Proyek.exe: tanyakan proyek unggulan atau tech stack-nya.",
+    retrobot_context_sertifikat: "Kamu sedang membuka Sertifikat.exe: tanyakan pengalaman narasumber atau sertifikasi kompetensi Sigit.",
     retrobot_context_toko: "Kamu sedang membuka Toko.zip: tanyakan produk digital atau cara memesan.",
     retrobot_context_testimoni: "Kamu sedang membuka Testimoni.txt: tanyakan pendapat klien tentang Sigit.",
     retrobot_context_artikel: "Kamu sedang membuka Artikel.doc: tanyakan topik artikel teknis yang tersedia.",
@@ -485,6 +510,30 @@ export const translations: Record<Language, Translations> = {
     testi_subtitle:
       "Real collaborative satisfaction across various web development and digital transformation initiatives.",
     testi_verified: "Verified Client",
+
+    // Certificates Section
+    certs_badge: "CREDENTIALS // SPEAKING & COMPETENCY",
+    certs_title: "Speaking & Competency Certificates",
+    certs_subtitle:
+      "Verified records of speaking engagements, official competency certifications, judging roles, and professional credentials.",
+    certs_empty: "No published certificates yet.",
+    certs_filter_empty: "No certificates found in this category.",
+    certs_featured_title: "Featured Highlights",
+    certs_archive_title: "Credentials Archive",
+    certs_filter_all: "All",
+    certs_verify_btn: "Verify Credential",
+    certs_view_btn: "View Certificate",
+    certs_id_label: "Credential ID",
+    certs_id_hidden: "Credential ID is hidden for document privacy.",
+    certs_issued_label: "Issued",
+    certs_expiry_lifetime: "No Expiration",
+    certs_expiry_until: "Valid until",
+    certs_expiry_expired: "Expired",
+    certs_topic_label: "Topic",
+    certs_event_label: "Event",
+    certs_profile_title: "SPEAKING & CREDENTIAL HIGHLIGHTS",
+    certs_profile_cta: "View All Certificates",
+    certs_catalog_back_desktop: "Back to Desktop OS",
 
     // Articles Section
     articles_eyebrow: "PUBLICATIONS & ARCHIVES // TECHNICAL WRITING",
@@ -697,6 +746,7 @@ export const translations: Record<Language, Translations> = {
     retrobot_context_profil: "You're viewing Profile.exe: ask about Sigit, skills, or experience.",
     retrobot_context_layanan: "You're viewing Services.exe: ask about web development or AI/automation services.",
     retrobot_context_proyek: "You're viewing Projects.exe: ask about featured projects or their tech stack.",
+    retrobot_context_sertifikat: "You're viewing Certificates.exe: ask about speaking engagements or official competency credentials.",
     retrobot_context_toko: "You're viewing Store.zip: ask about digital products or how to order.",
     retrobot_context_testimoni: "You're viewing Reviews.txt: ask what clients say about Sigit.",
     retrobot_context_artikel: "You're viewing Articles.doc: ask about available tech article topics.",

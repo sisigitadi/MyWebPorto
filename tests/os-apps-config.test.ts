@@ -42,9 +42,9 @@ describe("resolveOSApps (fallback default)", () => {
     const { apps, enabled, source } = await resolveOSApps();
     expect(source).toBe("default");
     expect(apps.map((a) => a.id)).toEqual([...APP_IDS]);
-    expect(apps.map((a) => a.order)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    expect(apps.map((a) => a.order)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
     expect(apps.every((a) => a.enabled)).toBe(true);
-    expect(enabled.length).toBe(8);
+    expect(enabled.length).toBe(9);
   });
 
   it("key ada tapi rusak (bukan array) → jatuh ke default", async () => {
@@ -68,7 +68,7 @@ describe("resolveOSApps (fallback default)", () => {
       })
     );
     const { apps } = await resolveOSApps();
-    expect(apps.length).toBe(8);
+    expect(apps.length).toBe(9);
     expect(apps[0].id).toBe("terminal");
     // app yang tidak disebut dapat default aktif di urutan setelahnya.
     expect(apps.slice(1).every((a) => a.enabled)).toBe(true);
@@ -82,7 +82,7 @@ describe("resolveOSApps (fallback default)", () => {
     await saveOSApps(reversed);
     const { apps } = await resolveOSApps();
     expect(apps.map((a) => a.id)).toEqual([...APP_IDS].reverse());
-    expect(apps.map((a) => a.order)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    expect(apps.map((a) => a.order)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
   });
 
   it("order dengan gap besar tetap di-rapikan, app baru menyisip di tengah", async () => {
@@ -97,7 +97,7 @@ describe("resolveOSApps (fallback default)", () => {
       })
     );
     const { apps } = await resolveOSApps();
-    expect(apps.map((a) => a.order)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    expect(apps.map((a) => a.order)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
     // Dua app yang disebut tetap di depan, sisanya mengikuti urutan default.
     expect(apps[0].id).toBe("proyek");
     expect(apps[apps.length - 1].id).toBe("kontak");
@@ -110,31 +110,32 @@ describe("resolveOSApps (skenario God Mode admin)", () => {
       { id: "proyek", enabled: true, order: 0 },
       { id: "profil", enabled: true, order: 1 },
       { id: "layanan", enabled: false, order: 2 },
-      { id: "toko", enabled: false, order: 3 },
-      { id: "artikel", enabled: true, order: 4 },
-      { id: "terminal", enabled: true, order: 5 },
-      { id: "testimoni", enabled: false, order: 6 },
-      { id: "kontak", enabled: true, order: 7 },
+      { id: "sertifikat", enabled: true, order: 3 },
+      { id: "toko", enabled: false, order: 4 },
+      { id: "artikel", enabled: true, order: 5 },
+      { id: "terminal", enabled: true, order: 6 },
+      { id: "testimoni", enabled: false, order: 7 },
+      { id: "kontak", enabled: true, order: 8 },
     ];
     await saveOSApps(cfg);
     const { apps, enabled, source } = await resolveOSApps();
     expect(source).toBe("admin");
-    expect(enabled.map((a) => a.id)).toEqual(["proyek", "profil", "artikel", "terminal", "kontak"]);
+    expect(enabled.map((a) => a.id)).toEqual(["proyek", "profil", "sertifikat", "artikel", "terminal", "kontak"]);
     expect(apps.map((a) => a.id)).toEqual([
-      "proyek", "profil", "layanan", "toko", "artikel", "terminal", "testimoni", "kontak",
+      "proyek", "profil", "layanan", "sertifikat", "toko", "artikel", "terminal", "testimoni", "kontak",
     ]);
     expect(apps.find((a) => a.id === "layanan")?.enabled).toBe(false);
-    // Order disimpan ulang sebagai index urutan (0..7).
-    expect(apps.map((a) => a.order)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    // Order disimpan ulang sebagai index urutan (0..8).
+    expect(apps.map((a) => a.order)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
   });
 
   it("form sebagian (hanya app terlihat) dilengkapi otomatis", async () => {
     // Form hanya mengirim baris yang terlihat; app lain tidak boleh hilang.
     await saveOSApps([{ id: "terminal", enabled: false, order: 0 }]);
     const { apps } = await resolveOSApps();
-    expect(apps.length).toBe(8);
+    expect(apps.length).toBe(9);
     expect(apps.find((a) => a.id === "terminal")?.enabled).toBe(false);
-    expect(apps.filter((a) => a.enabled).length).toBe(7);
+    expect(apps.filter((a) => a.enabled).length).toBe(8);
   });
 });
 
@@ -192,16 +193,16 @@ describe("resolveOSApps (pengaman terakhir)", () => {
     );
     const { apps, enabled, source } = await resolveOSApps();
     expect(source).toBe("default");
-    expect(apps.length).toBe(8);
+    expect(apps.length).toBe(9);
     expect(apps.every((a) => a.enabled)).toBe(true);
-    expect(enabled.length).toBe(8);
+    expect(enabled.length).toBe(9);
   });
 });
 
 describe("describeOSApps", () => {
   it("ringkasan jumlah aktif + label untuk UI admin", () => {
     const summary = describeOSApps(DEFAULT_OS_APPS, "id");
-    expect(summary.startsWith("8/8 aktif")).toBe(true);
+    expect(summary.startsWith("9/9 aktif")).toBe(true);
     expect(summary).toContain("Profil");
     expect(summary).toContain("Terminal");
   });

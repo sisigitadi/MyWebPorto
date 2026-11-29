@@ -47,6 +47,7 @@ type OsAppId =
   | "profil"
   | "layanan"
   | "proyek"
+  | "sertifikat"
   | "toko"
   | "testimoni"
   | "artikel"
@@ -107,6 +108,7 @@ const TASKBAR_MATCH: Record<string, string[]> = {
   profil: ["profil", "profile"],
   layanan: ["layanan", "services"],
   proyek: ["proyek", "projects"],
+  sertifikat: ["sertifikat", "certificates"],
   toko: ["toko", "store"],
   testimoni: ["testimoni", "reviews"],
   artikel: ["artikel", "articles"],
@@ -119,6 +121,7 @@ const NAV_LABELS_ID: Record<string, string> = {
   profil: "Buka Profil.exe",
   layanan: "Buka Layanan.exe",
   proyek: "Buka Proyek.exe",
+  sertifikat: "Buka Sertifikat.exe",
   toko: "Buka Toko.zip",
   testimoni: "Buka Testimoni.txt",
   artikel: "Buka Artikel.doc",
@@ -129,6 +132,7 @@ const NAV_LABELS_EN: Record<string, string> = {
   profil: "Open Profile.exe",
   layanan: "Open Services.exe",
   proyek: "Open Projects.exe",
+  sertifikat: "Open Certificates.exe",
   toko: "Open Store.zip",
   testimoni: "Open Reviews.txt",
   artikel: "Open Articles.doc",
@@ -154,6 +158,10 @@ const APP_QUICK_PROMPTS: Record<
     { id: "Proyek unggulan apa saja?", en: "What are the featured projects?" },
     { id: "Tech stack yang dipakai?", en: "What tech stack is used?" },
     { id: "Ceritakan proyek favorit", en: "Tell me about the favorite project" },
+  ],
+  sertifikat: [
+    { id: "Pengalaman narasumber apa saja?", en: "What speaking engagements are listed?" },
+    { id: "Sertifikasi kompetensi apa yang dimiliki?", en: "What competency certifications are listed?" },
   ],
   toko: [
     { id: "Produk digital apa saja yang dijual?", en: "What digital products are sold?" },
@@ -345,6 +353,7 @@ export function RetroBot() {
       profil: "profil", profile: "profil", hero: "profil", about: "profil",
       layanan: "layanan", services: "layanan",
       proyek: "proyek", projects: "proyek",
+      sertifikat: "sertifikat", certificates: "sertifikat", credentials: "sertifikat", certs: "sertifikat",
       toko: "toko", produk: "toko", store: "toko", products: "toko",
       testimoni: "testimoni", testimonials: "testimoni", reviews: "testimoni",
       artikel: "artikel", articles: "artikel", blog: "artikel",
@@ -424,6 +433,7 @@ export function RetroBot() {
         kws.some((k) => q.includes(k)) ? appId : null;
       const intent =
         pick("proyek", ["proyek", "project", "portofolio", "portfolio"]) ||
+        pick("sertifikat", ["sertifikat", "narasumber", "pembicara", "kompetensi", "certificate", "credential", "bnsp"]) ||
         pick("layanan", ["layanan", "service", "jasa"]) ||
         pick("kontak", ["kontak", "contact", "hubungi", "whatsapp"]) ||
         pick("toko", ["toko", "store", "produk digital", "beli", "order"]) ||

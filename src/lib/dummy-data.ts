@@ -113,6 +113,40 @@ export interface TestimonialData {
   order?: number;
 }
 
+export type CertificateCategory = "speaker" | "competency" | "award" | "training";
+
+export interface CertificateData {
+  id: string;
+  slug: string;
+  title: string;
+  titleEn?: string | null;
+  category: CertificateCategory;
+  role?: string | null;
+  roleEn?: string | null;
+  issuer: string;
+  issuerEn?: string | null;
+  eventName?: string | null;
+  eventNameEn?: string | null;
+  topic?: string | null;
+  topicEn?: string | null;
+  issuedDate: string;
+  expiryDate?: string | null;
+  credentialId?: string | null;
+  showCredentialId: boolean;
+  credentialUrl?: string | null;
+  imageUrl?: string | null;
+  description?: string | null;
+  descriptionEn?: string | null;
+  featured: boolean;
+  published: boolean;
+  order: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+/** Kosong secara default (Antislop R-38: tidak ada sertifikat fiktif). */
+export const DUMMY_CERTIFICATES: CertificateData[] = [];
+
 export interface ArticleData {
   id: string;
   slug: string;

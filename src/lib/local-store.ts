@@ -7,11 +7,13 @@ import {
   DUMMY_PRODUCTS,
   DUMMY_TESTIMONIALS,
   DUMMY_ARTICLES,
+  DUMMY_CERTIFICATES,
   type ProjectData,
   type ServiceData,
   type ProductData,
   type TestimonialData,
   type ArticleData,
+  type CertificateData,
   type ProfileData,
 } from "@/lib/dummy-data";
 
@@ -22,6 +24,7 @@ export interface LocalStoreData {
   products: ProductData[];
   testimonials: TestimonialData[];
   articles: ArticleData[];
+  certificates?: CertificateData[];
   auditLogs?: unknown[];
 }
 
@@ -39,6 +42,7 @@ function buildDefaultStore(): LocalStoreData {
     products: DUMMY_PRODUCTS,
     testimonials: DUMMY_TESTIMONIALS,
     articles: DUMMY_ARTICLES,
+    certificates: DUMMY_CERTIFICATES,
   };
 }
 

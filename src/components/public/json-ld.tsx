@@ -1,13 +1,15 @@
-import { ProfileData } from "@/lib/dummy-data";
+import { CertificateData, ProfileData } from "@/lib/dummy-data";
 import { safeJsonLd } from "@/lib/json-ld";
 import { SITE_BRAND } from "@/lib/seo-config";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 
 export function JsonLdSchema({
   profile,
+  certificates = [],
   scope,
 }: {
   profile: ProfileData;
+  certificates?: CertificateData[];
   scope: "site" | "home";
 }) {
   const baseUrl = canonicalBaseUrl();
@@ -23,6 +25,26 @@ export function JsonLdSchema({
       ? profile.avatarUrl
       : `${baseUrl}${profile.avatarUrl.startsWith("/") ? "" : "/"}${profile.avatarUrl}`
     : `${baseUrl}/opengraph-image`;
+
+  const publishedCertificates = (certificates || []).filter((c) => c.published !== false);
+
+  const hasCredential = publishedCertificates
+    .filter((c) => c.category === "competency" || c.category === "training")
+    .map((c) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: c.title,
+      credentialCategory: c.category === "competency" ? "Competency Certification" : "Training Certificate",
+      recognizedBy: {
+        "@type": "Organization",
+        name: c.issuer,
+      },
+      dateCreated: c.issuedDate,
+      ...(c.credentialUrl ? { url: c.credentialUrl } : {}),
+    }));
+
+  const awards = publishedCertificates
+    .filter((c) => c.category === "speaker" || c.category === "award")
+    .map((c) => `${c.role ? `${c.role} - ` : ""}${c.title} (${c.issuer}, ${c.issuedDate})`);
 
   // 1. Person Schema (E-E-A-T Authority Entity)
   const personSchema = {
@@ -69,6 +91,8 @@ export function JsonLdSchema({
       "Artificial Intelligence & LLMs",
       ...(profile.skills || []),
     ],
+    ...(hasCredential.length > 0 ? { hasCredential } : {}),
+    ...(awards.length > 0 ? { award: awards } : {}),
     worksFor: {
       "@type": "Organization",
       name: "Freelance & Independent Creator",

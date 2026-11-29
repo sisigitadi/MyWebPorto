@@ -53,8 +53,9 @@ describe("getAppShareMeta: kelengkapan ogImageUrl untuk tiap bagian", () => {
     }
   });
 
-  it("bagian proyek, artikel, toko mengarah ke route opengraph-image bawaan Next.js", () => {
+  it("bagian proyek, sertifikat, artikel, toko mengarah ke route opengraph-image bawaan Next.js", () => {
     expect(getAppShareMeta("proyek", "id").ogImageUrl).toBe("/proyek/opengraph-image");
+    expect(getAppShareMeta("sertifikat", "id").ogImageUrl).toBe("/sertifikat/opengraph-image");
     expect(getAppShareMeta("artikel", "id").ogImageUrl).toBe("/artikel/opengraph-image");
     expect(getAppShareMeta("toko", "id").ogImageUrl).toBe("/toko/opengraph-image");
   });
@@ -74,7 +75,7 @@ describe("renderSectionOgElement: visual unik dan avatar terpadu untuk setiap se
     expect(el.type).toBe("div");
   });
 
-  it("merender elemen JSX valid untuk seluruh 8 section", async () => {
+  it("merender elemen JSX valid untuk seluruh 9 section", async () => {
     for (const section of APP_IDS) {
       const el = await renderSectionOgElement({ section, lang: "id" });
       expect(el).toBeDefined();
@@ -97,6 +98,10 @@ describe("renderSectionOgElement: visual unik dan avatar terpadu untuk setiap se
     const kontakJson = JSON.stringify(kontakEl);
     expect(kontakJson).toContain("CONNECT // DIRECT");
     expect(kontakJson).toContain("Available for Hire");
+
+    const sertifikatEl = await renderSectionOgElement({ section: "sertifikat" });
+    const sertifikatJson = JSON.stringify(sertifikatEl);
+    expect(sertifikatJson).toContain("CREDENTIALS // VERIFIED");
 
     const artikelEl = await renderSectionOgElement({ section: "artikel" });
     const artikelJson = JSON.stringify(artikelEl);

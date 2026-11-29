@@ -17,6 +17,7 @@ import {
   Terminal,
   MessageSquareQuote,
   Mail,
+  Award,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -34,6 +35,7 @@ const APP_ICONS: Record<AppId, React.ComponentType<{ className?: string }>> = {
   profil: User,
   layanan: Briefcase,
   proyek: FolderGit2,
+  sertifikat: Award,
   toko: Package,
   artikel: FileText,
   terminal: Terminal,

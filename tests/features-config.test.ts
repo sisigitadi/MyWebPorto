@@ -109,6 +109,7 @@ describe("saveFeatures (ketat — input admin harus eksplisit)", () => {
       enable_terminal: false,
       enable_store_cart: true,
       enable_articles: true,
+      enable_certificates: true,
       maintenance_mode: true,
     });
     expect(await resolveFeatures()).toEqual(saved);
@@ -145,7 +146,7 @@ describe("saveFeatures (ketat — input admin harus eksplisit)", () => {
 
 describe("describeFeatures (ringkasan audit log + badge admin)", () => {
   it("format 'N/total fitur aktif' dalam Bahasa Indonesia", () => {
-    expect(describeFeatures(DEFAULT_FEATURES, "id")).toBe("3/3 fitur aktif");
+    expect(describeFeatures(DEFAULT_FEATURES, "id")).toBe("4/4 fitur aktif");
   });
 
   it("fitur yang dimatikan dihitung", () => {
@@ -154,7 +155,7 @@ describe("describeFeatures (ringkasan audit log + badge admin)", () => {
         { ...DEFAULT_FEATURES, enable_terminal: false, enable_articles: false },
         "id"
       )
-    ).toBe("1/3 fitur aktif");
+    ).toBe("2/4 fitur aktif");
   });
 
   it("mode pemeliharaan disebut eksplisit saat aktif", () => {
@@ -165,7 +166,7 @@ describe("describeFeatures (ringkasan audit log + badge admin)", () => {
   });
 
   it("varian EN", () => {
-    expect(describeFeatures(DEFAULT_FEATURES, "en")).toBe("3/3 features enabled");
+    expect(describeFeatures(DEFAULT_FEATURES, "en")).toBe("4/4 features enabled");
     expect(
       describeFeatures({ ...DEFAULT_FEATURES, maintenance_mode: true }, "en")
     ).toContain("maintenance mode ON");
@@ -173,9 +174,9 @@ describe("describeFeatures (ringkasan audit log + badge admin)", () => {
 });
 
 describe("FEATURE_DEFS / FEATURE_KEYS (keandalan daftar — guard)", () => {
-  it("tepat 4 flag, semua unik", () => {
-    expect(FEATURE_KEYS.length).toBe(4);
-    expect(new Set(FEATURE_KEYS).size).toBe(4);
+  it("tepat 5 flag, semua unik", () => {
+    expect(FEATURE_KEYS.length).toBe(5);
+    expect(new Set(FEATURE_KEYS).size).toBe(5);
   });
 
   it("setiap FEATURE_KEYS punya def lengkap (label + deskripsi ID/EN + group)", () => {

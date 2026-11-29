@@ -19,6 +19,14 @@ export interface LlmsProfile {
  * Bangun llms.txt (AI-crawler friendly) dari data katalog publik.
  * Murni (tanpa I/O) agar mudah diuji — route di app/llms.txt/route.ts yang mengambil data.
  */
+export interface LlmsCertificateEntry {
+  title: string;
+  issuer: string;
+  category: string;
+  role?: string | null;
+  issuedDate?: string | null;
+}
+
 export function buildLlmsTxt(input: {
   baseUrl: string;
   profile: LlmsProfile;
@@ -26,8 +34,9 @@ export function buildLlmsTxt(input: {
   projects: LlmsEntry[];
   articles: LlmsEntry[];
   products?: LlmsEntry[];
+  certificates?: LlmsCertificateEntry[];
 }): string {
-  const { baseUrl, profile, services, projects, articles, products } = input;
+  const { baseUrl, profile, services, projects, articles, products, certificates } = input;
   const cleanSummary = (s?: string | null) =>
     s ? s.replace(/\s+/g, " ").trim().slice(0, 240) : "";
   const lines: string[] = [
@@ -59,6 +68,20 @@ export function buildLlmsTxt(input: {
         return `- [${a.title}](${baseUrl}/artikel/${a.slug})${sum ? `: ${sum}` : ""}`;
       }),
     "",
+    ...(certificates && certificates.length > 0
+      ? [
+          "## Sertifikat & Kredensial",
+          "",
+          ...certificates
+            .slice(0, 20)
+            .map((c) => {
+              const roleText = c.role ? ` [${c.role}]` : "";
+              const dateText = c.issuedDate ? ` (${c.issuedDate})` : "";
+              return `- [${c.title}${roleText}](${baseUrl}/sertifikat): ${c.issuer}${dateText}`;
+            }),
+          "",
+        ]
+      : []),
     ...(products && products.length > 0
       ? [
           "## Toko",
