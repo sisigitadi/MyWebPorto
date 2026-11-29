@@ -21,7 +21,7 @@ import { askSigitBot, getCloudAIStatus } from "@/lib/actions";
 import { getProviderShortLabel } from "@/lib/ai-providers";
 import { useOSTheme, OSTheme } from "./theme-context";
 import { playOS } from "@/lib/os-sound";
-import { ProfileData, ServiceData, ProjectData, ArticleData } from "@/lib/dummy-data";
+import { ProfileData, ServiceData, ProjectData, ArticleData, CertificateData } from "@/lib/dummy-data";
 import { buildSocialLinks } from "@/components/public/social-icons";
 import { MiniMarkdownInline } from "@/components/public/mini-markdown";
 import { cleanTextForTTS } from "@/lib/tts-sanitizer";
@@ -33,6 +33,7 @@ interface OSCrtTerminalProps {
   services: ServiceData[];
   projects: ProjectData[];
   articles: ArticleData[];
+  certificates?: CertificateData[];
   /**
    * Mode layar penuh: terminal memenuhi seluruh area jendela OS tanpa
    * chrome (titlebar/padding/bottom nav). Area log meregang memakai sisa
@@ -63,6 +64,10 @@ const APP_ALIASES: Record<string, string> = {
   services: "layanan",
   proyek: "proyek",
   projects: "proyek",
+  sertifikat: "sertifikat",
+  certificates: "sertifikat",
+  certs: "sertifikat",
+  credentials: "sertifikat",
   toko: "toko",
   store: "toko",
   produk: "toko",
@@ -107,6 +112,8 @@ const ALL_COMMANDS = [
   "stack",
   "projects",
   "proyek",
+  "certs",
+  "sertifikat",
   "services",
   "layanan",
   "articles",
@@ -148,6 +155,7 @@ const VIRTUAL_FILES = [
   "profil.txt",
   "skills.txt",
   "proyek.txt",
+  "sertifikat.txt",
   "layanan.txt",
   "kontak.txt",
 ];
@@ -156,6 +164,7 @@ const APP_NAMES = [
   "profil",
   "layanan",
   "proyek",
+  "sertifikat",
   "toko",
   "testimoni",
   "artikel",
@@ -186,6 +195,7 @@ export function OSCrtTerminal({
   services,
   projects,
   articles,
+  certificates = [],
   fullscreen = false,
 }: OSCrtTerminalProps) {
   const { t, language, setLanguage } = useTranslation();
@@ -303,8 +313,20 @@ export function OSCrtTerminal({
           titleEn: a.titleEn,
           slug: a.slug,
         })),
+      certificates: certificates
+        .filter((c) => c.published)
+        .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
+        .map((c) => ({
+          title: language === "en" ? c.titleEn || c.title : c.title,
+          titleEn: c.titleEn,
+          category: c.category,
+          role: language === "en" ? c.roleEn || c.role : c.role,
+          issuer: language === "en" ? c.issuerEn || c.issuer : c.issuer,
+          issuedDate: c.issuedDate,
+          topic: language === "en" ? c.topicEn || c.topic : c.topic,
+        })),
     }),
-    [profile, services, projects, articles, language],
+    [profile, services, projects, articles, certificates, language],
   );
 
   const querySeqRef = useRef(0);
@@ -486,6 +508,25 @@ export function OSCrtTerminal({
     ];
   };
 
+  const listCertificates = () => {
+    const published = certificates.filter((c) => c.published !== false);
+    if (published.length === 0) {
+      return [t.certs_empty];
+    }
+    return [
+      language === "en"
+        ? "VERIFIED CERTIFICATES & SPEAKING CREDENTIALS:"
+        : "SERTIFIKAT NARASUMBER & KOMPETENSI TERVERIFIKASI:",
+      ...published.map((c, i) => {
+        const title = language === "en" ? c.titleEn || c.title : c.title;
+        const issuer = language === "en" ? c.issuerEn || c.issuer : c.issuer;
+        const role = language === "en" ? c.roleEn || c.role : c.role;
+        return `  [${i + 1}] ${title}${role ? ` (${role})` : ""} - ${issuer} (${c.issuedDate})`;
+      }),
+      language === "en" ? "Opening Certificates window..." : "Membuka jendela Sertifikat...",
+    ];
+  };
+
   const showNeofetch = () => {
     return [
       `${profile.name}@sigitos`,
@@ -551,6 +592,7 @@ export function OSCrtTerminal({
       `  matrix      - ${language === "en" ? "Digital rain effect" : "Efek hujan digital Matrix"}`,
       `  skills      - ${t.terminal_cmd_skills}`,
       `  projects    - ${t.terminal_cmd_projects}`,
+      `  certs       - ${language === "en" ? "View speaking & competency certificates" : "Lihat sertifikat narasumber & kompetensi"}`,
       `  services    - ${t.terminal_cmd_services}`,
       `  articles    - ${t.terminal_cmd_articles}`,
       `  contact     - ${t.terminal_cmd_contact}`,
@@ -647,7 +689,7 @@ export function OSCrtTerminal({
         "matrix",
       ];
     } else if (cmd === "cd") {
-      candidatePool = ["profil", "layanan", "proyek", "artikel", "toko", "kontak", "..", "~"];
+      candidatePool = ["profil", "layanan", "proyek", "sertifikat", "artikel", "toko", "kontak", "..", "~"];
     }
 
     if (candidatePool.length > 0) {
@@ -736,9 +778,9 @@ export function OSCrtTerminal({
     if (command === "ls" || command === "dir") {
       appendLogs([
         ...newLogs,
-        "profil.exe     layanan.exe    proyek.exe     toko.zip",
-        "testimoni.txt  artikel.doc    kontak.exe     terminal.bat",
-        "readme.txt     skills.txt     profil.txt",
+        "profil.exe     layanan.exe    proyek.exe     sertifikat.exe",
+        "toko.zip       testimoni.txt  artikel.doc    kontak.exe",
+        "terminal.bat   readme.txt     skills.txt     sertifikat.txt",
       ]);
       setCommandInput("");
       return;
@@ -776,6 +818,8 @@ export function OSCrtTerminal({
         appendLogs([...newLogs, ...listSkills()]);
       } else if (target === "proyek.txt" || target === "projects.txt") {
         appendLogs([...newLogs, ...listProjects()]);
+      } else if (target === "sertifikat.txt" || target === "certificates.txt" || target === "certs.txt") {
+        appendLogs([...newLogs, ...listCertificates()]);
       } else if (target === "layanan.txt" || target === "services.txt") {
         appendLogs([...newLogs, ...listServices()]);
       } else if (target === "kontak.txt" || target === "contact.txt") {
@@ -797,6 +841,9 @@ export function OSCrtTerminal({
       } else if (dir === "proyek" || dir === "projects") {
         appendLogs([...newLogs, "Navigating to /proyek ..."]);
         switchApp("proyek");
+      } else if (dir === "sertifikat" || dir === "certificates" || dir === "certs") {
+        appendLogs([...newLogs, "Navigating to /sertifikat ..."]);
+        switchApp("sertifikat");
       } else if (dir === "layanan" || dir === "services") {
         appendLogs([...newLogs, "Navigating to /layanan ..."]);
         switchApp("layanan");
@@ -953,6 +1000,13 @@ export function OSCrtTerminal({
     if (command === "projects" || command === "proyek") {
       appendLogs([...newLogs, ...listProjects()]);
       switchApp("proyek");
+      setCommandInput("");
+      return;
+    }
+
+    if (command === "certs" || command === "sertifikat" || command === "certificates") {
+      appendLogs([...newLogs, ...listCertificates()]);
+      switchApp("sertifikat");
       setCommandInput("");
       return;
     }

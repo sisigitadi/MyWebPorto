@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getProfile, getServices, getProjects, getArticles, getProducts } from "@/lib/actions";
+import { getProfile, getServices, getProjects, getArticles, getProducts, getCertificates } from "@/lib/actions";
 import { getStoreConfig } from "@/lib/order-actions";
 import { queryAIEngine, detectLanguage, type EngineContext } from "@/lib/ai-engine";
 import { buildCloudMessages, getGeminiFallbackModels, submitToGeminiMessages } from "@/lib/ai-provider";
@@ -49,6 +49,7 @@ function appContextLine(app: string, lang: "id" | "en"): string {
     profil: lang === "en" ? "Profile" : "Profil",
     layanan: lang === "en" ? "Services" : "Layanan",
     proyek: lang === "en" ? "Projects" : "Proyek",
+    sertifikat: lang === "en" ? "Certificates" : "Sertifikat",
     toko: lang === "en" ? "Store" : "Toko",
     testimoni: lang === "en" ? "Reviews" : "Testimoni",
     artikel: lang === "en" ? "Articles" : "Artikel",
@@ -203,12 +204,13 @@ export async function POST(req: NextRequest) {
   // Konteks live terpadu: portofolio, produk digital, dan rekening toko.
   let ctx: EngineContext;
   try {
-    const [profile, services, projects, articles, products, storeConfig] = await Promise.all([
+    const [profile, services, projects, articles, products, certificates, storeConfig] = await Promise.all([
       getProfile(),
       getServices(),
       getProjects(),
       getArticles(),
       getProducts().catch(() => []),
+      getCertificates().catch(() => []),
       getStoreConfig().catch(() => null),
     ]);
     ctx = {
@@ -254,6 +256,18 @@ export async function POST(req: NextRequest) {
           priceIdr: (typeof p.priceAmount === "number" && p.priceAmount > 0) ? p.priceAmount : undefined,
           priceUsd: undefined,
           slug: p.slug || undefined,
+        })),
+      certificates: certificates
+        .filter((c) => c.published)
+        .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
+        .map((c) => ({
+          title: effectiveLang === "en" ? c.titleEn || c.title : c.title,
+          titleEn: c.titleEn,
+          category: c.category,
+          role: effectiveLang === "en" ? c.roleEn || c.role : c.role,
+          issuer: effectiveLang === "en" ? c.issuerEn || c.issuer : c.issuer,
+          issuedDate: c.issuedDate,
+          topic: effectiveLang === "en" ? c.topicEn || c.topic : c.topic,
         })),
       bankAccounts: (storeConfig?.bankAccounts || []).filter((b) => b.isActive !== false),
     };

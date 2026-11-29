@@ -17,6 +17,7 @@ export const FEATURE_KEYS = [
   "enable_terminal",
   "enable_store_cart",
   "enable_articles",
+  "enable_certificates",
   "maintenance_mode",
 ] as const;
 
@@ -76,6 +77,15 @@ export const FEATURE_DEFS: readonly FeatureDef[] = [
     group: "Aplikasi OS",
   },
   {
+    key: "enable_certificates",
+    label: "Sertifikat & Kredensial",
+    description: {
+      id: "Menampilkan app Sertifikat OS, sorotan kredensial di Profil, serta route /sertifikat. Saat dimatikan, halaman sertifikat menampilkan halaman tidak ditemukan.",
+      en: "Shows the OS Certificates app, profile credential highlights, and the /sertifikat route. When off, the certificates route shows a not-found page.",
+    },
+    group: "Aplikasi OS",
+  },
+  {
     key: "maintenance_mode",
     label: "Mode Pemeliharaan",
     description: {
@@ -102,6 +112,7 @@ export const DEFAULT_FEATURES: Features = {
   enable_terminal: true,
   enable_store_cart: true,
   enable_articles: true,
+  enable_certificates: true,
   maintenance_mode: false,
 };
 

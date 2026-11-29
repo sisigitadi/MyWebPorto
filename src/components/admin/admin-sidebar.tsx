@@ -27,6 +27,7 @@ import {
   BarChart3,
   ShoppingBag,
   MessageSquare,
+  Award,
 } from "lucide-react";
 import { useUser, SignOutButton } from "@clerk/nextjs";
 import { getPendingOrdersCount } from "@/lib/order-actions";
@@ -100,6 +101,12 @@ export const ADMIN_NAV_ITEMS: NavItem[] = [
     title: "Kelola Proyek",
     href: "/admin/projects",
     icon: FolderGit2,
+    group: "portofolio",
+  },
+  {
+    title: "Kelola Sertifikat",
+    href: "/admin/certificates",
+    icon: Award,
     group: "portofolio",
   },
   {

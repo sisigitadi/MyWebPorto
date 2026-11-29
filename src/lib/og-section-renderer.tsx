@@ -639,6 +639,42 @@ export async function renderSectionOgElement(options: SectionOgOptions) {
           </div>
         );
 
+      case "sertifikat":
+        return (
+          <div
+            style={{
+              width: "380px",
+              background: "linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(17, 24, 39, 0.96))",
+              border: "2px solid rgba(20, 184, 166, 0.55)",
+              borderRadius: "16px",
+              padding: "24px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "14px",
+              boxShadow: "0 20px 40px rgba(0, 0, 0, 0.5)",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <div style={{ display: "flex", background: "rgba(20, 184, 166, 0.16)", border: "1px solid rgba(45, 212, 191, 0.4)", borderRadius: "6px", padding: "4px 10px", color: "#5eead4", fontSize: "12px", fontFamily: "monospace", fontWeight: 700 }}>
+                CREDENTIALS // VERIFIED
+              </div>
+              <div style={{ display: "flex", color: "#2dd4bf", fontSize: "12px", fontFamily: "monospace", fontWeight: 700 }}>CERT_VAULT.SYS</div>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+              <div style={{ display: "flex", fontSize: "18px", fontWeight: 800, color: "#f8fafc" }}>Narasumber &amp; Kompetensi</div>
+              <div style={{ display: "flex", fontSize: "13px", color: "#94a3b8" }}>Rekam jejak pembicara seminar, sertifikasi kompetensi resmi, dan lisensi profesional.</div>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "8px", fontFamily: "monospace", fontSize: "12px" }}>
+              <div style={{ display: "flex", background: "rgba(255, 255, 255, 0.05)", padding: "7px 12px", borderRadius: "8px", color: "#cbd5e1" }}>
+                • Kategori: Narasumber, Kompetensi, Juri
+              </div>
+              <div style={{ display: "flex", background: "rgba(255, 255, 255, 0.05)", padding: "7px 12px", borderRadius: "8px", color: "#5eead4" }}>
+                • Bukti: Piagam &amp; Tautan Verifikasi Resmi
+              </div>
+            </div>
+          </div>
+        );
+
       default:
         return null;
     }

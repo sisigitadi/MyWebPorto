@@ -137,6 +137,29 @@ export interface Translations {
   testi_subtitle: string;
   testi_verified: string;
 
+  // Certificates Section
+  certs_badge: string;
+  certs_title: string;
+  certs_subtitle: string;
+  certs_empty: string;
+  certs_filter_empty: string;
+  certs_featured_title: string;
+  certs_archive_title: string;
+  certs_filter_all: string;
+  certs_verify_btn: string;
+  certs_view_btn: string;
+  certs_id_label: string;
+  certs_id_hidden: string;
+  certs_issued_label: string;
+  certs_expiry_lifetime: string;
+  certs_expiry_until: string;
+  certs_expiry_expired: string;
+  certs_topic_label: string;
+  certs_event_label: string;
+  certs_profile_title: string;
+  certs_profile_cta: string;
+  certs_catalog_back_desktop: string;
+
   // Articles Section
   articles_eyebrow: string;
   articles_badge: string;
@@ -342,6 +365,7 @@ export interface Translations {
   retrobot_context_profil: string;
   retrobot_context_layanan: string;
   retrobot_context_proyek: string;
+  retrobot_context_sertifikat: string;
   retrobot_context_toko: string;
   retrobot_context_testimoni: string;
   retrobot_context_artikel: string;

@@ -8,7 +8,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
-import { getProfile } from "@/lib/actions";
+import { getCertificates, getProfile } from "@/lib/actions";
 import { JsonLdSchema } from "@/components/public/json-ld";
 import { SwRegister } from "@/components/public/sw-register";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
@@ -128,7 +128,10 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const profile = await getProfile();
+  const [profile, certificates] = await Promise.all([
+    getProfile(),
+    getCertificates().catch(() => []),
+  ]);
 
   return (
     <html
@@ -137,7 +140,7 @@ export default async function RootLayout({
         className={`${inter.variable} ${silkscreen.variable} ${azeretMono.variable} ${spaceGrotesk.variable} ${unbounded.variable}`}
       >
         <head>
-          <JsonLdSchema profile={profile} scope="site" />
+          <JsonLdSchema profile={profile} certificates={certificates} scope="site" />
         </head>
         <body className="font-sans antialiased selection:bg-primary selection:text-primary-foreground">
           {children}

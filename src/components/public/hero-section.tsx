@@ -3,7 +3,7 @@
 import React, { useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, MapPin, User, Mail } from "lucide-react";
-import { ProfileData } from "@/lib/dummy-data";
+import { CertificateData, ProfileData } from "@/lib/dummy-data";
 import { ProfileCardsConfig, DEFAULT_PROFILE_CARDS } from "@/lib/profile-cards-meta";
 import { ProfileTabs } from "@/components/public/profile/profile-tabs";
 import { useTranslation } from "@/lib/i18n";
@@ -14,12 +14,13 @@ import { useGSAP } from "@gsap/react";
 interface HeroSectionProps {
   profile: ProfileData;
   profileCards?: ProfileCardsConfig;
+  certificates?: CertificateData[];
   onOpenContact?: () => void;
   /** Bila true, render langsung tanpa wrapper OSWindow ganda (untuk tampilan di dalam OSDesktopManager). */
   bare?: boolean;
 }
 
-export function HeroSection({ profile, profileCards, onOpenContact, bare = false }: HeroSectionProps) {
+export function HeroSection({ profile, profileCards, certificates = [], onOpenContact, bare = false }: HeroSectionProps) {
   const { t, language } = useTranslation();
   const heroRef = useRef<HTMLElement>(null);
 
@@ -111,7 +112,7 @@ export function HeroSection({ profile, profileCards, onOpenContact, bare = false
         </div>
 
         {/* Unified Retro System Specification Card */}
-        <ProfileTabs cards={profileCards || DEFAULT_PROFILE_CARDS} />
+        <ProfileTabs cards={profileCards || DEFAULT_PROFILE_CARDS} certificates={certificates} />
       </div>
 
       {/* CTA & Location Footer */}

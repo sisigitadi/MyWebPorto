@@ -18,6 +18,7 @@ dotenv.config({ path: ".env.local" });
 const EXPECTED_TABLES = [
   "articles",
   "audit_logs",
+  "certificates",
   "customers",
   "media",
   "orders",
@@ -31,11 +32,14 @@ const EXPECTED_TABLES = [
   "visitor_hits",
 ] as const;
 
+const MIGRATION_0013_TABLES = EXPECTED_TABLES.filter((t) => t !== "certificates");
+
 describe("Database RLS Schema Definitions (Offline Gate)", () => {
-  it("seluruh 13 tabel di schema.ts memiliki Symbol(drizzle:EnableRLS)", () => {
+  it("seluruh 14 tabel di schema.ts memiliki Symbol(drizzle:EnableRLS)", () => {
     const tableKeys = [
       "articles",
       "auditLogs",
+      "certificates",
       "customers",
       "media",
       "orders",
@@ -62,11 +66,11 @@ describe("Database RLS Schema Definitions (Offline Gate)", () => {
     }
   });
 
-  it("file migrasi 0013_enable_rls.sql mengaktifkan RLS dan mencabut privilege anon", () => {
+  it("file migrasi 0013_enable_rls.sql dan 0014_certificates.sql mengaktifkan RLS dan mencabut privilege anon", () => {
     const migrationPath = path.resolve(process.cwd(), "drizzle", "0013_enable_rls.sql");
     const content = readFileSync(migrationPath, "utf8");
 
-    for (const tableName of EXPECTED_TABLES) {
+    for (const tableName of MIGRATION_0013_TABLES) {
       expect(
         content.includes(`ALTER TABLE "${tableName}" ENABLE ROW LEVEL SECURITY;`),
         `Migrasi 0013 harus memuat perintah ENABLE ROW LEVEL SECURITY untuk "${tableName}"`
@@ -76,6 +80,17 @@ describe("Database RLS Schema Definitions (Offline Gate)", () => {
     expect(
       content.includes("REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon, authenticated;"),
       "Migrasi harus mencabut seluruh hak akses tabel publik dari role anon dan authenticated"
+    ).toBe(true);
+
+    const migration0014Path = path.resolve(process.cwd(), "drizzle", "0014_certificates.sql");
+    const content0014 = readFileSync(migration0014Path, "utf8");
+    expect(
+      content0014.includes('ALTER TABLE "certificates" ENABLE ROW LEVEL SECURITY;'),
+      'Migrasi 0014 harus mengaktifkan RLS untuk tabel "certificates"'
+    ).toBe(true);
+    expect(
+      content0014.includes("REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon, authenticated;"),
+      "Migrasi 0014 harus mencabut hak akses tabel publik dari anon dan authenticated"
     ).toBe(true);
   });
 });

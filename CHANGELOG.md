@@ -4,6 +4,20 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added: Sistem Sertifikat Narasumber & Kompetensi (SigitOS)
+
+Menambahkan modul manajemen dan tampilan publik untuk **Sertifikat Narasumber, Kompetensi, Penghargaan, & Lisensi** agar terintegrasi penuh ke seluruh ekosistem portofolio:
+- **Database & RLS (`0014_certificates.sql`)**: Menambahkan tabel `certificates` dengan `.enableRLS()` pada `src/db/schema.ts` untuk menyimpan metadata sertifikat bilingual (ID/EN), kategori (`speaker`, `competency`, `award`, `license`), penyelenggara, tanggal terbit & kedaluwarsa, nomor kredensial beserta opsi privasi (`showCredentialId`), gambar/dokumen sertifikat, URL verifikasi, status `featured` & `published`, serta urutan tampil (`order`).
+- **Admin CMS (`/admin/certificates`)**: Halaman kelola sertifikat lengkap dengan CRUD, *drag-and-drop* / tombol reorder, toggle `Featured` & `Published`, kontrol privasi nomor kredensial, serta **Auto Translate (ID -> EN)** pada tab Bahasa Inggris. Menambahkan toggle *feature flag* `enable_certificates` dan konfigurasi app `sertifikat` di pengaturan OS Apps.
+- **Tampilan Publik & Desktop OS**:
+  - Aplikasi **`Sertifikat.exe`** (`sertifikat`) di SigitOS Desktop, Command Palette, dan terminal CRT (`certs` / `sertifikat.txt`).
+  - Halaman katalog mandiri **`/sertifikat`** beserta dynamic **`/sertifikat/opengraph-image`** dan filter kategori (`Semua`, `Narasumber`, `Kompetensi`, `Penghargaan`, `Lisensi`) plus Lightbox pratinjau sertifikat.
+  - Highlight sertifikat unggulan pada tab **Profil (`Profil.exe`)** dan **Hero Section**.
+- **SEO, OG & AI (`RetroBot`)**:
+  - Integrasi `Person.hasCredential` dan `Person.award` pada JSON-LD, entri `/sertifikat` di `sitemap.xml` & `/llms.txt`, serta dukungan `/api/og?section=sertifikat`.
+  - Penambahan konteks sertifikat terbit ke prompt `RetroBot` agar asisten AI dapat menjawab pertanyaan terkait sertifikasi dan pengalaman narasumber.
+- **Pengujian**: Menambahkan `tests/certificates.test.ts` serta memperbarui `tests/database-rls.test.ts`, `tests/os-apps-config.test.ts`, `tests/og-sections.test.ts`, `tests/features-config.test.ts`, dan `tests/seo.test.ts`.
+
 ### Fixed: Tampilkan Semua Proyek Terbit di Publik & Sinkronisasi Sitemap/Feed Runtime
 
 - **Seluruh proyek terbit tampil di beranda & terminal (`src/lib/public-catalog.ts`, `src/components/public/featured-projects-section.tsx`, `src/components/public/os/os-crt-terminal.tsx`, `src/lib/translations.ts`)**: `FeaturedProjectsSection` (`Proyek.exe` desktop & mobile) kini menampilkan seluruh proyek dengan `published !== false` (proyek `featured` diurutkan lebih dulu, badge `UNGGULAN`/`FEATURED` hanya muncul pada proyek unggulan) beserta tautan ke `/proyek`. Perintah terminal `projects` / `proyek` / `cat proyek.txt` tidak lagi terpotong `.slice(0, 6)`. Bagian Artikel & Toko di beranda tetap memakai awal 6 + tombol *Muat Lagi*, sedangkan Layanan & Testimoni sudah tampil penuh.
