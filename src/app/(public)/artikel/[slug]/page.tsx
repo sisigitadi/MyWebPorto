@@ -11,6 +11,7 @@ import {
   formatSeoTitle,
 } from "@/lib/seo";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
+import { toMetaDescription } from "@/lib/meta-description";
 import { ArticleDetailContent } from "@/components/public/article-detail-content";
 
 interface ArticleDetailPageProps {
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: ArticleDetailPageProps) {
 
   // Format judul SEO optimal (maks 60 karakter) agar tidak ditandai 'Title too long' oleh Bing/Google
   const pageTitle = formatSeoTitle(article.title);
-  const description = article.summary || article.content.slice(0, 160);
+  const description = article.summary || toMetaDescription(article.content);
   const url = `${baseUrl}/artikel/${slug}`;
   // Gambar share: cover artikel; bila kosong → kartu /opengraph-image (avatar).
   // WAJIB diisi — objek openGraph di sini meng-*replace* seluruh openGraph

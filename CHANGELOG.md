@@ -4,6 +4,12 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: Audit GSC (Alternate page, Crawled - not indexed, Page with redirect) — JSON-LD dipisah per cakupan
+
+- **JSON-LD tidak lagi duplikat & salah konteks (`src/components/public/json-ld.tsx`, `src/app/layout.tsx`, `src/app/(public)/(home)/page.tsx`)**: `JsonLdSchema` kini wajib `scope`. `"site"` (root layout, semua halaman) hanya Person + WebSite; `"home"` (hanya `/`) ProfilePage + ProfessionalService. Sebelumnya keempat blok dirender di layout **dan** di homepage (Person/WebSite muncul dobel di `/`), dan `ProfilePage` berurl homepage ikut menempel di setiap artikel/proyek/toko. Unit test: `tests/json-ld-scope.test.ts`.
+- **Meta description tidak lagi terpotong di tengah kata (`src/lib/meta-description.ts`, `src/app/(public)/toko/[slug]/page.tsx`, `src/app/(public)/artikel/[slug]/page.tsx`)**: halaman produk memakai `description.slice(0, 160)` sehingga snippet berakhir seperti "…solusi cerdas bertenaga m". Helper murni `toMetaDescription()` membuang sintaks markdown, merapatkan spasi, dan memotong di batas kata dengan elipsis (maks. 160). Dipakai juga di fallback meta artikel tanpa ringkasan. Unit test: `tests/meta-description.test.ts`.
+- **Audit live 2026-11-29**: `?lang=id`, varian `?contactSubject=…`, `www.`, `http://`, dan 3 slug artikel lama sudah 308 ke URL bersih; canonical & sitemap bersih dari `?lang=`. Sisa temuan GSC ada di infra di luar repo ini (lihat laporan audit).
+
 ### Fixed & Upgraded: Audit Menyeluruh Fitur AI, Pembaca Konteks URL Aman, Redaksi Dwibahasa, & Integrasi Tambah Proyek/Artikel
 
 - **Provider AI, Fallback Model, & Terjemahan (`src/lib/ai-provider.ts`, `src/lib/ai-openai.ts`, `src/lib/ai-anthropic.ts`, `src/lib/ai-models.ts`, `src/lib/translate.ts`, `src/lib/actions.ts`)**:

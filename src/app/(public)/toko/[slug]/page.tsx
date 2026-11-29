@@ -9,6 +9,7 @@ import { localeAlternates, shareImage } from "@/lib/seo";
 import { SITE_BRAND } from "@/lib/seo-config";
 import { STORE_NAME } from "@/lib/store";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
+import { toMetaDescription } from "@/lib/meta-description";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
   const url = `${baseUrl}/toko/${slug}`;
-  const description = product.description.slice(0, 160);
+  const description = toMetaDescription(product.description);
   const image = shareImage(product.thumbnailUrl, baseUrl, product.title);
   return {
     title: `${product.title} : ${STORE_NAME}`,
