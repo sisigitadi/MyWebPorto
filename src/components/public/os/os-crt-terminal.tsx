@@ -25,6 +25,7 @@ import { ProfileData, ServiceData, ProjectData, ArticleData } from "@/lib/dummy-
 import { buildSocialLinks } from "@/components/public/social-icons";
 import { MiniMarkdownInline } from "@/components/public/mini-markdown";
 import { cleanTextForTTS } from "@/lib/tts-sanitizer";
+import { PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
 
 interface OSCrtTerminalProps {
   ownerName: string;
@@ -288,7 +289,7 @@ export function OSCrtTerminal({
         .map((s) => s.titleEn || s.title),
       projects: projects
         .filter((p) => p.published)
-        .slice(0, 8)
+        .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
         .map((p) => ({
           title: language === "en" ? p.titleEn || p.title : p.title,
           titleEn: p.titleEn,
@@ -296,7 +297,7 @@ export function OSCrtTerminal({
         })),
       articles: articles
         .filter((a) => a.published)
-        .slice(0, 8)
+        .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
         .map((a) => ({
           title: language === "en" ? a.titleEn || a.title : a.title,
           titleEn: a.titleEn,
@@ -465,12 +466,10 @@ export function OSCrtTerminal({
     const published = projects.filter((p) => p.published);
     return [
       t.terminal_projects_header,
-      ...published
-        .slice(0, 6)
-        .map(
-          (p, i) =>
-            `  [${i + 1}] ${language === "en" ? p.titleEn || p.title : p.title} -> /proyek/${p.slug}`
-        ),
+      ...published.map(
+        (p, i) =>
+          `  [${i + 1}] ${language === "en" ? p.titleEn || p.title : p.title} -> /proyek/${p.slug}`
+      ),
       t.terminal_projects_opening,
     ];
   };

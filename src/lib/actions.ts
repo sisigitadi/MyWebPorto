@@ -101,6 +101,13 @@ import {
   matchesImageSignature,
   putMedia,
 } from "@/lib/storage";
+import { PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
+
+function revalidateCatalogFeeds() {
+  revalidatePath("/sitemap.xml");
+  revalidatePath("/llms.txt");
+  revalidatePath("/feed.xml");
+}
 
 // ==========================================
 // PERSISTENT LOCAL FILE STORE (OFFLINE & BACKUP)
@@ -792,6 +799,7 @@ export async function saveProject(data: unknown) {
   revalidatePath("/proyek");
   revalidatePath("/proyek/[slug]", "page");
   revalidatePath("/admin/projects");
+  revalidateCatalogFeeds();
   return { success: true, message: "Proyek berhasil disimpan!" };
 }
 
@@ -837,6 +845,7 @@ export async function deleteProject(id: string) {
   revalidatePath("/(public)", "layout");
   revalidatePath("/proyek");
   revalidatePath("/admin/projects");
+  revalidateCatalogFeeds();
   return { success: true, message: "Proyek berhasil dihapus!" };
 }
 
@@ -904,6 +913,7 @@ export async function reorderProjects(items: { id: string; order: number }[]) {
   revalidatePath("/(public)", "layout");
   revalidatePath("/proyek");
   revalidatePath("/admin/projects");
+  revalidateCatalogFeeds();
   return { success: true, message: "Urutan proyek berhasil diperbarui!" };
 }
 
@@ -1067,6 +1077,7 @@ export async function saveService(data: unknown) {
   revalidatePath("/");
   revalidatePath("/(public)", "layout");
   revalidatePath("/admin/services");
+  revalidateCatalogFeeds();
   return { success: true, message: "Layanan berhasil disimpan!" };
 }
 
@@ -1110,6 +1121,7 @@ export async function deleteService(id: string) {
   revalidatePath("/");
   revalidatePath("/(public)", "layout");
   revalidatePath("/admin/services");
+  revalidateCatalogFeeds();
   return { success: true, message: "Layanan berhasil dihapus!" };
 }
 
@@ -1173,6 +1185,7 @@ export async function reorderServices(items: { id: string; order: number }[]) {
   revalidatePath("/");
   revalidatePath("/(public)", "layout");
   revalidatePath("/admin/services");
+  revalidateCatalogFeeds();
   return { success: true, message: "Urutan layanan berhasil diperbarui!" };
 }
 
@@ -1410,6 +1423,7 @@ export async function saveProduct(data: unknown) {
   if (previousProduct) revalidatePath(`/toko/${getProductSlug(previousProduct)}`);
   revalidatePath(`/toko/${getProductSlug(dummyItem)}`);
   revalidatePath("/admin/products");
+  revalidateCatalogFeeds();
   return { success: true, message: "Produk berhasil disimpan!" };
 }
 
@@ -1463,6 +1477,7 @@ export async function deleteProduct(id: string) {
   revalidatePath("/toko/[slug]", "page");
   if (deletedProduct) revalidatePath(`/toko/${getProductSlug(deletedProduct)}`);
   revalidatePath("/admin/products");
+  revalidateCatalogFeeds();
   return { success: true, message: "Produk berhasil dihapus!" };
 }
 
@@ -1530,6 +1545,7 @@ export async function reorderProducts(items: { id: string; order: number }[]) {
   revalidatePath("/(public)", "layout");
   revalidatePath("/toko");
   revalidatePath("/admin/products");
+  revalidateCatalogFeeds();
   return { success: true, message: "Urutan produk berhasil diperbarui!" };
 }
 
@@ -2086,6 +2102,7 @@ export async function saveArticle(data: unknown) {
   revalidatePath("/artikel");
   revalidatePath("/artikel/[slug]", "page");
   revalidatePath(`/artikel/${articleRecord.slug}`);
+  revalidateCatalogFeeds();
   return { success: true, message: "Artikel berhasil disimpan!", article: articleRecord };
 }
 
@@ -2132,6 +2149,7 @@ export async function deleteArticle(id: string) {
   revalidatePath("/admin/articles");
   revalidatePath("/artikel");
   revalidatePath("/artikel/[slug]", "page");
+  revalidateCatalogFeeds();
   return { success: true, message: "Artikel berhasil dihapus!" };
 }
 
@@ -2199,6 +2217,7 @@ export async function reorderArticles(items: { id: string; order: number }[]) {
   revalidatePath("/(public)", "layout");
   revalidatePath("/artikel");
   revalidatePath("/admin/articles");
+  revalidateCatalogFeeds();
   return { success: true, message: "Urutan artikel berhasil diperbarui!" };
 }
 
@@ -2400,7 +2419,7 @@ export async function askSigitBot(
         .map((s) => s.titleEn || s.title),
       projects: projects
         .filter((p) => p.published)
-        .slice(0, 8)
+        .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
         .map((p) => ({
           title: lang === "en" ? p.titleEn || p.title : p.title,
           titleEn: p.titleEn,
@@ -2408,7 +2427,7 @@ export async function askSigitBot(
         })),
       articles: articles
         .filter((a) => a.published)
-        .slice(0, 8)
+        .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
         .map((a) => ({
           title: lang === "en" ? a.titleEn || a.title : a.title,
           titleEn: a.titleEn,
@@ -2416,7 +2435,7 @@ export async function askSigitBot(
         })),
       products: products
         .filter((p) => p.published)
-        .slice(0, 8)
+        .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
         .map((p) => ({
           title: lang === "en" ? p.titleEn || p.title : p.title,
           titleEn: p.titleEn || undefined,

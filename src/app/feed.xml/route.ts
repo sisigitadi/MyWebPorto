@@ -1,4 +1,6 @@
-export const revalidate = 86400;
+// Runtime dynamic agar tidak membekukan fallback DUMMY_* saat next build;
+// CDN edge caching dikendalikan oleh header Cache-Control di bawah.
+export const dynamic = "force-dynamic";
 
 import { getArticles } from "@/lib/actions";
 import { canonicalBaseUrl } from "@/lib/canonical-host";

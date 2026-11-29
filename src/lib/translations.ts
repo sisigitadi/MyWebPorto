@@ -75,8 +75,8 @@ export const translations: Record<Language, Translations> = {
 
     // Projects Section
     projects_eyebrow: "Portofolio Pilihan",
-    projects_badge: "PROJECT_SHOWCASE // KARYA DIGITAL TERPILIH",
-    projects_title: "Proyek Unggulan Terkini",
+    projects_badge: "PROJECT_SHOWCASE // KATALOG KARYA DIGITAL",
+    projects_title: "Proyek & Portofolio Terkini",
     projects_view_all: "Lihat Semua Proyek",
     projects_featured_badge: "Unggulan",
     projects_detail_btn: "Detail",
@@ -431,8 +431,8 @@ export const translations: Record<Language, Translations> = {
 
     // Projects Section
     projects_eyebrow: "Featured Portfolio",
-    projects_badge: "PROJECT_SHOWCASE // SELECTED DIGITAL WORKS",
-    projects_title: "Latest Featured Projects",
+    projects_badge: "PROJECT_SHOWCASE // DIGITAL WORKS CATALOG",
+    projects_title: "Latest Projects & Portfolio",
     projects_view_all: "View All Projects",
     projects_featured_badge: "Featured",
     projects_detail_btn: "Details",
@@ -595,7 +595,7 @@ export const translations: Record<Language, Translations> = {
     terminal_contact_header: "CONTACT CHANNELS:",
     terminal_contact_none: "  (no social links configured)",
     terminal_contact_opening: "Opening Contact...",
-    terminal_projects_header: "FEATURED PROJECTS (live):",
+    terminal_projects_header: "PUBLISHED PROJECTS (live):",
     terminal_projects_opening: "Opening Projects window...",
     terminal_services_header: "SERVICES (live):",
     terminal_services_opening: "Opening Services window...",
