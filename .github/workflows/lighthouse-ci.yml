@@ -46,7 +46,7 @@ jobs:
       # Pin Chrome compatible with Lighthouse 12.6.1 (the @lhci/cli 0.15.1
       # bundle). setup-chrome exports CHROME_PATH which lhci honors.
       - name: Setup Chrome (LH-compatible)
-        uses: browser-actions/setup-chrome@086160e580d6e8c142ad5ba29009dcde677c6321 # v2 (pinned)
+        uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4 # v2 (pinned)
         with:
           chrome-version: 134
 
