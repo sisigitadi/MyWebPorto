@@ -77,13 +77,14 @@ test.describe("God Mode: settings.os_apps mengendalikan tampilan publik", () => 
     clearSettings();
   });
 
-  test("tanpa pengaturan → 8 app default dalam urutan kode", async ({ page }) => {
+  test("tanpa pengaturan → 9 app default dalam urutan kode", async ({ page }) => {
     clearSettings();
     await page.goto(freshUrl());
     expect(await desktopAppLabels(page)).toEqual([
       "Profile.exe",
       "Services.exe",
       "Projects.exe",
+      "Certificates.exe",
       "Store.zip",
       "Articles.doc",
       "Terminal.bat",
@@ -105,6 +106,7 @@ test.describe("God Mode: settings.os_apps mengendalikan tampilan publik", () => 
       { id: "toko", enabled: false, order: 5 },
       { id: "artikel", enabled: false, order: 6 },
       { id: "testimoni", enabled: false, order: 7 },
+      { id: "sertifikat", enabled: false, order: 8 },
     ]);
     await page.goto(freshUrl());
     expect(await desktopAppLabels(page)).toEqual([
@@ -126,10 +128,11 @@ test.describe("God Mode: settings.os_apps mengendalikan tampilan publik", () => 
       { id: "terminal", enabled: false, order: 5 },
       { id: "testimoni", enabled: false, order: 6 },
       { id: "kontak", enabled: false, order: 7 },
+      { id: "sertifikat", enabled: false, order: 8 },
     ]);
     await page.goto(freshUrl());
-    // Pengaman resolveOSApps: minimal satu app aktif, jatuh ke default 8 app.
-    expect((await desktopAppLabels(page)).length).toBe(8);
+    // Pengaman resolveOSApps: minimal satu app aktif, jatuh ke default 9 app.
+    expect((await desktopAppLabels(page)).length).toBe(9);
     expect((await taskbarLabels(page)).length).toBe(1);
   });
 
@@ -141,7 +144,7 @@ test.describe("God Mode: settings.os_apps mengendalikan tampilan publik", () => 
     ]);
     await page.goto(freshUrl());
     const labels = await desktopAppLabels(page);
-    expect(labels.length).toBe(8);
+    expect(labels.length).toBe(9);
     expect(labels[0]).toBe("Terminal.bat");
     expect(await taskbarLabels(page)).toEqual(["Profile.exe"]);
   });
