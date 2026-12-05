@@ -18,6 +18,10 @@
     "src/app/api/indexnow/route.ts": {
       "memory": 256,
       "maxDuration": 10
+    },
+    "src/app/api/contact/route.ts": {
+      "memory": 256,
+      "maxDuration": 10
     }
   }
 }

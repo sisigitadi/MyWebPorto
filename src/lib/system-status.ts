@@ -74,7 +74,7 @@ export interface SystemStatus {
     clerk: string;
     translate: string;
     indexNow: string;
-    formspree: string;
+    brevo: string;
     storage: string;
     cloudAI: string;
   };
@@ -160,11 +160,11 @@ export async function getSystemStatus(): Promise<SystemStatus> {
       hint: "Jangan commit key asli. POST /api/indexnow admin-only.",
     },
     {
-      key: "NEXT_PUBLIC_FORMSPREE_ENDPOINT",
-      label: "Formspree",
-      configured: Boolean(process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT) && !isPlaceholder(process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT),
-      maskedValue: process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "—",
-      hint: "Pastikan diarahkan ke x@sigitadi.id.",
+      key: "BREVO_API_KEY",
+      label: "Brevo Mailer",
+      configured: Boolean(process.env.BREVO_API_KEY) && !isPlaceholder(process.env.BREVO_API_KEY),
+      maskedValue: maskSecret(process.env.BREVO_API_KEY),
+      hint: "Server-only API key Brevo (xkeysib-...) untuk POST /api/contact.",
     },
     {
       key: "ENABLE_EXTERNAL_TRANSLATE",
@@ -295,9 +295,10 @@ export async function getSystemStatus(): Promise<SystemStatus> {
         ? "Opt-in per field via translateFieldAction (Google → MyMemory fallback)."
         : "OFF — egress dimatikan total, isi kolom EN manual.",
       indexNow: "POST /api/indexnow admin-only, 5 req/60s/IP, max 100 URLs, payload 10KB, host allowlist.",
-      formspree: process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT && !isPlaceholder(process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT)
-        ? "Terkonfigurasi."
-        : "Belum dikonfigurasi — form kontak tidak terkirim.",
+      brevo:
+        process.env.BREVO_API_KEY && !isPlaceholder(process.env.BREVO_API_KEY)
+          ? "Terkonfigurasi (POST /api/contact → Brevo API v3, 5 req/10m/IP)."
+          : "Belum dikonfigurasi — isi BREVO_API_KEY di env.",
       storage: storageDetail(),
       cloudAI: await cloudAIDetail(),
     },

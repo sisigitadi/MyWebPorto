@@ -207,7 +207,7 @@ src/
 
 # Di luar src/:
 drizzle/                   # Migrasi SQL 0000–0014 + meta snapshot
-tests/                     # Unit test Vitest (56 file, 674 test)
+tests/                     # Unit test Vitest (57 file, 683 test)
 e2e/                       # E2E Playwright area publik
 scripts/                   # seed.mjs, package-deploy.mjs, dll
 data/                      # Local store: local-store.json, local-settings.json
@@ -255,7 +255,9 @@ Buat file `.env.local` di root project (lihat `.env.example`):
 # URL aplikasi — WAJIB https://sigitadi.id di Vercel prod (tanpa slash)
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 NEXT_PUBLIC_CONTACT_RECIPIENT_EMAIL=x@sigitadi.id
-NEXT_PUBLIC_FORMSPREE_ENDPOINT=https://formspree.io/f/your-form-id
+CONTACT_RECIPIENT_EMAIL=x@sigitadi.id
+BREVO_API_KEY=xkeysib-xxxx
+BREVO_SENDER_EMAIL=x@sigitadi.id
 
 # Clerk Authentication
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_xxxx
@@ -310,7 +312,7 @@ Catatan:
 - Upload gambar disimpan langsung ke **tabel `media` (bytea Postgres)** via `putMedia()` — satu-satunya penyimpanan, tanpa filesystem/CDN eksternal (lihat `src/lib/storage.ts`). Persisten di semua environment, termasuk Vercel/serverless.
 - **SVG tidak diizinkan diunggah** (risiko XSS via inline script); hanya JPEG, PNG, WEBP, GIF, AVIF, BMP.
 - Isi gambar diverifikasi lewat magic bytes dan ekstensi diturunkan dari MIME tervalidasi, bukan dari nama file kiriman klien.
-- Pastikan form Formspree pada dashboard/workflow diarahkan ke `x@sigitadi.id`.
+- Pastikan domain `sigitadi.id` terautentikasi di Brevo dan `BREVO_API_KEY` (server-only) terisi untuk pengiriman ke `x@sigitadi.id`.
 
 ## Keamanan (Hardening v2 — 2026-09-12)
 
@@ -352,7 +354,7 @@ npm run lint            # ESLint (flat config)
 npm run docs:check      # cek dokumentasi vs kode (angka README & daftar env var)
 ```
 
-Unit test Vitest mencakup **56 file / 674 test** (`npx vitest run`): AI engine (TF-IDF), provider & config Cloud AI, daftar model & quota Gemini, validasi env, IndexNow, helper slug & host produk, logika publish/schedule, validasi storage & audit URL media, stok keranjang, builder pesan WhatsApp, unsaved-changes guard, analyzer & remediator SEO/GEO, redaksi-draft & otomasi Redaksi, serta config God Mode (`settings.os_apps`, `ui_strings`, `features`, `settings_history`). Test yang butuh `DATABASE_URL` (audit URL media) otomatis di-skip tanpa DB, jadi CI tanpa DB tetap hijau; test metadata OG sengaja hermetik (fetch di-stub) sehingga tidak menyentuh jaringan. E2E `test:e2e:godmode` memverifikasi utas penuh config → props → DOM. CI (`.github/workflows/ci.yml`) menjalankan **lint + typecheck + unit test + build** otomatis di setiap PR ke `main` — jadikan *required status check* sebelum merge.
+Unit test Vitest mencakup **57 file / 683 test** (`npx vitest run`): AI engine (TF-IDF), provider & config Cloud AI, daftar model & quota Gemini, validasi env, IndexNow, helper slug & host produk, logika publish/schedule, validasi storage & audit URL media, stok keranjang, builder pesan WhatsApp, unsaved-changes guard, analyzer & remediator SEO/GEO, redaksi-draft & otomasi Redaksi, serta config God Mode (`settings.os_apps`, `ui_strings`, `features`, `settings_history`). Test yang butuh `DATABASE_URL` (audit URL media) otomatis di-skip tanpa DB, jadi CI tanpa DB tetap hijau; test metadata OG sengaja hermetik (fetch di-stub) sehingga tidak menyentuh jaringan. E2E `test:e2e:godmode` memverifikasi utas penuh config → props → DOM. CI (`.github/workflows/ci.yml`) menjalankan **lint + typecheck + unit test + build** otomatis di setiap PR ke `main` — jadikan *required status check* sebelum merge.
 
 ### Penjaga drift dokumentasi
 
@@ -433,7 +435,7 @@ npm run package
 npm run docs:sync       # angka tabel/berkas/tes/migrasi di README ikut diperbarui
 ```
 
-Pastikan `DATABASE_URL`, `NEXT_PUBLIC_APP_URL`, Clerk production keys, `ADMIN_CLERK_ID`, dan Formspree sudah benar. Terapkan seluruh migration database (`drizzle/0000`–`0014`, termasuk `0003_product_slugs`, `0004_audit_logs`, `0005_publish_at`, `0006_shop`, `0007_purchase_fields`, `0008_settings`, `0009_narrow_magneto` yang menambah `availability_badge` + `availability_badge_en` ke `profiles`, `0010_tidy_texas_twister` yang membuat tabel `media` (gambar bytea) + `settings_history`, `0011_glamorous_blazing_skull` yang membuat tabel `visitor_hits`, `0012_moaning_otto_octavius` yang menambah kolom `region`, `timezone`, `asn`, dan `network` ke `visitor_hits`, `0013_enable_rls` yang mengaktifkan Row-Level Security (RLS) pada tabel-tabel sebelumnya dan mencabut hak akses role `anon` dan `authenticated`, serta `0014_certificates` yang menambahkan tabel `certificates` beserta RLS pada seluruh 14 tabel publik). Jangan commit `.env`, credential, atau token.
+Pastikan `DATABASE_URL`, `NEXT_PUBLIC_APP_URL`, Clerk production keys, `ADMIN_CLERK_ID`, dan `BREVO_API_KEY` sudah benar. Terapkan seluruh migration database (`drizzle/0000`–`0014`, termasuk `0003_product_slugs`, `0004_audit_logs`, `0005_publish_at`, `0006_shop`, `0007_purchase_fields`, `0008_settings`, `0009_narrow_magneto` yang menambah `availability_badge` + `availability_badge_en` ke `profiles`, `0010_tidy_texas_twister` yang membuat tabel `media` (gambar bytea) + `settings_history`, `0011_glamorous_blazing_skull` yang membuat tabel `visitor_hits`, `0012_moaning_otto_octavius` yang menambah kolom `region`, `timezone`, `asn`, dan `network` ke `visitor_hits`, `0013_enable_rls` yang mengaktifkan Row-Level Security (RLS) pada tabel-tabel sebelumnya dan mencabut hak akses role `anon` dan `authenticated`, serta `0014_certificates` yang menambahkan tabel `certificates` beserta RLS pada seluruh 14 tabel publik). Jangan commit `.env`, credential, atau token.
 
 ## Verifikasi Setelah Deploy
 
@@ -468,7 +470,9 @@ Project siap dideploy ke platform Next.js seperti Vercel. Push ke branch `main` 
 - `ADMIN_CLERK_ID`
 - `NEXT_PUBLIC_ADMIN_CLERK_ID`
 - `DATABASE_URL`
-- `NEXT_PUBLIC_FORMSPREE_ENDPOINT`
+- `BREVO_API_KEY` (server-only, untuk `POST /api/contact`)
+- `BREVO_SENDER_EMAIL` (opsional — fallback ke `CONTACT_RECIPIENT_EMAIL` / `x@sigitadi.id`)
+- `CONTACT_RECIPIENT_EMAIL` (opsional — fallback ke `NEXT_PUBLIC_CONTACT_RECIPIENT_EMAIL`)
 - `NEXT_PUBLIC_CONTACT_RECIPIENT_EMAIL`
 - `INDEXNOW_KEY` (ganti default; rotasi key juga bisa dari `/admin/seo`)
 - `NEXT_PUBLIC_GOOGLE_VERIFICATION` (opsional — atau isi dari `/admin/seo`)

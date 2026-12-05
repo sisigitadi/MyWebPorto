@@ -33,7 +33,7 @@ Dokumen ini menjelaskan **postur keamanan**, langkah hardening yang diterapkan, 
 | Translate (Google/MyMemory) | Privacy egress | Opt-in per field, `ENABLE_EXTERNAL_TRANSLATE=false` mematikan total |
 | Session / CSRF | Session hijack | Clerk httpOnly session, `bodySizeLimit 25MB`, CSRF via same-origin |
 
-Out of scope: infra pihak ketiga (Clerk, Vercel, Neon, Formspree), social engineering.
+Out of scope: infra pihak ketiga (Clerk, Vercel, Neon, Brevo), social engineering.
 
 ---
 
@@ -60,9 +60,9 @@ Out of scope: infra pihak ketiga (Clerk, Vercel, Neon, Formspree), social engine
   - `worker-src 'self' blob:` — Clerk butuh blob worker.
   - `style-src 'self' 'unsafe-inline'` (Tailwind), `font-src 'self' data:` (next/font self-host).
   - `img-src 'self' data: https: blob:`.
-  - `connect-src` terbatas ke IndexNow, Clerk, Formspree, visitor-tracker.
+  - `connect-src` terbatas ke IndexNow, Clerk, visitor-tracker.
   - `frame-src 'self' <domain Clerk> https://challenges.cloudflare.com` — Clerk butuh iframe handshake OAuth.
-  - `object-src 'none'`, `base-uri 'self'`, `form-action 'self' https://formspree.io`, `frame-ancestors 'self'`, `report-uri` → visitor-tracker (`/csp-report`), `upgrade-insecure-requests`.
+  - `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'self'`, `report-uri` → visitor-tracker (`/csp-report`), `upgrade-insecure-requests`.
   - **Catatan domain Clerk (pernah menyebabkan bug):** publishable key berformat `pk_<live|test>_<base64 domain Frontend API>`. Pada akun dengan **custom domain**, domainnya BUKAN `*.clerk.accounts.dev` (mis. `clerk.sigitadi.id`). Hardcode hanya wildcard itu membuat `clerk.browser.js` diblokir CSP → komponen `<SignIn />` tidak pernah render ("tidak ada pilihan login"). Bug ini **tidak terlihat di dev** karena key dev memang cocok wildcard. Bagian base64 juga sering membawa sufiks non-host (mis. `$`) yang membuat source CSP tidak valid → browser mengabaikannya → script tetap diblokir; karena itu hanya karakter host yang valid yang diambil. Verifikasi dengan browser asli, bukan cek string (lihat `scripts/check-clerk-login.mjs`).
 - **Upload** (validasi terpusat di `src/lib/storage.ts`, dipakai `local-upload.ts` & `actions.ts`):
   - **Whitelist MIME** (JPEG/PNG/WEBP/GIF/AVIF/BMP) — **SVG tidak ada di daftar** sehingga ditolak (cegah XSS via inline `<script>`).
@@ -188,4 +188,4 @@ node scripts/check-clerk-login.mjs
 
 - **Dev mode:** jika Clerk key placeholder, middleware & `verifyAdmin()` sengaja bypass agar dev jalan — **kecuali di produksi** (`VERCEL_ENV/NODE_ENV=production`): admin 404 dan mutasi ditolak (fail-closed, lihat `src/lib/env.ts`). **Pastikan key prod sebelum deploy.**
 - **Upload:** gambar disimpan di tabel `media` (bytea Postgres) — persisten di serverless; `public/uploads` hanya untuk aset statis git-tracked, bukan upload runtime.
-- **Kontak:** Formspree langsung ke endpoint eksternal; validasi client + Formspree spam filter.
+- **Kontak:** `POST /api/contact` server-side proxy ke Brevo API v3 (`BREVO_API_KEY` server-only), rate limit 5 req/10 menit/IP, batas payload 16 KB, validasi Zod, honeypot anti-bot, sanitasi CR/LF header, dan HTML escaping body.

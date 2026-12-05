@@ -4,6 +4,16 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Migrasi Form Kontak ke Brevo API v3 & Migrasi Hosting DewaBiz → HostingMurah.co.id
+
+- **Form Kontak Server-Side via Brevo (`src/lib/contact-brevo.ts`, `src/app/api/contact/route.ts`, `src/components/public/contact-section.tsx`)**:
+  - Mengganti pengiriman Formspree client-side dengan endpoint internal `POST /api/contact` yang memanggil Brevo Transactional Email API v3 (`https://api.brevo.com/v3/smtp/email`) menggunakan `BREVO_API_KEY` (server-only, tanpa dependensi npm baru).
+  - Menambahkan validasi Zod v4 (`contactPayloadSchema`), rate limit `5 req / 10 menit / IP`, batas ukuran body `16 KB`, honeypot anti-bot (`website`), sanitasi CR/LF pada header (`sanitizeHeaderText`), HTML escaping body (`escapeHtml`), serta penolakan eksplisit `GET → 405`.
+  - Memperbarui teks status & gateway ID/EN di `src/lib/translations.ts`, validasi env di `src/lib/env.ts`, dashboard `/admin/system` di `src/lib/system-status.ts` & `src/app/admin/system/page.tsx`, fungsi Vercel di `vercel.json`, contoh env di `.env.example`, dokumentasi di `README.md`, `DEPLOYMENT.md`, `SECURITY.md`, serta mengetatkan CSP `connect-src` dan `form-action 'self'` di `next.config.ts` (menghapus `https://formspree.io`).
+  - Pengujian: menambahkan `tests/contact-brevo.test.ts` (9 unit test).
+- **Migrasi Hosting Ekosistem `sigitadi.id` (`plans/hosting-migration-plan.md`)**:
+  - Mendokumentasikan dan mengeksekusi pemindahan 7 domain (`sigitadi.id`, `digizigi.{biz,my,web}.id`, `sigitadi.{biz,my,web}.id`), 10 aplikasi DewaBiz (termasuk Laravel PHP 8.2 `api.psn.sigitadi.id` + MariaDB `apologet_psn`), email `x@sigitadi.id` + forwarder + Maildir, DNS Zone penuh (Vercel, GitHub Pages, 5 CNAME Clerk, MX/SPF/DKIM, `_dmarc`), AutoSSL wildcard, serta autentikasi domain Brevo (`brevo-code`, `brevo1/2._domainkey`, SPF `include:spf.brevo.com`, DMARC).
+
 ### Added: Sistem Sertifikat Narasumber & Kompetensi (SigitOS)
 
 Menambahkan modul manajemen dan tampilan publik untuk **Sertifikat Narasumber, Kompetensi, Penghargaan, & Lisensi** agar terintegrasi penuh ke seluruh ekosistem portofolio:

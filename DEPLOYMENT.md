@@ -35,7 +35,9 @@ Perintah ini akan secara otomatis:
    ADMIN_CLERK_ID=user_xxxx
    NEXT_PUBLIC_ADMIN_CLERK_ID=user_xxxx
    DATABASE_URL=postgresql://postgres.xxx:password@aws-0-xx.pooler.supabase.com:6543/postgres
-   NEXT_PUBLIC_FORMSPREE_ENDPOINT=https://formspree.io/f/your-form-id
+   CONTACT_RECIPIENT_EMAIL=x@sigitadi.id
+   BREVO_API_KEY=xkeysib-xxxx
+   BREVO_SENDER_EMAIL=x@sigitadi.id
    NEXT_PUBLIC_CONTACT_RECIPIENT_EMAIL=x@sigitadi.id
    # Terjemahan ID -> EN (opt-in per field; set false bila egress data dilarang)
    ENABLE_EXTERNAL_TRANSLATE=true
@@ -60,7 +62,7 @@ Catatan: upload gambar disimpan langsung ke Postgres (tabel `media`, bytea) via 
 
 ### Langkah 3: Konfigurasi Environment dan Database
 
-Edit `deploy_package/.env` dengan `NEXT_PUBLIC_APP_URL`, Clerk production keys, `ADMIN_CLERK_ID`, `DATABASE_URL`, Formspree endpoint, dan `NEXT_PUBLIC_CONTACT_RECIPIENT_EMAIL=x@sigitadi.id`. Terapkan schema database sebelum menjalankan aplikasi memakai `npm run db:push`. **Jangan** memakai `npm run db:migrate` di produksi: database produksi tidak punya tabel `__drizzle_migrations`, jadi `migrate` akan mencoba menjalankan `drizzle/0000`–`0012` dari awal dan gagal dengan `relation already exists`. `db:push` membandingkan `src/db/schema.ts` dengan kondisi database lalu hanya menerapkan selisihnya, jadi aman dijalankan berulang kali. Yang perlu dipastikan sudah ter-apply: tabel `orders` dan `customers` (`drizzle/0012`), `visitor_hits` (`drizzle/0011`), tabel `media` untuk gambar (bytea, `drizzle/0010`), `settings_history`, `availability_badge` (`drizzle/0009`), tabel `products` beserta kolom slug (`drizzle/0006`, `0003`), `publish_at` (`0005`), `audit_logs` (`0004`), dan `settings` (`0008`).
+Edit `deploy_package/.env` dengan `NEXT_PUBLIC_APP_URL`, Clerk production keys, `ADMIN_CLERK_ID`, `DATABASE_URL`, `BREVO_API_KEY`, dan `NEXT_PUBLIC_CONTACT_RECIPIENT_EMAIL=x@sigitadi.id`. Terapkan schema database sebelum menjalankan aplikasi memakai `npm run db:push`. **Jangan** memakai `npm run db:migrate` di produksi: database produksi tidak punya tabel `__drizzle_migrations`, jadi `migrate` akan mencoba menjalankan `drizzle/0000`–`0012` dari awal dan gagal dengan `relation already exists`. `db:push` membandingkan `src/db/schema.ts` dengan kondisi database lalu hanya menerapkan selisihnya, jadi aman dijalankan berulang kali. Yang perlu dipastikan sudah ter-apply: tabel `orders` dan `customers` (`drizzle/0012`), `visitor_hits` (`drizzle/0011`), tabel `media` untuk gambar (bytea, `drizzle/0010`), `settings_history`, `availability_badge` (`drizzle/0009`), tabel `products` beserta kolom slug (`drizzle/0006`, `0003`), `publish_at` (`0005`), `audit_logs` (`0004`), dan `settings` (`0008`).
 
 ### Langkah 4: Jalankan Aplikasi di Server
 
