@@ -201,12 +201,12 @@ export const translations: Record<Language, Translations> = {
     contact_send_btn_loading: "MENGIRIMKAN...",
     contact_status_loading: "MENGIRIMKAN DATA MELALUI PROTOKOL GATEWAY...",
     contact_status_success:
-      "PESAN TERKIRIM! Pesan Anda telah dikirim melalui gateway Formspree, balasan akan dikirim ke alamat email yang Anda isi.",
+      "PESAN TERKIRIM! Pesan Anda telah dikirim melalui gateway Brevo, balasan akan dikirim ke alamat email yang Anda isi.",
     contact_status_error:
       "GAGAL: Gagal mengirimkan pesan. Silakan hubungi langsung via kontak yang tersedia.",
     contact_status_network: "NETWORK ERROR: Tidak dapat terhubung ke server pesan.",
     contact_mailer_window_title: "Sigit_Mailer.exe // Kirim Pesan",
-    contact_mailer_window_status: "Gateway: Formspree // Mailer",
+    contact_mailer_window_status: "Gateway: Brevo // Mailer",
     contact_owner_address_title: "Alamat Kontak Pemilik",
     contact_mailer_badge: "MAILER LANGSUNG",
     contact_email_field_label: "Alamat Email Anda *",
@@ -582,12 +582,12 @@ export const translations: Record<Language, Translations> = {
     contact_send_btn_loading: "TRANSMITTING...",
     contact_status_loading: "TRANSMITTING VIA GATEWAY PROTOCOL...",
     contact_status_success:
-      "MESSAGE DISPATCHED! Your message has been sent through the Formspree gateway; you'll get a reply at the email address you provided.",
+      "MESSAGE DISPATCHED! Your message has been sent through the Brevo gateway; you'll get a reply at the email address you provided.",
     contact_status_error:
       "FAILED: Unable to dispatch message. Please check your connection or contact directly.",
     contact_status_network: "NETWORK ERROR: Could not reach mail server.",
     contact_mailer_window_title: "Sigit_Mailer.exe // Send Message",
-    contact_mailer_window_status: "Gateway: Formspree // Mailer",
+    contact_mailer_window_status: "Gateway: Brevo // Mailer",
     contact_owner_address_title: "Owner Contact Address",
     contact_mailer_badge: "DIRECT MAILER",
     contact_email_field_label: "Your Email Address *",

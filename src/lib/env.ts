@@ -15,6 +15,9 @@ const EnvSchema = z.object({
   CLERK_SECRET_KEY: z.string().optional().or(z.literal("")),
   ADMIN_CLERK_ID: z.string().optional().or(z.literal("")),
   DATABASE_URL: z.string().optional().or(z.literal("")),
+  BREVO_API_KEY: z.string().optional().or(z.literal("")),
+  BREVO_SENDER_EMAIL: z.string().optional().or(z.literal("")),
+  CONTACT_RECIPIENT_EMAIL: z.string().optional().or(z.literal("")),
   NEXT_PUBLIC_FORMSPREE_ENDPOINT: z.string().optional().or(z.literal("")),
   INDEXNOW_KEY: z.string().optional().or(z.literal("")),
   NEXT_PUBLIC_GOOGLE_VERIFICATION: z.string().optional().or(z.literal("")),
@@ -98,6 +101,9 @@ export function getEnv(): AppEnv {
     CLERK_SECRET_KEY: "",
     ADMIN_CLERK_ID: "",
     DATABASE_URL: "",
+    BREVO_API_KEY: "",
+    BREVO_SENDER_EMAIL: "",
+    CONTACT_RECIPIENT_EMAIL: "",
     NEXT_PUBLIC_FORMSPREE_ENDPOINT: "",
     INDEXNOW_KEY: "",
     NEXT_PUBLIC_GOOGLE_VERIFICATION: "",
@@ -173,11 +179,11 @@ export function getEnvIssues(env: AppEnv = getEnv()): EnvIssue[] {
       message: "Belum diisi user ID valid — hanya pemilik yang boleh mutasi konten.",
     });
   }
-  if (isPlaceholder(env.NEXT_PUBLIC_FORMSPREE_ENDPOINT)) {
+  if (isPlaceholder(env.BREVO_API_KEY)) {
     issues.push({
-      key: "NEXT_PUBLIC_FORMSPREE_ENDPOINT",
+      key: "BREVO_API_KEY",
       severity: "info",
-      message: "Form kontak tidak terkirim sampai endpoint Formspree diisi.",
+      message: "Form kontak tidak terkirim sampai BREVO_API_KEY diisi (server-only).",
     });
   }
   if (isPlaceholder(env.INDEXNOW_KEY)) {

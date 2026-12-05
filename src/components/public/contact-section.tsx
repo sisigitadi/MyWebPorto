@@ -26,13 +26,10 @@ interface ContactSectionProps {
   bare?: boolean;
 }
 
-// Hanya alamat kontak yang DITAMPILKAN ke pengunjung. Formspree mengabaikan
-// field _to/recipient — penerima aktual diatur per-form di dashboard Formspree,
-// jadi nilai di sini TIDAK menjamin tujuan pengiriman (lihat catatan payload).
+// Hanya alamat kontak yang DITAMPILKAN ke pengunjung. Pengiriman form
+// diarahkan ke route server-side POST /api/contact (Brevo API v3).
 const FALLBACK_CONTACT_EMAIL = "x@sigitadi.id";
 const CONTACT_RECIPIENT_EMAIL = (process.env.NEXT_PUBLIC_CONTACT_RECIPIENT_EMAIL || "").trim();
-const FORMSPREE_ENDPOINT =
-  (process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "https://formspree.io/f/meaqbvpa").trim();
 
 export function ContactSection({ profile, compact = false, bare = false }: ContactSectionProps) {
   const { t, language } = useTranslation();
@@ -43,12 +40,13 @@ export function ContactSection({ profile, compact = false, bare = false }: Conta
   const contactEmail = CONTACT_RECIPIENT_EMAIL || profile?.email || FALLBACK_CONTACT_EMAIL;
   const socialLinks = profile ? buildSocialLinks(profile) : [];
 
-  // --- State for Formspree Mailer ---
+  // --- State for Brevo Mailer ---
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
     message: "",
+    website: "",
   });
   const [submitStatus, setSubmitStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
@@ -116,42 +114,28 @@ export function ContactSection({ profile, compact = false, bare = false }: Conta
     { scope: containerRef }
   );
 
-  // Handle Formspree AJAX Submission
+  // Handle Brevo API Submission
   const handleMailerSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitStatus("loading");
     setStatusMessage(t.contact_status_loading);
 
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        // Formspree hanya menghormati field khusus: _subject, _replyto, _gotcha,
-        // _cc/_bcc (berbayar). Field _to/to/recipient/email_to DAFTAR TIDAK
-        // DIDUKUNG — penerima ditentukan di pengaturan form (dashboard Formspree),
-        // bukan oleh payload. Mengirimnya hanya memenuhi submission dengan field
-        // sampah & memberi kesan palsu bahwa tujuan bisa diatur dari sini.
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject,
-          _subject: formData.subject,
-          message: formData.message,
-          _replyto: formData.email,
-        }),
+        body: JSON.stringify(formData),
       });
 
       const data = await res.json().catch(() => ({}));
 
       if (res.ok) {
         setSubmitStatus("success");
-        // Jangan klaim pesan masuk ke inbox tertentu — Formspree yang menentukan
-        // penerima akhir di pengaturan form, bukan kita.
         setStatusMessage(t.contact_status_success);
-        setFormData({ name: "", email: "", subject: "", message: "" });
+        setFormData({ name: "", email: "", subject: "", message: "", website: "" });
       } else {
         setSubmitStatus("error");
         setStatusMessage(data.error || t.contact_status_error);
@@ -201,6 +185,16 @@ export function ContactSection({ profile, compact = false, bare = false }: Conta
               )}
 
               {/* Name & Email Inputs */}
+              <input
+                type="text"
+                name="website"
+                value={formData.website}
+                onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <Label htmlFor="sender-name" className="text-xs font-bold font-mono text-[var(--vt-ink)]">
