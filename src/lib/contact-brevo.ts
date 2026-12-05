@@ -120,6 +120,11 @@ export async function sendContactViaBrevo(
   ].join("\n");
 
   const fetchFn = options.fetchImpl ?? fetch;
+  // Hanya alamat utama (mis. x@sigitadi.id) yang ditaruh di `to`; penerima
+  // tambahan (mis. Gmail cadangan) dikirim lewat `bcc` agar header `To:`
+  // tetap menunjuk ke x@sigitadi.id sehingga fitur "Reply from the same
+  // address" di Gmail otomatis membalas memakai x@sigitadi.id.
+  const [primaryRecipient, ...bccRecipients] = config.recipientEmails;
 
   try {
     const res = await fetchFn(BREVO_EMAIL_API_URL, {
@@ -132,7 +137,10 @@ export async function sendContactViaBrevo(
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       body: JSON.stringify({
         sender: { name: config.senderName, email: config.senderEmail },
-        to: config.recipientEmails.map((email) => ({ email, name: "Sigit Adi" })),
+        to: [{ email: primaryRecipient, name: "Sigit Adi" }],
+        ...(bccRecipients.length > 0
+          ? { bcc: bccRecipients.map((email) => ({ email })) }
+          : {}),
         replyTo: { email: cleanEmail, name: cleanName },
         subject: `[sigitadi.id] ${cleanSubject}`,
         textContent,
