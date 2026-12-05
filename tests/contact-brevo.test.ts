@@ -125,6 +125,7 @@ describe("sendContactViaBrevo", () => {
     const sent = JSON.parse(String(init.body));
     expect(sent.sender).toEqual({ name: "SigitOS Mailer", email: "x@sigitadi.id" });
     expect(sent.to).toEqual([{ email: "x@sigitadi.id", name: "Sigit Adi" }]);
+    expect(sent.bcc).toBeUndefined();
     expect(sent.replyTo).toEqual({ email: "budi@example.com", name: "Budi Santoso" });
     expect(sent.subject).toBe("[sigitadi.id] Audit Keamanan");
     expect(sent.textContent).toContain("Nama   : Budi Santoso");
@@ -158,10 +159,8 @@ describe("sendContactViaBrevo", () => {
     const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     const sent = JSON.parse(String(init.body));
     expect(sent.sender).toEqual({ name: "SigitOS Mailer", email: "x@sigitadi.id" });
-    expect(sent.to).toEqual([
-      { email: "x@sigitadi.id", name: "Sigit Adi" },
-      { email: "si.sigitadi@gmail.com", name: "Sigit Adi" },
-    ]);
+    expect(sent.to).toEqual([{ email: "x@sigitadi.id", name: "Sigit Adi" }]);
+    expect(sent.bcc).toEqual([{ email: "si.sigitadi@gmail.com" }]);
   });
 
   it("mengembalikan 502 bila Brevo error dan tidak membocorkan API key", async () => {
