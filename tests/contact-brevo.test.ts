@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 import {
   contactPayloadSchema,
   escapeHtml,
+  parseRecipientEmails,
   resolveContactEmailConfig,
   sanitizeHeaderText,
   sendContactViaBrevo,
@@ -126,9 +127,41 @@ describe("sendContactViaBrevo", () => {
     expect(sent.to).toEqual([{ email: "x@sigitadi.id", name: "Sigit Adi" }]);
     expect(sent.replyTo).toEqual({ email: "budi@example.com", name: "Budi Santoso" });
     expect(sent.subject).toBe("[sigitadi.id] Audit Keamanan");
+    expect(sent.textContent).toContain("Nama   : Budi Santoso");
+    expect(sent.textContent).toContain("Email  : budi@example.com");
+    expect(sent.textContent).toContain("Subjek : Audit Keamanan");
     expect(sent.textContent).toContain("Baris 1\n<script>alert(1)</script>");
-    expect(sent.htmlContent).toContain("Baris 1<br />&lt;script&gt;alert(1)&lt;/script&gt;");
-    expect(sent.htmlContent).not.toContain("<script>");
+    expect(sent.htmlContent).toBeUndefined();
+  });
+
+  it("mendukung multi-penerima CONTACT_RECIPIENT_EMAIL dan menduplikasi alamat dengan aman", async () => {
+    expect(
+      parseRecipientEmails(" x@sigitadi.id, si.sigitadi@gmail.com ; X@SIGITADI.ID, invalid ")
+    ).toEqual(["x@sigitadi.id", "si.sigitadi@gmail.com"]);
+
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ messageId: "<msg-multi@brevo>" }), { status: 201 })
+    );
+
+    const res = await sendContactViaBrevo(
+      { name: "Budi", email: "budi@example.com", subject: "Multi", message: "Halo" },
+      {
+        env: {
+          BREVO_API_KEY: "xkeysib-real-secret-token",
+          CONTACT_RECIPIENT_EMAIL: "x@sigitadi.id, si.sigitadi@gmail.com",
+        },
+        fetchImpl: fetchMock as unknown as typeof fetch,
+      }
+    );
+
+    expect(res).toEqual({ ok: true, messageId: "<msg-multi@brevo>" });
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const sent = JSON.parse(String(init.body));
+    expect(sent.sender).toEqual({ name: "SigitOS Mailer", email: "x@sigitadi.id" });
+    expect(sent.to).toEqual([
+      { email: "x@sigitadi.id", name: "Sigit Adi" },
+      { email: "si.sigitadi@gmail.com", name: "Sigit Adi" },
+    ]);
   });
 
   it("mengembalikan 502 bila Brevo error dan tidak membocorkan API key", async () => {
