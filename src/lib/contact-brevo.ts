@@ -3,6 +3,7 @@ import { isPlaceholderKey } from "@/lib/env";
 
 const BREVO_EMAIL_API_URL = "https://api.brevo.com/v3/smtp/email";
 const REQUEST_TIMEOUT_MS = 10_000;
+const emailValidator = z.string().email();
 
 export const contactPayloadSchema = z.object({
   name: z.string().trim().min(1, "Nama wajib diisi.").max(120, "Nama maksimal 120 karakter."),
@@ -19,6 +20,7 @@ export interface ContactEmailConfig {
   senderEmail: string;
   senderName: string;
   recipientEmail: string;
+  recipientEmails: string[];
   configured: boolean;
 }
 
@@ -41,17 +43,36 @@ export function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+/** Mem-parsing daftar email penerima dipisahkan koma/titik koma dan menduplikasinya secara aman. */
+export function parseRecipientEmails(raw: string): string[] {
+  const seen = new Set<string>();
+  const result: string[] = [];
+
+  for (const part of raw.split(/[,;]/)) {
+    const clean = sanitizeHeaderText(part);
+    if (!clean || !emailValidator.safeParse(clean).success) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push(clean);
+  }
+
+  return result.length > 0 ? result : ["x@sigitadi.id"];
+}
+
 /** Membaca konfigurasi mailer Brevo dari environment (server-only untuk apiKey). */
 export function resolveContactEmailConfig(
   env: Record<string, string | undefined> = process.env
 ): ContactEmailConfig {
   const apiKey = (env.BREVO_API_KEY || "").trim();
-  const recipientEmail = (
-    env.CONTACT_RECIPIENT_EMAIL ||
-    env.NEXT_PUBLIC_CONTACT_RECIPIENT_EMAIL ||
-    "x@sigitadi.id"
-  ).trim();
-  const senderEmail = (env.BREVO_SENDER_EMAIL || recipientEmail || "x@sigitadi.id").trim();
+  const recipientEmails = parseRecipientEmails(
+    env.CONTACT_RECIPIENT_EMAIL || env.NEXT_PUBLIC_CONTACT_RECIPIENT_EMAIL || "x@sigitadi.id"
+  );
+  const recipientEmail = recipientEmails[0];
+  const senderEmail =
+    sanitizeHeaderText(
+      env.BREVO_SENDER_EMAIL || env.NEXT_PUBLIC_CONTACT_RECIPIENT_EMAIL || recipientEmail || "x@sigitadi.id"
+    ) || "x@sigitadi.id";
   const senderName = sanitizeHeaderText(env.BREVO_SENDER_NAME || "SigitOS Mailer") || "SigitOS Mailer";
 
   return {
@@ -59,6 +80,7 @@ export function resolveContactEmailConfig(
     senderEmail,
     senderName,
     recipientEmail,
+    recipientEmails,
     configured: Boolean(apiKey) && !isPlaceholderKey(apiKey),
   };
 }
@@ -85,6 +107,8 @@ export async function sendContactViaBrevo(
   const cleanSubject = sanitizeHeaderText(payload.subject);
   const cleanMessage = payload.message.trim();
 
+  // Kirim plain-text saja (tanpa htmlContent) agar Brevo tidak menyisipkan
+  // pixel pelacakan gambar/link tracking yang memicu skor SpamAssassin.
   const textContent = [
     "Pesan baru dari formulir kontak sigitadi.id",
     "----------------------------------------",
@@ -94,21 +118,6 @@ export async function sendContactViaBrevo(
     "",
     cleanMessage,
   ].join("\n");
-
-  const htmlMessage = escapeHtml(cleanMessage).replace(/\r?\n/g, "<br />");
-  const htmlContent = `
-    <div style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #111827; line-height: 1.6;">
-      <h2 style="margin: 0 0 12px; font-size: 16px;">Pesan Baru — SigitOS Mailer (sigitadi.id)</h2>
-      <table style="border-collapse: collapse; margin-bottom: 16px; font-size: 13px;">
-        <tr><td style="padding: 4px 12px 4px 0; font-weight: bold;">Nama</td><td>${escapeHtml(cleanName)}</td></tr>
-        <tr><td style="padding: 4px 12px 4px 0; font-weight: bold;">Email</td><td>${escapeHtml(cleanEmail)}</td></tr>
-        <tr><td style="padding: 4px 12px 4px 0; font-weight: bold;">Subjek</td><td>${escapeHtml(cleanSubject)}</td></tr>
-      </table>
-      <div style="padding: 12px 14px; border: 1px solid #d1d5db; background: #f9fafb; font-size: 13px;">
-        ${htmlMessage}
-      </div>
-    </div>
-  `.trim();
 
   const fetchFn = options.fetchImpl ?? fetch;
 
@@ -123,11 +132,10 @@ export async function sendContactViaBrevo(
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       body: JSON.stringify({
         sender: { name: config.senderName, email: config.senderEmail },
-        to: [{ email: config.recipientEmail, name: "Sigit Adi" }],
+        to: config.recipientEmails.map((email) => ({ email, name: "Sigit Adi" })),
         replyTo: { email: cleanEmail, name: cleanName },
         subject: `[sigitadi.id] ${cleanSubject}`,
         textContent,
-        htmlContent,
       }),
     });
 
