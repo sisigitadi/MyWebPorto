@@ -104,8 +104,8 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
   careerTimeline: [
     {
       id: "role-2024-now",
-      period: "2024 — Sekarang",
-      periodEn: "2024 — Present",
+      period: "2024 - Sekarang",
+      periodEn: "2024 - Present",
       role: "Lead Full-Stack Developer & AI Architect",
       roleEn: "Lead Full-Stack Developer & AI Architect",
       company: "Independent / SigitOS Tech",
@@ -116,8 +116,8 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
     },
     {
       id: "role-2022-2024",
-      period: "2022 — 2024",
-      periodEn: "2022 — 2024",
+      period: "2022 - 2024",
+      periodEn: "2022 - 2024",
       role: "Senior Software Engineer",
       roleEn: "Senior Software Engineer",
       company: "Digital Solutions & Tech Consulting",
@@ -128,8 +128,8 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
     },
     {
       id: "role-2020-2022",
-      period: "2020 — 2022",
-      periodEn: "2020 — 2022",
+      period: "2020 - 2022",
+      periodEn: "2020 - 2022",
       role: "Web Application & Security Specialist",
       roleEn: "Web Application & Security Specialist",
       company: "Cyber & Infrastructure Projects",
@@ -142,8 +142,8 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
   workPreferences: {
     statusBadge: "TERSEDIA UNTUK FREELANCE, KONTRAK & KONSULTASI",
     statusBadgeEn: "AVAILABLE FOR FREELANCE, CONTRACT & CONSULTING",
-    locationTimezone: "Jakarta, Indonesia (WIB // UTC+7) — Siap Remote Global",
-    locationTimezoneEn: "Jakarta, Indonesia (WIB // UTC+7) — Global Remote Ready",
+    locationTimezone: "Jakarta, Indonesia (WIB // UTC+7), Siap Remote Global",
+    locationTimezoneEn: "Jakarta, Indonesia (WIB // UTC+7), Global Remote Ready",
     collaborationTypes: [
       {
         title: "Pembuatan Web App & MVP Cepat (Next.js & TypeScript)",
@@ -162,8 +162,8 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
         titleEn: "Performance, SEO & Accessibility Remediation (Lighthouse 100)",
       },
     ],
-    responseTimeSla: "< 2 Jam Kerja (Senin — Sabtu, 08:00 — 21:00 WIB)",
-    responseTimeSlaEn: "< 2 Business Hours (Mon — Sat, 08:00 — 21:00 WIB)",
+    responseTimeSla: "< 2 Jam Kerja (Senin - Sabtu, 08:00 - 21:00 WIB)",
+    responseTimeSlaEn: "< 2 Business Hours (Mon - Sat, 08:00 - 21:00 WIB)",
     slaDescription: "Pesan yang masuk melalui form kontak maupun WhatsApp ditinjau cepat dengan penilaian teknis langsung.",
     slaDescriptionEn: "Inquiries received via the contact form or WhatsApp are reviewed promptly with direct technical feasibility feedback.",
     contactPrompt: "Tertarik berkolaborasi atau membutuhkan salinan CV resmi? Klik tombol di bawah untuk mengirim pesan langsung via formulir kontak.",

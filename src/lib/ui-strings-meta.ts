@@ -32,8 +32,8 @@ interface EditableKeyDef {
 export const EDITABLE_KEYS = [
   // Hero
   { key: "hero_available_badge", label: "Badge Ketersediaan", group: "Hero", maxLength: 80, hint: "Pita status di hero section." },
-  { key: "hero_cta_portfolio", label: "Tombol CTA — Portofolio", group: "Hero", maxLength: 40 },
-  { key: "hero_cta_contact", label: "Tombol CTA — Kontak", group: "Hero", maxLength: 40 },
+  { key: "hero_cta_portfolio", label: "Tombol CTA: Portofolio", group: "Hero", maxLength: 40 },
+  { key: "hero_cta_contact", label: "Tombol CTA: Kontak", group: "Hero", maxLength: 40 },
   // Services
   { key: "services_badge", label: "Badge Section Layanan", group: "Services", maxLength: 60, hint: "Pita label di atas judul section." },
   { key: "services_title", label: "Judul Section Layanan", group: "Services", maxLength: 80 },

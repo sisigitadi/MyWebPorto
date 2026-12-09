@@ -27,9 +27,10 @@ Dokumen ini menjelaskan **postur keamanan**, langkah hardening yang diterapkan, 
 | `POST /api/retrobot` | Abuse / prompt injection / egress data | Publik + rate-limit 20/5mnt/IP + input 500 char + history 4 turn + prompt hanya katalog publik |
 | Tabel `settings` (key `cloud_ai`) | Kebocoran API key cloud | Penulisan admin-only via `verifyAdmin()` + masking di `settings.ts` + tidak dikirim ke klien |
 | Upload gambar (tabel `media`, bytea Postgres) | Stored XSS / RCE | SVG blacklist, ekstensi dari MIME, validasi magic bytes terpusat di `storage.ts` |
-| `/admin/orders`, tracking invoice | Information Disclosure / Tampering | Mutasi status dan resi admin-only via `verifyAdmin()`; lookup tracking publik `/order` membutuhkan invoice valid dan nomor kontak terdaftar |
+| `/admin/orders`, tracking invoice | Information Disclosure / Tampering | Mutasi status dan resi admin-only via `verifyAdmin()`; lookup tracking publik `/order` dibatasi rate-limit 30/5mnt/IP + batas panjang 64 char, sufiks acak 6 char, PII tersamarkan, dan penimpaan `paymentProofUrl` diblokir penuh jika sudah ada |
+| `GET /api/media/[id]` | Compute / Resize DoS (`sharp`) | Validasi origin & MIME/cache plus rate-limit `60 req / 60s / IP` (HTTP `429`) sebelum memanggil transformasi gambar `sharp` |
 | `/admin/whatsapp-bot`, sesi Baileys | Sesi WhatsApp hijacking | Akses QR pairing dan pengelolaan sesi admin-only; penyimpanan kredensial sesi lokal di server tidak terekspos ke publik |
-| Database schema `public`, PostgREST API (Supabase) | Unauthorized Data Access / Tampering (`rls_disabled_in_public`) | RLS aktif penuh (`.enableRLS()`) pada 13 tabel publik via migrasi `0013_enable_rls.sql` + cabut seluruh privilege `SELECT`, `INSERT`, `UPDATE`, `DELETE` dari role `anon` dan `authenticated`; aplikasi beroperasi via koneksi langsung Drizzle (role `postgres`) |
+| Database schema `public`, PostgREST API (Supabase) | Unauthorized Data Access / Tampering (`rls_disabled_in_public`) | RLS aktif penuh (`.enableRLS()`) pada 14 tabel publik via migrasi `0013_enable_rls.sql` dan `0014_certificates.sql` + cabut seluruh privilege `SELECT`, `INSERT`, `UPDATE`, `DELETE` dari role `anon` dan `authenticated`; aplikasi beroperasi via koneksi langsung Drizzle (role `postgres`) |
 | Translate (Google/MyMemory) | Privacy egress | Opt-in per field, `ENABLE_EXTERNAL_TRANSLATE=false` mematikan total |
 | Session / CSRF | Session hijack | Clerk httpOnly session, `bodySizeLimit 25MB`, CSRF via same-origin |
 
@@ -174,6 +175,7 @@ node scripts/check-clerk-login.mjs
 
 | Tanggal | Perubahan |
 |---------|-----------|
+| 2026-12-09 | **Hardening Endpoint Publik, Media Rate-Limit & Gate RLS Terperluas**: Menambah rate-limit lookup invoice publik (`30/5mnt/IP`, batas 64 char), menaikkan panjang sufiks invoice ke 6 char, memblokir overwrite publik `paymentProofUrl` di `uploadPaymentProof`, membatasi transformasi `sharp` pada `/api/media/[id]` (`60/60s/IP`), memperluas gate RLS di `tests/database-rls.test.ts` (`customers`, `orders`, `settings`, `settings_history`, `audit_logs`, `certificates`), serta menambah unit test `tests/order-security.test.ts`. |
 | 2026-10-28 | **Hardening Row-Level Security (RLS) Database Supabase & Isolasi Role PostgREST**: Mengaktifkan RLS penuh pada seluruh 13 tabel schema publik (`0013_enable_rls.sql` & `src/db/schema.ts`), mencabut seluruh privilege tabel/sekuens dari role `anon` dan `authenticated`, menambahkan gate pengujian `tests/database-rls.test.ts`, menuntaskan kerentanan `rls_disabled_in_public` (Supabase Security Advisory). |
 | 2026-10-24 | **Pembaruan dependensi Next.js 16.4.3**: Upgrade Next.js dan `eslint-config-next` ke versi 16.4.3 untuk mitigasi CVE bawaan framework Next.js 16. Seluruh build Turbopack dan pemeriksaan linting tervalidasi bersih. |
 | 2026-10-12 | **Pembaruan dependensi & mitigasi CVE transitif**: Upgrade Next.js 16.4.0, Clerk 7.9.14, Radix UI, Drizzle, Node 22 LTS types. Penambalan kerentanan `sharp` (CVE-2026-96889), `source-map-js`, dan `brace-expansion` melalui npm overrides. Eliminasi `DeprecationWarning: Buffer()` pada proses build Node 24. |

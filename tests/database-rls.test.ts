@@ -129,7 +129,7 @@ describe.skipIf(!process.env.DATABASE_URL || process.env.DATABASE_URL.length <= 
       try {
         // Simulasi transaksi sebagai role anon (persis seperti permintaan dari PostgREST publik)
         let blockedCount = 0;
-        const sensitiveTables = ["customers", "orders", "settings", "audit_logs"];
+        const sensitiveTables = ["customers", "orders", "settings", "settings_history", "audit_logs", "certificates"];
 
         for (const tableName of sensitiveTables) {
           try {

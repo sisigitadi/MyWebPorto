@@ -104,7 +104,7 @@ export function OSAppsConfigForm({ initial }: OSAppsConfigFormProps) {
       if (res.ok) {
         setRows(res.apps.map((a) => ({ ...a })));
         toast.success("Konfigurasi aplikasi disimpan.", {
-          description: `${res.apps.filter((a) => a.enabled).length}/${res.apps.length} aplikasi aktif — tampilan publik langsung diperbarui.`,
+          description: `${res.apps.filter((a) => a.enabled).length}/${res.apps.length} aplikasi aktif, tampilan publik langsung diperbarui.`,
         });
         // Segarkan data server (badge sumber) tanpa full reload.
         router.refresh();
@@ -238,7 +238,7 @@ export function OSAppsConfigForm({ initial }: OSAppsConfigFormProps) {
 
       {activeCount === 0 && (
         <p className="text-xs text-destructive font-medium">
-          Minimal satu aplikasi harus aktif — pengunjung membutuhkan satu
+          Minimal satu aplikasi harus aktif karena pengunjung membutuhkan satu
           jendela untuk bernavigasi.
         </p>
       )}

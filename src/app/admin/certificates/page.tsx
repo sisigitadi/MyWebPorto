@@ -841,7 +841,7 @@ export default function AdminCertificatesPage() {
                     size="sm"
                     onClick={handleAutoTranslate}
                     disabled={isTranslating}
-                    className="h-7 text-xs gap-1.5 bg-background shadow-none cursor-pointer"
+                    className="h-10 sm:h-7 text-xs gap-1.5 bg-background shadow-none cursor-pointer"
                   >
                     {isTranslating ? (
                       <Loader2 className="h-3 w-3 animate-spin" />

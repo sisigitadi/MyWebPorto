@@ -1,7 +1,23 @@
 # DRAF REVISI & RENCANA KERJA TEKNIS
 
 **Status:** Selesai & Terverifikasi — Siap Dideploy ke Produksi  
-**Terakhir Diperbarui:** 2026-11-29 (Iterasi 12: Tampilkan Semua Proyek Terbit di Publik & Sinkronisasi Sitemap/Feed Runtime)
+**Terakhir Diperbarui:** 2026-12-09 (Iterasi 13: Audit Komprehensif Keamanan, God Mode Kartu Profil, Aksesibilitas WCAG AA, & Refaktorisasi Arsitektur)
+
+---
+
+## Riwayat Eksekusi Iterasi 13 (Audit Komprehensif, Hardening, God Mode Kartu Profil, & Refaktorisasi)
+- **Pekerjaan:**
+  1. **Hardening Keamanan Endpoint Publik & RLS (`src/lib/order-actions.ts`, `src/app/api/media/[id]/route.ts`, `tests/database-rls.test.ts`, `tests/order-security.test.ts`):**
+     - Memperpanjang sufiks invoice menjadi 6 karakter (`generateInvoiceSuffix(len = 6)`), membatasi lookup invoice publik (`getOrderByInvoice`: rate limit 30/5 mnt/IP & panjang maks. 64 karakter), memblokir penimpaan `paymentProofUrl` oleh publik pada `uploadPaymentProof`, serta membatasi rate-limit transformasi gambar `sharp` di `/api/media/[id]` (60/menit/IP, HTTP `429`).
+     - Memperluas cakupan tabel privat yang diverifikasi di `tests/database-rls.test.ts` dan menambah `tests/order-security.test.ts`.
+  2. **Integrasi `profile_cards` ke God Mode Versioning (`src/lib/actions.ts`, `src/components/admin/godmode-version-bar.tsx`, `src/app/admin/profile/page.tsx`, `tests/settings-history.test.ts`):**
+     - Menambahkan `"profile_cards"` ke `GodModeKey` (draft staging, publish, discard, rollback + `revalidatePath("/admin/profile")`) dan menempelkan `GodModeVersionBar` di tab Kartu Profil Terpadu.
+  3. **Kontras WCAG AA, Aksesibilitas, & Kebersihan Copy (`antislop`):**
+     - Memperbaiki rasio kontras status/badge/CTA pada komponen publik dan panel admin ke varian `*-700`/`*-800` (>= 5.48:1), menambah keyboard `Escape` + atribut dialog/ARIA + target sentuh `44x44px` di modal QRIS & tombol aksi mobile, serta membersihkan em-dash dekoratif non-komentar dari komponen/metadata UI.
+  4. **Refaktorisasi Modular & Kebersihan Repo:**
+     - Menggunakan `canonicalBaseUrl()` pada metadata `/order/[invoice]`.
+     - Mengekstrak `order-status-config.ts`, `customers-directory-tab.tsx`, dan `order-detail-dialog.tsx` dari `src/app/admin/orders/page.tsx` serta `src/lib/slug-guard.ts` dan `src/lib/aibot-cloud.ts` dari `src/lib/actions.ts`.
+     - Menambahkan `graphify-out/` ke `.gitignore`, menjalankan `npm run docs:sync` (`14 tabel, 58 berkas / 688 tes`), dan memperbarui graf pengetahuan `graphify`.
 
 ---
 

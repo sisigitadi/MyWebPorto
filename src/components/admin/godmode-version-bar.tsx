@@ -38,6 +38,7 @@ interface GodModeVersionBarProps {
   categoryKey: GodModeKey;
   onSaveDraft: () => Promise<boolean>;
   onPublish: () => Promise<boolean>;
+  onAfterChange?: () => void | Promise<void>;
   isDirty?: boolean;
 }
 
@@ -45,6 +46,7 @@ export function GodModeVersionBar({
   categoryKey,
   onSaveDraft,
   onPublish,
+  onAfterChange,
   isDirty = false,
 }: GodModeVersionBarProps) {
   const router = useRouter();
@@ -92,6 +94,7 @@ export function GodModeVersionBar({
       if (res.ok) {
         setHasDraft(false);
         toast.info("Draf telah dibuang.");
+        if (onAfterChange) await onAfterChange();
         router.refresh();
       } else {
         toast.error("Gagal membuang draf: " + res.error);
@@ -130,6 +133,7 @@ export function GodModeVersionBar({
       if (res.ok) {
         toast.success("Berhasil rollback ke versi riwayat!");
         setHistoryOpen(false);
+        if (onAfterChange) await onAfterChange();
         router.refresh();
       } else {
         toast.error("Gagal rollback: " + res.error);

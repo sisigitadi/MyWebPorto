@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 import { PROVIDERS, getApiStyle } from "@/lib/ai-providers";
 
 const PROMPT_PLACEHOLDER = [
-  "Contoh (opsional — hapus jika ingin pakai default):",
+  "Contoh (opsional, hapus jika ingin pakai default):",
   "",
   "Kamu adalah Sigit_Bot, asisten AI untuk portofolio Sigit Adi Irianto (MyWebPorto).",
   "Cara menjawab:",
@@ -80,7 +80,7 @@ export function CloudAIConfigForm({ initial }: CloudAIConfigFormProps) {
   const needsBaseUrl = style === "openai-chat" || style === "anthropic";
   // Tampilkan hint "kosongkan untuk tetap" hanya bila sudah ada key tersimpan.
   const keyPlaceholder = initial.hasKey
-    ? `${initial.maskedKey} — kosongkan untuk tetap`
+    ? `${initial.maskedKey} (kosongkan untuk tetap)`
     : providerMeta.keyPlaceholder;
   const modelPlaceholder =
     providerMeta.defaultModel || (needsBaseUrl ? "gpt-6-luna" : "gemini-flash-lite-latest");
@@ -365,7 +365,7 @@ export function CloudAIConfigForm({ initial }: CloudAIConfigFormProps) {
               <p className="text-[11px] text-muted-foreground">
                 Tanpa trailing slash. Default provider sudah terisi otomatis; ganti
                 hanya bila memakai endpoint kustom (mis. Ollama lokal
-                http://localhost:11434/v1 — pilih preset &quot;OpenAI-compatible — custom&quot;).
+                http://localhost:11434/v1, pilih preset &quot;OpenAI-compatible (custom)&quot;).
               </p>
             </div>
           )}
@@ -380,7 +380,7 @@ export function CloudAIConfigForm({ initial }: CloudAIConfigFormProps) {
               <SelectValue placeholder="Pilih gaya jawaban" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="concise">Ringkas (maks 5 kalimat) — default</SelectItem>
+              <SelectItem value="concise">Ringkas (maks 5 kalimat, default)</SelectItem>
               <SelectItem value="detailed">Detail (3-6 paragraf/poin)</SelectItem>
               <SelectItem value="friendly">Ramah &amp; hangat</SelectItem>
             </SelectContent>
@@ -435,7 +435,7 @@ export function CloudAIConfigForm({ initial }: CloudAIConfigFormProps) {
           Simpan Pengaturan
         </Button>
         <span className="text-[11px] text-muted-foreground">
-          Perubahan langsung aktif untuk Sigit_Bot &amp; terminal — tanpa redeploy.
+          Perubahan langsung aktif untuk Sigit_Bot &amp; terminal, tanpa redeploy.
         </span>
       </div>
     </form>

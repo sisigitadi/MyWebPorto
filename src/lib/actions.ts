@@ -42,24 +42,21 @@ import { catalogUrl, detailUrl, getIndexNowBaseUrl, submitUrlsToIndexNow } from 
 import { isLivePublished, normalizePublishAt } from "@/lib/publish";
 import { isPlaceholderKey } from "@/lib/env";
 import { queryAIEngine, detectLanguage, type EngineContext } from "@/lib/ai-engine";
-import { buildCloudPrompt, buildCloudMessages, getGeminiFallbackModels, submitToGemini } from "@/lib/ai-provider";
 import {
   resolveCloudAIConfig,
   saveCloudAIConfig,
-  getAnswerStyleBudget,
   type StoredCloudAIConfig,
   type CloudProvider,
 } from "@/lib/cloud-ai-config";
+import { submitToSigitBotCloud } from "@/lib/aibot-cloud";
 import {
   getSeoConfigForAdmin,
   saveSeoConfig,
   type AdminSeoView,
   type StoredSeoConfig,
 } from "@/lib/seo-config";
-import { submitToOpenAI } from "@/lib/ai-openai";
-import { submitToAnthropic } from "@/lib/ai-anthropic";
-import { getApiStyle } from "@/lib/ai-providers";
 import { listCloudModels } from "@/lib/ai-models";
+import { findSlugConflict, slugConflictMessage } from "@/lib/slug-guard";
 import { saveOSApps, resolveOSApps, validateOSApps } from "@/lib/os-apps-config";
 import type { OSAppConfig } from "@/lib/os-apps-meta";
 import { resolveFeatures, saveFeatures, describeFeatures, validateFeatures } from "@/lib/features-config";
@@ -71,6 +68,8 @@ import {
   validateUIStrings,
   type UIStrings,
 } from "@/lib/ui-strings-config";
+import { saveProfileCards } from "@/lib/profile-cards-config";
+import { sanitizeProfileCards } from "@/lib/profile-cards-meta";
 import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
 import { headers, draftMode } from "next/headers";
 import {
@@ -121,90 +120,7 @@ function revalidateCatalogFeeds() {
 // ==========================================
 // SLUG UNIQUENESS GUARD
 // ==========================================
-// Slug adalah kunci URL publik (/proyek/[slug], /artikel/[slug], /toko/[slug]).
-// Dua entri dengan slug sama membuat salah satunya tidak bisa diakses sama sekali,
-// dan di mode database memicu unique-constraint violation yang membingungkan.
-type SlugEntity = "projects" | "articles" | "products" | "certificates";
-
-interface SlugCandidate {
-  id: string;
-  slug?: string | null;
-  title?: string;
-}
-
-function localSlugCandidates(entity: SlugEntity): SlugCandidate[] {
-  const store = getLocalStore();
-  if (entity === "projects") return (store?.projects as ProjectData[]) || DUMMY_PROJECTS;
-  if (entity === "articles") return (store?.articles as ArticleData[]) || DUMMY_ARTICLES;
-  if (entity === "certificates") return (store?.certificates as CertificateData[]) || DUMMY_CERTIFICATES;
-  return (store?.products as ProductData[]) || DUMMY_PRODUCTS;
-}
-
-async function dbSlugCandidates(entity: SlugEntity): Promise<SlugCandidate[]> {
-  if (entity === "projects") {
-    return db.select({ id: schema.projects.id, slug: schema.projects.slug }).from(schema.projects);
-  }
-  if (entity === "articles") {
-    return db.select({ id: schema.articles.id, slug: schema.articles.slug }).from(schema.articles);
-  }
-  if (entity === "certificates") {
-    return db.select({ id: schema.certificates.id, slug: schema.certificates.slug }).from(schema.certificates);
-  }
-  return db
-    .select({ id: schema.products.id, slug: schema.products.slug, title: schema.products.title })
-    .from(schema.products);
-}
-
-/**
- * Cek bentrok slug melawan local store DAN database (bila tersambung), karena
- * keduanya bisa menjadi sumber data yang dilihat admin. Produk dibandingkan
- * lewat slug efektifnya, sebab URL toko memakai slug turunan judul saat slug
- * eksplisit kosong.
- */
-async function findSlugConflict(
-  entity: SlugEntity,
-  candidateSlug: string,
-  ownId?: string
-): Promise<"local store" | "database" | null> {
-  const normalize = (value?: string | null) => (value || "").trim().toLowerCase();
-  const slugOf = (item: SlugCandidate) =>
-    entity === "products"
-      ? normalize(getProductSlug({ id: item.id, title: item.title || "", slug: item.slug }))
-      : normalize(item.slug);
-
-  const wanted = normalize(candidateSlug);
-  if (!wanted) return null;
-
-  const conflictLocally = localSlugCandidates(entity).some(
-    (item) => item.id !== ownId && slugOf(item) === wanted
-  );
-  if (conflictLocally) return "local store";
-
-  if (!isDbConnected) return null;
-
-  try {
-    const rows = await dbSlugCandidates(entity);
-    const conflictInDb = rows.some((item) => item.id !== ownId && slugOf(item) === wanted);
-    return conflictInDb ? "database" : null;
-  } catch (err) {
-    // Tabel mungkin belum dimigrasi — jangan blokir penyimpanan, biarkan alur
-    // sinkronisasi database yang melaporkan masalahnya.
-    console.warn(`Pengecekan keunikan slug ${entity} di database dilewati:`, err);
-    return null;
-  }
-}
-
-function slugConflictMessage(entity: SlugEntity, slug: string, source: string): string {
-  const path =
-    entity === "projects"
-      ? "proyek"
-      : entity === "articles"
-        ? "artikel"
-        : entity === "certificates"
-          ? "sertifikat"
-          : "toko";
-  return `Slug "${slug}" sudah dipakai entri lain (terdeteksi di ${source}). Pilih slug lain agar URL /${path}/${slug} tidak saling menimpa.`;
-}
+// Delegated to src/lib/slug-guard.ts.
 
 // ==========================================
 // TRANSLATE HELPER ACTION
@@ -2560,53 +2476,7 @@ export async function getCloudAIStatus(): Promise<{
   };
 }
 
-/**
- * Dispatcher cloud tunggal — pilih gaya API sesuai provider efektif (lihat
- * registry ai-providers.ts). Dipakai askSigitBot (terminal, non-streaming);
- * route /api/retrobot punya cabang streaming sendiri.
- * Tidak pernah throw: gagal → {success:false} dan pemanggil jatuh ke jawaban
- * lokal TF-IDF.
- */
-async function submitToCloud(
-  query: string,
-  ctx: EngineContext,
-  lang: "id" | "en"
-): Promise<{ success: boolean; text: string }> {
-  // Resolve sekali di sini agar key/model/base URL konsisten untuk panggilan ini
-  // (pengaturan admin atau env — lihat cloud-ai-config.ts).
-  const cfg = await resolveCloudAIConfig();
-  // Persona & gaya jawaban kustom dari pengaturan admin (bila diisi).
-  const custom = { systemPrompt: cfg.systemPrompt, answerStyle: cfg.answerStyle };
-  const style = getApiStyle(cfg.provider);
-  // Budget jawaban per answerStyle — SAMA dengan route /api/retrobot
-  // (getAnswerStyleBudget). Tanpa ini ketiga submit memakai default provider
-  // (300 token / 2000 char) dan jawaban terminal terpotong di tengah (bug:
-  // jawaban askSigitBot hanya ~30-35 char karena token "thinking" model flash
-  // 2.5+ memakan hampir seluruh maxOutputTokens).
-  const budget = getAnswerStyleBudget(cfg.answerStyle);
-  if (style === "anthropic") {
-    // Anthropic pakai messages API; system prompt jadi field top-level.
-    return submitToAnthropic(buildCloudMessages(query, ctx, lang, custom), {
-      config: cfg,
-      maxTokens: budget.tokens,
-      maxChars: budget.chars,
-    });
-  }
-  if (style === "openai-chat") {
-    // OpenAI-compatible memakai format messages; prompt tetap katalog publik.
-    return submitToOpenAI(buildCloudMessages(query, ctx, lang, custom), {
-      config: cfg,
-      maxTokens: budget.tokens,
-      maxChars: budget.chars,
-    });
-  }
-  return submitToGemini(buildCloudPrompt(query, ctx, lang, custom), {
-    config: cfg,
-    maxOutputTokens: budget.tokens,
-    maxChars: budget.chars,
-    fallbackModels: getGeminiFallbackModels(cfg.model),
-  });
-}
+// Cloud AI dispatcher delegated to src/lib/aibot-cloud.ts.
 
 export async function askSigitBot(
   rawInput: string,
@@ -2780,7 +2650,7 @@ export async function askSigitBot(
   }
 
   try {
-    const cloud = await submitToCloud(cleanInput, ctx, lang);
+    const cloud = await submitToSigitBotCloud(cleanInput, ctx, lang);
     if (cloud.success) {
       return { text: cloud.text, intent: local.intent, confidence: local.confidence, source: "cloud" };
     }
@@ -2964,7 +2834,7 @@ export async function saveFeaturesAction(
 // GOD MODE FASE 4: DRAFT, LIVE PREVIEW, & ROLLBACK
 // ==========================================
 
-export type GodModeKey = "features" | "ui_strings" | "os_apps";
+export type GodModeKey = "features" | "ui_strings" | "os_apps" | "profile_cards";
 
 /**
  * Aktifkan Next.js draftMode() untuk admin (memungkinkan pratinjau konfigurasi draft).
@@ -3014,6 +2884,11 @@ export async function saveGodModeDraftAction(
       normalized = validateUIStrings(input);
     } else if (key === "os_apps") {
       normalized = validateOSApps(input as OSAppConfig[]);
+    } else if (key === "profile_cards") {
+      if (!input || typeof input !== "object") {
+        throw new Error("Input kartu profil tidak valid: bukan object.");
+      }
+      normalized = sanitizeProfileCards(input);
     } else {
       throw new Error(`Kategori God Mode "${key}" tidak dikenal.`);
     }
@@ -3064,6 +2939,9 @@ export async function publishGodModeAction(
       const resolved = await resolveOSApps();
       const activeCount = resolved.apps.filter((a) => a.enabled).length;
       label = `${activeCount}/${resolved.apps.length} app aktif`;
+    } else if (key === "profile_cards") {
+      const saved = await saveProfileCards(payload);
+      label = `${saved.techStack.length} stack, ${saved.careerTimeline.length} riwayat`;
     }
 
     if (previousLive !== null && previousLive !== undefined) {
@@ -3088,6 +2966,7 @@ export async function publishGodModeAction(
     if (key === "os_apps") revalidatePath("/admin/appearance");
     if (key === "ui_strings") revalidatePath("/admin/strings");
     if (key === "features") revalidatePath("/admin/features");
+    if (key === "profile_cards") revalidatePath("/admin/profile");
 
     return { ok: true };
   } catch (err) {
@@ -3113,6 +2992,7 @@ export async function discardGodModeDraftAction(
     if (key === "os_apps") revalidatePath("/admin/appearance");
     if (key === "ui_strings") revalidatePath("/admin/strings");
     if (key === "features") revalidatePath("/admin/features");
+    if (key === "profile_cards") revalidatePath("/admin/profile");
     return { ok: true };
   } catch (err) {
     return { ok: false, error: sanitizeError(err) };
@@ -3149,6 +3029,8 @@ export async function rollbackGodModeAction(
       await saveUIStrings(history.value);
     } else if (key === "os_apps") {
       await saveOSApps(history.value as OSAppConfig[]);
+    } else if (key === "profile_cards") {
+      await saveProfileCards(history.value);
     } else {
       await setSetting(key, history.value);
     }
@@ -3165,6 +3047,7 @@ export async function rollbackGodModeAction(
     if (key === "os_apps") revalidatePath("/admin/appearance");
     if (key === "ui_strings") revalidatePath("/admin/strings");
     if (key === "features") revalidatePath("/admin/features");
+    if (key === "profile_cards") revalidatePath("/admin/profile");
 
     return { ok: true };
   } catch (err) {

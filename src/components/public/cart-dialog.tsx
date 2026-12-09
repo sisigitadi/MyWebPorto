@@ -407,7 +407,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                               }
                             }}
                             autoFocus
-                            className="px-2.5 py-1.5 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs font-mono font-bold text-xs uppercase w-44 focus:outline-none focus:border-[var(--vt-cyan)]"
+                            className="px-2.5 py-1.5 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs font-mono font-bold text-xs uppercase w-44 focus:outline-none focus:border-[var(--vt-cyan)] focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
                           />
                           <button
                             type="button"
@@ -496,7 +496,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                             <button
                               type="button"
                               onClick={() => removeItem(product.id)}
-                              className="text-red-500 hover:text-red-600 p-1 rounded-xs transition-colors cursor-pointer"
+                              className="text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-2 sm:p-1 rounded-xs transition-colors cursor-pointer flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
                               aria-label="Hapus item"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -510,7 +510,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                     <div className="pt-3 border-t border-border space-y-3">
                       <div className="flex justify-between items-center text-xs">
                         <span className="font-bold">{isEn ? "Total Amount:" : "Total Estimasi:"}</span>
-                        <span className="font-extrabold text-sm text-emerald-600 dark:text-emerald-400 font-pixel">
+                        <span className="font-extrabold text-sm text-emerald-800 dark:text-emerald-300 font-pixel">
                           {totalAmount > 0
                             ? formatIdr(totalAmount)
                             : isEn
@@ -552,7 +552,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                                 }
                               }}
                               autoFocus
-                              className="px-2.5 py-1.5 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs font-mono font-bold text-xs uppercase w-44 focus:outline-none focus:border-[var(--vt-cyan)]"
+                              className="px-2.5 py-1.5 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs font-mono font-bold text-xs uppercase w-44 focus:outline-none focus:border-[var(--vt-cyan)] focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
                             />
                             <button
                               type="button"

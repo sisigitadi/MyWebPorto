@@ -77,7 +77,7 @@ export default async function AdminSystemPage() {
             </div>
           ))}
           <div className="pt-2 text-xs text-muted-foreground">
-            Kesimpulan env: {envOk ? "siap deploy." : "belum siap — lengkapi yang bertanda Perhatian."}
+            Kesimpulan env: {envOk ? "siap deploy." : "belum siap, lengkapi yang bertanda Perhatian."}
           </div>
           {status.envIssues.length > 0 && (
             <div className="pt-1 space-y-1">
@@ -161,7 +161,7 @@ export default async function AdminSystemPage() {
                 </span>
               ) : status.mediaAudit.checked ? (
                 <>
-                  OK — {status.mediaAudit.scannedColumns} kolom gambar diperiksa (
+                  OK ({status.mediaAudit.scannedColumns} kolom gambar diperiksa,{" "}
                   {status.mediaAudit.scannedValues} nilai), semua referensinya resolve di produksi.
                 </>
               ) : (
@@ -170,14 +170,14 @@ export default async function AdminSystemPage() {
                 </span>
               )}
               {status.mediaAudit.error && status.mediaAudit.findings.length > 0 ? (
-                <span className="text-muted-foreground"> — {status.mediaAudit.error}</span>
+                <span className="text-muted-foreground"> ({status.mediaAudit.error})</span>
               ) : null}
             </p>
             {status.mediaAudit.findings.length > 0 ? (
               <ul className="mt-1 list-disc space-y-0.5 pl-5 text-xs text-destructive">
                 {status.mediaAudit.findings.map((f) => (
                   <li key={`${f.location}-${f.url}`}>
-                    <span className="font-mono">{f.location}</span> — <span className="font-mono">{f.url}</span>: {f.detail}
+                    <span className="font-mono">{f.location}</span>: <span className="font-mono">{f.url}</span> ({f.detail})
                   </li>
                 ))}
               </ul>
@@ -208,7 +208,7 @@ export default async function AdminSystemPage() {
             <History className="h-4 w-4 text-primary" /> Audit Log Admin
           </CardTitle>
           <CardDescription>
-            30 mutasi terakhir (sumber: {auditSource}). Ditulis best-effort setiap save/delete — tidak pernah menggagalkan mutasi.
+            30 mutasi terakhir (sumber: {auditSource}). Ditulis best-effort setiap save/delete dan tidak pernah menggagalkan mutasi.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -226,10 +226,10 @@ export default async function AdminSystemPage() {
                         {a.action}
                       </Badge>
                       <span className="font-semibold font-mono">{a.entity}</span>
-                      {a.detail && <span className="text-muted-foreground"> — {a.detail}</span>}
+                      {a.detail && <span className="text-muted-foreground"> ({a.detail})</span>}
                     </p>
                     <p className="font-mono text-[11px] text-muted-foreground truncate">
-                      {a.entityId ?? "—"} · actor {a.actor ? `${a.actor.slice(0, 12)}…` : "—"}
+                      {a.entityId ?? "-"} · actor {a.actor ? `${a.actor.slice(0, 12)}…` : "-"}
                     </p>
                   </div>
                   <span className="shrink-0 font-mono text-[11px] text-muted-foreground">

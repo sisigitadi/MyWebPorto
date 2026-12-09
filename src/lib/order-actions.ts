@@ -219,7 +219,7 @@ async function orderClientIp(): Promise<string> {
   }
 }
 
-function generateInvoiceSuffix(len = 4): string {
+function generateInvoiceSuffix(len = 6): string {
   const bytes = crypto.getRandomValues(new Uint8Array(len));
   return Array.from(bytes, (b) => INVOICE_ALPHANUM[b % INVOICE_ALPHANUM.length]).join("");
 }
@@ -284,7 +284,7 @@ export async function createOrder(input: CreateOrderInput) {
     const mm = String(now.getMonth() + 1).padStart(2, "0");
     const yyyy = now.getFullYear();
     const dateStr = `${dd}${mm}${yyyy}`;
-    const randomSuffix = generateInvoiceSuffix(4);
+    const randomSuffix = generateInvoiceSuffix(6);
     const invoiceNumber = `INV-${dateStr}-${randomSuffix}`;
     const cleanPhone = data.customerPhone.replace(/\D/g, "");
 
@@ -518,10 +518,16 @@ export async function getOrders(filters: OrderFilterParams = {}) {
  * Mendapatkan detail pesanan berdasarkan nomor invoice (Akses Publik / Mandiri).
  */
 export async function getOrderByInvoice(invoiceNumber: string) {
-  if (!isDbConnected || !invoiceNumber) return null;
+  const normalized = (invoiceNumber || "").trim().toUpperCase();
+  if (!isDbConnected || !normalized || normalized.length > 64) return null;
   try {
+    const ip = await orderClientIp();
+    const rl = rateLimit(`order-lookup:${ip}`, 30, ORDER_RATE_WINDOW_MS);
+    cleanupRateLimits();
+    if (!rl.allowed) return null;
+
     const row = await db.query.orders.findFirst({
-      where: eq(schema.orders.invoiceNumber, invoiceNumber.trim().toUpperCase()),
+      where: eq(schema.orders.invoiceNumber, normalized),
     });
     return row ? maskPublicOrderPii(row) : null;
   } catch (err) {
@@ -936,7 +942,14 @@ export async function uploadPaymentProof(invoiceNumber: string, formData: FormDa
     if (order.status !== "pending") {
       return {
         success: false,
-        error: "Bukti pembayaran hanya dapat diunggah atau diganti untuk pesanan yang masih berstatus menunggu pembayaran.",
+        error: "Bukti pembayaran hanya dapat diunggah untuk pesanan yang masih berstatus menunggu pembayaran.",
+      };
+    }
+
+    if (order.paymentProofUrl) {
+      return {
+        success: false,
+        error: "Bukti pembayaran sudah pernah diunggah untuk pesanan ini. Hubungi admin via WhatsApp jika perlu mengganti bukti transfer.",
       };
     }
 

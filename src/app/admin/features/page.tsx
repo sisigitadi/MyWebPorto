@@ -37,7 +37,7 @@ export default async function AdminFeaturesPage() {
           <ToggleLeft className="h-5 w-5 text-primary" /> Fitur &amp; Mode
         </h1>
         <p className="text-sm text-muted-foreground">
-          God Mode — hidupkan/matikan fitur besar situs publik tanpa menyentuh
+          God Mode: hidupkan atau matikan fitur besar situs publik tanpa menyentuh
           kode atau redeploy.
         </p>
       </div>
@@ -76,7 +76,7 @@ export default async function AdminFeaturesPage() {
           <p>
             <span className="font-semibold text-foreground">Mode pemeliharaan:</span>{" "}
             seluruh situs publik diganti halaman &ldquo;Sedang Pemeliharaan&rdquo;.
-            Panel admin (termasuk halaman ini) tetap berfungsi normal — matikan
+            Panel admin (termasuk halaman ini) tetap berfungsi normal; matikan
             kembali dari sini.
           </p>
           <p>

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, Receipt } from "lucide-react";
 import { getOrderByInvoice, getStoreConfig } from "@/lib/order-actions";
 import { localeAlternates, shareImage } from "@/lib/seo";
+import { canonicalBaseUrl } from "@/lib/canonical-host";
 import { OrderTrackerClient } from "./order-tracker-client";
 
 interface PageProps {
@@ -12,7 +13,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { invoice } = await params;
-  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://sigitadi.id").replace(/\/$/, "");
+  const baseUrl = canonicalBaseUrl();
   const pageTitle = `Invoice ${invoice} - Status Pesanan: Sigit Adi`;
   const pageDesc = `Lacak status pesanan resmi ${invoice} di toko digital Sigit Adi.`;
   const pageUrl = `${baseUrl}/order/${invoice}`;

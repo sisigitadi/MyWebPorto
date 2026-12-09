@@ -91,3 +91,6 @@ public/uploads/
 .kilo/
 .superpowers/
 .verify*.log
+
+# graphify knowledge graph build artifacts
+graphify-out/
