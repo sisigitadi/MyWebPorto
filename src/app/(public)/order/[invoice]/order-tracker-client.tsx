@@ -615,19 +615,6 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
                           </>
                         )}
                       </button>
-
-                      {showReupload && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setShowReupload(false);
-                            setSelectedFile(null);
-                          }}
-                          className="vt-btn vt-btn-chrome py-2.5 px-3 text-xs font-bold cursor-pointer"
-                        >
-                          Batal
-                        </button>
-                      )}
                     </div>
                   </div>
                 </form>

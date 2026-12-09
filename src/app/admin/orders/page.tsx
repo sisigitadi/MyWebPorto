@@ -6,7 +6,6 @@ import {
   ShoppingBag,
   Search,
   RefreshCw,
-  ExternalLink,
   MessageCircle,
   CheckCircle2,
   Clock,
