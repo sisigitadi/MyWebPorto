@@ -33,7 +33,7 @@ export default async function AdminStringsPage() {
           <Languages className="h-5 w-5 text-primary" /> Teks &amp; Bahasa
         </h1>
         <p className="text-sm text-muted-foreground">
-          God Mode — ubah teks marketing situs tanpa menyentuh kode atau
+          God Mode: ubah teks marketing situs tanpa menyentuh kode atau
           redeploy. Mendukung Indonesia &amp; English.
         </p>
       </div>
@@ -49,7 +49,7 @@ export default async function AdminStringsPage() {
             <Badge variant={strings.source === "admin" ? "secondary" : "outline"}>
               {strings.source === "admin"
                 ? `${editedSlots} slot disunting · sudah disimpan`
-                : "belum diatur — pakai default"}
+                : "belum diatur (pakai default)"}
             </Badge>
           </CardDescription>
         </CardHeader>
@@ -73,7 +73,7 @@ export default async function AdminStringsPage() {
           <p>
             <span className="font-semibold text-foreground">Belum bisa:</span>{" "}
             teks dalam tiap aplikasi (proyek, layanan, testimoni), label OS,
-            dan pesan terminal — menyusul di fase berikutnya.
+            dan pesan terminal (menyusul di fase berikutnya).
           </p>
           <p>
             <span className="font-semibold text-foreground">Pengaman:</span>{" "}

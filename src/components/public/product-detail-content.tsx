@@ -242,10 +242,10 @@ export function ProductDetailContent({
                   {product.stock !== null && product.stock !== undefined && (
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-xs ${isOutOfStock
-                        ? "bg-red-500/20 text-red-500 border border-red-500/40"
+                        ? "bg-red-500/20 text-red-700 dark:text-red-300 border border-red-500/40"
                         : product.stock <= 5
-                          ? "bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/40"
-                          : "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/40"
+                          ? "bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40"
+                          : "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40"
                         }`}
                     >
                       {isOutOfStock
@@ -273,7 +273,7 @@ export function ProductDetailContent({
               {product.referralCode && (
                 <div className="p-2.5 bg-amber-500/10 border border-amber-500/30 rounded-xs flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="text-[10px] text-amber-600 dark:text-amber-400 font-bold block">
+                    <span className="text-[10px] text-amber-800 dark:text-amber-300 font-bold block">
                       {isEn ? "PARTNER PROMO CODE:" : "KODE PROMO / REFERRAL MITRA:"}
                     </span>
                     <span className="font-mono font-extrabold text-xs text-foreground tracking-wider">
@@ -430,7 +430,7 @@ export function ProductDetailContent({
                         disabled={isOutOfStock}
                         onClick={handleAddToCart}
                         className={`vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2 px-4 text-xs font-bold font-mono transition-all cursor-pointer shadow-xs ${justAdded
-                          ? "bg-emerald-600 text-white font-extrabold"
+                          ? "bg-emerald-700 text-white font-extrabold"
                           : "text-foreground hover:bg-muted"
                           }`}
                       >
@@ -455,7 +455,7 @@ export function ProductDetailContent({
                         rel="noopener noreferrer"
                         className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-1.5 px-3 text-[11px] font-bold font-mono text-muted-foreground hover:text-foreground cursor-pointer flex"
                       >
-                        <MessageCircle className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <MessageCircle className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                         <span>{isEn ? "Ask Questions via WhatsApp" : "Tanya via WhatsApp"}</span>
                         <ArrowUpRight className="h-3 w-3" />
                       </a>
@@ -474,7 +474,7 @@ export function ProductDetailContent({
               </div>
 
               <div className="border-t border-border/80 pt-3 flex items-center gap-2 text-[11px] text-muted-foreground">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                 <span>
                   {isEn
                     ? product.purchaseType === "freelanceops"

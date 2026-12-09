@@ -185,7 +185,7 @@ export function SeoConfigForm({ initial, profile, baseUrl, indexNowKeyFileUrl }:
             <BadgeCheck className="h-4 w-4 text-primary" /> Verifikasi Search Engine
           </CardTitle>
           <CardDescription className="flex items-center flex-wrap gap-1">
-            Token bukti kepemilikan untuk Google Search Console &amp; Bing Webmaster —
+            Token bukti kepemilikan untuk Google Search Console &amp; Bing Webmaster,
             dipasang sebagai <code className="font-mono">google-site-verification</code> dan{" "}
             <code className="font-mono">msvalidate.01</code>. Sumber saat ini:
             <Badge variant="secondary" className="ml-0.5">
@@ -270,7 +270,7 @@ export function SeoConfigForm({ initial, profile, baseUrl, indexNowKeyFileUrl }:
             </Button>
           </div>
           <p className="text-[11px] text-muted-foreground border-l-2 border-border pl-3">
-            Metode file statis juga sudah aktif (public/google*.html &amp; public/BingSiteAuth.xml) —
+            Metode file statis juga sudah aktif (public/google*.html &amp; public/BingSiteAuth.xml);
             kedua console menerima meta tag ATAU file, jadi verifikasi tetap valid.
           </p>
         </CardContent>
@@ -282,11 +282,11 @@ export function SeoConfigForm({ initial, profile, baseUrl, indexNowKeyFileUrl }:
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Send className="h-4 w-4 text-primary" /> IndexNow — Pengindeksan Instan
+            <Send className="h-4 w-4 text-primary" /> IndexNow: Pengindeksan Instan
           </CardTitle>
           <CardDescription>
-            Memberi tahu Bing, Yandex, &amp; Seznam setiap URL berubah — biasanya terindeks
-            dalam hitungan detik. Ping otomatis sudah dikirim setiap kali proyek/artikel
+            Memberi tahu Bing, Yandex, &amp; Seznam setiap URL berubah (biasanya terindeks
+            dalam hitungan detik). Ping otomatis sudah dikirim setiap kali proyek/artikel
             disimpan atau dihapus; tombol di bawah untuk ping manual semua URL.
           </CardDescription>
         </CardHeader>
@@ -295,7 +295,7 @@ export function SeoConfigForm({ initial, profile, baseUrl, indexNowKeyFileUrl }:
             <div className="flex items-center justify-between gap-2">
               <Label htmlFor="seo-indexnow">Key IndexNow</Label>
               {initial.hasIndexNowKey ? (
-                <Badge className="bg-emerald-600 text-white border-0 gap-1">
+                <Badge className="bg-emerald-700 text-white border-0 gap-1">
                   <CheckCircle2 className="h-3 w-3" /> Aktif {initial.indexNowKey}
                 </Badge>
               ) : (
@@ -319,7 +319,7 @@ export function SeoConfigForm({ initial, profile, baseUrl, indexNowKeyFileUrl }:
             <p className="text-[11px] text-muted-foreground">
               Buat key di indexnow.org, tempel di sini, lalu simpan. File verifikasi{" "}
               <code className="break-all">{indexNowKeyFileUrl || "/&lt;key&gt;.txt"}</code>{" "}
-              dilayani otomatis — rotasi key langsung efektif tanpa redeploy. Kosongkan
+              dilayani otomatis, sehingga rotasi key langsung efektif tanpa redeploy. Kosongkan
               untuk mempertahankan key yang ada.
             </p>
           </div>

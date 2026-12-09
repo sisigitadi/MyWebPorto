@@ -213,7 +213,7 @@ export function FeaturesForm({ initial }: FeaturesFormProps) {
                   checked={values[k]}
                   onChange={(next) => handleChange(k, next)}
                   disabled={pending}
-                  ariaLabel={`${def.label} — ${values[k] ? "aktif" : "nonaktif"}`}
+                  ariaLabel={`${def.label}: ${values[k] ? "aktif" : "nonaktif"}`}
                 />
               </div>
             );

@@ -415,9 +415,9 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap text-[10px] hidden md:table-cell">
                           {isOutOfStock ? (
-                            <span className="text-red-500 font-bold">{language === "en" ? "Out of Stock" : "Habis"}</span>
+                            <span className="text-red-700 dark:text-red-400 font-bold">{language === "en" ? "Out of Stock" : "Habis"}</span>
                           ) : (
-                            <span className="text-emerald-600 dark:text-emerald-400 font-bold">{language === "en" ? "Available" : "Tersedia"}</span>
+                            <span className="text-emerald-800 dark:text-emerald-300 font-bold">{language === "en" ? "Available" : "Tersedia"}</span>
                           )}
                         </td>
                         <td className="py-2.5 px-3 text-right whitespace-nowrap">
@@ -627,7 +627,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                                 onClick={() => handleAddToCart(product)}
                                 aria-label={language === "en" ? `Add ${product.title} to shopping cart` : `Tambah ${product.title} ke keranjang belanja`}
                                 className={`vt-btn px-2.5 py-2 font-bold justify-center items-center gap-1 cursor-pointer transition-colors shrink-0 ${isAdded
-                                  ? "bg-emerald-600 text-white font-extrabold"
+                                  ? "bg-emerald-700 text-white font-extrabold"
                                   : "vt-btn-chrome text-foreground hover:bg-muted"
                                   }`}
                                 title={language === "en" ? "Add to Shopping Cart" : "Tambah ke Keranjang Belanja"}
@@ -650,7 +650,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                                 className="vt-btn vt-btn-chrome px-2.5 py-2 text-xs font-bold text-foreground justify-center items-center gap-1 group cursor-pointer shrink-0"
                                 title={language === "en" ? "Ask questions on WhatsApp" : "Tanya via WhatsApp"}
                               >
-                                <MessageCircle className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform" />
+                                <MessageCircle className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400 group-hover:scale-110 transition-transform" />
                               </a>
                             )}
                           </>

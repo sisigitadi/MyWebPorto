@@ -73,4 +73,42 @@ describe("settings layer: deleteSetting & settingsHistory", () => {
     const preview = await resolveFeatures({ preview: true });
     expect(preview.enable_terminal).toBe(false);
   });
+
+  it("resolveProfileCards: mode default abaikan draft, mode preview membaca draft, dan mendukung history", async () => {
+    const { resolveProfileCards } = await import("@/lib/profile-cards-config");
+    const { DEFAULT_PROFILE_CARDS } = await import("@/lib/profile-cards-meta");
+
+    const livePayload = {
+      ...DEFAULT_PROFILE_CARDS,
+      workPreferences: {
+        ...DEFAULT_PROFILE_CARDS.workPreferences,
+        statusBadge: "LIVE STATUS CHECK",
+      },
+    };
+    const draftPayload = {
+      ...DEFAULT_PROFILE_CARDS,
+      workPreferences: {
+        ...DEFAULT_PROFILE_CARDS.workPreferences,
+        statusBadge: "DRAFT PREVIEW STATUS",
+      },
+    };
+
+    await setSetting("profile_cards", livePayload);
+    await setSetting("profile_cards:draft", draftPayload);
+
+    const live = await resolveProfileCards();
+    expect(live.workPreferences.statusBadge).toBe("LIVE STATUS CHECK");
+
+    const preview = await resolveProfileCards({ preview: true });
+    expect(preview.workPreferences.statusBadge).toBe("DRAFT PREVIEW STATUS");
+
+    const rec = await recordSettingHistory({
+      key: "profile_cards",
+      value: livePayload,
+      label: "Snapshot kartu profil",
+      actor: "admin_test",
+    });
+    const list = await getSettingHistory("profile_cards");
+    expect(list.some((item) => item.id === rec.id)).toBe(true);
+  });
 });

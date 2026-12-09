@@ -1024,8 +1024,8 @@ export function RetroBot() {
             <div className="px-2 py-1 flex items-center justify-between gap-2 border-t border-[var(--vt-edge-lo-2)] bg-[var(--vt-chrome)]">
               <span
                 className={`font-mono text-[8px] font-bold px-1.5 py-0.5 ${source === "cloud"
-                  ? "bg-sky-500/20 text-sky-600 dark:text-sky-400 border border-sky-500/40"
-                  : "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/40"
+                  ? "bg-sky-500/20 text-sky-800 dark:text-sky-300 border border-sky-500/40"
+                  : "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40"
                   }`}
               >
                 {source === "cloud" ? t.retrobot_source_cloud : t.retrobot_source_local}
@@ -1033,7 +1033,7 @@ export function RetroBot() {
               {fallbackNote && (
                 <span
                   title={t.retrobot_fallback_hint}
-                  className="font-mono text-[8px] font-bold px-1.5 py-0.5 bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/40"
+                  className="font-mono text-[8px] font-bold px-1.5 py-0.5 bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40"
                 >
                   ⚠ {t.retrobot_fallback}: {fallbackNote}
                 </span>

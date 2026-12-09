@@ -13,7 +13,7 @@ Tampilan publik memakai konsep retro desktop "SigitOS" dengan window manager int
 - Boot screen sekali per sesi (`sessionStorage`) agar animasi tidak berulang saat navigasi antar halaman; hash `#proyek` dsb. langsung membuka app yang dimaksud sebelum first paint.
 - Katalog proyek di `/proyek`.
 - Detail proyek di `/proyek/[slug]`.
-- Katalog Store.zip pada section `#produk`, dengan **Express Checkout 1-Klik ("BELI LANGSUNG")**, keranjang belanja (persisten di `localStorage`), isolasi bypass tautan affiliate & referral langsung, opsi pesanan khusus chat WhatsApp (`whatsapp_custom`), rincian transfer multi-bank/QRIS, unggah bukti transfer interaktif (dengan kontrol penghematan storage), dan nomor invoice format `INV-DDMMYYYY-XXXX`.
+- Katalog Store.zip pada section `#produk`, dengan **Express Checkout 1-Klik ("BELI LANGSUNG")**, keranjang belanja (persisten di `localStorage`), isolasi bypass tautan affiliate & referral langsung, opsi pesanan khusus chat WhatsApp (`whatsapp_custom`), rincian transfer multi-bank/QRIS, unggah bukti transfer interaktif sekali-unggah dengan kontrol penghematan storage, dan nomor invoice format `INV-DDMMYYYY-XXXXXX`.
 - Pelacakan pesanan publik di `/order` dan modal Lacak Pesanan pada header toko & cart dialog untuk verifikasi status pengiriman dan transaksi.
 - Detail produk shareable di `/toko/[slug]`.
 - Katalog artikel di `/artikel`.
@@ -45,7 +45,7 @@ Tampilan publik memakai konsep retro desktop "SigitOS" dengan window manager int
 - **God Mode - Tampilan & App OS** di `/admin/appearance`: atur aplikasi SigitOS yang ditampilkan ke pengunjung (centang aktif) dan urutannya (tombol panah), tanpa kode/redeploy. Mengendalikan taskbar, sidebar ikon desktop, Start Menu, command palette, jalan pintas angka, dan urutan section mobile. Disimpan di tabel `settings` (key `os_apps`); minimal satu app harus aktif, config rusak kembali ke default. Fase 1 roadmap God Mode.
 - **God Mode - Teks UI** di `/admin/strings`: ubah 22 teks marketing (badge, judul, subjudul, dan tombol CTA per section) tanpa kode/redeploy. Disimpan sebagai overlay di tabel `settings` (key `ui_strings`) di atas default i18n: DB kosong/korup tetap jatuh ke default kode. Fase 2.
 - **God Mode - Feature Flags** di `/admin/features`: nyalakan/matikan empat fitur besar (`enable_terminal`, `enable_store_cart`, `enable_articles`, `maintenance_mode`) tanpa kode/redeploy (key `features`). Fase 3.
-- **God Mode - Draft, Pratinjau & Riwayat** (Fase 4): bar versi di tiga halaman God Mode menyediakan Simpan Draf, Pratinjau Live (`/?preview=1`), Publikasikan Live, dan Riwayat & Rollback 1-klik (tabel `settings_history`).
+- **God Mode - Draft, Pratinjau & Riwayat** (Fase 4): bar versi di halaman God Mode (Tampilan OS, Teks UI, Fitur, serta Kartu Profil OS di `/admin/profile`) menyediakan Simpan Draf, Pratinjau Live (`/?preview=1`), Publikasikan Live, dan Riwayat & Rollback 1-klik (tabel `settings_history`).
 - **Manajemen tautan sosial**: isi Telegram, Instagram, TikTok, YouTube, Facebook, Discord, Slack, Reddit, Medium, GitHub, LinkedIn, X, Portofolio: tampil otomatis di Kontak.exe, footer & menubar hanya jika terisi.
 - **Editor chip** untuk tag artikel & tech stack proyek (tambah/hapus per item, bukan hardcode).
 - **Content editor** dengan toolbar sintaks (H2/H3/quote/kode) + pratinjau WYSIWYG via renderer publik bersama.
@@ -136,6 +136,7 @@ src/
 |   |   |-- content-ai-toolbar.tsx    # Toolbar Bantuan AI (brief/URL) + SEO+GEO di modal Proyek/Artikel
 |   |   |-- content-editor.tsx        # Toolbar sintaks + pratinjau
 |   |   |-- media-list.tsx            # Media Library
+|   |   |-- orders/                   # Subkomponen manajemen pesanan & CRM pelanggan
 |   |   |-- redaksi-composer.tsx      # Composer terpadu 6 tipe + dwibahasa ID/EN
 |   |   `-- seo-config-form.tsx       # Form SEO/SEM (GSC/Bing/IndexNow/OG)
 |   |-- public/            # Komponen halaman publik
@@ -207,7 +208,7 @@ src/
 
 # Di luar src/:
 drizzle/                   # Migrasi SQL 0000–0014 + meta snapshot
-tests/                     # Unit test Vitest (57 file, 684 test)
+tests/                     # Unit test Vitest (58 file, 688 test)
 e2e/                       # E2E Playwright area publik
 scripts/                   # seed.mjs, package-deploy.mjs, dll
 data/                      # Local store: local-store.json, local-settings.json
@@ -354,7 +355,7 @@ npm run lint            # ESLint (flat config)
 npm run docs:check      # cek dokumentasi vs kode (angka README & daftar env var)
 ```
 
-Unit test Vitest mencakup **57 file / 684 test** (`npx vitest run`): AI engine (TF-IDF), provider & config Cloud AI, daftar model & quota Gemini, validasi env, IndexNow, helper slug & host produk, logika publish/schedule, validasi storage & audit URL media, stok keranjang, builder pesan WhatsApp, unsaved-changes guard, analyzer & remediator SEO/GEO, redaksi-draft & otomasi Redaksi, serta config God Mode (`settings.os_apps`, `ui_strings`, `features`, `settings_history`). Test yang butuh `DATABASE_URL` (audit URL media) otomatis di-skip tanpa DB, jadi CI tanpa DB tetap hijau; test metadata OG sengaja hermetik (fetch di-stub) sehingga tidak menyentuh jaringan. E2E `test:e2e:godmode` memverifikasi utas penuh config → props → DOM. CI (`.github/workflows/ci.yml`) menjalankan **lint + typecheck + unit test + build** otomatis di setiap PR ke `main` — jadikan *required status check* sebelum merge.
+Unit test Vitest mencakup **58 file / 688 test** (`npx vitest run`): AI engine (TF-IDF), provider & config Cloud AI, daftar model & quota Gemini, validasi env, IndexNow, helper slug & host produk, logika publish/schedule, validasi storage & audit URL media, stok keranjang, builder pesan WhatsApp, unsaved-changes guard, analyzer & remediator SEO/GEO, redaksi-draft & otomasi Redaksi, serta config God Mode (`settings.os_apps`, `ui_strings`, `features`, `settings_history`). Test yang butuh `DATABASE_URL` (audit URL media) otomatis di-skip tanpa DB, jadi CI tanpa DB tetap hijau; test metadata OG sengaja hermetik (fetch di-stub) sehingga tidak menyentuh jaringan. E2E `test:e2e:godmode` memverifikasi utas penuh config → props → DOM. CI (`.github/workflows/ci.yml`) menjalankan **lint + typecheck + unit test + build** otomatis di setiap PR ke `main` — jadikan *required status check* sebelum merge.
 
 ### Penjaga drift dokumentasi
 

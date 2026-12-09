@@ -105,7 +105,7 @@ export function JsonLdSchema({
     "@type": "ProfilePage",
     "@id": `${baseUrl}/#webpage`,
     url: baseUrl,
-    name: `${profile.name} — Portofolio & Workstation`,
+    name: `${profile.name} - Portofolio & Workstation`,
     isPartOf: {
       "@type": "WebSite",
       "@id": websiteId,
@@ -139,7 +139,7 @@ export function JsonLdSchema({
   const professionalServiceSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: `Jasa Pembuatan Website & Aplikasi Web — ${profile.name}`,
+    name: `Jasa Pembuatan Website & Aplikasi Web - ${profile.name}`,
     image: `${baseUrl}/opengraph-image`,
     url: baseUrl,
     telephone: profile.phone,

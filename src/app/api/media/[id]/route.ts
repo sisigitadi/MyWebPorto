@@ -1,6 +1,16 @@
 import { NextResponse } from "next/server";
 import { getMedia, isMediaId } from "@/lib/storage";
+import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
 import sharp from "sharp";
+
+const MEDIA_TRANSFORM_LIMIT = 60;
+const MEDIA_TRANSFORM_WINDOW_MS = 60_000;
+
+function mediaClientIp(req: Request): string {
+  const fwd = req.headers.get("x-forwarded-for");
+  if (fwd) return fwd.split(",")[0].trim();
+  return req.headers.get("x-real-ip") || "unknown";
+}
 
 /**
  * Sajikan gambar dari tabel media (bytea Postgres) dengan optimasi WebP dinamis & on-the-fly resizing.
@@ -59,6 +69,13 @@ export async function GET(
         "X-Content-Type-Options": "nosniff",
       },
     });
+  }
+
+  const ip = mediaClientIp(req);
+  const rl = rateLimit(`media-transform:${ip}`, MEDIA_TRANSFORM_LIMIT, MEDIA_TRANSFORM_WINDOW_MS);
+  cleanupRateLimits();
+  if (!rl.allowed) {
+    return new NextResponse("Too Many Requests", { status: 429 });
   }
 
   try {

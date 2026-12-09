@@ -1324,8 +1324,8 @@ export function RedaksiComposer({
             Simpan {tdef?.label ?? "Konten"}
           </Button>
           <span className="text-[11px] text-muted-foreground">
-            Disimpan lewat action yang sama dengan halaman kelola — validasi
-            penuh, slug unik, &amp; audit log berlaku.
+            Disimpan lewat action yang sama dengan halaman kelola (validasi
+            penuh, slug unik, &amp; audit log berlaku).
           </span>
         </div>
       </form>

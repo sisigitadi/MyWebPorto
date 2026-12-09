@@ -47,7 +47,7 @@ export function MaintenanceNotice({ profile }: MaintenanceNoticeProps) {
             ? `${name}'s portfolio is temporarily offline for maintenance. Please come back in a moment.`
             : `Portofolio ${name} sementara tidak bisa diakses karena sedang pemeliharaan. Silakan kembali lagi sebentar.`}
         </p>
-        <p className="text-[11px] text-[#9a93b0] opacity-70">— SigitOS —</p>
+        <p className="text-[11px] text-[#9a93b0] opacity-70">SigitOS</p>
       </div>
     </main>
   );

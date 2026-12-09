@@ -36,7 +36,10 @@ import {
   translateFieldAction,
   getProfileCardsAction,
   saveProfileCardsAction,
+  saveGodModeDraftAction,
+  publishGodModeAction,
 } from "@/lib/actions";
+import { GodModeVersionBar } from "@/components/admin/godmode-version-bar";
 import { ProfileCardsConfig, DEFAULT_PROFILE_CARDS } from "@/lib/profile-cards-meta";
 import { ProfileCardsEditor } from "@/components/admin/profile-cards-editor";
 import { isTranslationErrorPayload } from "@/lib/content-edit";
@@ -69,6 +72,7 @@ export default function AdminProfilePage() {
   const router = useRouter();
   const [profile, setProfile] = useState<ProfileData>(DUMMY_PROFILE);
   const [profileCards, setProfileCards] = useState<ProfileCardsConfig>(DEFAULT_PROFILE_CARDS);
+  const [savedProfileCardsBaseline, setSavedProfileCardsBaseline] = useState<ProfileCardsConfig>(DEFAULT_PROFILE_CARDS);
   const [isLoading, setIsLoading] = useState(true);
   const [newSkill, setNewSkill] = useState("");
   const [savedSuccess, setSavedSuccess] = useState(false);
@@ -94,6 +98,7 @@ export default function AdminProfilePage() {
         }
         if (cardsData) {
           setProfileCards(cardsData);
+          setSavedProfileCardsBaseline(cardsData);
         }
       } finally {
         setIsLoading(false);
@@ -227,6 +232,7 @@ export default function AdminProfilePage() {
           }
           if (cardsRes.data) {
             setProfileCards(cardsRes.data);
+            setSavedProfileCardsBaseline(cardsRes.data);
           }
           router.refresh();
           toast.success("Profil dan kartu OS berhasil disimpan!");
@@ -767,7 +773,39 @@ export default function AdminProfilePage() {
         </TabsContent>
 
         {/* Tab 4: Kartu Profil Terpadu */}
-        <TabsContent value="kartu-os">
+        <TabsContent value="kartu-os" className="space-y-4">
+          <GodModeVersionBar
+            categoryKey="profile_cards"
+            onSaveDraft={async () => {
+              const res = await saveGodModeDraftAction("profile_cards", profileCards);
+              if (!res.ok) {
+                toast.error("Gagal menyimpan draf kartu OS: " + res.error);
+                return false;
+              }
+              return true;
+            }}
+            onPublish={async () => {
+              const res = await publishGodModeAction("profile_cards", profileCards);
+              if (!res.ok) {
+                toast.error("Gagal mempublikasikan kartu OS: " + res.error);
+                return false;
+              }
+              const fresh = await getProfileCardsAction();
+              if (fresh) {
+                setProfileCards(fresh);
+                setSavedProfileCardsBaseline(fresh);
+              }
+              return true;
+            }}
+            onAfterChange={async () => {
+              const fresh = await getProfileCardsAction();
+              if (fresh) {
+                setProfileCards(fresh);
+                setSavedProfileCardsBaseline(fresh);
+              }
+            }}
+            isDirty={JSON.stringify(profileCards) !== JSON.stringify(savedProfileCardsBaseline)}
+          />
           <ProfileCardsEditor cards={profileCards} onChange={setProfileCards} />
         </TabsContent>
       </Tabs>

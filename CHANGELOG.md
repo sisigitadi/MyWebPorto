@@ -4,6 +4,21 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Security, Changed & Fixed: Audit Komprehensif, God Mode Kartu Profil, Aksesibilitas WCAG AA, & Refaktorisasi Arsitektur
+
+- **Hardening Keamanan Endpoint Publik & Gate RLS (`src/lib/order-actions.ts`, `src/app/api/media/[id]/route.ts`, `src/app/(public)/order/[invoice]/order-tracker-client.tsx`, `tests/database-rls.test.ts`, `tests/order-security.test.ts`)**:
+  - Menaikkan entropi sufiks invoice menjadi 6 karakter kriptografis (`generateInvoiceSuffix(len = 6)`), menambahkan rate-limit lookup publik `getOrderByInvoice` (30 req/5 menit/IP + batas panjang 64 karakter), dan memblokir penuh penimpaan bukti transfer publik (`uploadPaymentProof`) saat `order.paymentProofUrl` sudah ada (pembeli diarahkan menghubungi admin via WhatsApp).
+  - Menambahkan rate-limit `60 req / menit / IP` (HTTP `429`) pada `GET /api/media/[id]` sebelum transformasi gambar `sharp`.
+  - Memperluas daftar `sensitiveTables` pada gate pengujian live PostgreSQL `tests/database-rls.test.ts` (`customers`, `orders`, `settings`, `settings_history`, `audit_logs`, `certificates`) serta menambah 3 tes keamanan order di `tests/order-security.test.ts`.
+- **Integrasi `profile_cards` ke God Mode Versioning (`src/lib/actions.ts`, `src/components/admin/godmode-version-bar.tsx`, `src/app/admin/profile/page.tsx`, `tests/settings-history.test.ts`)**:
+  - Memperluas `GodModeKey` dengan kategori `"profile_cards"` (draft, publish, discard, rollback dengan revalidasi `/admin/profile`), menambah callback `onAfterChange` pada `GodModeVersionBar`, dan memasang kontrol versi + pelacakan perubahan di tab Kartu Profil Terpadu `/admin/profile`.
+- **Perbaikan Kontras WCAG AA, Aksesibilitas, & Tipografi UI (`src/app/(public)/`, `src/components/public/`, `src/components/admin/`, `src/app/admin/`, `src/lib/profile-cards-meta.ts`, `src/lib/ui-strings-meta.ts`)**:
+  - Meningkatkan kontras warna status/teks tema terang ke varian `*-700`/`*-800` (>= 5.48:1, terverifikasi `contrast-check.py`), melengkapi dialog QRIS pada pelacak invoice (`Escape`, `role="dialog"`, `aria-modal`, `aria-label`, ring fokus, dan touch target mobile `44x44px`), menyesuaikan tombol mobile di `/admin/certificates` dan `cart-dialog.tsx`, serta membersihkan tanda baca em-dash non-komentar dari markup dan copy UI.
+- **Refaktorisasi Modular & Canonical Host (`src/app/admin/orders/page.tsx`, `src/components/admin/orders/`, `src/lib/actions.ts`, `src/lib/slug-guard.ts`, `src/lib/aibot-cloud.ts`, `src/app/(public)/order/[invoice]/page.tsx`)**:
+  - Menyatukan canonical host pada metadata `/order/[invoice]` melalui `canonicalBaseUrl()`.
+  - Memecah `src/app/admin/orders/page.tsx` ke `order-status-config.ts`, `customers-directory-tab.tsx`, dan `order-detail-dialog.tsx`, serta mengekstrak helper internal `src/lib/slug-guard.ts` dan `src/lib/aibot-cloud.ts` dari `src/lib/actions.ts` sambil menjaga seluruh ekspor `"use server"` tetap utuh.
+  - Menambahkan `graphify-out/` ke `.gitignore` dan menyinkronkan statistik `README.md` (`14 tabel`, `58 berkas / 688 tes`, `0000–0014`).
+
 ### Changed: Migrasi Form Kontak ke Brevo API v3 & Migrasi Hosting DewaBiz → HostingMurah.co.id
 
 - **Form Kontak Server-Side via Brevo (`src/lib/contact-brevo.ts`, `src/app/api/contact/route.ts`, `src/components/public/contact-section.tsx`)**:

@@ -189,7 +189,7 @@ export function SeoAnalyzerPanel({
         <div className="flex flex-wrap items-center gap-2 text-[11px]">
           <span className="text-muted-foreground">Slug:</span>
           <code className="font-mono">
-            {analysis.scope.slug ? suggestions.slug || "—" : "—"}
+            {analysis.scope.slug ? suggestions.slug || "-" : "-"}
           </code>
           {analysis.scope.slug && suggestions.slug ? (
             <Button
@@ -207,7 +207,7 @@ export function SeoAnalyzerPanel({
         <div className="flex flex-wrap items-start gap-2 text-[11px]">
           <span className="text-muted-foreground">Meta description:</span>
           <p className="flex-1 min-w-48 font-mono">
-            {metaField ? suggestions.meta || "—" : "—"}
+            {metaField ? suggestions.meta || "-" : "-"}
           </p>
           {metaField && suggestions.meta ? (
             <Button
@@ -235,7 +235,7 @@ export function SeoAnalyzerPanel({
                 </Link>
                 <span className="text-muted-foreground">
                   {" "}
-                  — frasa sama: {item.sharedTerms.join(", ")}
+                  (frasa sama: {item.sharedTerms.join(", ")})
                 </span>
               </li>
             ))}

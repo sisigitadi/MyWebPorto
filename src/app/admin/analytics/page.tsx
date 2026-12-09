@@ -63,7 +63,7 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
         <div>
           <h1 className="text-xl font-bold flex items-center gap-2">
             <Activity className="h-5 w-5 text-primary" /> Visitor Analytics
-            <Badge variant="outline" className="text-[10px] h-5 px-1.5 text-emerald-600 border-emerald-500/40">
+            <Badge variant="outline" className="text-[10px] h-5 px-1.5 text-emerald-800 dark:text-emerald-300 border-emerald-500/40">
               Aktif // Teroptimasi
             </Badge>
           </h1>
@@ -101,7 +101,7 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
               <Bot className="h-3.5 w-3.5 text-muted-foreground" />
               <span>{includeBots ? "Sembunyikan Bot" : "Tampilkan Bot"}</span>
               {includeBots && (
-                <Badge variant="secondary" className="text-[10px] h-4 px-1 ml-1 bg-amber-500/20 text-amber-600">
+                <Badge variant="secondary" className="text-[10px] h-4 px-1 ml-1 bg-amber-500/20 text-amber-800 dark:text-amber-300">
                   Aktif
                 </Badge>
               )}
@@ -158,10 +158,10 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
             <CardTitle className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Tayangan Hari Ini (WIB)
             </CardTitle>
-            <Calendar className="h-4 w-4 text-emerald-600" />
+            <Calendar className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-mono text-emerald-600">
+            <div className="text-2xl font-bold font-mono text-emerald-800 dark:text-emerald-300">
               {data.todayHits.toLocaleString("id-ID")}
             </div>
             <p className="text-xs text-muted-foreground mt-1">
@@ -511,11 +511,11 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
                       </td>
                       <td className="py-2.5 px-3 whitespace-nowrap">
                         {visit.isBot ? (
-                          <Badge variant="outline" className="text-[10px] h-4 px-1.5 text-amber-600 border-amber-500/40 font-mono">
+                          <Badge variant="outline" className="text-[10px] h-4 px-1.5 text-amber-800 dark:text-amber-300 border-amber-500/40 font-mono">
                             BOT
                           </Badge>
                         ) : (
-                          <Badge variant="outline" className="text-[10px] h-4 px-1.5 text-emerald-600 border-emerald-500/40 font-mono">
+                          <Badge variant="outline" className="text-[10px] h-4 px-1.5 text-emerald-800 dark:text-emerald-300 border-emerald-500/40 font-mono">
                             Pengunjung
                           </Badge>
                         )}

@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata = {
-  title: "SEO & SEM — Admin",
+  title: "SEO & SEM - Admin",
   description: "Verifikasi Google & Bing, IndexNow, dan Open Graph.",
   robots: { index: false, follow: false },
 };
@@ -56,7 +56,7 @@ export default async function AdminSeoPage() {
         </h1>
         <p className="text-sm text-muted-foreground">
           Verifikasi Google Search Console &amp; Bing Webmaster, pengindeksan instan
-          IndexNow, dan optimalisasi Open Graph — tanpa redeploy.
+          IndexNow, dan optimalisasi Open Graph tanpa redeploy.
         </p>
       </div>
 
@@ -100,7 +100,7 @@ export default async function AdminSeoPage() {
                   cek <ExternalLink className="h-3 w-3" />
                 </a>
               ) : (
-                <span className="shrink-0 text-xs text-muted-foreground">—</span>
+                <span className="shrink-0 text-xs text-muted-foreground">-</span>
               )}
             </div>
           ))}

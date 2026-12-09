@@ -250,7 +250,7 @@ export function UIStringsForm({ initial }: UIStringsFormProps) {
                       disabled={pending}
                       rows={def.maxLength > 100 ? 3 : 2}
                       className="text-sm resize-y"
-                      aria-label={`${def.label} — ${lang === "id" ? "Indonesia" : "English"}`}
+                      aria-label={`${def.label}: ${lang === "id" ? "Indonesia" : "English"}`}
                     />
                   </div>
                 ))}

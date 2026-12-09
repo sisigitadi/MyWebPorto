@@ -428,9 +428,9 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap text-[10px] hidden md:table-cell">
                           {isOutOfStock ? (
-                            <span className="text-red-500 font-bold">{isEn ? "Out of Stock" : "Habis"}</span>
+                            <span className="text-red-700 dark:text-red-400 font-bold">{isEn ? "Out of Stock" : "Habis"}</span>
                           ) : (
-                            <span className="text-emerald-600 dark:text-emerald-400 font-bold">{isEn ? "Available" : "Tersedia"}</span>
+                            <span className="text-emerald-800 dark:text-emerald-300 font-bold">{isEn ? "Available" : "Tersedia"}</span>
                           )}
                         </td>
                         <td className="py-2.5 px-3 text-right whitespace-nowrap">
@@ -541,8 +541,8 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                             {formatIdr(product.priceAmount || 0)}
                           </span>
                           <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-2xs border ${isOutOfStock
-                            ? "text-red-500 border-red-500/40 bg-red-500/10"
-                            : "text-emerald-600 dark:text-emerald-400 border-emerald-500/40 bg-emerald-500/10"
+                            ? "text-red-700 dark:text-red-300 border-red-500/40 bg-red-500/10"
+                            : "text-emerald-800 dark:text-emerald-300 border-emerald-500/40 bg-emerald-500/10"
                             }`}>
                             {isOutOfStock ? (isEn ? "Out of Stock" : "Habis") : (isEn ? "Available" : "Tersedia")}
                           </span>

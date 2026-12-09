@@ -8,7 +8,7 @@ import { deleteMedia } from "@/lib/local-upload";
 import type { MediaItem } from "@/lib/storage";
 
 function formatBytes(size: number | null): string {
-  if (size === null) return "—";
+  if (size === null) return "-";
   if (size < 1024) return `${size} B`;
   if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
   return `${(size / 1024 / 1024).toFixed(1)} MB`;
