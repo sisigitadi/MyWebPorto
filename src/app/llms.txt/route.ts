@@ -6,18 +6,21 @@ import { getArticles, getCertificates, getProducts, getProfile, getProjects, get
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 import { getProductSlug } from "@/lib/product-link";
 import { buildLlmsTxt } from "@/lib/seo";
+import { resolveProfileCards } from "@/lib/profile-cards-config";
+import { EDUCATION } from "@/lib/profile-cards-meta";
 
 /** llms.txt dinamis untuk AI crawler — GET /llms.txt (diizinkan di robots.ts). */
 export async function GET() {
   const baseUrl = canonicalBaseUrl();
   try {
-    const [profile, services, projects, articles, products, certificates] = await Promise.all([
+    const [profile, services, projects, articles, products, certificates, cards] = await Promise.all([
       getProfile(),
       getServices(),
       getProjects(),
       getArticles(),
       getProducts(),
       getCertificates().catch(() => []),
+      resolveProfileCards().catch(() => null),
     ]);
     const body = buildLlmsTxt({
       baseUrl,
@@ -27,6 +30,15 @@ export async function GET() {
         bio: profile.bio,
         skills: profile.skills || [],
       },
+      // Pengalaman dari career timeline yang sama dengan yang tampil di situs
+      // (settings profile_cards via admin) — bukan salinan hardcoded.
+      experience: (cards?.careerTimeline || []).map((c) => ({
+        role: c.role,
+        company: c.company,
+        period: c.period,
+        description: c.description,
+      })),
+      education: EDUCATION,
       services: services.filter((s) => s.published !== false).map((s) => s.title),
       projects: projects.filter((p) => p.published).map((p) => ({ title: p.title, slug: p.slug, summary: p.summary })),
       articles: articles.filter((a) => a.published).map((a) => ({ title: a.title, slug: a.slug, summary: a.summary })),

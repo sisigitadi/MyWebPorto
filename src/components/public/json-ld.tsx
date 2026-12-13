@@ -2,6 +2,7 @@ import { CertificateData, ProfileData } from "@/lib/dummy-data";
 import { safeJsonLd } from "@/lib/json-ld";
 import { SITE_BRAND } from "@/lib/seo-config";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
+import { EDUCATION } from "@/lib/profile-cards-meta";
 
 export function JsonLdSchema({
   profile,
@@ -91,6 +92,16 @@ export function JsonLdSchema({
       "Artificial Intelligence & LLMs",
       ...(profile.skills || []),
     ],
+    // Pendidikan formal (konstanta terverifikasi; admin belum punya field-nya).
+    alumniOf: EDUCATION.map((e) => ({
+      "@type": "CollegeOrUniversity",
+      name: e.institution,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: e.location.split(",")[0].trim(),
+        addressCountry: "ID",
+      },
+    })),
     ...(hasCredential.length > 0 ? { hasCredential } : {}),
     ...(awards.length > 0 ? { award: awards } : {}),
     worksFor: {

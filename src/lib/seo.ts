@@ -19,6 +19,20 @@ export interface LlmsProfile {
  * Bangun llms.txt (AI-crawler friendly) dari data katalog publik.
  * Murni (tanpa I/O) agar mudah diuji — route di app/llms.txt/route.ts yang mengambil data.
  */
+export interface LlmsExperienceEntry {
+  role: string;
+  company: string;
+  period?: string | null;
+  description?: string | null;
+}
+
+export interface LlmsEducationEntry {
+  institution: string;
+  degree: string;
+  period?: string | null;
+  location?: string | null;
+}
+
 export interface LlmsCertificateEntry {
   title: string;
   issuer: string;
@@ -35,8 +49,10 @@ export function buildLlmsTxt(input: {
   articles: LlmsEntry[];
   products?: LlmsEntry[];
   certificates?: LlmsCertificateEntry[];
+  experience?: LlmsExperienceEntry[];
+  education?: LlmsEducationEntry[];
 }): string {
-  const { baseUrl, profile, services, projects, articles, products, certificates } = input;
+  const { baseUrl, profile, services, projects, articles, products, certificates, experience, education } = input;
   const cleanSummary = (s?: string | null) =>
     s ? s.replace(/\s+/g, " ").trim().slice(0, 240) : "";
   const lines: string[] = [
@@ -46,6 +62,30 @@ export function buildLlmsTxt(input: {
     "",
     profile.bio,
     "",
+    ...(experience && experience.length > 0
+      ? [
+          "## Pengalaman",
+          "",
+          ...experience.slice(0, 12).map((e) => {
+            const periodText = e.period ? ` (${e.period})` : "";
+            const desc = cleanSummary(e.description);
+            return `- ${e.role} — ${e.company}${periodText}${desc ? `: ${desc}` : ""}`;
+          }),
+          "",
+        ]
+      : []),
+    ...(education && education.length > 0
+      ? [
+          "## Pendidikan",
+          "",
+          ...education.map((e) => {
+            const periodText = e.period ? ` (${e.period})` : "";
+            const locText = e.location ? `, ${e.location}` : "";
+            return `- ${e.degree} — ${e.institution}${locText}${periodText}`;
+          }),
+          "",
+        ]
+      : []),
     "## Layanan",
     "",
     ...services.slice(0, 12).map((s) => `- ${s}`),

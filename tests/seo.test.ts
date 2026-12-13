@@ -80,6 +80,49 @@ describe("buildLlmsTxt", () => {
     expect(out).toContain("## Sertifikat & Kredensial");
     expect(out).toContain("[Workshop Keamanan Aplikasi Web [Narasumber]](https://sigitadi.id/sertifikat): Universitas Indonesia (2025-10)");
   });
+
+  it("memasukkan section pengalaman & pendidikan bila datanya ada", () => {
+    const out = buildLlmsTxt({
+      baseUrl: "https://sigitadi.id",
+      profile: { name: "Sigit Adi", headline: "AI Engineer", bio: "Membangun web.", skills: [] },
+      services: [],
+      projects: [],
+      articles: [],
+      experience: [
+        {
+          role: "SOC Analyst",
+          company: "PT. Prospera",
+          period: "Jan - Sep 2025",
+          description: "Monitoring SIEM Wazuh.",
+        },
+      ],
+      education: [
+        {
+          institution: "Universitas Budi Luhur",
+          degree: "Sarjana Komputer (S.Kom)",
+          period: "1996-2002",
+          location: "Jakarta, Indonesia",
+        },
+      ],
+    });
+    expect(out).toContain("## Pengalaman");
+    expect(out).toContain("- SOC Analyst — PT. Prospera (Jan - Sep 2025): Monitoring SIEM Wazuh.");
+    expect(out).toContain("## Pendidikan");
+    expect(out).toContain("Universitas Budi Luhur");
+    expect(out).toContain("1996-2002");
+  });
+
+  it("tidak menampilkan section pengalaman & pendidikan bila datanya kosong", () => {
+    const out = buildLlmsTxt({
+      baseUrl: "https://sigitadi.id",
+      profile: { name: "Sigit Adi", headline: "AI Engineer", bio: "Membangun web.", skills: [] },
+      services: [],
+      projects: [],
+      articles: [],
+    });
+    expect(out).not.toContain("## Pengalaman");
+    expect(out).not.toContain("## Pendidikan");
+  });
 });
 
 describe("absoluteImageUrl (og:image halaman detail)", () => {
