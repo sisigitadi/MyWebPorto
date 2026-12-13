@@ -80,7 +80,6 @@ describe("buildLlmsTxt", () => {
     expect(out).toContain("## Sertifikat & Kredensial");
     expect(out).toContain("[Workshop Keamanan Aplikasi Web [Narasumber]](https://sigitadi.id/sertifikat): Universitas Indonesia (2025-10)");
   });
-});
 
   it("memasukkan section pengalaman & pendidikan bila datanya ada", () => {
     const out = buildLlmsTxt({
