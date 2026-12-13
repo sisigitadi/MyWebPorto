@@ -50,6 +50,28 @@ export interface CredentialItem {
   badgeText?: string | null;
 }
 
+export interface EducationItem {
+  institution: string;
+  degree: string;
+  period: string;
+  location: string;
+}
+
+/**
+ * Pendidikan formal pemilik situs. Admin belum punya field pendidikan,
+ * jadi fakta terverifikasi ini disimpan sebagai konstanta (sumber: LinkedIn
+ * pemilik, dikonfirmasi 14 Des 2026) dan dipakai bersama oleh JSON-LD
+ * (alumniOf) dan llms.txt agar tidak ada salinan yang menyimpang.
+ */
+export const EDUCATION: EducationItem[] = [
+  {
+    institution: "Universitas Budi Luhur",
+    degree: "Sarjana Komputer (S.Kom), Akuntansi dan Ilmu Komputer",
+    period: "1996-2002",
+    location: "Jakarta, Indonesia",
+  },
+];
+
 export interface PhilosophyItem {
   id: string;
   principle: string;
