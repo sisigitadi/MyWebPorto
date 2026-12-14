@@ -208,7 +208,7 @@ src/
 
 # Di luar src/:
 drizzle/                   # Migrasi SQL 0000–0014 + meta snapshot
-tests/                     # Unit test Vitest (61 file, 715 test)
+tests/                     # Unit test Vitest (61 file, 716 test)
 e2e/                       # E2E Playwright area publik
 scripts/                   # seed.mjs, package-deploy.mjs, dll
 data/                      # Local store: local-store.json, local-settings.json
