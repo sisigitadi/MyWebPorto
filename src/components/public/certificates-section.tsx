@@ -437,7 +437,7 @@ export function CertificatesSection({
                             <button
                               type="button"
                               onClick={() => setSelectedCert(cert)}
-                              className="group relative w-full aspect-[16/10] vt-card-inset bg-[var(--vt-chrome)] rounded-xs overflow-hidden block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                              className="group relative w-full aspect-[4/3] vt-card-inset bg-[var(--vt-chrome)] rounded-xs overflow-hidden block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                               aria-label={`${t.certs_view_btn}: ${title}`}
                             >
                               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -446,7 +446,7 @@ export function CertificatesSection({
                                 alt={title}
                                 loading="lazy"
                                 decoding="async"
-                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                className="w-full h-full object-contain bg-white transition-transform duration-300 group-hover:scale-105"
                               />
                             </button>
                           )}

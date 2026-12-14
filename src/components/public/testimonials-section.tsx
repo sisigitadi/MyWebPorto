@@ -93,7 +93,7 @@ export function TestimonialsSection({ testimonials: propTestimonials, compact = 
             <p className="font-bold text-sm text-[var(--vt-ink)]">{t.testimonials_empty}</p>
           </div>
         ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
           {testimonials.map((testi, index) => {
             const role = (language === "en" && testi.clientRoleEn) ? testi.clientRoleEn : testi.clientRole;
             const content = (language === "en" && testi.contentEn) ? testi.contentEn : testi.content;
@@ -105,7 +105,7 @@ export function TestimonialsSection({ testimonials: propTestimonials, compact = 
                   icon={<MessageSquareQuote className="h-3 w-3 text-[#ffd400]" />}
                   statusText={`Verified Client Rating: ${testi.rating}/5.0`}
                   className="h-full flex-1"
-                  bodyClassName="flex flex-col justify-between h-full space-y-4"
+                  bodyClassName="flex flex-col justify-between h-full space-y-4 p-3 sm:p-4"
                 >
                   {/* Rating Stars */}
                   <div className="flex items-center justify-between">

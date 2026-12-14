@@ -134,12 +134,12 @@ export function ServicesSection({ services: propServices, profile, compact = fal
             <p className="font-bold text-sm text-[var(--vt-ink)]">{t.services_empty}</p>
           </div>
         ) : (
-        <div className={`grid gap-6 ${
+        <div className={`grid gap-4 sm:gap-6 ${
           services.length === 1
             ? "grid-cols-1 max-w-xl mx-auto"
             : services.length === 2
-            ? "grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto"
-            : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+            ? "grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto"
+            : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
         }`}>
           {services.map((service, index) => {
             const title = (language === "en" && service.titleEn) ? service.titleEn : service.title;
@@ -162,7 +162,7 @@ export function ServicesSection({ services: propServices, profile, compact = fal
                   icon={<Briefcase className="h-3 w-3 text-[#ffd400]" />}
                   statusText={`Order: #${service.order} // Published`}
                   className="h-full flex-1"
-                  bodyClassName="flex flex-col justify-between h-full space-y-4"
+                  bodyClassName="flex flex-col justify-between h-full space-y-4 p-3 sm:p-4"
                 >
                   <div className="space-y-3.5">
                     {/* Module Status Header */}

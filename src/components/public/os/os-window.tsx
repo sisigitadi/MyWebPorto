@@ -78,7 +78,7 @@ export function OSWindow({
         {createPortal(
           <div
             data-os-window-maximized="true"
-            className="fixed inset-0 z-[9999] flex flex-col w-screen h-screen bg-[var(--vt-window-bg,var(--vt-chrome))] animate-in fade-in duration-150 overflow-hidden select-none"
+            className="fixed inset-0 z-[9999] flex flex-col w-full h-dvh bg-[var(--vt-window-bg,var(--vt-chrome))] animate-in fade-in duration-150 overflow-hidden select-none"
           >
             {/* Jendela Fullscreen Maksimal */}
             <div
@@ -170,7 +170,7 @@ export function OSWindow({
               {/* Statusline */}
               {statusText && (
                 <div className="px-3 py-1.5 bg-[var(--vt-card)] border-t-2 border-[var(--vt-edge-lo-2)] flex items-center justify-between text-xs font-mono font-bold text-[var(--vt-ink)] select-none shrink-0">
-                  <span className="truncate tracking-tight">{statusText}</span>
+                  <span className="truncate tracking-tight min-w-0 flex-1">{statusText}</span>
                   <span className="shrink-0 flex items-center gap-1.5 font-bold text-[#064e3b] dark:text-[#a7f3d0] text-xs">
                     <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
                     <span>READY // FULLSCREEN</span>
@@ -263,7 +263,7 @@ export function OSWindow({
       {/* Window Body */}
       {!isMinimized && (
         <div
-          className={`vt-paper-inset min-h-0 text-[var(--vt-ink)] ${bodyClassName || "p-4 md:p-6"}`}
+          className={`vt-paper-inset min-h-0 text-[var(--vt-ink)] ${bodyClassName || "p-3 sm:p-4 md:p-6"}`}
         >
           {children}
         </div>
@@ -272,7 +272,7 @@ export function OSWindow({
       {/* Window Statusline (optional) */}
       {!isMinimized && statusText && (
         <div className="mt-1 px-3 py-1.5 bg-[var(--vt-card)] border-t-2 border-[var(--vt-edge-lo-2)] flex items-center justify-between text-xs font-mono font-bold text-[var(--vt-ink)] select-none shrink-0">
-          <span className="truncate tracking-tight">{statusText}</span>
+          <span className="truncate tracking-tight min-w-0 flex-1">{statusText}</span>
           <span className="shrink-0 flex items-center gap-1.5 font-bold text-[#064e3b] dark:text-[#a7f3d0] text-xs">
             <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
             <span>READY</span>

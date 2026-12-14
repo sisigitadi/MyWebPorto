@@ -51,7 +51,7 @@ export function HeroSection({ profile, profileCards, certificates = [], onOpenCo
       <div>
         {/* Availability Badge */}
         {profile.availableForHire && (
-          <div className="inline-flex items-center gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 mb-3 sm:mb-4 text-[10px] sm:text-xs font-mono font-bold bg-[#032614] text-[#34d399] border-2 border-[#10b981] rounded-xs shadow-md">
+          <div className="inline-flex max-w-full items-center gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 mb-3 sm:mb-4 text-[10px] sm:text-xs font-mono font-bold bg-[#032614] text-[#34d399] border-2 border-[#10b981] rounded-xs shadow-md">
             <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#34d399] opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-[#10b981]"></span>
@@ -79,8 +79,8 @@ export function HeroSection({ profile, profileCards, certificates = [], onOpenCo
               className="w-full h-full object-cover rounded-xs vt-card-inset"
             />
           </div>
-          <div>
-            <h1 className="text-xl sm:text-3xl font-extrabold font-display tracking-tight text-[var(--vt-ink)]">
+          <div className="min-w-0 flex-1">
+            <h1 className="text-lg xs:text-xl sm:text-3xl break-words font-extrabold font-display tracking-tight text-[var(--vt-ink)]">
               {profile.name}
             </h1>
             <p className="text-xs sm:text-sm font-mono text-primary font-bold mt-0.5">
@@ -99,12 +99,12 @@ export function HeroSection({ profile, profileCards, certificates = [], onOpenCo
           {profile.stats.map((stat, idx) => (
             <div
               key={idx}
-              className="vt-card-inset px-1.5 py-2 rounded-xs bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] text-center"
+              className="vt-card-inset min-w-0 px-1.5 py-2 rounded-xs bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] text-center"
             >
               <div className="text-xs sm:text-base font-extrabold font-mono text-[var(--vt-ink)] truncate">
                 {stat.value}
               </div>
-              <div className="text-[8px] sm:text-[10px] font-mono text-muted-foreground uppercase tracking-wider truncate mt-0.5">
+              <div className="text-[9px] sm:text-[10px] font-mono text-muted-foreground uppercase tracking-normal sm:tracking-wider leading-tight break-words mt-0.5">
                 {language === "en" ? (stat.labelEn || stat.label) : stat.label}
               </div>
             </div>
@@ -121,7 +121,7 @@ export function HeroSection({ profile, profileCards, certificates = [], onOpenCo
           href="https://agency.sigitadi.id/"
           target="_blank"
           rel="noopener noreferrer"
-          className="vt-btn vt-btn-pink vt-btn-sweep px-4 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider font-mono text-center flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5"
+          className="vt-btn vt-btn-pink vt-btn-sweep px-4 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider font-mono text-center flex-[1_1_45%] sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-1.5"
         >
           <Rocket className="h-3.5 w-3.5" />
           <span>{t.hero_cta_request_project}</span>
@@ -133,7 +133,7 @@ export function HeroSection({ profile, profileCards, certificates = [], onOpenCo
             const event = new CustomEvent("switch-os-app", { detail: "proyek" });
             window.dispatchEvent(event);
           }}
-          className="vt-btn vt-btn-chrome px-4 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider font-mono text-center flex-1 sm:flex-initial inline-flex items-center justify-center gap-1"
+          className="vt-btn vt-btn-chrome px-4 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider font-mono text-center flex-[1_1_45%] sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-1"
         >
           <span>{t.hero_cta_portfolio}</span>
           <ArrowRight className="h-3.5 w-3.5 ml-1 inline" />
@@ -149,7 +149,7 @@ export function HeroSection({ profile, profileCards, certificates = [], onOpenCo
               window.dispatchEvent(event);
             }
           }}
-          className="vt-btn vt-btn-chrome px-4 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider font-mono text-center flex-1 sm:flex-initial flex items-center justify-center gap-1.5 cursor-pointer"
+          className="vt-btn vt-btn-chrome px-4 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider font-mono text-center flex-[1_1_45%] sm:flex-initial min-h-[44px] flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <Mail className="h-3.5 w-3.5 text-primary" />
           <span>{t.hero_cta_contact}</span>

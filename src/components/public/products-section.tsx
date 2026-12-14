@@ -361,7 +361,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
             className="w-full shadow-md"
           >
             <div className="overflow-x-auto">
-              <table className="w-full text-left font-mono text-xs border-collapse">
+              <table className="w-full min-w-[540px] text-left font-mono text-xs border-collapse">
                 <thead>
                   <tr className="bg-[var(--vt-chrome)] border-b-2 border-[var(--vt-edge-lo-2)] text-[10px] text-[var(--vt-ink-mute)] uppercase tracking-wider">
                     <th className="py-2.5 px-3 font-bold">{language === "en" ? "Product / Item" : "Produk / Item"}</th>
@@ -396,7 +396,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                               <Package className="h-5 w-5 text-[#ffd400] shrink-0" />
                             )}
                             <div className="min-w-0">
-                              <span className="font-bold font-display line-clamp-1 text-xs sm:text-sm">
+                              <span className="font-bold font-display line-clamp-2 text-xs sm:text-sm break-words">
                                 {title}
                               </span>
                               <span className="text-[10px] text-muted-foreground block sm:hidden">
@@ -448,7 +448,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
             </div>
           </OSWindow>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {displayedProducts.map((product, index) => {
               const title = language === "en" && product.titleEn ? product.titleEn : product.title;
               const description =
@@ -468,7 +468,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                         : `Release: Ready // Instant Delivery`
                     }
                     className="h-full flex-1"
-                    bodyClassName="flex flex-col justify-between h-full space-y-3.5"
+                    bodyClassName="flex flex-col justify-between h-full space-y-3.5 p-3 sm:p-4"
                   >
                     <div className="space-y-3">
                       {/* Product Thumbnail with Badges */}

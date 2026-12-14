@@ -377,8 +377,8 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
           {/* Items Table */}
           <div className="space-y-2">
             <span className="font-bold text-[11px] text-primary uppercase block">Daftar Produk / Jasa Dipesan</span>
-            <div className="border border-border rounded-xs overflow-hidden">
-              <table className="w-full text-left border-collapse text-xs">
+            <div className="border border-border rounded-xs overflow-x-auto vt-scrollbar">
+              <table className="w-full min-w-[480px] text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-muted/60 border-b border-border">
                     <th className="p-2.5 font-bold">Item</th>

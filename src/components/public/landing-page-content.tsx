@@ -21,8 +21,8 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
   const related = SERVICE_LINKS.filter((l) => l.href !== page.path);
 
   return (
-    <div className="py-8 md:py-14 relative overflow-hidden vt-crt-on">
-      <div className="max-w-6xl mx-auto px-3 sm:px-6 space-y-6">
+    <div className="py-4 sm:py-8 md:py-14 relative overflow-hidden vt-crt-on">
+      <div className="max-w-6xl mx-auto px-2 sm:px-6 space-y-6">
         <OSWindow
           id={page.slug}
           title={`SigitOS_Explorer :: https://sigitadi.id${page.path}`}
@@ -34,18 +34,18 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
               <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary">
                 {isEn ? page.eyebrowEn : page.eyebrowId}
               </p>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[var(--vt-ink)] leading-tight">
+              <h1 className="text-[22px] sm:text-3xl md:text-4xl font-bold text-[var(--vt-ink)] leading-tight break-words">
                 {isEn ? page.h1En : page.h1Id}
               </h1>
               <p className="text-sm leading-relaxed text-muted-foreground max-w-3xl">
                 {isEn ? page.introEn : page.introId}
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
-                <a href={mailHref} className="vt-btn vt-btn-chrome px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5">
+                <a href={mailHref} className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial break-all">
                   <Mail className="h-4 w-4" />
                   {isEn ? `Email ${LANDING_CONTACT_EMAIL}` : `Email ${LANDING_CONTACT_EMAIL}`}
                 </a>
-                <a href={LANDING_AGENCY_URL} target="_blank" rel="noopener noreferrer" className="vt-btn px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5">
+                <a href={LANDING_AGENCY_URL} target="_blank" rel="noopener noreferrer" className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial">
                   <Globe className="h-4 w-4" />
                   {isEn ? "Start a Request at Agency Hub" : "Mulai Permintaan di Agency Hub"}
                 </a>
@@ -82,7 +82,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
                 ))}
               </ul>
               <p className="text-xs text-muted-foreground">
-                <Link href={page.proofLinkHref} className="font-bold text-primary hover:underline">
+                <Link href={page.proofLinkHref} className="font-bold text-primary hover:underline inline-flex items-center min-h-[44px] sm:min-h-0 break-words">
                   {isEn ? page.proofLinkEn : page.proofLinkId}
                 </Link>
               </p>
@@ -112,7 +112,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
               <div className="space-y-2">
                 {page.faq.map((faq) => (
                   <details key={faq.questionId} className="p-3 border border-border rounded bg-muted/30">
-                    <summary className="text-sm font-bold text-[var(--vt-ink)] cursor-pointer">
+                    <summary className="text-sm font-bold text-[var(--vt-ink)] cursor-pointer min-h-[44px] flex items-center break-words">
                       {isEn ? faq.questionEn : faq.questionId}
                     </summary>
                     <p className="text-xs leading-relaxed text-muted-foreground pt-2">
@@ -130,7 +130,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
               <ul className="flex flex-wrap gap-2">
                 {related.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="vt-btn px-3 py-2 min-h-[44px] text-xs font-bold inline-flex items-center">
+                    <Link href={link.href} className="vt-btn vt-btn-chrome px-3 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center text-center">
                       {isEn ? link.labelEn : link.labelId}
                     </Link>
                   </li>
@@ -148,14 +148,14 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
                   : `Biaya menyesuaikan ruang lingkup — kirim email ke ${LANDING_CONTACT_EMAIL} untuk penawaran, atau pakai formulir kontak di beranda.`}
               </p>
               <div className="flex flex-wrap gap-2">
-                <a href={mailHref} className="vt-btn vt-btn-chrome px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5">
+                <a href={mailHref} className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial break-all">
                   <Mail className="h-4 w-4" />
                   {LANDING_CONTACT_EMAIL}
                 </a>
-                <Link href="/#kontak" className="vt-btn px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5">
+                <Link href="/#kontak" className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial">
                   {isEn ? "Contact Form" : "Formulir Kontak"}
                 </Link>
-                <Link href="/" className="vt-btn px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5">
+                <Link href="/" className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial">
                   {isEn ? "Back to Profile" : "Kembali ke Profil"}
                 </Link>
               </div>
