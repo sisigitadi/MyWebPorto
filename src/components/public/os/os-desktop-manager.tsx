@@ -857,7 +857,7 @@ export function OSDesktopManager({
       <div className={`flex-1 flex overflow-hidden relative transition-all duration-150 ${isMaximized ? "p-0 gap-0" : "p-1 sm:p-2 md:p-3 gap-1.5 sm:gap-3"}`}>
 
         {/* Rail Shortcut Ikon Desktop (kiri) */}
-        <div className={`flex-col gap-2 shrink-0 z-10 w-24 py-1 min-h-0 overflow-y-auto vt-scrollbar ${isMaximized ? "hidden" : isMinimized ? "flex" : "hidden lg:flex"}`}>
+        <div className={`flex-col gap-2 shrink-0 z-10 w-28 py-1 min-h-0 overflow-y-auto vt-scrollbar ${isMaximized ? "hidden" : isMinimized ? "flex" : "hidden lg:flex"}`}>
           {apps.map((app) => (
             <button
               key={app.id}
@@ -872,7 +872,7 @@ export function OSDesktopManager({
                   <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
                 )}
               </div>
-              <span className="vt-icon-label font-mono text-[10px] xl:text-xs font-bold text-white tracking-wide w-full break-words [overflow-wrap:anywhere] drop-shadow-md">
+              <span className="vt-icon-label font-mono text-[9px] xl:text-[10px] font-bold text-white tracking-normal whitespace-nowrap drop-shadow-md">
                 {appFilename(app.id, language)}
               </span>
             </button>

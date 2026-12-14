@@ -659,7 +659,9 @@ svg {
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  width: 80px;
+  /* 96px: label terpanjang "Certificates.exe" muat satu baris tanpa
+     patah tengah kata (sebelumnya 80px + overflow-wrap anywhere). */
+  width: 96px;
   padding: 6px 4px;
   color: #ffffff;
   text-decoration: none;
@@ -689,6 +691,7 @@ svg {
 .vt-icon-label {
   font-family: var(--vt-font-mono), monospace;
   font-size: 10px;
+  white-space: nowrap;
   text-align: center;
   line-height: 1.2;
   padding: 1px 4px;
