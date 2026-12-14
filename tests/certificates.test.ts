@@ -148,6 +148,18 @@ describe("resolveCertificateImageUrl (sampul bawaan sertifikat sorotan)", () => 
     expect(
       resolveCertificateImageUrl({ title: "AI Productivity and AI API Integration for Developers" }),
     ).toBe("/sertifikat/ai-productivity-hacktiv8.svg");
+    expect(resolveCertificateImageUrl({ credentialId: "Q0H7OHCHYW" })).toBe(
+      "/sertifikat/ai-foundation-deep-dive-coding-studio.svg",
+    );
+    expect(resolveCertificateImageUrl({ credentialId: "UV2WH6HAK7" })).toBe(
+      "/sertifikat/computer-systems-engineering-coding-studio.svg",
+    );
+    expect(resolveCertificateImageUrl({ title: "AI Foundation Deep Dive" })).toBe(
+      "/sertifikat/ai-foundation-deep-dive-coding-studio.svg",
+    );
+    expect(resolveCertificateImageUrl({ title: "Computer Systems Engineering" })).toBe(
+      "/sertifikat/computer-systems-engineering-coding-studio.svg",
+    );
   });
 
   it("mengembalikan null untuk sertifikat tanpa sampul bawaan", () => {
