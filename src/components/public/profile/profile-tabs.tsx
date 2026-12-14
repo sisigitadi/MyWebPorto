@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   Cpu,
   Clock,
@@ -269,6 +270,13 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                   );
                 })}
               </div>
+              <Link
+                href="/narasumber"
+                className="text-[10px] font-mono font-bold text-primary hover:underline inline-flex items-center gap-0.5"
+              >
+                <span>{isEn ? "Invite as AI & cybersecurity speaker" : "Undang sebagai narasumber AI & cybersecurity"}</span>
+                <ArrowUpRight className="h-3 w-3 shrink-0" />
+              </Link>
             </div>
           )}
 

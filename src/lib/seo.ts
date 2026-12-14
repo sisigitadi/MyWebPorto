@@ -89,6 +89,7 @@ export function buildLlmsTxt(input: {
     "## Layanan",
     "",
     ...services.slice(0, 12).map((s) => `- ${s}`),
+    `- [Narasumber AI & Cybersecurity](${baseUrl}/narasumber): Pembicara dan trainer AI tools, prompt engineering, dan IT security awareness; onsite Jakarta/Tangerang, online via Zoom. Bukti: sertifikat narasumber Sainstara (2026) dan PLATINDO (2025).`,
     "",
     "## Proyek",
     "",
