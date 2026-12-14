@@ -106,10 +106,8 @@ export function getCertificateValidityStatus(
 /**
  * Gambar bawaan sertifikat (public/sertifikat/*.svg).
  * Dipakai hanya bila imageUrl dari admin kosong; unggahan admin selalu menang.
- * Narasumber, SOC Analyst, Penetration Testing, Ubuntu, BSSN, Wazuh,
- * Hacktiv8, dan AI for Government adalah gambar sertifikat asli dari
- * PDF/media resmi; Coding Studio masih kartu sampul (bukan dokumen
- * sertifikat) berisi judul, penerbit, tanggal, ID kredensial.
+ * Semua gambar adalah sertifikat asli dari PDF/media resmi pemilik,
+ * termasuk empat sertifikat Coding Studio.
  */
 const CERTIFICATE_COVER_BY_CREDENTIAL_ID: Record<string, string> = {
   "039.SAINSTARA/JKT/XI/2026": "/sertifikat/narasumber-sainstara-cybersecurity.svg",
@@ -117,6 +115,8 @@ const CERTIFICATE_COVER_BY_CREDENTIAL_ID: Record<string, string> = {
   CSOC01112244312: "/sertifikat/soc-analyst-cyber-academy.svg",
   H2J459XW3C: "/sertifikat/computer-science-coding-studio.svg",
   KN4I83H5G3: "/sertifikat/ai-workflow-automation-coding-studio.svg",
+  Q0H7OHCHYW: "/sertifikat/ai-foundation-deep-dive-coding-studio.svg",
+  UV2WH6HAK7: "/sertifikat/computer-systems-engineering-coding-studio.svg",
   "80c541206a1d1ad728fe37874531a5b6b50c84436b48b1fbbe3f19f16b70194f":
     "/sertifikat/penetration-testing-cybrary.svg",
   "d7176ff8dea5b115130b95434e283a311c6cca37251cecf5f7d49fc46e7b7cb1":
@@ -131,6 +131,11 @@ const CERTIFICATE_COVER_BY_TITLE: Array<{ match: string; imageUrl: string }> = [
   { match: "soc analyst", imageUrl: "/sertifikat/soc-analyst-cyber-academy.svg" },
   { match: "computer science", imageUrl: "/sertifikat/computer-science-coding-studio.svg" },
   { match: "ai workflow automation", imageUrl: "/sertifikat/ai-workflow-automation-coding-studio.svg" },
+  { match: "ai foundation deep dive", imageUrl: "/sertifikat/ai-foundation-deep-dive-coding-studio.svg" },
+  {
+    match: "computer systems engineering",
+    imageUrl: "/sertifikat/computer-systems-engineering-coding-studio.svg",
+  },
   { match: "ai for government", imageUrl: "/sertifikat/ai-for-government-microsoft.svg" },
   { match: "penetration testing", imageUrl: "/sertifikat/penetration-testing-cybrary.svg" },
   { match: "ubuntu linux", imageUrl: "/sertifikat/ubuntu-linux-canonical.svg" },
