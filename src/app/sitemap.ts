@@ -88,6 +88,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
       images: [`${baseUrl}/narasumber/opengraph-image`],
     },
+    ...["/audit-keamanan-website", "/ai-trainer", "/integrasi-ai", "/pembuatan-web-app"].map(
+      (path) => ({
+        url: `${baseUrl}${path}`,
+        lastModified: latestGlobalDate,
+        changeFrequency: "monthly" as const,
+        priority: 0.9,
+        images: [`${baseUrl}${path}/opengraph-image`],
+      })
+    ),
     {
       url: `${baseUrl}/artikel`,
       lastModified: latestArticleDate,

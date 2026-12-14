@@ -4,7 +4,7 @@ import {
   NARASUMBER_PATH,
   NARASUMBER_PROOF,
   NARASUMBER_TOPICS,
-  NARASUMBER_WHATSAPP,
+  NARASUMBER_EMAIL,
 } from "@/lib/narasumber-content";
 import { buildFaqPageSchema, buildLlmsTxt } from "@/lib/seo";
 
@@ -31,7 +31,8 @@ describe("konten narasumber", () => {
     );
     expect(schema?.["@type"]).toBe("FAQPage");
     expect(schema?.mainEntity).toHaveLength(NARASUMBER_FAQ.length);
-    expect(NARASUMBER_WHATSAPP).toBe("6285117616631");
+    expect(NARASUMBER_EMAIL).toBe("x@sigitadi.id");
+    expect(JSON.stringify(NARASUMBER_FAQ)).not.toContain("6285117616631");
   });
 
   it("llms.txt menautkan halaman narasumber", () => {

@@ -8,7 +8,7 @@
  */
 
 export const NARASUMBER_PATH = "/narasumber";
-export const NARASUMBER_WHATSAPP = "6285117616631";
+export const NARASUMBER_EMAIL = "x@sigitadi.id";
 export const NARASUMBER_AGENCY_URL = "https://agency.sigitadi.id/";
 
 export interface NarasumberTopic {
@@ -113,17 +113,17 @@ export const NARASUMBER_FAQ: NarasumberFaq[] = [
   {
     questionId: "Berapa biaya mengundang sebagai narasumber?",
     answerId:
-      "Biaya menyesuaikan topik, durasi, format (onsite/online), dan jumlah peserta. Hubungi via WhatsApp atau Agency Hub untuk penawaran yang sesuai kebutuhan acara Anda.",
+      "Biaya menyesuaikan topik, durasi, format (onsite/online), dan jumlah peserta. Kirim email ke x@sigitadi.id atau hubungi lewat Agency Hub untuk penawaran yang sesuai kebutuhan acara Anda.",
     questionEn: "How much does it cost to book you as a speaker?",
     answerEn:
-      "Fees depend on the topic, duration, format (onsite/online), and audience size. Contact via WhatsApp or the Agency Hub for a quote tailored to your event.",
+      "Fees depend on the topic, duration, format (onsite/online), and audience size. Email x@sigitadi.id or contact via the Agency Hub for a quote tailored to your event.",
   },
   {
     questionId: "Bagaimana cara mengundang atau bertanya dulu?",
     answerId:
-      "Kirim pesan WhatsApp ke 6285117616631 atau mulai permintaan proyek lewat agency.sigitadi.id. Sebutkan topik, tanggal, format, dan perkiraan jumlah peserta agar balasannya cepat dan tepat.",
+      "Kirim email ke x@sigitadi.id atau mulai permintaan proyek lewat agency.sigitadi.id. Sebutkan topik, tanggal, format, dan perkiraan jumlah peserta agar balasannya cepat dan tepat.",
     questionEn: "How do I book you or ask questions first?",
     answerEn:
-      "Send a WhatsApp message to 6285117616631 or start a project request at agency.sigitadi.id. Mention the topic, date, format, and expected audience size for a fast, accurate reply.",
+      "Email x@sigitadi.id or start a project request at agency.sigitadi.id. Mention the topic, date, format, and expected audience size for a fast, accurate reply.",
   },
 ];
