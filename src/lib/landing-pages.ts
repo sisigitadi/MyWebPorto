@@ -12,6 +12,20 @@
 export const LANDING_CONTACT_EMAIL = "x@sigitadi.id";
 export const LANDING_AGENCY_URL = "https://agency.sigitadi.id/";
 
+/** Tautan undangan/penawaran: Agency Hub dengan paket layanan terpilih otomatis. */
+export function agencyUrlForService(slug: string): string {
+  return `${LANDING_AGENCY_URL}?layanan=${encodeURIComponent(slug)}`;
+}
+
+/** Label CTA undangan yang natural per layanan (satu CTA utama per halaman). */
+export function inviteLabelForService(slug: string, isEn: boolean): string {
+  if (slug === "narasumber") return isEn ? "Invite as Speaker" : "Undang sebagai Narasumber";
+  if (slug === "pelatihan-prompt-engineering") return isEn ? "Book Prompt Engineering Training" : "Undang Pelatihan Prompt Engineering";
+  if (slug === "konsultan-wazuh-siem") return isEn ? "Request a Wazuh SIEM Quote" : "Minta Penawaran Konsultan Wazuh SIEM";
+  if (slug === "audit-keamanan-website") return isEn ? "Request a Security Audit Quote" : "Minta Penawaran Audit Keamanan";
+  return isEn ? "Request a Quote" : "Minta Penawaran";
+}
+
 export interface LandingTopic { titleId: string; titleEn: string; descId: string; descEn: string }
 export interface LandingProof { titleId: string; titleEn: string; issuer: string; detailId: string; detailEn: string }
 export interface LandingFaq { questionId: string; answerId: string; questionEn: string; answerEn: string }
@@ -850,7 +864,7 @@ export function serviceForArticle(slug: string, tags: string[] = []): { href: st
   if (/(keamanan.*umkm|umkm.*keamanan|security-awareness|phishing)/.test(hay)) {
     return { href: "/keamanan-siber-umkm", labelId: "Keamanan Siber untuk UMKM", labelEn: "Cybersecurity for SMEs" };
   }
-  if (/(workflow|otomasi-dokumen|otomasi-laporan)/.test(hay)) {
+  if (/(workflow|otomasi)/.test(hay)) {
     return { href: "/otomasi-workflow-ai", labelId: "Otomasi Workflow AI untuk Bisnis", labelEn: "AI Workflow Automation for Businesses" };
   }
   if (/(rlhf|anotasi|evaluasi-llm)/.test(hay)) {
@@ -871,7 +885,7 @@ export function serviceForArticle(slug: string, tags: string[] = []): { href: st
   if (/(whatsapp|chatbot)/.test(hay)) {
     return { href: "/chatbot-whatsapp-ai", labelId: "Jasa Chatbot WhatsApp AI untuk UMKM & Bisnis", labelEn: "WhatsApp AI Chatbot Services for SMEs & Businesses" };
   }
-  if (/(gemini|chatgpt|integrasi-ai|generatif|bot|otomasi)/.test(hay)) {
+  if (/(gemini|chatgpt|integrasi-ai|generatif|bot)/.test(hay)) {
     return { href: "/integrasi-ai", labelId: "Jasa Integrasi AI & Bot Otomasi untuk Bisnis", labelEn: "AI Integration & Automation Bot Services" };
   }
   if (/(nextjs|retro-os|web-app|saas|portofolio)/.test(hay)) {
@@ -881,12 +895,40 @@ export function serviceForArticle(slug: string, tags: string[] = []): { href: st
 }
 
 /** Layanan terkait untuk CTA di akhir detail proyek, berdasarkan slug. */
-export function serviceForProject(slug: string): { href: string; labelId: string; labelEn: string } {
+type ServiceLink = { href: string; labelId: string; labelEn: string };
+const SVC = {
+  narasumber: { href: "/narasumber", labelId: "Undang Narasumber AI & Cybersecurity", labelEn: "Invite an AI & Cybersecurity Speaker" },
+  audit: { href: "/audit-keamanan-website", labelId: "Jasa Audit Keamanan Website & Hardening Server", labelEn: "Website Security Audit & Server Hardening" },
+  aiTrainer: { href: "/ai-trainer", labelId: "AI Trainer & LLM Evaluator Indonesia", labelEn: "Indonesian AI Trainer & LLM Evaluator" },
+  integrasi: { href: "/integrasi-ai", labelId: "Jasa Integrasi AI & Bot Otomasi untuk Bisnis", labelEn: "AI Integration & Automation Bot Services" },
+  webApp: { href: "/pembuatan-web-app", labelId: "Jasa Pembuatan Web App & MVP Next.js", labelEn: "Next.js Web App & MVP Development" },
+  wazuh: { href: "/konsultan-wazuh-siem", labelId: "Konsultan Wazuh SIEM & Monitoring SOC", labelEn: "Wazuh SIEM Consultant & SOC Monitoring" },
+  pelatihan: { href: "/pelatihan-prompt-engineering", labelId: "Pelatihan Prompt Engineering & AI Tools", labelEn: "Prompt Engineering & AI Tools Training" },
+  chatbot: { href: "/chatbot-whatsapp-ai", labelId: "Jasa Chatbot WhatsApp AI untuk UMKM & Bisnis", labelEn: "WhatsApp AI Chatbot Services for SMEs & Businesses" },
+  umkm: { href: "/keamanan-siber-umkm", labelId: "Keamanan Siber untuk UMKM", labelEn: "Cybersecurity for SMEs" },
+  otomasi: { href: "/otomasi-workflow-ai", labelId: "Otomasi Workflow AI untuk Bisnis", labelEn: "AI Workflow Automation for Businesses" },
+  evaluasi: { href: "/jasa-evaluasi-llm", labelId: "Jasa Evaluasi LLM & RLHF Bahasa Indonesia", labelEn: "Indonesian LLM Evaluation & RLHF Services" },
+} satisfies Record<string, ServiceLink>;
+
+/**
+ * Layanan terkait per proyek, disebar mengikuti topik proyeknya (maks 2 tautan
+ * kontekstual per halaman detail, bukan ditumpuk di satu halaman).
+ */
+export function servicesForProject(slug: string): ServiceLink[] {
   const hay = slug.toLowerCase();
-  if (/(sentinel|soc|scops)/.test(hay)) return { href: "/konsultan-wazuh-siem", labelId: "Konsultan Wazuh SIEM & Monitoring SOC", labelEn: "Wazuh SIEM Consultant & SOC Monitoring" };
-  if (/(promptmatrix|glosarium)/.test(hay)) return { href: "/jasa-evaluasi-llm", labelId: "Jasa Evaluasi LLM & RLHF Bahasa Indonesia", labelEn: "Indonesian LLM Evaluation & RLHF Services" };
-  if (/(ctf)/.test(hay)) return { href: "/audit-keamanan-website", labelId: "Jasa Audit Keamanan Website & Hardening Server", labelEn: "Website Security Audit & Server Hardening" };
-  return { href: "/pembuatan-web-app", labelId: "Jasa Pembuatan Web App & MVP Next.js", labelEn: "Next.js Web App & MVP Development" };
+  if (/(sentinel|soc|scops|arya)/.test(hay)) return [SVC.wazuh, SVC.umkm];
+  if (/(promptmatrix|prompt-matrix)/.test(hay)) return [SVC.pelatihan, SVC.evaluasi];
+  if (/(glosarium|glossary)/.test(hay)) return [SVC.evaluasi, SVC.aiTrainer];
+  if (/(ctf)/.test(hay)) return [SVC.audit, SVC.umkm];
+  if (/(smartcv|smartexpense|job-hunter|jobhunter)/.test(hay)) return [SVC.integrasi, SVC.webApp];
+  if (/(agency)/.test(hay)) return [SVC.otomasi, SVC.chatbot];
+  if (/(halaqah)/.test(hay)) return [SVC.otomasi, SVC.webApp];
+  if (/(isp)/.test(hay)) return [SVC.webApp, SVC.otomasi];
+  return [SVC.webApp];
+}
+
+export function serviceForProject(slug: string): ServiceLink {
+  return servicesForProject(slug)[0];
 }
 
 export function getLandingPage(slug: string): LandingPage {

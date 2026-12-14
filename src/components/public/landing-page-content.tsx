@@ -5,7 +5,8 @@ import { Award, Globe, Mail, MonitorSmartphone, Users } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
 import { OSWindow } from "@/components/public/os/os-window";
 import {
-  LANDING_AGENCY_URL,
+  agencyUrlForService,
+  inviteLabelForService,
   LANDING_CONTACT_EMAIL,
   SERVICE_LINKS,
   type LandingPage,
@@ -55,9 +56,9 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
                   <Mail className="h-4 w-4" />
                   {isEn ? `Email ${LANDING_CONTACT_EMAIL}` : `Email ${LANDING_CONTACT_EMAIL}`}
                 </a>
-                <a href={LANDING_AGENCY_URL} target="_blank" rel="noopener noreferrer" className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial">
+                <a href={agencyUrlForService(page.slug)} target="_blank" rel="noopener noreferrer" className="vt-btn vt-btn-pink px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial">
                   <Globe className="h-4 w-4" />
-                  {isEn ? "Start a Request at Agency Hub" : "Mulai Permintaan di Agency Hub"}
+                  {inviteLabelForService(page.slug, isEn)}
                 </a>
               </div>
             </section>
@@ -196,12 +197,10 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
                   <Mail className="h-4 w-4" />
                   {LANDING_CONTACT_EMAIL}
                 </a>
-                <Link href="/#kontak" className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial">
-                  {isEn ? "Contact Form" : "Formulir Kontak"}
-                </Link>
-                <Link href="/" className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial">
-                  {isEn ? "Back to Profile" : "Kembali ke Profil"}
-                </Link>
+                <a href={agencyUrlForService(page.slug)} target="_blank" rel="noopener noreferrer" className="vt-btn vt-btn-pink px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial">
+                  <Globe className="h-4 w-4" />
+                  {inviteLabelForService(page.slug, isEn)}
+                </a>
               </div>
             </section>
           </div>

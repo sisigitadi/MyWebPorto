@@ -21,7 +21,7 @@ import { FormattedText } from "@/components/public/formatted-text";
 import { ArticleData, ProfileData } from "@/lib/dummy-data";
 import { prefillContact, CONTACT_SECTION_HREF } from "@/lib/contact-link";
 import { ShareButton } from "@/components/public/share-button";
-import { serviceForArticle } from "@/lib/landing-pages";
+import { agencyUrlForService, inviteLabelForService, serviceForArticle } from "@/lib/landing-pages";
 export interface RelatedArticlePreview {
   id: string;
   slug: string;
@@ -278,15 +278,23 @@ export function ArticleDetailContent({
               if (!svc) return null;
               return (
                 <div className="pt-6">
-                  <Link href={svc.href} className="block p-4 border border-primary/50 rounded bg-muted/30 hover:border-primary space-y-1">
+                  <div className="p-4 border border-primary/50 rounded bg-muted/30 space-y-2">
                     <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary block">
                       {isEn ? "Related Service by Sigit Adi Irianto" : "Layanan Terkait oleh Sigit Adi Irianto"}
                     </span>
-                    <span className="text-sm font-bold text-foreground block">{isEn ? svc.labelEn : svc.labelId}</span>
+                    <Link href={svc.href} className="text-sm font-bold text-foreground block hover:underline">{isEn ? svc.labelEn : svc.labelId}</Link>
                     <span className="text-xs font-mono text-muted-foreground block">
-                      {isEn ? "See scope, proof, and FAQ — contact via email x@sigitadi.id." : "Lihat ruang lingkup, bukti, dan FAQ — kontak via email x@sigitadi.id."}
+                      {isEn ? "See scope, proof, and FAQ — or invite directly, the right package is preselected." : "Lihat ruang lingkup, bukti, dan FAQ — atau undang langsung, paketnya sudah terpilih otomatis."}
                     </span>
-                  </Link>
+                    <a
+                      href={agencyUrlForService(svc.href.replace(/^\//, ""))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="vt-btn vt-btn-pink px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                    >
+                      {inviteLabelForService(svc.href.replace(/^\//, ""), isEn)}
+                    </a>
+                  </div>
                 </div>
               );
             })()}

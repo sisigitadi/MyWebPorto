@@ -89,5 +89,12 @@ describe("SEO/GEO halaman layanan", () => {
     expect(serviceForArticle("otomasi-workflow-ai-untuk-tim")?.href).toBe("/otomasi-workflow-ai");
     expect(serviceForArticle("evaluasi-llm-dan-rlhf-bahasa-indonesia")?.href).toBe("/jasa-evaluasi-llm");
     expect(serviceForArticle("topik-lain")).toBeNull();
+    const { agencyUrlForService, inviteLabelForService, servicesForProject } = await import("@/lib/landing-pages");
+    expect(agencyUrlForService("narasumber")).toBe("https://agency.sigitadi.id/?layanan=narasumber");
+    expect(inviteLabelForService("narasumber", false)).toBe("Undang sebagai Narasumber");
+    expect(servicesForProject("promptmatrix-2-0")[0].href).toBe("/pelatihan-prompt-engineering");
+    expect(servicesForProject("sentinel-soc")[0].href).toBe("/konsultan-wazuh-siem");
+    expect(servicesForProject("glosarium-ai-ml-data")[0].href).toBe("/jasa-evaluasi-llm");
+    expect(servicesForProject("ctf-judge")[0].href).toBe("/audit-keamanan-website");
   });
 });

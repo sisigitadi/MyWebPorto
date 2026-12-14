@@ -223,8 +223,6 @@ export function CertificatesSection({
           </p>
           <p className="text-xs sm:text-sm font-mono mt-3 flex flex-wrap gap-x-4 gap-y-2">
             <Link href="/narasumber" className="font-bold text-primary hover:underline">{isEn ? "Invite as AI & cybersecurity speaker" : "Undang sebagai narasumber AI & cybersecurity"}</Link>
-            <Link href="/pelatihan-prompt-engineering" className="font-bold text-primary hover:underline">{isEn ? "Prompt engineering training" : "Pelatihan prompt engineering"}</Link>
-            <Link href="/konsultan-wazuh-siem" className="font-bold text-primary hover:underline">{isEn ? "Wazuh SIEM consultant" : "Konsultan Wazuh SIEM"}</Link>
           </p>
         </div>
 
