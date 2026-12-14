@@ -178,9 +178,9 @@ export function OSCommandPalette({
                 ? "Search apps, projects, articles, products..."
                 : "Cari aplikasi, proyek, artikel, produk..."
             }
-            className="flex-1 bg-transparent outline-none text-sm font-mono placeholder:text-muted-foreground focus-visible:ring-0"
+            className="flex-1 min-w-0 bg-transparent outline-none text-base sm:text-sm font-mono placeholder:text-muted-foreground focus-visible:ring-0"
           />
-          <kbd className="px-1.5 py-0.5 bg-muted border border-border rounded text-[10px] font-mono text-muted-foreground">
+          <kbd className="shrink-0 px-1.5 py-0.5 bg-muted border border-border rounded text-[10px] font-mono text-muted-foreground">
             ESC
           </kbd>
         </div>
@@ -216,7 +216,7 @@ export function OSCommandPalette({
                   )}
                 </span>
               ) : null}
-              <span className="flex-1 truncate">{item.label}</span>
+              <span className="flex-1 min-w-0 truncate">{item.label}</span>
               {(item.kind === "action" || item.kind === "content") && item.hint ? (
                 <span className="text-[10px] opacity-80 font-normal shrink-0">{item.hint}</span>
               ) : null}

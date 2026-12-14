@@ -210,12 +210,12 @@ export function OSDesktopManager({
         setIsMaximized(false);
         setSnapMode("none");
         setIsMinimized(true);
-      } else if (e.altKey && e.key === "ArrowLeft") {
+      } else if (e.altKey && e.key === "ArrowLeft" && window.innerWidth >= 1024) {
         e.preventDefault();
         setIsMaximized(false);
         setIsMinimized(false);
         setSnapMode((prev) => (prev === "left" ? "none" : "left"));
-      } else if (e.altKey && e.key === "ArrowRight") {
+      } else if (e.altKey && e.key === "ArrowRight" && window.innerWidth >= 1024) {
         e.preventDefault();
         setIsMaximized(false);
         setIsMinimized(false);
@@ -638,7 +638,7 @@ export function OSDesktopManager({
   // hydration mismatch dan flash konten salah mode).
   if (!mounted) {
     return (
-      <div className="flex-1 w-full h-full flex flex-col overflow-hidden relative select-none">
+      <div className="flex-1 w-full h-full flex flex-col overflow-hidden relative">
         <div className="flex-1 flex items-center justify-center">
           <div className="vt-window px-6 py-4 font-mono text-xs font-bold text-[var(--vt-ink)]">
             SIGIT_KERNEL :: initializing display ...
@@ -653,7 +653,7 @@ export function OSDesktopManager({
     const activeAppItem = apps.find((a) => a.id === activeApp) || apps[0];
 
     return (
-      <div className="flex-1 w-full h-full flex flex-col overflow-hidden relative select-none">
+      <div className="flex-1 w-full h-full flex flex-col overflow-hidden relative">
         <div
           ref={bindMobileScroller}
           data-gsap-scroller="mobile"
@@ -671,7 +671,7 @@ export function OSDesktopManager({
                 ref={(el) => {
                   sectionRefs.current[id] = el;
                 }}
-                className={`scroll-mt-1 ${idx > 0 ? "[content-visibility:auto] [contain-intrinsic-size:auto_500px]" : ""}`}
+                className={`scroll-mt-1 ${idx > 0 ? "[content-visibility:auto] [contain-intrinsic-size:auto_1400px]" : ""}`}
               >
                 {id === "profil" && <HeroSection profile={profile} profileCards={profileCards} certificates={enableCertificates ? certificates : []} />}
                 {id === "layanan" && <ServicesSection services={services} profile={profile} />}
@@ -853,11 +853,11 @@ export function OSDesktopManager({
 
   // ===== MODE DESKTOP: window manager tab (perilaku lama penuh) =====
   return (
-    <div className="flex-1 w-full h-full flex flex-col overflow-hidden relative select-none">
+    <div className="flex-1 w-full h-full flex flex-col overflow-hidden relative">
       <div className={`flex-1 flex overflow-hidden relative transition-all duration-150 ${isMaximized ? "p-0 gap-0" : "p-1 sm:p-2 md:p-3 gap-1.5 sm:gap-3"}`}>
 
         {/* Rail Shortcut Ikon Desktop (kiri) */}
-        <div className={`flex-col gap-2 shrink-0 z-10 w-24 py-1 ${isMaximized ? "hidden" : isMinimized ? "flex" : "hidden lg:flex"}`}>
+        <div className={`flex-col gap-2 shrink-0 z-10 w-24 py-1 min-h-0 overflow-y-auto vt-scrollbar ${isMaximized ? "hidden" : isMinimized ? "flex" : "hidden lg:flex"}`}>
           {apps.map((app) => (
             <button
               key={app.id}
@@ -872,7 +872,7 @@ export function OSDesktopManager({
                   <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
                 )}
               </div>
-              <span className="vt-icon-label font-mono text-xs font-bold text-white tracking-wider drop-shadow-md">
+              <span className="vt-icon-label font-mono text-[10px] xl:text-xs font-bold text-white tracking-wide w-full break-words [overflow-wrap:anywhere] drop-shadow-md">
                 {appFilename(app.id, language)}
               </span>
             </button>
@@ -993,8 +993,8 @@ export function OSDesktopManager({
                     }
                     if (!dragged) return;
                     if (ev.clientY <= 18) activePreview = "top";
-                    else if (ev.clientX <= 24) activePreview = "left";
-                    else if (ev.clientX >= window.innerWidth - 24) activePreview = "right";
+                    else if (ev.clientX <= 24 && window.innerWidth >= 1024) activePreview = "left";
+                    else if (ev.clientX >= window.innerWidth - 24 && window.innerWidth >= 1024) activePreview = "right";
                     else activePreview = "none";
                     setSnapPreview(activePreview);
                   };
@@ -1225,7 +1225,7 @@ export function OSDesktopManager({
           />
 
           {/* Start Menu Window */}
-          <div className="fixed left-1.5 sm:left-3 bottom-9 sm:bottom-11 w-64 max-w-[calc(100vw-1rem)] vt-window bg-[var(--vt-chrome)] text-foreground text-xs shadow-2xl z-50 flex flex-row overflow-hidden animate-in fade-in-50 zoom-in-95 duration-100">
+          <div className="fixed left-1.5 sm:left-3 bottom-10 sm:bottom-12 md:bottom-14 w-64 max-w-[calc(100vw-1rem)] vt-window bg-[var(--vt-chrome)] text-foreground text-xs shadow-2xl z-50 flex flex-row overflow-hidden animate-in fade-in-50 zoom-in-95 duration-100">
             {/* Left Blue Gradient Sidebar */}
             <div className="w-5 sm:w-6 bg-gradient-to-t from-[var(--vt-navy)] via-[var(--vt-blue)] to-[#7c5cff] select-none shrink-0" />
 
@@ -1513,7 +1513,7 @@ function StartMenuMobile({
   return (
     <>
       <div className="fixed inset-0 z-40" onClick={close} />
-      <div className="fixed left-1.5 bottom-9 w-[calc(100vw-0.75rem)] max-w-64 vt-window bg-[var(--vt-chrome)] text-foreground text-xs shadow-2xl z-50 flex flex-row overflow-hidden animate-in fade-in-50 zoom-in-95 duration-100">
+      <div className="fixed left-1.5 bottom-10 w-[calc(100vw-0.75rem)] max-w-64 vt-window bg-[var(--vt-chrome)] text-foreground text-xs shadow-2xl z-50 flex flex-row overflow-hidden animate-in fade-in-50 zoom-in-95 duration-100">
         <div className="w-5 bg-gradient-to-t from-[var(--vt-navy)] via-[var(--vt-blue)] to-[#7c5cff] select-none shrink-0" />
 
         <div className="flex-1 p-1 space-y-0.5 font-mono overflow-y-auto max-h-[70vh]">
