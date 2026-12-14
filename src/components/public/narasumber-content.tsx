@@ -1,0 +1,207 @@
+"use client";
+
+import Link from "next/link";
+import { Award, Globe, MessageCircle, Mic, MonitorSmartphone, Users } from "lucide-react";
+import { useTranslation } from "@/lib/i18n";
+import { OSWindow } from "@/components/public/os/os-window";
+import {
+  NARASUMBER_AGENCY_URL,
+  NARASUMBER_FAQ,
+  NARASUMBER_PROOF,
+  NARASUMBER_TOPICS,
+  NARASUMBER_WHATSAPP,
+} from "@/lib/narasumber-content";
+
+export function NarasumberContent() {
+  const { language } = useTranslation();
+  const isEn = language === "en";
+  const waText = encodeURIComponent(
+    isEn
+      ? "Hello Sigit, I would like to ask about inviting you as a speaker (topic, date, format)."
+      : "Halo Sigit, saya ingin bertanya soal mengundang sebagai narasumber (topik, tanggal, format)."
+  );
+
+  return (
+    <div className="py-8 md:py-14 relative overflow-hidden vt-crt-on">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 space-y-6">
+        <OSWindow
+          id="narasumber"
+          title="SigitOS_Explorer :: https://sigitadi.id/narasumber"
+          icon={<Mic className="h-4 w-4 text-amber-300" />}
+          statusText={
+            isEn
+              ? "Speaker profile: AI & cybersecurity | Onsite Jakarta/Tangerang, online via Zoom"
+              : "Profil narasumber: AI & cybersecurity | Onsite Jakarta/Tangerang, online via Zoom"
+          }
+        >
+          <div className="space-y-8">
+            {/* Pembuka */}
+            <section className="space-y-3">
+              <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary">
+                {isEn ? "Speaker // AI & Cybersecurity" : "Narasumber // AI & Cybersecurity"}
+              </p>
+              <h1 className="text-2xl sm:text-3xl font-bold text-[var(--vt-ink)] leading-tight">
+                {isEn
+                  ? "AI & Cybersecurity Speaker in Jakarta, Indonesia"
+                  : "Narasumber AI & Cybersecurity di Jakarta, Indonesia"}
+              </h1>
+              <p className="text-sm leading-relaxed text-muted-foreground max-w-3xl">
+                {isEn
+                  ? "Sigit Adi Irianto speaks and trains on AI tools, prompt engineering, and IT security awareness for companies, campuses, and institutions — onsite in Jakarta and Tangerang, or online via Zoom. Day to day he works as an AI Trainer & LLM Evaluator (since June 2024) with SOC Analyst experience on Wazuh SIEM, so the material comes from practice, not just theory."
+                  : "Sigit Adi Irianto membawakan materi dan training AI tools, prompt engineering, dan IT security awareness untuk perusahaan, kampus, dan institusi — onsite di Jakarta dan Tangerang, atau online via Zoom. Sehari-hari ia bekerja sebagai AI Trainer & LLM Evaluator (sejak Juni 2024) dengan pengalaman SOC Analyst memakai Wazuh SIEM, jadi materinya datang dari praktik, bukan cuma teori."}
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                <a
+                  href={`https://wa.me/${NARASUMBER_WHATSAPP}?text=${waText}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="vt-btn vt-btn-chrome px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  {isEn ? "Ask via WhatsApp" : "Tanya via WhatsApp"}
+                </a>
+                <a
+                  href={NARASUMBER_AGENCY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="vt-btn px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  <Globe className="h-4 w-4" />
+                  {isEn ? "Start a Request at Agency Hub" : "Mulai Permintaan di Agency Hub"}
+                </a>
+              </div>
+            </section>
+
+            {/* Topik */}
+            <section className="space-y-3">
+              <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+                {isEn ? "Topics Offered" : "Topik yang Dibawakan"}
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {NARASUMBER_TOPICS.map((topic) => (
+                  <article
+                    key={topic.titleId}
+                    className="p-4 vt-card-inset bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs space-y-1.5"
+                  >
+                    <h3 className="text-sm font-bold text-[var(--vt-ink)] leading-snug">
+                      {isEn ? topic.titleEn : topic.titleId}
+                    </h3>
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+                      {isEn ? topic.descEn : topic.descId}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            {/* Bukti */}
+            <section className="space-y-3">
+              <h2 className="text-lg font-bold text-[var(--vt-ink)] flex items-center gap-2">
+                <Award className="h-5 w-5 text-primary" />
+                {isEn ? "Verified Speaking Record" : "Rekam Jejak Narasumber Terverifikasi"}
+              </h2>
+              <ul className="space-y-2">
+                {NARASUMBER_PROOF.map((proof) => (
+                  <li
+                    key={proof.titleId}
+                    className="p-3 border border-border rounded bg-muted/30 space-y-0.5"
+                  >
+                    <p className="text-sm font-bold text-[var(--vt-ink)] leading-snug">
+                      {isEn ? proof.titleEn : proof.titleId}
+                    </p>
+                    <p className="text-xs font-mono text-muted-foreground">
+                      {proof.issuer} · {isEn ? proof.detailEn : proof.detailId}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-muted-foreground">
+                {isEn ? "Full credential list: " : "Daftar kredensial lengkap: "}
+                <Link href="/sertifikat" className="font-bold text-primary hover:underline">
+                  {isEn ? "Certificates & Credentials" : "Sertifikat & Kredensial"}
+                </Link>
+              </p>
+            </section>
+
+            {/* Format & audiens */}
+            <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="p-4 border border-border rounded bg-muted/30 space-y-1.5">
+                <h2 className="text-sm font-bold text-[var(--vt-ink)] flex items-center gap-2">
+                  <MonitorSmartphone className="h-4 w-4 text-primary" />
+                  {isEn ? "Format" : "Format"}
+                </h2>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  {isEn
+                    ? "Onsite in Jakarta and Tangerang, or online via Zoom for other cities. Sessions can run as a seminar, workshop, or multi-day technical guidance (bimtek)."
+                    : "Onsite di Jakarta dan Tangerang, atau online via Zoom untuk kota lain. Sesi bisa berbentuk seminar, workshop, atau bimtek beberapa hari."}
+                </p>
+              </div>
+              <div className="p-4 border border-border rounded bg-muted/30 space-y-1.5">
+                <h2 className="text-sm font-bold text-[var(--vt-ink)] flex items-center gap-2">
+                  <Users className="h-4 w-4 text-primary" />
+                  {isEn ? "Audience" : "Audiens"}
+                </h2>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  {isEn
+                    ? "Employees who need AI and security awareness, students, and IT teams. Material is adjusted to the audience level — plain language first, technical depth when needed."
+                    : "Karyawan yang butuh kesadaran AI dan keamanan, mahasiswa, dan tim IT. Materi disesuaikan level audiens — bahasa sederhana dulu, kedalaman teknis bila dibutuhkan."}
+                </p>
+              </div>
+            </section>
+
+            {/* FAQ */}
+            <section className="space-y-3">
+              <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+                {isEn ? "Frequently Asked Questions" : "Pertanyaan Umum"}
+              </h2>
+              <div className="space-y-2">
+                {NARASUMBER_FAQ.map((faq) => (
+                  <details
+                    key={faq.questionId}
+                    className="p-3 border border-border rounded bg-muted/30"
+                  >
+                    <summary className="text-sm font-bold text-[var(--vt-ink)] cursor-pointer">
+                      {isEn ? faq.questionEn : faq.questionId}
+                    </summary>
+                    <p className="text-xs leading-relaxed text-muted-foreground pt-2">
+                      {isEn ? faq.answerEn : faq.answerId}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </section>
+
+            {/* CTA penutup */}
+            <section className="p-4 vt-card-inset bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs space-y-2">
+              <h2 className="text-base font-bold text-[var(--vt-ink)]">
+                {isEn ? "Invite Sigit to Speak" : "Undang Sigit sebagai Narasumber"}
+              </h2>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {isEn
+                  ? "Fees depend on topic, duration, and format — contact for a quote. Mention the topic, date, format, and expected audience size."
+                  : "Biaya menyesuaikan topik, durasi, dan format — hubungi untuk penawaran. Sebutkan topik, tanggal, format, dan perkiraan jumlah peserta."}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={`https://wa.me/${NARASUMBER_WHATSAPP}?text=${waText}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="vt-btn vt-btn-chrome px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  WhatsApp {NARASUMBER_WHATSAPP}
+                </a>
+                <Link
+                  href="/"
+                  className="vt-btn px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  {isEn ? "Back to Profile" : "Kembali ke Profil"}
+                </Link>
+              </div>
+            </section>
+          </div>
+        </OSWindow>
+      </div>
+    </div>
+  );
+}
