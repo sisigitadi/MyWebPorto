@@ -106,7 +106,7 @@ export const LANDING_PAGES: LandingPage[] = [
     proof: [
       { titleId: "SOC Analyst — PT. Prospera Consulting Engineers", titleEn: "SOC Analyst — PT. Prospera Consulting Engineers", issuer: "Jakarta (Hybrid)", detailId: "Jan–Sep 2025 · playbook incident response & baseline Wazuh", detailEn: "Jan–Sep 2025 · incident response playbooks & Wazuh baseline" },
       { titleId: "Incident Handling Operational Coordinator — Kementerian Dalam Negeri RI", titleEn: "Incident Handling Operational Coordinator — Ministry of Home Affairs", issuer: "Kemendagri", detailId: "Okt–Des 2024 · triage alert Wazuh SIEM & FortiWeb WAF", detailEn: "Oct–Dec 2024 · Wazuh SIEM & FortiWeb WAF alert triage" },
-      { titleId: "Sertifikat SOC Analyst — Cyber Academy Indonesia", titleEn: "SOC Analyst Certificate — Cyber Academy Indonesia", issuer: "Cyber Academy Indonesia", detailId: "Des 2024 · tercatat di halaman sertifikat", detailEn: "Dec 2024 · listed on the certificates page" },
+      { titleId: "Sertifikat SOC Analyst — Cyber Academy Indonesia", titleEn: "SOC Analyst Certificate — Cyber Academy Indonesia", issuer: "Cyber Academy Indonesia", detailId: "Des 2024 · ID kredensial CSOC01112244312, dapat diverifikasi resmi", detailEn: "Dec 2024 · credential ID CSOC01112244312, officially verifiable" },
     ],
     proofLinkHref: "/sertifikat",
     proofLinkId: "Sertifikat & Kredensial",
@@ -158,7 +158,7 @@ export const LANDING_PAGES: LandingPage[] = [
     proofHeadingEn: "Verified Track Record",
     proof: [
       { titleId: "AI Trainer & LLM Evaluator — Freelance", titleEn: "AI Trainer & LLM Evaluator — Freelance", issuer: "Multiple AI Evaluation Platforms", detailId: "Jun 2024–sekarang · 1.000+ pasangan prompt-respons", detailEn: "Jun 2024–present · 1,000+ prompt-response pairs" },
-      { titleId: "Narasumber Bimtek Mastering AI Tools and Prompt Engineering", titleEn: "Speaker, Mastering AI Tools and Prompt Engineering Guidance", issuer: "PLATINDO Pusat Pelatihan", detailId: "Zoom · 26–27 November 2025", detailEn: "Zoom · 26–27 November 2025" },
+      { titleId: "Narasumber Bimtek Mastering AI Tools and Prompt Engineering", titleEn: "Speaker, Mastering AI Tools and Prompt Engineering Guidance", issuer: "PLATINDO Pusat Pelatihan", detailId: "Zoom · 26–27 November 2025 · No. 11.127/ZOOM/PLATINDO/XI/2025", detailEn: "Zoom · 26–27 November 2025 · No. 11.127/ZOOM/PLATINDO/XI/2025" },
       { titleId: "Proyek PromptMatrix 2.0", titleEn: "PromptMatrix 2.0 Project", issuer: "sigitadi.id/proyek", detailId: "Platform benchmarking prompt multi-LLM", detailEn: "Multi-LLM prompt benchmarking platform" },
     ],
     proofLinkHref: "/proyek/promptmatrix-2-0",
@@ -318,7 +318,7 @@ export const LANDING_PAGES: LandingPage[] = [
     proof: [
       { titleId: "Incident Handling Operational Coordinator — Kementerian Dalam Negeri RI", titleEn: "Incident Handling Operational Coordinator — Ministry of Home Affairs", issuer: "Kemendagri", detailId: "Okt–Des 2024 · triage alert Wazuh SIEM & FortiWeb WAF", detailEn: "Oct–Dec 2024 · Wazuh SIEM & FortiWeb WAF alert triage" },
       { titleId: "SOC Analyst — PT. Prospera Consulting Engineers", titleEn: "SOC Analyst — PT. Prospera Consulting Engineers", issuer: "Jakarta (Hybrid)", detailId: "Jan–Sep 2025 · playbook incident response & baseline Wazuh", detailEn: "Jan–Sep 2025 · incident response playbooks & Wazuh baseline" },
-      { titleId: "Sertifikat Security Monitoring dengan Wazuh & SOC Analyst", titleEn: "Wazuh Security Monitoring & SOC Analyst Certificates", issuer: "Taalenta / Cyber Academy Indonesia", detailId: "2024 · tercatat di halaman sertifikat", detailEn: "2024 · listed on the certificates page" },
+      { titleId: "Sertifikat Security Monitoring dengan Wazuh & SOC Analyst", titleEn: "Wazuh Security Monitoring & SOC Analyst Certificates", issuer: "Taalenta / Cyber Academy Indonesia", detailId: "Okt 2024 (Wazuh) & Des 2024 (SOC, CSOC01112244312) · tercatat di halaman sertifikat", detailEn: "2024 · listed on the certificates page" },
     ],
     proofLinkHref: "/sertifikat",
     proofLinkId: "Sertifikat & Kredensial",
@@ -475,7 +475,7 @@ export const LANDING_PAGES: LandingPage[] = [
     proofHeadingId: "Rekam Jejak Terverifikasi",
     proofHeadingEn: "Verified Track Record",
     proof: [
-      { titleId: "Narasumber Training IT Security Awareness and Cybersecurity Protection 2026", titleEn: "Speaker, IT Security Awareness and Cybersecurity Protection Training 2026", issuer: "PT. Sainstara Media Edukasi", detailId: "Hotel Fave Blok M Jakarta · 26 November 2026 · sertifikat resmi", detailEn: "Hotel Fave Blok M Jakarta · 26 November 2026 · official certificate" },
+      { titleId: "Narasumber Training IT Security Awareness and Cybersecurity Protection 2026", titleEn: "Speaker, IT Security Awareness and Cybersecurity Protection Training 2026", issuer: "PT. Sainstara Media Edukasi", detailId: "Hotel Fave Blok M Jakarta · 26 November 2026 · No. 039.SAINSTARA/JKT/XI/2026", detailEn: "Hotel Fave Blok M Jakarta · 26 November 2026 · No. 039.SAINSTARA/JKT/XI/2026" },
       { titleId: "SOC Analyst — PT. Prospera Consulting Engineers", titleEn: "SOC Analyst — PT. Prospera Consulting Engineers", issuer: "Jakarta (Hybrid)", detailId: "Jan–Sep 2025 · playbook incident response & baseline Wazuh", detailEn: "Jan–Sep 2025 · incident response playbooks & Wazuh baseline" },
       { titleId: "Incident Handling Operational Coordinator — Kementerian Dalam Negeri RI", titleEn: "Incident Handling Operational Coordinator — Ministry of Home Affairs", issuer: "Kemendagri", detailId: "Okt–Des 2024 · triage alert Wazuh SIEM & FortiWeb WAF", detailEn: "Oct–Dec 2024 · Wazuh SIEM & FortiWeb WAF alert triage" },
     ],
@@ -528,7 +528,7 @@ export const LANDING_PAGES: LandingPage[] = [
     proofHeadingId: "Rekam Jejak Terverifikasi",
     proofHeadingEn: "Verified Track Record",
     proof: [
-      { titleId: "Sertifikat AI Workflow Automation Mastery From 0", titleEn: "AI Workflow Automation Mastery From 0 Certificate", issuer: "Coding Studio", detailId: "9 Desember 2026 · dapat diverifikasi resmi", detailEn: "9 December 2026 · officially verifiable" },
+      { titleId: "Sertifikat AI Workflow Automation Mastery From 0", titleEn: "AI Workflow Automation Mastery From 0 Certificate", issuer: "Coding Studio", detailId: "9 Desember 2026 · ID kredensial KN4I83H5G3, dapat diverifikasi resmi", detailEn: "9 December 2026 · credential ID KN4I83H5G3, officially verifiable" },
       { titleId: "AI Trainer & LLM Evaluator — Freelance", titleEn: "AI Trainer & LLM Evaluator — Freelance", issuer: "Multiple AI Evaluation Platforms", detailId: "Jun 2024–sekarang · menilai faktualitas hasil LLM sebelum dipercaya workflow", detailEn: "Jun 2024–present · judging LLM output factuality before workflows trust it" },
       { titleId: "Agency Hub Studio", titleEn: "Agency Hub Studio", issuer: "agency.sigitadi.id", detailId: "Portal proyek dengan alur permintaan, proposal, dan invoice yang terotomasi", detailEn: "Project portal with automated request, proposal, and invoice flows" },
     ],
@@ -812,6 +812,30 @@ const LANDING_EXTRA_FAQ: Record<string, LandingFaq[]> = {
 
 for (const page of LANDING_PAGES) {
   page.faq = [...page.faq.slice(0, 2), ...(LANDING_EXTRA_FAQ[page.slug] ?? []), ...page.faq.slice(2)];
+}
+
+
+/**
+ * Batasan jujur per halaman (first-hand specificity): apa yang TIDAK
+ * dikerjakan/dijanjikan. Konten non-komoditas — fakta proses & batas
+ * yang hanya bisa ditulis dari pengalaman sendiri.
+ */
+const LANDING_LIMITS: Record<string, LandingFaq> = {
+  "audit-keamanan-website": { questionId: "Apa batasan audit ini?", answerId: "Audit ini pemeriksaan celah dan konfigurasi dengan laporan prioritas, bukan pentest eksploitasi mendalam ala red team dan bukan jaminan website tidak akan pernah dibobol. Bila kebutuhan Anda di luar itu, akan dikatakan terus terang dan diarahkan ke pihak yang tepat.", questionEn: "What are the limits of this audit?", answerEn: "This is a weakness and configuration audit with a prioritized report, not deep red-team exploitation testing and not a guarantee a site can never be breached. If your need goes beyond that, it will be said plainly and you will be pointed to the right party." },
+  "ai-trainer": { questionId: "Apa batasan kerja sama AI Trainer ini?", answerId: "Evaluasi dan pengujian prompt dilakukan mengikuti rubrik yang disepakati; nama platform klien tidak diungkap karena pekerjaan evaluasi umumnya terikat kerahasiaan. Yang bisa ditunjukkan publik adalah rekam jejak, sertifikat narasumber, dan proyek PromptMatrix.", questionEn: "What are the limits of this AI Trainer engagement?", answerEn: "Evaluation and prompt testing follow agreed rubrics; client platform names are not disclosed because evaluation work is generally confidential. What can be shown publicly is the track record, speaker certificate, and the PromptMatrix project." },
+  "integrasi-ai": { questionId: "Apa yang tidak dijanjikan integrasi AI ini?", answerId: "Tidak ada janji bot menjawab semua hal atau menggantikan admin sepenuhnya. Integrasi dirancang dengan cakupan jelas dan serah-terima manusia; di luar cakupan, bot meneruskan — bukan mengarang.", questionEn: "What does this AI integration not promise?", answerEn: "No promise that a bot answers everything or fully replaces admins. Integrations are built with clear scope and human handover; out of scope, the bot escalates — it does not make things up." },
+  "pembuatan-web-app": { questionId: "Proyek seperti apa yang tidak diambil?", answerId: "Website promosi sekali jadi yang dikejar harga termurah bukan fokusnya; untuk kebutuhan itu akan dikatakan terus terang. Fokusnya sistem kerja dan MVP yang dipakai, dirawat, dan dikembangkan.", questionEn: "What projects are not taken on?", answerEn: "One-off promo websites chasing the lowest price are not the focus; that will be said plainly. The focus is work systems and MVPs that get used, maintained, and grown." },
+  "konsultan-wazuh-siem": { questionId: "Apa batasan konsultasi Wazuh ini?", answerId: "Implementasi dan tuning Wazuh, bukan layanan managed SOC 24/7 yang mengawasi alert Anda setiap jam. Setelah serah terima, yang membaca alert adalah tim Anda dengan playbook yang disiapkan; pendampingan berkala bisa disepakati terpisah.", questionEn: "What are the limits of this Wazuh consulting?", answerEn: "Wazuh implementation and tuning, not a 24/7 managed SOC watching your alerts around the clock. After handover, your team reads alerts with the prepared playbooks; periodic support can be agreed separately." },
+  "pelatihan-prompt-engineering": { questionId: "Apa batasan pelatihan ini?", answerId: "Pelatihan membuat peserta mampu menyusun dan memeriksa prompt untuk pekerjaannya, bukan menjamin hasil AI selalu benar. Pemeriksaan hasil dan keamanan data tetap diajarkan sebagai kebiasaan wajib, bukan pelengkap.", questionEn: "What are the limits of this training?", answerEn: "Training makes participants able to write and verify prompts for their work; it does not guarantee AI output is always correct. Output verification and data safety are taught as mandatory habits, not extras." },
+  "chatbot-whatsapp-ai": { questionId: "Apa batasan chatbot WhatsApp ini?", answerId: "Bot menjawab dari data bisnis yang Anda berikan dan meneruskan sisanya ke admin; ia tidak menggantikan admin untuk komplain, negosiasi, atau keputusan harga khusus. Kanal resmi dan kebijakan WhatsApp yang berlaku tetap harus dipatuhi bisnis Anda.", questionEn: "What are the limits of this WhatsApp chatbot?", answerEn: "The bot answers from business data you provide and escalates the rest to an admin; it does not replace admins for complaints, negotiation, or special pricing decisions. Official channels and applicable WhatsApp policies remain your business's responsibility." },
+  "keamanan-siber-umkm": { questionId: "Apa batasan layanan keamanan UMKM ini?", answerId: "Fokusnya menutup celah paling berisiko dengan langkah yang sanggup dijalankan usaha kecil, bukan kepatuhan formal ala ISO 27001 atau audit bersertifikat. Bila usaha Anda sudah butuh level itu, akan diarahkan dengan jujur.", questionEn: "What are the limits of this SME security service?", answerEn: "The focus is closing the riskiest gaps with steps a small business can actually run, not formal ISO 27001-style compliance or certified audits. If your business already needs that level, you will be pointed there honestly." },
+  "otomasi-workflow-ai": { questionId: "Workflow apa yang tidak diotomasi?", answerId: "Keputusan yang menyangkut uang, data pelanggan sensitif, atau penilaian manusia tidak diotomasi penuh; AI menyiapkan, manusia menyetujui. Workflow yang polanya belum jelas juga dirapikan dulu sebelum diotomasi.", questionEn: "Which workflows are not automated?", answerEn: "Decisions involving money, sensitive customer data, or human judgment are not fully automated; AI prepares, humans approve. Workflows whose pattern is still unclear get tidied first before automation." },
+  "jasa-evaluasi-llm": { questionId: "Apa batasan jasa evaluasi ini?", answerId: "Penilaian mengikuti rubrik dan perangkat platform Anda; data evaluasi klien tidak dibawa keluar atau ditampilkan publik. Yang ditawarkan adalah ketelitian penilai berpengalaman, bukan akses ke data platform mana pun.", questionEn: "What are the limits of this evaluation service?", answerEn: "Judging follows your rubric and platform tooling; client evaluation data is never taken out or shown publicly. What is offered is an experienced judge's rigor, not access to any platform's data." },
+};
+
+for (const page of LANDING_PAGES) {
+  const limit = LANDING_LIMITS[page.slug];
+  if (limit) page.faq = [...page.faq, limit];
 }
 
 /**
