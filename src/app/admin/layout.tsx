@@ -18,16 +18,27 @@ export const metadata: Metadata = {
   },
 };
 
-/** Probe ringan reachability database (dipakai badge status di header admin). */
+/**
+ * Probe ringan reachability database (dipakai badge status di header admin).
+ * Batas 6 detik: koneksi dingin ke pooler Supabase dari instance serverless
+ * baru terukur bisa >2,5 detik (14 Des 2026 badge "Offline" palsu padahal
+ * query publik/media tetap sukses), jadi batas lama terlalu ketat dan
+ * memvonis DB mati hanya karena lambat. Error dicatat (tanpa kredensial)
+ * agar penyebab asli terlihat di log Vercel.
+ */
 async function probeDb(): Promise<boolean> {
   if (!isDbConnected) return false;
   try {
     await Promise.race([
-      db.query.profiles.findFirst(),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("timeout 2.5s")), 2500)),
+      db.query.profiles.findFirst({ columns: { id: true } }),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("timeout 6s")), 6000)),
     ]);
     return true;
-  } catch {
+  } catch (err) {
+    console.warn(
+      "probeDb gagal:",
+      err instanceof Error ? `${err.name}: ${err.message}` : "unknown error"
+    );
     return false;
   }
 }
@@ -47,8 +58,7 @@ export default async function AdminLayout({
     notFound();
   }
 
-  const profile = await getProfile();
-  const dbConnected = await probeDb();
+  const [profile, dbConnected] = await Promise.all([getProfile(), probeDb()]);
 
   const content = (
     <ThemeProvider>
