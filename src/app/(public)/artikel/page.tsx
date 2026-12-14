@@ -33,9 +33,11 @@ export const metadata: Metadata = {
   },
 };
 
-// Cache 5 menit: render kosong/basi (mis. DB tak terbaca saat deploy)
-// tidak terkunci 24 jam; revalidatePath admin tetap memicu pembaruan langsung.
-export const revalidate = 300;
+// Dinamis per request (seperti llms.txt): prerender saat build bisa
+// membekukan fallback kosong bila DB tak terbaca, dan ISR tidak selalu
+// meregenerasi tepat waktu — halaman daftar harus selalu membaca DB live
+// agar konten terpublikasi tampil dan terindeks.
+export const dynamic = "force-dynamic";
 
 export default async function ArticlesPage() {
   // Gate feature flag (settings.features): app Artikel OS di-exclude dari
