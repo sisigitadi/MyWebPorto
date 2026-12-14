@@ -292,7 +292,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                           {cert.issuedDate}
                         </span>
                       </span>
-                      <span className="text-[11px] font-sans font-bold text-[var(--vt-ink)] leading-snug line-clamp-2 group-hover:underline">
+                      <span className="text-[11px] font-sans font-bold text-[var(--vt-ink)] leading-snug line-clamp-3 min-h-[2.625rem] break-words group-hover:underline">
                         {certTitle}
                       </span>
                       <span className="text-[10px] font-mono text-muted-foreground break-words leading-snug">
