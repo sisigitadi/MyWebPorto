@@ -1,6 +1,6 @@
 import { CertificateData, ProfileData } from "@/lib/dummy-data";
 import { safeJsonLd } from "@/lib/json-ld";
-import { SITE_BRAND } from "@/lib/seo-config";
+import { normalizeDisplayName, SITE_BRAND } from "@/lib/seo-config";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 import { EDUCATION } from "@/lib/profile-cards-meta";
 
@@ -14,6 +14,7 @@ export function JsonLdSchema({
   scope: "site" | "home";
 }) {
   const baseUrl = canonicalBaseUrl();
+  const displayName = normalizeDisplayName(profile.name);
 
   const personId = `${baseUrl}/#sigitadi`;
   const websiteId = `${baseUrl}/#website`;
@@ -52,7 +53,7 @@ export function JsonLdSchema({
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": personId,
-    name: profile.name,
+    name: displayName,
     jobTitle: profile.headline || "Senior Web Developer & Full Stack Engineer",
     description: profile.bio,
     image: avatarAbsolute,
@@ -116,7 +117,7 @@ export function JsonLdSchema({
     "@type": "ProfilePage",
     "@id": `${baseUrl}/#webpage`,
     url: baseUrl,
-    name: `${profile.name} - Portofolio & Workstation`,
+    name: `${displayName} - Portofolio & Workstation`,
     isPartOf: {
       "@type": "WebSite",
       "@id": websiteId,
@@ -150,11 +151,10 @@ export function JsonLdSchema({
   const professionalServiceSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: `Jasa Pembuatan Website & Aplikasi Web - ${profile.name}`,
+    name: `Layanan Artificial Intelligence & Cybersecurity - ${displayName}`,
     image: `${baseUrl}/opengraph-image`,
     url: baseUrl,
     telephone: profile.phone,
-    priceRange: "$$",
     address: {
       "@type": "PostalAddress",
       addressLocality: profile.location || "Jakarta",
@@ -172,7 +172,7 @@ export function JsonLdSchema({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Jasa Pembuatan Website & Aplikasi Full Stack",
+            name: "Pembuatan Web App & Aplikasi Full Stack",
             description: "Pengembangan sistem web modern berbasis Next.js, React, Node.js, dan arsitektur cloud serverless berkinerja tinggi.",
           },
         },

@@ -78,17 +78,17 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     slug: "audit-keamanan-website",
     path: "/audit-keamanan-website",
-    metaTitle: "Jasa Audit Keamanan Website & Konsultan Wazuh SIEM",
+    metaTitle: "Jasa Audit Keamanan Website & Hardening Server",
     metaDescription:
-      "Audit keamanan website, hardening server, dan konsultasi Wazuh SIEM oleh Sigit Adi Irianto, SOC Analyst berpengalaman di kementerian dan swasta. Jakarta, Tangerang, dan remote Indonesia.",
-    keywords: ["jasa audit keamanan website", "audit keamanan web", "konsultan Wazuh SIEM Indonesia", "hardening server Linux", "SOC analyst freelance", "pentest website Indonesia"],
-    ogTitle: "Audit Keamanan Website & Wazuh SIEM",
-    ogSubtitle: "Audit keamanan web, hardening, dan monitoring Wazuh SIEM dari pengalaman SOC Analyst — Jakarta/Tangerang & remote.",
+      "Audit keamanan website dan hardening server oleh Sigit Adi Irianto, SOC Analyst berpengalaman di kementerian dan swasta. Jakarta, Tangerang, dan remote Indonesia.",
+    keywords: ["jasa audit keamanan website", "audit keamanan web", "hardening server Linux", "SOC analyst freelance", "pentest website Indonesia"],
+    ogTitle: "Audit Keamanan Website & Hardening Server",
+    ogSubtitle: "Audit keamanan web dan hardening server dari pengalaman SOC Analyst — Jakarta/Tangerang & remote.",
     ogBadge: "SIGITOS // AUDIT KEAMANAN",
-    eyebrowId: "Cybersecurity // Audit & SIEM",
-    eyebrowEn: "Cybersecurity // Audit & SIEM",
-    h1Id: "Jasa Audit Keamanan Website & Konsultan Wazuh SIEM di Indonesia",
-    h1En: "Website Security Audit & Wazuh SIEM Consultant in Indonesia",
+    eyebrowId: "Cybersecurity // Audit Keamanan",
+    eyebrowEn: "Cybersecurity // Security Audit",
+    h1Id: "Jasa Audit Keamanan Website & Hardening Server di Indonesia",
+    h1En: "Website Security Audit & Server Hardening in Indonesia",
     introId:
       "Sigit Adi Irianto membantu perusahaan dan institusi memeriksa keamanan website, mengeraskan (hardening) server, dan memasang monitoring Wazuh SIEM. Pengalamannya bukan cuma memindai: ia pernah jadi SOC Analyst dan koordinator penanganan insiden siber, jadi temuan audit diterjemahkan jadi langkah perbaikan yang masuk akal, bukan sekadar daftar celah.",
     introEn:
@@ -123,10 +123,10 @@ export const LANDING_PAGES: LandingPage[] = [
     ],
     ctaHeadingId: "Minta Audit Keamanan",
     ctaHeadingEn: "Request a Security Audit",
-    serviceName: "Audit Keamanan Website & Konsultasi Wazuh SIEM",
-    serviceType: "Audit keamanan website, hardening server, konsultasi dan implementasi Wazuh SIEM",
+    serviceName: "Audit Keamanan Website & Hardening Server",
+    serviceType: "Audit keamanan website dan hardening server",
     jobTitle: "SOC Analyst, AI Trainer & LLM Evaluator",
-    llmsLine: "Audit keamanan website, hardening, dan konsultasi Wazuh SIEM; bukti: SOC Analyst Prospera dan koordinator incident handling Kemendagri.",
+    llmsLine: "Audit keamanan website dan hardening server; bukti: SOC Analyst Prospera dan koordinator incident handling Kemendagri.",
   },
   {
     slug: "ai-trainer",
@@ -857,7 +857,7 @@ export function serviceForArticle(slug: string, tags: string[] = []): { href: st
     return { href: "/konsultan-wazuh-siem", labelId: "Konsultan Wazuh SIEM & Monitoring SOC", labelEn: "Wazuh SIEM Consultant & SOC Monitoring" };
   }
   if (/(ssh|hardening|malware|serangan-siber|cybersecurity|keamanan|security)/.test(hay)) {
-    return { href: "/audit-keamanan-website", labelId: "Jasa Audit Keamanan Website & Konsultan Wazuh SIEM", labelEn: "Website Security Audit & Wazuh SIEM Consulting" };
+    return { href: "/audit-keamanan-website", labelId: "Jasa Audit Keamanan Website & Hardening Server", labelEn: "Website Security Audit & Server Hardening" };
   }
   if (/(prompt-engineering|pelatihan-ai|training-ai|bimtek)/.test(hay)) {
     return { href: "/pelatihan-prompt-engineering", labelId: "Pelatihan Prompt Engineering & AI Tools", labelEn: "Prompt Engineering & AI Tools Training" };

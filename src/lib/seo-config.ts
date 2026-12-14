@@ -297,3 +297,11 @@ export async function saveSeoConfig(input: StoredSeoConfig): Promise<void> {
 
   await setSetting(SETTING_KEY, next);
 }
+
+/** Rapikan penulisan nama+gelar dari data admin (mis. "Nama. S,Kom" -> "Nama, S.Kom"). */
+export function normalizeDisplayName(name: string): string {
+  return name
+    .replace(/\.\s*S,Kom\b/g, ", S.Kom")
+    .replace(/\bS,Kom\b/g, "S.Kom")
+    .trim();
+}

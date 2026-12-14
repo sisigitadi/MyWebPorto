@@ -135,7 +135,7 @@ export const translations: Record<Language, Translations> = {
     certs_badge: "CREDENTIALS // NARASUMBER & KOMPETENSI",
     certs_title: "Sertifikat Narasumber & Kompetensi",
     certs_subtitle:
-      "Bukti peran sebagai pembicara, sertifikasi kompetensi resmi, keterlibatan juri, serta lisensi profesional yang terverifikasi.",
+      "Bukti peran sebagai narasumber, sertifikasi kompetensi, dan pelatihan yang terverifikasi.",
     certs_empty: "Belum ada sertifikat yang dipublikasikan.",
     certs_filter_empty: "Belum ada sertifikat pada kategori ini.",
     certs_featured_title: "Sorotan Utama",
@@ -517,7 +517,7 @@ export const translations: Record<Language, Translations> = {
     certs_badge: "CREDENTIALS // SPEAKING & COMPETENCY",
     certs_title: "Speaking & Competency Certificates",
     certs_subtitle:
-      "Verified records of speaking engagements, official competency certifications, judging roles, and professional credentials.",
+      "Verified records of speaking engagements, competency certifications, and training.",
     certs_empty: "No published certificates yet.",
     certs_filter_empty: "No certificates found in this category.",
     certs_featured_title: "Featured Highlights",
