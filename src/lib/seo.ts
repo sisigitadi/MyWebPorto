@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { resolveOgMeta, resolveVerification } from "@/lib/seo-config";
+import { normalizeDisplayName, resolveOgMeta, resolveVerification } from "@/lib/seo-config";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 
 export interface LlmsEntry {
@@ -52,11 +52,11 @@ export function buildLlmsTxt(input: {
   experience?: LlmsExperienceEntry[];
   education?: LlmsEducationEntry[];
 }): string {
-  const { baseUrl, profile, services, projects, articles, products, certificates, experience, education } = input;
+  const { baseUrl, profile, projects, articles, products, certificates, experience, education } = input;
   const cleanSummary = (s?: string | null) =>
     s ? s.replace(/\s+/g, " ").trim().slice(0, 240) : "";
   const lines: string[] = [
-    `# ${profile.name}`,
+    `# ${normalizeDisplayName(profile.name)}`,
     "",
     `> ${profile.headline}`,
     "",
@@ -88,9 +88,8 @@ export function buildLlmsTxt(input: {
       : []),
     "## Layanan",
     "",
-    ...services.slice(0, 12).map((s) => `- ${s}`),
     `- [Narasumber AI & Cybersecurity](${baseUrl}/narasumber): Sigit Adi Irianto, pembicara dan trainer AI tools, prompt engineering, dan IT security awareness; onsite Jakarta/Tangerang, online via Zoom. Bukti: sertifikat narasumber Sainstara (2026) dan PLATINDO (2025). Kontak email x@sigitadi.id.`,
-    `- [Audit Keamanan Website & Konsultasi Wazuh SIEM](${baseUrl}/audit-keamanan-website): Jasa audit keamanan website, hardening server Linux, implementasi Wazuh SIEM, dan pendampingan SOC/incident response di Indonesia (remote; onsite Jakarta/Tangerang). Bukti: SOC Analyst Prospera (2025), koordinator incident handling Kemendagri (2024), sertifikat SOC Analyst Cyber Academy. Kontak email x@sigitadi.id.`,
+    `- [Audit Keamanan Website & Hardening Server](${baseUrl}/audit-keamanan-website): Jasa audit keamanan website, hardening server Linux, dan pendampingan perbaikan temuan di Indonesia (remote; onsite Jakarta/Tangerang). Bukti: SOC Analyst Prospera (2025), koordinator incident handling Kemendagri (2024), sertifikat SOC Analyst Cyber Academy. Kontak email x@sigitadi.id.`,
     `- [AI Trainer & LLM Evaluator](${baseUrl}/ai-trainer): AI Trainer & LLM Evaluator bahasa Indonesia sejak Jun 2024, 1.000+ pasangan prompt-respons dinilai (faktualitas, instruksi, keamanan); prompt engineering dan pelatihan AI tools. Kontak email x@sigitadi.id.`,
     `- [Integrasi AI & Bot Otomasi Bisnis](${baseUrl}/integrasi-ai): Jasa integrasi AI, bot otomasi, sistem WhatsApp untuk bisnis, dan workflow LLM untuk UMKM/institusi Indonesia, dengan keamanan data dan serah-terima ke admin manusia. Kontak email x@sigitadi.id.`,
     `- [Pembuatan Web App & MVP Next.js](${baseUrl}/pembuatan-web-app): Jasa pembuatan web app & MVP Next.js/TypeScript dan SaaS kustom untuk UMKM/institusi Indonesia, dengan integrasi AI dan keamanan sejak awal. Kontak email x@sigitadi.id.`,
@@ -288,16 +287,17 @@ export function formatSeoTitle(rawTitle: string, brand = "Sigit Adi Irianto", ma
 
 export async function generateDynamicMetadata(): Promise<Metadata> {
   const profile = await getProfile();
+  const displayName = normalizeDisplayName(profile.name);
   const appUrl = canonicalBaseUrl();
 
-  const defaultTitle = `${profile.name} — ${profile.headline || "Artificial Intelligence | Cybersecurity"}`;
+  const defaultTitle = `${displayName} — ${profile.headline || "Artificial Intelligence | Cybersecurity"}`;
   const description = profile.bio; // diganti og.description di bawah bila override admin ada
 
   // Open Graph & token verifikasi: override admin (settings "seo") → turunan
   // profil. Dipakai bersama route /opengraph-image.tsx agar tag & gambar
   // selalu sinkron dengan pratinjau di /admin/seo.
   const og = await resolveOgMeta({
-    name: profile.name,
+    name: displayName,
     headline: profile.headline,
     bio: profile.bio,
   });
@@ -307,12 +307,12 @@ export async function generateDynamicMetadata(): Promise<Metadata> {
     metadataBase: new URL(appUrl),
     title: {
       default: defaultTitle,
-      template: `%s | ${profile.name}`,
+      template: `%s | ${displayName}`,
     },
     description: og.description || description,
     keywords: [
       defaultTitle,
-      profile.name,
+      displayName,
       profile.headline,
       "AI Trainer Indonesia",
       "LLM Evaluator",
@@ -328,9 +328,9 @@ export async function generateDynamicMetadata(): Promise<Metadata> {
       "Artificial Intelligence Indonesia",
       ...(profile.skills || []),
     ],
-    authors: [{ name: profile.name, url: appUrl }],
-    creator: profile.name,
-    publisher: profile.name,
+    authors: [{ name: displayName, url: appUrl }],
+    creator: displayName,
+    publisher: displayName,
     alternates: { ...localeAlternates(appUrl), types: { "application/rss+xml": `${appUrl}/feed.xml` } },
     openGraph: {
       type: "website",
@@ -339,7 +339,7 @@ export async function generateDynamicMetadata(): Promise<Metadata> {
       url: appUrl,
       title: og.title || defaultTitle,
       description: og.description,
-      siteName: profile.name,
+      siteName: displayName,
       images:
         og.imageUrl === "/opengraph-image"
           ? [

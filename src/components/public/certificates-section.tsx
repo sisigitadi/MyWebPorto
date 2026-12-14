@@ -177,8 +177,8 @@ export function CertificatesSection({
                 url="/sertifikat"
                 summary={
                   isEn
-                    ? "Verified speaking engagements, competency certifications, judging roles, and professional credentials of Sigit Adi Irianto."
-                    : "Rekam jejak sertifikat narasumber, sertifikasi kompetensi resmi, peran juri, dan kredensial profesional Sigit Adi Irianto."
+                    ? "Verified speaking engagements, competency certifications, and training records of Sigit Adi Irianto."
+                    : "Rekam jejak sertifikat narasumber, sertifikasi kompetensi, dan pelatihan Sigit Adi Irianto."
                 }
                 badge={isEn ? "CERTIFICATES" : "SERTIFIKAT"}
                 thumbnailUrl="/sertifikat/opengraph-image"
