@@ -63,10 +63,10 @@ export function NarasumberContent() {
               <p className="text-sm leading-relaxed text-[var(--vt-ink)] max-w-3xl border-l-4 border-primary bg-muted/30 p-3">
                 {isEn ? NARASUMBER_ANSWER_EN : NARASUMBER_ANSWER_ID}
               </p>
-              <div className="flex flex-wrap gap-2 pt-1">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 pt-1">
                 <a
                   href={mailHref}
-                  className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial break-all"
+                  className="vt-btn vt-btn-chrome w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5 break-all"
                 >
                   <Mail className="h-4 w-4" />
                   {isEn ? `Email ${NARASUMBER_EMAIL}` : `Email ${NARASUMBER_EMAIL}`}
@@ -75,7 +75,7 @@ export function NarasumberContent() {
                   href={NARASUMBER_AGENCY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial"
+                  className="vt-btn vt-btn-pink w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5 order-first"
                 >
                   <Globe className="h-4 w-4" />
                   {isEn ? "Invite as Speaker" : "Undang sebagai Narasumber"}
@@ -238,23 +238,26 @@ export function NarasumberContent() {
                   ? "Fees depend on topic, duration, and format — contact for a quote. Mention the topic, date, format, and expected audience size."
                   : "Biaya menyesuaikan topik, durasi, dan format — hubungi untuk penawaran. Sebutkan topik, tanggal, format, dan perkiraan jumlah peserta."}
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
                 <a
                   href={mailHref}
-                  className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial break-all"
+                  className="vt-btn vt-btn-chrome w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5 break-all"
                 >
                   <Mail className="h-4 w-4" />
                   {NARASUMBER_EMAIL}
                 </a>
-                <Link
-                  href="/#kontak"
-                  className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial"
+                <a
+                  href={NARASUMBER_AGENCY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="vt-btn vt-btn-pink w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5 order-first"
                 >
-                  {isEn ? "Contact Form" : "Formulir Kontak"}
-                </Link>
+                  <Globe className="h-4 w-4" />
+                  {isEn ? "Invite as Speaker" : "Undang sebagai Narasumber"}
+                </a>
                 <Link
                   href="/"
-                  className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial"
+                  className="vt-btn vt-btn-chrome w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5"
                 >
                   {isEn ? "Back to Profile" : "Kembali ke Profil"}
                 </Link>

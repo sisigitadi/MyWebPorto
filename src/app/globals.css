@@ -523,6 +523,15 @@ svg {
     6px 6px 0 rgba(0, 0, 0, 0.45);
 }
 
+/* Fokus keyboard harus terlihat di semua tombol retro, termasuk <a>
+   polos yang tidak lewat komponen Button (tanpa ring bawaan). */
+.vt-btn:focus-visible,
+.vt-btn-chrome:focus-visible,
+.vt-btn-pink:focus-visible {
+  outline: 3px solid var(--vt-ink);
+  outline-offset: 2px;
+}
+
 .vt-btn-pink:active {
   transform: translate(2px, 2px);
   box-shadow:

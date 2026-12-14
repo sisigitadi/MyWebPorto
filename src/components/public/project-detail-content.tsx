@@ -123,7 +123,7 @@ export function ProjectDetailContent({
           <Button
             asChild
             size="sm"
-            className="vt-btn vt-btn-chrome h-8 px-2 sm:px-3 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
+            className="vt-btn vt-btn-chrome min-h-[44px] px-2 sm:px-3 py-2 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
           >
             <Link href="/">
               <Monitor className="h-3.5 w-3.5 text-primary" />
@@ -136,7 +136,7 @@ export function ProjectDetailContent({
           <Button
             asChild
             size="sm"
-            className="vt-btn vt-btn-chrome h-8 px-2 sm:px-3 font-mono text-xs font-bold gap-1 cursor-pointer border-primary/30 shrink-0"
+            className="vt-btn vt-btn-chrome min-h-[44px] px-2 sm:px-3 py-2 font-mono text-xs font-bold gap-1 cursor-pointer border-primary/30 shrink-0"
           >
             <Link href="/proyek">
               <ArrowLeft className="h-3.5 w-3.5" />
@@ -183,11 +183,11 @@ export function ProjectDetailContent({
 
               {/* CTA undang utama: langsung terlihat di bawah ringkasan,
                   mengarah ke Agency Hub dengan paket layanan terpilih. */}
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 pt-1">
                 <Button
                   asChild
                   size="default"
-                  className="vt-btn-pink h-10 px-5 font-mono font-bold text-xs uppercase gap-2"
+                  className="vt-btn vt-btn-pink w-full sm:w-auto min-h-[44px] px-5 py-2.5 font-mono font-bold text-sm uppercase gap-2"
                 >
                   <a href={agencyUrlForService(primaryServiceSlug)}>
                     <Mail className="h-4 w-4" />
@@ -197,7 +197,7 @@ export function ProjectDetailContent({
                 <Button
                   asChild
                   size="default"
-                  className="vt-btn h-10 px-4 font-mono font-bold text-xs gap-1.5"
+                  className="vt-btn vt-btn-chrome w-full sm:w-auto min-h-[44px] px-4 py-2.5 font-mono font-bold text-sm gap-1.5"
                 >
                   <Link href={primaryService.href}>
                     {isEnglish ? primaryService.labelEn : primaryService.labelId}
@@ -242,7 +242,7 @@ export function ProjectDetailContent({
                   <Button
                     asChild
                     size="sm"
-                    className="vt-btn-pink h-9 px-4 text-xs font-mono font-bold uppercase gap-1.5"
+                    className="vt-btn vt-btn-pink min-h-[44px] px-4 py-2 text-xs font-mono font-bold uppercase gap-1.5"
                   >
                     <a href={project.demoUrl} target="_blank" rel="nofollow noopener noreferrer">
                       <span>{t.detail_cta_demo}</span>
@@ -255,7 +255,7 @@ export function ProjectDetailContent({
                   <Button
                     asChild
                     size="sm"
-                    className="vt-btn h-9 px-4 text-xs font-mono font-bold uppercase gap-1.5"
+                    className="vt-btn vt-btn-chrome min-h-[44px] px-4 py-2 text-xs font-mono font-bold uppercase gap-1.5"
                   >
                     <a href={project.repoUrl} target="_blank" rel="nofollow noopener noreferrer">
                       <GithubIcon className="h-3.5 w-3.5" />
@@ -272,7 +272,7 @@ export function ProjectDetailContent({
                   badge="Proyek"
                   buttonText={language === "en" ? "Share" : "Bagikan"}
                   size="default"
-                  className="h-9 px-3.5 text-xs font-mono font-bold uppercase gap-1.5 vt-btn-chrome"
+                  className="min-h-[44px] px-3.5 py-2 text-xs font-mono font-bold uppercase gap-1.5 vt-btn vt-btn-chrome"
                 />
               </div>
             </div>
@@ -379,11 +379,21 @@ export function ProjectDetailContent({
               <p className="text-xs sm:text-sm font-mono text-muted-foreground max-w-lg mx-auto">
                 {ctaDesc}
               </p>
-              <div className="pt-2">
+              <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap justify-center gap-2.5">
                 <Button
                   asChild
                   size="default"
-                  className="vt-btn-pink h-10 px-6 font-mono font-bold text-xs uppercase gap-2"
+                  className="vt-btn vt-btn-pink w-full sm:w-auto min-h-[44px] px-6 py-2.5 font-mono font-bold text-sm uppercase gap-2"
+                >
+                  <a href={agencyUrlForService(primaryServiceSlug)}>
+                    <Mail className="h-4 w-4" />
+                    <span>{inviteLabelForService(primaryServiceSlug, isEnglish)}</span>
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  size="default"
+                  className="vt-btn vt-btn-chrome w-full sm:w-auto min-h-[44px] px-6 py-2.5 font-mono font-bold text-sm uppercase gap-2"
                 >
                   <a
                     href={CONTACT_SECTION_HREF}

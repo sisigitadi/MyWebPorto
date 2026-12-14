@@ -113,7 +113,7 @@ export function ArticleDetailContent({
           <Button
             asChild
             size="sm"
-            className="vt-btn vt-btn-chrome h-8 px-2 sm:px-3 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
+            className="vt-btn vt-btn-chrome min-h-[44px] px-2 sm:px-3 py-2 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
           >
             <Link href="/">
               <Monitor className="h-3.5 w-3.5 text-primary" />
@@ -126,7 +126,7 @@ export function ArticleDetailContent({
           <Button
             asChild
             size="sm"
-            className="vt-btn vt-btn-chrome h-8 px-2 sm:px-3 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
+            className="vt-btn vt-btn-chrome min-h-[44px] px-2 sm:px-3 py-2 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
           >
             <Link href="/#artikel">
               <ArrowLeft className="h-3.5 w-3.5" />
@@ -191,7 +191,7 @@ export function ArticleDetailContent({
                   badge="Artikel"
                   buttonText={isEn ? "Share Article" : "Bagikan Artikel"}
                   size="default"
-                  className="h-8 px-3 text-xs font-mono font-bold vt-btn vt-btn-chrome"
+                  className="min-h-[44px] px-3 py-2 text-xs font-mono font-bold vt-btn vt-btn-chrome"
                 />
               </div>
 
@@ -261,7 +261,7 @@ export function ArticleDetailContent({
               <Button
                 asChild
                 size="sm"
-                className="vt-btn-pink h-8 px-4 text-xs font-mono font-bold uppercase gap-1.5"
+                className="vt-btn vt-btn-chrome w-full sm:w-auto min-h-[44px] px-4 py-2.5 text-sm font-mono font-bold uppercase gap-1.5"
               >
                 <a
                   href={CONTACT_SECTION_HREF}
@@ -286,14 +286,19 @@ export function ArticleDetailContent({
                     <span className="text-xs font-mono text-muted-foreground block">
                       {isEn ? "See scope, proof, and FAQ — or invite directly, the right package is preselected." : "Lihat ruang lingkup, bukti, dan FAQ — atau undang langsung, paketnya sudah terpilih otomatis."}
                     </span>
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 pt-1">
                     <a
                       href={agencyUrlForService(svc.href.replace(/^\//, ""))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="vt-btn vt-btn-pink px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                      className="vt-btn vt-btn-pink w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5"
                     >
                       {inviteLabelForService(svc.href.replace(/^\//, ""), isEn)}
                     </a>
+                    <Link href="/" className="vt-btn vt-btn-chrome w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5">
+                      {isEn ? "Back to Profile" : "Kembali ke Profil"}
+                    </Link>
+                    </div>
                   </div>
                 </div>
               );
