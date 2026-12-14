@@ -21,14 +21,16 @@ const connectionString = process.env.DATABASE_URL || "postgres://dummy:dummy@loc
 // saat banyak instance hidup bersamaan — query lalu antre/macet dan
 // halaman force-dynamic ikut menggantung. Data publik kini di-cache
 // (src/lib/data-cache.ts), jadi 2 koneksi per instance cukup; timeout
-// pendek membuat koneksi macet cepat dilepas, bukan ditahan 10-15 detik.
+// pendek membuat koneksi macet cepat dilepas. idle 30 detik (bukan 5)
+// agar kunjungan admin tidak selalu membayar koneksi dingin ke pooler
+// yang terukur >2,5 detik dan memicu badge Offline palsu.
 const client =
   globalThis.__db_client__ ??
   postgres(connectionString, {
     prepare: false,
     max: 2,
-    idle_timeout: 5,
-    connect_timeout: 5,
+    idle_timeout: 30,
+    connect_timeout: 10,
     max_lifetime: 300,
   });
 
