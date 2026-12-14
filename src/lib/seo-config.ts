@@ -25,6 +25,7 @@
  */
 import type { Metadata } from "next";
 import { getSetting, setSetting } from "@/lib/settings";
+import { getCachedSiteData } from "@/lib/data-cache";
 
 /**
  * Nama brand situs (entitas yang dikenal mesin pencari) — satu sumber
@@ -96,8 +97,8 @@ function hasAnyAdminOverride(stored: StoredSeoConfig | null): boolean {
  * yang kosong jatuh ke fallback publik, key IndexNow yang kosong jatuh ke ""
  * (submit dilewati diam-diam — lihat lib/indexnow.ts).
  */
-export async function resolveSeoConfig(): Promise<ResolvedSeoConfig> {
-  const stored = await getSetting<StoredSeoConfig>(SETTING_KEY);
+async function resolveSeoConfigInternal(strict = false): Promise<ResolvedSeoConfig> {
+  const stored = await getSetting<StoredSeoConfig>(SETTING_KEY, { strict });
 
   const googleVerification = (
     stored?.googleVerification ||
@@ -131,6 +132,22 @@ export async function resolveSeoConfig(): Promise<ResolvedSeoConfig> {
     ogImageAlt,
     source,
   };
+}
+
+export async function resolveSeoConfig(): Promise<ResolvedSeoConfig> {
+  return getCachedSiteData("seo-config", () => resolveSeoConfigInternal(true), {
+    fallback: () => resolveSeoConfigInternal(false),
+    lastResort: {
+      googleVerification: (envGoogle() || PUBLIC_DEFAULT_GOOGLE_VERIFICATION).trim(),
+      bingVerification: (envBing() || PUBLIC_DEFAULT_BING_VERIFICATION).trim(),
+      indexNowKey: envIndexNowKey(),
+      ogTitle: "",
+      ogDescription: "",
+      ogImageUrl: "",
+      ogImageAlt: "",
+      source: envGoogle() || envBing() || envIndexNowKey() ? "env" : "default",
+    },
+  });
 }
 
 /**

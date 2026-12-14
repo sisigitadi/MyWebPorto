@@ -18,6 +18,7 @@
  */
 import { cache } from "react";
 import { getSetting, setSetting } from "@/lib/settings";
+import { getCachedSiteData } from "@/lib/data-cache";
 import {
   DEFAULT_FEATURES,
   FEATURE_KEYS,
@@ -34,14 +35,14 @@ const SETTING_KEY = "features";
  * Bila options?.preview === true, periksa apakah ada draf `features:draft`
  * terlebih dahulu (God Mode Fase 4).
  */
-const resolveFeaturesCached = cache(async (preview: boolean): Promise<Features> => {
+async function resolveFeaturesInternal(preview: boolean, strict = false): Promise<Features> {
   try {
     let stored: unknown = null;
     if (preview) {
       stored = await getSetting<unknown>(`${SETTING_KEY}:draft`);
     }
     if (!stored) {
-      stored = await getSetting<unknown>(SETTING_KEY);
+      stored = await getSetting<unknown>(SETTING_KEY, { strict: strict && !preview });
     }
     if (!stored || typeof stored !== "object") {
       return { ...DEFAULT_FEATURES };
@@ -55,9 +56,20 @@ const resolveFeaturesCached = cache(async (preview: boolean): Promise<Features> 
     }
     return out;
   } catch (err) {
+    if (strict) throw err;
     console.warn(`Gagal membaca setting "${SETTING_KEY}":`, err);
     return { ...DEFAULT_FEATURES };
   }
+}
+
+// Publik lewat Data Cache; mutasi admin (termasuk maintenance_mode)
+// membuang tag site-data, jadi perubahan tetap langsung berlaku.
+const resolveFeaturesCached = cache(async (preview: boolean): Promise<Features> => {
+  if (preview) return resolveFeaturesInternal(true, false);
+  return getCachedSiteData("features", () => resolveFeaturesInternal(false, true), {
+    fallback: () => resolveFeaturesInternal(false, false),
+    lastResort: { ...DEFAULT_FEATURES },
+  });
 });
 
 export async function resolveFeatures(options?: { preview?: boolean }): Promise<Features> {

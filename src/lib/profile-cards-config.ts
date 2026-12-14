@@ -7,6 +7,7 @@
  */
 import { cache } from "react";
 import { getSetting, setSetting } from "@/lib/settings";
+import { getCachedSiteData } from "@/lib/data-cache";
 import {
   DEFAULT_PROFILE_CARDS,
   ProfileCardsConfig,
@@ -20,23 +21,37 @@ const SETTING_KEY = "profile_cards";
  * Tidak pernah melempar error — bila data kosong/korup, otomatis fallback
  * ke DEFAULT_PROFILE_CARDS.
  */
-const resolveProfileCardsCached = cache(async (preview: boolean): Promise<ProfileCardsConfig> => {
+async function resolveProfileCardsInternal(
+  preview: boolean,
+  strict = false
+): Promise<ProfileCardsConfig> {
   try {
     let stored: unknown = null;
     if (preview) {
       stored = await getSetting<unknown>(`${SETTING_KEY}:draft`);
     }
     if (!stored) {
-      stored = await getSetting<unknown>(SETTING_KEY);
+      stored = await getSetting<unknown>(SETTING_KEY, { strict: strict && !preview });
     }
     if (!stored || typeof stored !== "object") {
       return { ...DEFAULT_PROFILE_CARDS };
     }
     return sanitizeProfileCards(stored);
   } catch (err) {
+    if (strict) throw err;
     console.warn(`Gagal membaca setting "${SETTING_KEY}":`, err);
     return { ...DEFAULT_PROFILE_CARDS };
   }
+}
+
+// Publik (non-preview) lewat Data Cache 300 detik; pratinjau draf God Mode
+// selalu baca langsung agar draf yang baru disimpan langsung terlihat.
+const resolveProfileCardsCached = cache(async (preview: boolean): Promise<ProfileCardsConfig> => {
+  if (preview) return resolveProfileCardsInternal(true, false);
+  return getCachedSiteData("profile-cards", () => resolveProfileCardsInternal(false, true), {
+    fallback: () => resolveProfileCardsInternal(false, false),
+    lastResort: { ...DEFAULT_PROFILE_CARDS },
+  });
 });
 
 export async function resolveProfileCards(options?: { preview?: boolean }): Promise<ProfileCardsConfig> {

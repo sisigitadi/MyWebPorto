@@ -1,7 +1,13 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from "vitest";
 
 // revalidatePath outside Next request context throws invariant - mock noop.
-vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
+vi.mock("next/cache", () => ({
+  revalidatePath: vi.fn(),
+  // data-cache.ts: di test tanpa DB cache dilewati; passthrough cukup.
+  unstable_cache: (fn: () => Promise<unknown>) => fn,
+  updateTag: vi.fn(),
+  revalidateTag: vi.fn(),
+}));
 
 import {
   reorderProjects,

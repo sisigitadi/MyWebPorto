@@ -109,8 +109,12 @@ import {
   putMedia,
 } from "@/lib/storage";
 import { PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
+import { bustSiteDataCache, getCachedSiteData } from "@/lib/data-cache";
 
 function revalidateCatalogFeeds() {
+  // Mutasi katalog: buang Data Cache data publik (tag site-data) agar
+  // baca berikutnya mengambil data segar dari DB, bukan cache 300 detik.
+  bustSiteDataCache();
   revalidatePath("/sitemap.xml");
   revalidatePath("/llms.txt");
   revalidatePath("/feed.xml");
@@ -236,11 +240,16 @@ export async function translateBatchAction(
 // ==========================================
 // PROFIL SERVER ACTIONS
 // ==========================================
-const getProfileInternal = cache(async (): Promise<ProfileData> => {
+// `strict` = jalur Data Cache: error DB melempar agar fallback tidak
+// ikut ter-cache (lihat src/lib/data-cache.ts). Non-strict = perilaku lama.
+async function getProfileInternal(strict = false): Promise<ProfileData> {
   const store = getLocalStore();
   const baseProfile = (store?.profile as ProfileData) || DUMMY_PROFILE;
 
-  if (!isDbConnected) return baseProfile;
+  if (!isDbConnected) {
+    if (strict) throw new Error("getProfile strict: database tidak terhubung");
+    return baseProfile;
+  }
   try {
     const res = await db.query.profiles.findFirst({
       where: eq(schema.profiles.id, "owner"),
@@ -331,6 +340,7 @@ const getProfileInternal = cache(async (): Promise<ProfileData> => {
       socialLinks: cleanSocialLinks,
     };
   } catch (error) {
+    if (strict) throw error;
     console.warn("Database query getProfile gagal, menggunakan data lokal:", error);
     return {
       ...baseProfile,
@@ -338,10 +348,17 @@ const getProfileInternal = cache(async (): Promise<ProfileData> => {
       bioEn: baseProfile.bioEn && !isTranslationErrorPayload(baseProfile.bioEn) ? baseProfile.bioEn : null,
     };
   }
-});
+}
+
+const getProfileCached = cache(async (): Promise<ProfileData> =>
+  getCachedSiteData("profile", () => getProfileInternal(true), {
+    fallback: () => getProfileInternal(false),
+    lastResort: DUMMY_PROFILE,
+  })
+);
 
 export async function getProfile(): Promise<ProfileData> {
-  return getProfileInternal();
+  return getProfileCached();
 }
 
 export async function updateProfile(data: unknown) {
@@ -434,6 +451,7 @@ export async function updateProfile(data: unknown) {
   }
 
   void logAudit({ action: "save", entity: "profile", entityId: "owner", detail: payload.name });
+  bustSiteDataCache();
   revalidatePath("/", "layout");
   revalidatePath("/");
   revalidatePath("/admin/profile");
@@ -464,6 +482,7 @@ export async function saveProfileCardsAction(input: unknown) {
       entityId: "profile_cards",
       detail: "Memperbarui kartu profil OS",
     });
+    bustSiteDataCache();
     revalidatePath("/", "layout");
     revalidatePath("/");
     revalidatePath("/admin/profile");
@@ -477,7 +496,7 @@ export async function saveProfileCardsAction(input: unknown) {
 // ==========================================
 // PROYEK SERVER ACTIONS
 // ==========================================
-const getProjectsInternal = cache(async (includeScheduled: boolean): Promise<ProjectData[]> => {
+async function getProjectsInternal(includeScheduled: boolean, strict = false): Promise<ProjectData[]> {
   const store = getLocalStore();
   const baseProjects = (store?.projects as ProjectData[]) || DUMMY_PROJECTS;
   const visible = (list: ProjectData[]) =>
@@ -486,7 +505,10 @@ const getProjectsInternal = cache(async (includeScheduled: boolean): Promise<Pro
   const sortedBase = [...baseProjects]
     .map((p, idx) => ({ ...p, order: p.order ?? idx + 1 }))
     .sort((a, b) => a.order - b.order);
-  if (!isDbConnected) return visible(sortedBase);
+  if (!isDbConnected) {
+    if (strict) throw new Error("getProjects strict: database tidak terhubung");
+    return visible(sortedBase);
+  }
   try {
     const list = await db.query.projects.findMany({
       orderBy: [asc(schema.projects.order), desc(schema.projects.createdAt)],
@@ -559,6 +581,7 @@ const getProjectsInternal = cache(async (includeScheduled: boolean): Promise<Pro
       })
     );
   } catch (error) {
+    if (strict) throw error;
     console.warn("Database query getProjects gagal, menggunakan data lokal:", error);
     const sorted = [...baseProjects].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     return visible(sorted.map((p, idx) => ({
@@ -574,6 +597,16 @@ const getProjectsInternal = cache(async (includeScheduled: boolean): Promise<Pro
       techStack: normalizeStringArray(p.techStack),
     })));
   }
+}
+
+// Publik lewat Data Cache; admin (includeScheduled) selalu baca DB langsung
+// agar proyek terjadwal & hasil simpan langsung terlihat apa adanya.
+const getProjectsCached = cache(async (includeScheduled: boolean): Promise<ProjectData[]> => {
+  if (includeScheduled) return getProjectsInternal(true, false);
+  return getCachedSiteData("projects", () => getProjectsInternal(false, true), {
+    fallback: () => getProjectsInternal(false, false),
+    lastResort: DUMMY_PROJECTS,
+  });
 });
 
 export async function getProjects(
@@ -582,7 +615,7 @@ export async function getProjects(
   if (opts.includeScheduled) {
     await verifyAdmin();
   }
-  return getProjectsInternal(Boolean(opts.includeScheduled));
+  return getProjectsCached(Boolean(opts.includeScheduled));
 }
 
 export async function saveProject(data: unknown) {
@@ -855,12 +888,15 @@ export async function reorderProjects(items: { id: string; order: number }[]) {
 // ==========================================
 // LAYANAN SERVER ACTIONS
 // ==========================================
-const getServicesInternal = cache(async (): Promise<ServiceData[]> => {
+async function getServicesInternal(strict = false): Promise<ServiceData[]> {
   const store = getLocalStore();
   const baseServices = (store?.services as ServiceData[]) || DUMMY_SERVICES;
 
   const sortedBase = [...baseServices].sort((a, b) => a.order - b.order);
-  if (!isDbConnected) return sortedBase;
+  if (!isDbConnected) {
+    if (strict) throw new Error("getServices strict: database tidak terhubung");
+    return sortedBase;
+  }
   try {
     const list = await db.query.services.findMany({
       orderBy: [asc(schema.services.order)],
@@ -896,6 +932,7 @@ const getServicesInternal = cache(async (): Promise<ServiceData[]> => {
       published: s.published ?? true,
     }));
   } catch (error) {
+    if (strict) throw error;
     console.warn("Database query getServices gagal, menggunakan data lokal:", error);
     const sorted = [...baseServices].sort((a, b) => a.order - b.order);
     return sorted.map((s, idx) => ({
@@ -905,10 +942,17 @@ const getServicesInternal = cache(async (): Promise<ServiceData[]> => {
       descriptionEn: s.descriptionEn && !isTranslationErrorPayload(s.descriptionEn) ? s.descriptionEn : null,
     }));
   }
-});
+}
+
+const getServicesCached = cache(async (): Promise<ServiceData[]> =>
+  getCachedSiteData("services", () => getServicesInternal(true), {
+    fallback: () => getServicesInternal(false),
+    lastResort: DUMMY_SERVICES,
+  })
+);
 
 export async function getServices(): Promise<ServiceData[]> {
-  return getServicesInternal();
+  return getServicesCached();
 }
 
 export async function saveService(data: unknown) {
@@ -1127,7 +1171,7 @@ export async function reorderServices(items: { id: string; order: number }[]) {
 // ==========================================
 // PRODUK SERVER ACTIONS
 // ==========================================
-const getProductsInternal = cache(async (): Promise<ProductData[]> => {
+async function getProductsInternal(strict = false): Promise<ProductData[]> {
   const store = getLocalStore();
   const baseProducts = (store?.products as ProductData[]) || DUMMY_PRODUCTS;
 
@@ -1141,7 +1185,10 @@ const getProductsInternal = cache(async (): Promise<ProductData[]> => {
   const sortedBase = [...baseProducts]
     .map((p, idx) => ({ ...p, order: p.order ?? idx + 1 }))
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-  if (!isDbConnected) return sortedBase.map(sanitizeProduct);
+  if (!isDbConnected) {
+    if (strict) throw new Error("getProducts strict: database tidak terhubung");
+    return sortedBase.map(sanitizeProduct);
+  }
   try {
     const list = await db.query.products.findMany({
       orderBy: [asc(schema.products.order)],
@@ -1203,13 +1250,21 @@ const getProductsInternal = cache(async (): Promise<ProductData[]> => {
       createdAt: p.createdAt ? p.createdAt.toISOString() : undefined,
     }));
   } catch (error) {
+    if (strict) throw error;
     console.warn("Database query getProducts gagal, menggunakan data lokal:", error);
     return sortedBase.map(sanitizeProduct);
   }
-});
+}
+
+const getProductsCached = cache(async (): Promise<ProductData[]> =>
+  getCachedSiteData("products", () => getProductsInternal(true), {
+    fallback: () => getProductsInternal(false),
+    lastResort: DUMMY_PRODUCTS,
+  })
+);
 
 export async function getProducts(): Promise<ProductData[]> {
-  return getProductsInternal();
+  return getProductsCached();
 }
 
 export async function saveProduct(data: unknown) {
@@ -1487,14 +1542,17 @@ export async function reorderProducts(items: { id: string; order: number }[]) {
 // ==========================================
 // TESTIMONI SERVER ACTIONS
 // ==========================================
-const getTestimonialsInternal = cache(async (): Promise<TestimonialData[]> => {
+async function getTestimonialsInternal(strict = false): Promise<TestimonialData[]> {
   const store = getLocalStore();
   const baseTestimonials = (store?.testimonials as TestimonialData[]) || DUMMY_TESTIMONIALS;
 
   const sortedBase = [...baseTestimonials]
     .map((t, idx) => ({ ...t, order: t.order ?? idx + 1 }))
     .sort((a, b) => a.order - b.order);
-  if (!isDbConnected) return sortedBase;
+  if (!isDbConnected) {
+    if (strict) throw new Error("getTestimonials strict: database tidak terhubung");
+    return sortedBase;
+  }
   try {
     const list = await db.query.testimonials.findMany({
       orderBy: [asc(schema.testimonials.order)],
@@ -1537,6 +1595,7 @@ const getTestimonialsInternal = cache(async (): Promise<TestimonialData[]> => {
       order: t.order ?? 0,
     }));
   } catch (error) {
+    if (strict) throw error;
     console.warn("Database query getTestimonials gagal, menggunakan data lokal:", error);
     const sorted = [...baseTestimonials].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     return sorted.map((t, idx) => ({
@@ -1546,10 +1605,17 @@ const getTestimonialsInternal = cache(async (): Promise<TestimonialData[]> => {
       contentEn: t.contentEn && !isTranslationErrorPayload(t.contentEn) ? t.contentEn : null,
     }));
   }
-});
+}
+
+const getTestimonialsCached = cache(async (): Promise<TestimonialData[]> =>
+  getCachedSiteData("testimonials", () => getTestimonialsInternal(true), {
+    fallback: () => getTestimonialsInternal(false),
+    lastResort: DUMMY_TESTIMONIALS,
+  })
+);
 
 export async function getTestimonials(): Promise<TestimonialData[]> {
-  return getTestimonialsInternal();
+  return getTestimonialsCached();
 }
 
 export async function saveTestimonial(data: unknown) {
@@ -1656,6 +1722,7 @@ export async function saveTestimonial(data: unknown) {
   void logAudit({ action: "save", entity: "testimonials", entityId: targetId, detail: testimonialData.clientName });
   revalidatePath("/");
   revalidatePath("/(public)", "layout");
+  bustSiteDataCache();
   revalidatePath("/admin/testimonials");
   return { success: true, message: "Testimoni berhasil disimpan!" };
 }
@@ -1699,6 +1766,7 @@ export async function deleteTestimonial(id: string) {
   void logAudit({ action: "delete", entity: "testimonials", entityId: id });
   revalidatePath("/");
   revalidatePath("/(public)", "layout");
+  bustSiteDataCache();
   revalidatePath("/admin/testimonials");
   return { success: true, message: "Testimoni berhasil dihapus!" };
 }
@@ -1765,6 +1833,7 @@ export async function reorderTestimonials(items: { id: string; order: number }[]
 
   revalidatePath("/");
   revalidatePath("/(public)", "layout");
+  bustSiteDataCache();
   revalidatePath("/admin/testimonials");
   return { success: true, message: "Urutan testimoni berhasil diperbarui!" };
 }
@@ -1772,7 +1841,7 @@ export async function reorderTestimonials(items: { id: string; order: number }[]
 // ==========================================
 // SERTIFIKAT & KREDENSIAL SERVER ACTIONS
 // ==========================================
-const getCertificatesInternal = cache(async (): Promise<CertificateData[]> => {
+async function getCertificatesInternal(strict = false): Promise<CertificateData[]> {
   const store = getLocalStore();
   const baseCerts = (store?.certificates as CertificateData[]) || DUMMY_CERTIFICATES;
   const sortCerts = (list: CertificateData[]) =>
@@ -1793,7 +1862,10 @@ const getCertificatesInternal = cache(async (): Promise<CertificateData[]> => {
         return (b.issuedDate || "").localeCompare(a.issuedDate || "");
       });
 
-  if (!isDbConnected) return sortCerts(baseCerts);
+  if (!isDbConnected) {
+    if (strict) throw new Error("getCertificates strict: database tidak terhubung");
+    return sortCerts(baseCerts);
+  }
   try {
     const list = await db.query.certificates.findMany({
       orderBy: [asc(schema.certificates.order), desc(schema.certificates.issuedDate)],
@@ -1830,13 +1902,21 @@ const getCertificatesInternal = cache(async (): Promise<CertificateData[]> => {
       updatedAt: c.updatedAt?.toISOString(),
     }));
   } catch (error) {
+    if (strict) throw error;
     console.warn("Database query getCertificates gagal, menggunakan data lokal:", error);
     return sortCerts(baseCerts);
   }
-});
+}
+
+const getCertificatesCached = cache(async (): Promise<CertificateData[]> =>
+  getCachedSiteData("certificates", () => getCertificatesInternal(true), {
+    fallback: () => getCertificatesInternal(false),
+    lastResort: DUMMY_CERTIFICATES,
+  })
+);
 
 export async function getCertificates(): Promise<CertificateData[]> {
-  return getCertificatesInternal();
+  return getCertificatesCached();
 }
 
 export async function saveCertificate(data: unknown) {
@@ -1957,6 +2037,7 @@ export async function saveCertificate(data: unknown) {
   revalidatePath("/");
   revalidatePath("/(public)", "layout");
   revalidatePath("/sertifikat");
+  bustSiteDataCache();
   revalidatePath("/admin/certificates");
   revalidateCatalogFeeds();
   return { success: true, message: "Sertifikat berhasil disimpan!" };
@@ -1995,6 +2076,7 @@ export async function deleteCertificate(id: string) {
   revalidatePath("/");
   revalidatePath("/(public)", "layout");
   revalidatePath("/sertifikat");
+  bustSiteDataCache();
   revalidatePath("/admin/certificates");
   revalidateCatalogFeeds();
   return { success: true, message: "Sertifikat berhasil dihapus!" };
@@ -2053,6 +2135,7 @@ export async function reorderCertificates(items: { id: string; order: number }[]
   revalidatePath("/");
   revalidatePath("/(public)", "layout");
   revalidatePath("/sertifikat");
+  bustSiteDataCache();
   revalidatePath("/admin/certificates");
   return { success: true, message: "Urutan sertifikat berhasil diperbarui!" };
 }
@@ -2060,9 +2143,7 @@ export async function reorderCertificates(items: { id: string; order: number }[]
 // ==========================================
 // ARTIKEL SERVER ACTIONS
 // ==========================================
-const getArticlesInternal = cache(async (
-  includeScheduled: boolean
-): Promise<ArticleData[]> => {
+async function getArticlesInternal(includeScheduled: boolean, strict = false): Promise<ArticleData[]> {
   const store = getLocalStore();
   const baseArticles = (store?.articles as ArticleData[]) || DUMMY_ARTICLES;
   const visible = (list: ArticleData[]) =>
@@ -2071,7 +2152,10 @@ const getArticlesInternal = cache(async (
   const sortedBase = [...baseArticles]
     .map((a, idx) => ({ ...a, order: a.order ?? idx + 1 }))
     .sort((a, b) => a.order - b.order);
-  if (!isDbConnected) return visible(sortedBase);
+  if (!isDbConnected) {
+    if (strict) throw new Error("getArticles strict: database tidak terhubung");
+    return visible(sortedBase);
+  }
   try {
     const list = await db.query.articles.findMany({
       orderBy: [asc(schema.articles.order), desc(schema.articles.createdAt)],
@@ -2136,6 +2220,7 @@ const getArticlesInternal = cache(async (
       }))
     );
   } catch (error) {
+    if (strict) throw error;
     console.warn("Database query getArticles gagal, beralih ke local-store/dummy:", error);
     const sorted = [...baseArticles].sort((a, b) => a.order - b.order);
     return visible(sorted.map((a, idx) => ({
@@ -2147,6 +2232,14 @@ const getArticlesInternal = cache(async (
       contentEn: a.contentEn && !isTranslationErrorPayload(a.contentEn) ? a.contentEn : null,
     })));
   }
+}
+
+const getArticlesCached = cache(async (includeScheduled: boolean): Promise<ArticleData[]> => {
+  if (includeScheduled) return getArticlesInternal(true, false);
+  return getCachedSiteData("articles", () => getArticlesInternal(false, true), {
+    fallback: () => getArticlesInternal(false, false),
+    lastResort: DUMMY_ARTICLES,
+  });
 });
 
 export async function getArticles(
@@ -2155,7 +2248,7 @@ export async function getArticles(
   if (opts.includeScheduled) {
     await verifyAdmin();
   }
-  return getArticlesInternal(Boolean(opts.includeScheduled));
+  return getArticlesCached(Boolean(opts.includeScheduled));
 }
 
 export async function getArticleBySlug(slug: string): Promise<ArticleData | null> {
@@ -2716,6 +2809,7 @@ export async function saveSeoConfigAction(
     // /admin/seo butuh refresh tampilan status setelah simpan.
     revalidatePath("/");
     revalidatePath("/(public)", "layout");
+    bustSiteDataCache();
     revalidatePath("/admin/seo");
     return { ok: true, config };
   } catch (err) {
@@ -2765,6 +2859,7 @@ export async function saveOSAppsAction(input: OSAppConfig[]): Promise<
   await verifyAdmin();
   try {
     await saveOSApps(input);
+    bustSiteDataCache();
     const resolved = await resolveOSApps();
     const activeCount = resolved.apps.filter((a) => a.enabled).length;
     await logAudit({
@@ -2787,6 +2882,7 @@ export async function saveUIStringsAction(
   await verifyAdmin();
   try {
     await saveUIStrings(input);
+    bustSiteDataCache();
     const resolved = await resolveUIStrings();
     await logAudit({
       action: "update",
@@ -2829,6 +2925,7 @@ export async function saveFeaturesAction(
     // Layout-level: maintenance_mode & gate app mengubah seluruh tree publik.
     revalidatePath("/");
     revalidatePath("/(public)", "layout");
+    bustSiteDataCache();
     revalidatePath("/admin/features");
     return { ok: true, features };
   } catch (err) {
@@ -2938,10 +3035,12 @@ export async function publishGodModeAction(
       label = describeFeatures(saved, "id");
     } else if (key === "ui_strings") {
       await saveUIStrings(payload);
+      bustSiteDataCache();
       const resolved = await resolveUIStrings();
       label = describeUIStrings(resolved, "id");
     } else if (key === "os_apps") {
       await saveOSApps(payload as OSAppConfig[]);
+      bustSiteDataCache();
       const resolved = await resolveOSApps();
       const activeCount = resolved.apps.filter((a) => a.enabled).length;
       label = `${activeCount}/${resolved.apps.length} app aktif`;
@@ -2967,6 +3066,7 @@ export async function publishGodModeAction(
       detail: label,
     });
 
+    bustSiteDataCache();
     revalidatePath("/");
     revalidatePath("/(public)", "layout");
     if (key === "os_apps") revalidatePath("/admin/appearance");
@@ -3048,6 +3148,7 @@ export async function rollbackGodModeAction(
       detail: `Rollback ke versi ${history.label ?? history.createdAt}`,
     });
 
+    bustSiteDataCache();
     revalidatePath("/");
     revalidatePath("/(public)", "layout");
     if (key === "os_apps") revalidatePath("/admin/appearance");

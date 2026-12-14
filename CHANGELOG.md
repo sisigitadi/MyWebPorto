@@ -4,6 +4,14 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: Halaman Publik Menggantung Saat DB Macet (Data Cache + Pool Serverless)
+
+- **Akar masalah**: halaman publik `force-dynamic` membaca database di setiap request (beranda: 9 getter katalog/settings sekaligus). Query yang macet tidak pernah mencapai blok `catch` getter, sehingga halaman menggantung sampai timeout platform (terukur 14 Des 2026: `/toko` & beranda >20 detik tanpa TTFB; halaman layanan statis <1 detik). Pool `postgres.js` `max: 10` per instance serverless memperparah antrean koneksi pooler.
+- **Cache data publik (`src/lib/data-cache.ts`)**: getter katalog (profil, proyek, layanan, produk, testimoni, sertifikat, artikel) dan konfigurasi settings publik (kartu profil, OS apps, feature flag, teks UI, SEO, konfigurasi toko) kini lewat Data Cache Next (`unstable_cache`, revalidate 300 detik, tag `site-data`). Loader cache bersifat strict (error/timeout DB melempar, batas 8 detik) sehingga fallback lokal/dummy tidak pernah ikut ter-cache; kegagalan dijawab last-good instance, lalu fallback lama (batas 2 detik), lalu nilai terakhir pemanggil. Tanpa DB (build/dev/test) cache dilewati total, jadi render kosong saat build tidak bisa membeku lagi. Pratinjau draf God Mode dan baca admin `includeScheduled` tetap langsung ke DB.
+- **Invalidasi**: seluruh mutasi admin katalog/settings memanggil `bustSiteDataCache()` (`updateTag` di Server Action) di samping `revalidatePath` yang sudah ada, termasuk publish/rollback God Mode dan simpan konfigurasi toko.
+- **Pool DB (`src/db/index.ts`)**: `max` 10 → 2 per instance, `idle_timeout`/`connect_timeout` 15/10 → 5/5 detik, `max_lifetime` 300 detik, client selalu disimpan di `globalThis` (termasuk produksi).
+- **Pengujian**: `tests/data-cache.test.ts` baru (key parts, timeout, last-good, loader gagal tidak ter-cache, bust tag) dan mock `next/cache` di test lama dilengkapi.
+
 ### Security, Changed & Fixed: Audit Komprehensif, God Mode Kartu Profil, Aksesibilitas WCAG AA, & Refaktorisasi Arsitektur
 
 - **Hardening Keamanan Endpoint Publik & Gate RLS (`src/lib/order-actions.ts`, `src/app/api/media/[id]/route.ts`, `src/app/(public)/order/[invoice]/order-tracker-client.tsx`, `tests/database-rls.test.ts`, `tests/order-security.test.ts`)**:
