@@ -619,7 +619,7 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
       { titleId: "3. Hardening & monitoring", titleEn: "3. Hardening & monitoring", descId: "Perbaikan konfigurasi dan, bila perlu, pemasangan Wazuh SIEM agar serangan berikutnya terdeteksi dini.", descEn: "Configuration fixes and, where needed, Wazuh SIEM setup so the next attack is detected early." },
     ],
     related: [
-      { href: "/sertifikat", labelId: "Sertifikat SOC Analyst & kredensial", labelEn: "SOC Analyst certificate & credentials", descId: "Bukti sertifikasi keamanan yang tercatat resmi.", descEn: "Officially recorded security certifications." },
+      { href: "/keamanan-siber-umkm", labelId: "Keamanan Siber untuk UMKM", labelEn: "Cybersecurity for SMEs", descId: "Versi ramping untuk usaha kecil: audit, awareness karyawan, monitoring seperlunya.", descEn: "A lean version for small businesses: audit, staff awareness, right-sized monitoring." },
       { href: "/proyek/sentinel-soc", labelId: "Proyek Sentinel SOC", labelEn: "Sentinel SOC project", descId: "Dasbor monitoring keamanan siber yang pernah dibangun.", descEn: "A cybersecurity monitoring dashboard he built." },
       { href: "/artikel/linux-server-hardening-untuk-developer", labelId: "Artikel: Linux Server Hardening", labelEn: "Article: Linux Server Hardening", descId: "Checklist hardening server dari pengalaman praktik.", descEn: "A server-hardening checklist from hands-on practice." },
       { href: "/artikel/panduan-ssh-untuk-mengamankan-akses-server", labelId: "Artikel: Panduan SSH Aman", labelEn: "Article: Secure SSH Guide", descId: "Mengamankan akses server jarak jauh dengan SSH.", descEn: "Securing remote server access with SSH." },
@@ -637,7 +637,7 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
       { href: "/proyek/promptmatrix-2-0", labelId: "Proyek PromptMatrix 2.0", labelEn: "PromptMatrix 2.0 project", descId: "Benchmarking prompt dengan perbandingan multi-LLM paralel.", descEn: "Prompt benchmarking with parallel multi-LLM comparison." },
       { href: "/narasumber", labelId: "Narasumber AI & Cybersecurity", labelEn: "AI & Cybersecurity speaker", descId: "Training AI tools dan prompt engineering untuk tim.", descEn: "AI tools and prompt engineering training for teams." },
       { href: "/artikel/integrasi-ai-generatif-aman-untuk-aplikasi-bisnis", labelId: "Artikel: Integrasi AI Generatif yang Aman", labelEn: "Article: Safe Generative AI Integration", descId: "Prompt injection, data sensitif, dan validasi hasil AI.", descEn: "Prompt injection, sensitive data, and AI output validation." },
-      { href: "/sertifikat", labelId: "Sertifikat AI & kredensial", labelEn: "AI certificates & credentials", descId: "Sertifikat AI dari Microsoft, Hacktiv8, dan Coding Studio.", descEn: "AI certificates from Microsoft, Hacktiv8, and Coding Studio." },
+      { href: "/jasa-evaluasi-llm", labelId: "Jasa Evaluasi LLM & RLHF", labelEn: "LLM Evaluation & RLHF Services", descId: "Evaluasi kualitas jawaban LLM bahasa Indonesia untuk tim produk AI.", descEn: "Indonesian LLM answer-quality evaluation for AI product teams." },
     ],
   },
   "integrasi-ai": {
@@ -651,7 +651,7 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
     related: [
       { href: "/ai-trainer", labelId: "AI Trainer & LLM Evaluator", labelEn: "AI Trainer & LLM Evaluator", descId: "Kenapa kualitas jawaban AI-nya terjaga: dievaluasi dari sisi evaluator.", descEn: "Why AI answer quality holds up: judged from the evaluator side." },
       { href: "/artikel/integrasi-ai-generatif-aman-untuk-aplikasi-bisnis", labelId: "Artikel: Integrasi AI Generatif yang Aman", labelEn: "Article: Safe Generative AI Integration", descId: "Panduan keamanan integrasi AI untuk aplikasi bisnis.", descEn: "Security guidance for AI integration in business apps." },
-      { href: "/proyek/glosarium-ai-ml-data", labelId: "Proyek Glosarium AI 1.410 Entri", labelEn: "AI Glossary project, 1,410 entries", descId: "Glosarium AI/ML/Data bahasa Indonesia yang ia bangun.", descEn: "The Indonesian AI/ML/Data glossary he built." },
+      { href: "/chatbot-whatsapp-ai", labelId: "Chatbot WhatsApp AI", labelEn: "WhatsApp AI Chatbot", descId: "Bentuk integrasi AI paling terasa untuk bisnis: jawaban pelanggan otomatis di WhatsApp.", descEn: "The most tangible AI integration for business: automated customer answers on WhatsApp." },
       { href: "/pembuatan-web-app", labelId: "Pembuatan Web App & MVP", labelEn: "Web App & MVP development", descId: "Butuh aplikasinya sekalian? Web app Next.js dengan AI di dalamnya.", descEn: "Need the app too? Next.js web apps with AI inside." },
     ],
   },
@@ -664,7 +664,7 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
       { titleId: "3. Serah terima & kembangkan", titleEn: "3. Handover & grow", descId: "Struktur sistem dijelaskan saat serah terima; fondasinya siap dikembangkan bertahap.", descEn: "The system structure is explained at handover; the foundation is ready to grow in stages." },
     ],
     related: [
-      { href: "/proyek", labelId: "Semua proyek web app", labelEn: "All web app projects", descId: "Glosarium AI, SmartCV, Sentinel SOC, dan lainnya.", descEn: "AI Glossary, SmartCV, Sentinel SOC, and more." },
+      { href: "/otomasi-workflow-ai", labelId: "Otomasi Workflow AI", labelEn: "AI Workflow Automation", descId: "Proses manual di belakang web app Anda diotomasi dengan workflow AI.", descEn: "Automate the manual processes behind your web app with AI workflows." },
       { href: "/integrasi-ai", labelId: "Integrasi AI & Bot Otomasi", labelEn: "AI Integration & Automation Bots", descId: "Tambahkan asisten AI dan otomasi ke aplikasi Anda.", descEn: "Add AI assistants and automation to your app." },
       { href: "/audit-keamanan-website", labelId: "Audit Keamanan Website", labelEn: "Website Security Audit", descId: "Sudah punya web? Periksa keamanannya sebelum insiden.", descEn: "Already have a website? Check its security before an incident." },
       { href: "/artikel/arsitektur-retro-os-nextjs-15", labelId: "Artikel: Arsitektur Retro OS Next.js", labelEn: "Article: Retro OS Next.js Architecture", descId: "Di balik layar membangun sigitadi.id dengan Next.js.", descEn: "Behind the scenes of building sigitadi.id with Next.js." },
@@ -681,7 +681,7 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
     related: [
       { href: "/audit-keamanan-website", labelId: "Audit Keamanan Website", labelEn: "Website Security Audit", descId: "Periksa celah website dan hardening server sebelum monitoring dipasang.", descEn: "Check website weaknesses and harden servers before monitoring goes in." },
       { href: "/proyek/sentinel-soc", labelId: "Proyek Sentinel SOC", labelEn: "Sentinel SOC project", descId: "Dasbor monitoring keamanan siber yang pernah dibangun.", descEn: "A cybersecurity monitoring dashboard he built." },
-      { href: "/sertifikat", labelId: "Sertifikat Wazuh & SOC Analyst", labelEn: "Wazuh & SOC Analyst certificates", descId: "Bukti sertifikasi monitoring keamanan yang tercatat resmi.", descEn: "Officially recorded security-monitoring certifications." },
+      { href: "/keamanan-siber-umkm", labelId: "Keamanan Siber untuk UMKM", labelEn: "Cybersecurity for SMEs", descId: "Monitoring ramping plus audit dan awareness untuk usaha kecil.", descEn: "Lean monitoring plus audit and awareness for small businesses." },
       { href: "/artikel/linux-server-hardening-untuk-developer", labelId: "Artikel: Linux Server Hardening", labelEn: "Article: Linux Server Hardening", descId: "Checklist hardening server dari pengalaman praktik.", descEn: "A server-hardening checklist from hands-on practice." },
     ],
   },
@@ -697,7 +697,7 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
       { href: "/narasumber", labelId: "Narasumber AI & Cybersecurity", labelEn: "AI & Cybersecurity speaker", descId: "Seminar dan bimtek AI serta keamanan siber untuk acara Anda.", descEn: "AI and cybersecurity seminars and technical guidance for your event." },
       { href: "/ai-trainer", labelId: "AI Trainer & LLM Evaluator", labelEn: "AI Trainer & LLM Evaluator", descId: "Evaluasi kualitas jawaban LLM bahasa Indonesia untuk tim produk.", descEn: "Indonesian LLM answer-quality evaluation for product teams." },
       { href: "/proyek/promptmatrix-2-0", labelId: "Proyek PromptMatrix 2.0", labelEn: "PromptMatrix 2.0 project", descId: "Benchmarking prompt dengan perbandingan multi-LLM paralel.", descEn: "Prompt benchmarking with parallel multi-LLM comparison." },
-      { href: "/sertifikat", labelId: "Sertifikat narasumber & AI", labelEn: "Speaker & AI certificates", descId: "Bukti sertifikat narasumber bimtek dan sertifikasi AI.", descEn: "Proof of guidance-speaker and AI certifications." },
+      { href: "/jasa-evaluasi-llm", labelId: "Jasa Evaluasi LLM & RLHF", labelEn: "LLM Evaluation & RLHF Services", descId: "Standar pemeriksaan jawaban AI yang diajarkan berasal dari praktik evaluasi LLM.", descEn: "The AI-answer checking standards taught come from LLM evaluation practice." },
     ],
   },
   "chatbot-whatsapp-ai": {
@@ -709,7 +709,7 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
       { titleId: "3. Go-live & pantau kualitas", titleEn: "3. Go live & monitor quality", descId: "Admin menangani eskalasi, kualitas jawaban dipantau, dan data bot diperbarui saat bisnis berubah.", descEn: "Admins handle escalations, answer quality is monitored, and bot data updates as the business changes." },
     ],
     related: [
-      { href: "/integrasi-ai", labelId: "Integrasi AI & Bot Otomasi Bisnis", labelEn: "AI Integration & Business Automation Bots", descId: "Otomasi proses bisnis lain di luar WhatsApp, terhubung ke data perusahaan.", descEn: "Automating other business processes beyond WhatsApp, connected to company data." },
+      { href: "/otomasi-workflow-ai", labelId: "Otomasi Workflow AI", labelEn: "AI Workflow Automation", descId: "Otomasi proses bisnis lain di luar WhatsApp, terhubung ke data perusahaan.", descEn: "Automating other business processes beyond WhatsApp, connected to company data." },
       { href: "/ai-trainer", labelId: "AI Trainer & LLM Evaluator", labelEn: "AI Trainer & LLM Evaluator", descId: "Kenapa jawaban botnya terjaga: dievaluasi dari sisi evaluator LLM.", descEn: "Why bot answers hold up: judged from the LLM evaluator side." },
       { href: "/artikel/integrasi-ai-generatif-aman-untuk-aplikasi-bisnis", labelId: "Artikel: Integrasi AI Generatif yang Aman", labelEn: "Article: Safe Generative AI Integration", descId: "Prompt injection, data sensitif, dan validasi hasil AI.", descEn: "Prompt injection, sensitive data, and AI output validation." },
       { href: "/pembuatan-web-app", labelId: "Pembuatan Web App & MVP", labelEn: "Web App & MVP development", descId: "Butuh katalog/sistem pemesanan sekalian? Web app Next.js untuk bisnis Anda.", descEn: "Need a catalog/ordering system too? A Next.js web app for your business." },
@@ -741,7 +741,7 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
     related: [
       { href: "/integrasi-ai", labelId: "Integrasi AI & Bot Otomasi Bisnis", labelEn: "AI Integration & Business Automation Bots", descId: "Bot dan workflow LLM terhubung ke data perusahaan.", descEn: "Bots and LLM workflows connected to company data." },
       { href: "/chatbot-whatsapp-ai", labelId: "Chatbot WhatsApp AI", labelEn: "WhatsApp AI Chatbot", descId: "Otomasi jawaban pelanggan di kanal WhatsApp bisnis.", descEn: "Automating customer answers on your business WhatsApp channel." },
-      { href: "/sertifikat", labelId: "Sertifikat AI Workflow Automation", labelEn: "AI Workflow Automation certificate", descId: "Sertifikat resmi yang dapat diverifikasi.", descEn: "Officially verifiable certificate." },
+      { href: "/pembuatan-web-app", labelId: "Pembuatan Web App & MVP", labelEn: "Web App & MVP Development", descId: "Butuh antarmuka untuk workflow-nya? Web app Next.js untuk tim Anda.", descEn: "Need an interface for the workflow? A Next.js web app for your team." },
       { href: "/artikel/integrasi-ai-generatif-aman-untuk-aplikasi-bisnis", labelId: "Artikel: Integrasi AI Generatif yang Aman", labelEn: "Article: Safe Generative AI Integration", descId: "Validasi hasil AI dan keamanan data dalam workflow.", descEn: "AI output validation and data safety in workflows." },
     ],
   },
@@ -754,7 +754,7 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
       { titleId: "3. Pola kesalahan dilaporkan", titleEn: "3. Error patterns reported", descId: "Selain skor, pola kesalahan model/anotasi dirangkum agar perbaikan berikutnya terarah.", descEn: "Beyond scores, model/annotation error patterns are summarized so fixes are targeted." },
     ],
     related: [
-      { href: "/ai-trainer", labelId: "AI Trainer & LLM Evaluator", labelEn: "AI Trainer & LLM Evaluator", descId: "Profil dan rekam jejak evaluasi LLM sejak 2024.", descEn: "Profile and LLM evaluation track record since 2024." },
+      { href: "/narasumber", labelId: "Undang Narasumber AI & Cybersecurity", labelEn: "Invite an AI & Cybersecurity Speaker", descId: "Seminar dan bimtek AI tools serta prompt engineering untuk acara Anda.", descEn: "AI tools and prompt engineering seminars and guidance for your event." },
       { href: "/pelatihan-prompt-engineering", labelId: "Pelatihan Prompt Engineering", labelEn: "Prompt Engineering Training", descId: "Latih tim Anda menyusun prompt yang teruji, bukan asal.", descEn: "Train your team to write tested prompts, not guesswork." },
       { href: "/proyek/promptmatrix-2-0", labelId: "Proyek PromptMatrix 2.0", labelEn: "PromptMatrix 2.0 project", descId: "Benchmarking prompt dengan perbandingan multi-LLM paralel.", descEn: "Prompt benchmarking with parallel multi-LLM comparison." },
       { href: "/proyek/glosarium-ai-ml-data", labelId: "Proyek Glosarium AI 1.410 Entri", labelEn: "AI Glossary project, 1,410 entries", descId: "Ketepatan istilah AI bahasa Indonesia yang terpublikasi.", descEn: "Published precision in Indonesian AI terminology." },
@@ -844,6 +844,9 @@ for (const page of LANDING_PAGES) {
  */
 export function serviceForArticle(slug: string, tags: string[] = []): { href: string; labelId: string; labelEn: string } | null {
   const hay = `${slug} ${tags.join(" ")}`.toLowerCase();
+  if (/(narasumber|seminar|webinar|pembicara)/.test(hay)) {
+    return { href: "/narasumber", labelId: "Undang Narasumber AI & Cybersecurity", labelEn: "Invite an AI & Cybersecurity Speaker" };
+  }
   if (/(keamanan.*umkm|umkm.*keamanan|security-awareness|phishing)/.test(hay)) {
     return { href: "/keamanan-siber-umkm", labelId: "Keamanan Siber untuk UMKM", labelEn: "Cybersecurity for SMEs" };
   }
