@@ -168,7 +168,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
       "@type": "Person",
       name: profile.name || "Sigit Adi Irianto",
       url: baseUrl,
-      jobTitle: profile.headline || "Full Stack & Cybersecurity Engineer",
+      jobTitle: profile.headline || "Artificial Intelligence | Cybersecurity",
     },
     publisher: {
       "@type": "Person",

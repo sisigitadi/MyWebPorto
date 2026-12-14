@@ -58,19 +58,19 @@ async function seed() {
     // 3. Profil
     const p = store?.profile || {
       id: "owner",
-      name: "Sigit",
-      headline: "Web Developer & Systems Architect",
-      headlineEn: "Web Developer & Systems Architect",
-      bio: "Saya membantu UMKM dan kreator digital membangun website yang cepat, profesional, dan mudah digunakan.",
-      bioEn: "I help SMBs and digital creators build fast, professional, and intuitive websites.",
-      avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop",
+      name: "Sigit Adi Irianto, S.Kom",
+      headline: "Artificial Intelligence | Cybersecurity",
+      headlineEn: "Artificial Intelligence | Cybersecurity",
+      bio: "Saya membantu personal, UMKM dan institusi membangun kebutuhan digitalisasi yang aman, reliable dan mudah digunakan.",
+      bioEn: "I help individuals, MSMEs and institutions build digitalization needs that are safe, reliable and easy to use.",
+      avatarUrl: "/avatar.webp",
       email: "x@sigitadi.id",
-      phone: "6281234567890",
-      location: "Indonesia",
+      phone: "",
+      location: "Jakarta, Indonesia",
       availableForHire: true,
-      skills: ["Next.js 15", "React", "TypeScript", "Tailwind CSS", "Drizzle ORM", "PostgreSQL", "UI/UX Design", "Content Strategy"],
-      stats: [{ label: "Tahun Pengalaman", labelEn: "Years Experience", value: "4+" }, { label: "Proyek Selesai", labelEn: "Projects Done", value: "25+" }, { label: "Kepuasan Klien", labelEn: "Client Rating", value: "100%" }],
-      socialLinks: { github: "https://github.com/sisigitadi", linkedin: "https://linkedin.com/in/sigit", instagram: "https://instagram.com/sigit", twitter: "https://twitter.com/sigit" },
+      skills: ["TypeScript", "Python", "SQL", "Next.js 16", "React 19", "Wazuh SIEM", "LLM Evaluation", "Prompt Engineering"],
+      stats: [{ label: "Tahun Pengalaman", labelEn: "Years Experience", value: "24+" }, { label: "Proyek Selesai", labelEn: "Projects Done", value: "15+" }, { label: "Kepuasan Klien", labelEn: "Client Rating", value: "99,9%" }],
+      socialLinks: { github: "https://github.com/sisigitadi", linkedin: "https://www.linkedin.com/in/sigitadi", instagram: "https://www.instagram.com/si.sigitadi" },
     };
 
     await sql`

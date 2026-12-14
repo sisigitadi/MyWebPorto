@@ -877,6 +877,15 @@ export function serviceForArticle(slug: string, tags: string[] = []): { href: st
   return null;
 }
 
+/** Layanan terkait untuk CTA di akhir detail proyek, berdasarkan slug. */
+export function serviceForProject(slug: string): { href: string; labelId: string; labelEn: string } {
+  const hay = slug.toLowerCase();
+  if (/(sentinel|soc|scops)/.test(hay)) return { href: "/konsultan-wazuh-siem", labelId: "Konsultan Wazuh SIEM & Monitoring SOC", labelEn: "Wazuh SIEM Consultant & SOC Monitoring" };
+  if (/(promptmatrix|glosarium)/.test(hay)) return { href: "/jasa-evaluasi-llm", labelId: "Jasa Evaluasi LLM & RLHF Bahasa Indonesia", labelEn: "Indonesian LLM Evaluation & RLHF Services" };
+  if (/(ctf)/.test(hay)) return { href: "/audit-keamanan-website", labelId: "Jasa Audit Keamanan Website & Hardening Server", labelEn: "Website Security Audit & Server Hardening" };
+  return { href: "/pembuatan-web-app", labelId: "Jasa Pembuatan Web App & MVP Next.js", labelEn: "Next.js Web App & MVP Development" };
+}
+
 export function getLandingPage(slug: string): LandingPage {
   const page = LANDING_PAGES.find((p) => p.slug === slug);
   if (!page) throw new Error(`Landing page tidak dikenal: ${slug}`);
