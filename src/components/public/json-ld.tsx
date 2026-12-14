@@ -54,7 +54,7 @@ export function JsonLdSchema({
     "@type": "Person",
     "@id": personId,
     name: displayName,
-    jobTitle: profile.headline || "Senior Web Developer & Full Stack Engineer",
+    jobTitle: profile.headline || "Artificial Intelligence | Cybersecurity",
     description: profile.bio,
     image: avatarAbsolute,
     url: baseUrl,

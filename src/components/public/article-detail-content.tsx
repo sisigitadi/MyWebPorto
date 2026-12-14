@@ -253,7 +253,7 @@ export function ArticleDetailContent({
                     {profile.name || "Sigit Adi Irianto"}
                   </span>
                   <span className="text-xs font-mono text-muted-foreground block">
-                    {profile.headline || "Full Stack & Web Specialist"}
+                    {profile.headline || "Artificial Intelligence | Cybersecurity"}
                   </span>
                 </div>
               </div>

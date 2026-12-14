@@ -853,7 +853,7 @@ export async function renderSectionOgElement(options: SectionOgOptions) {
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <div style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#10b981", display: "flex" }} />
           <span style={{ fontSize: "18px", fontFamily: "monospace", color: "#94a3b8", fontWeight: 600 }}>
-            Artificial Intelligence • Cybersecurity • Systems Architecture
+            Artificial Intelligence • Cybersecurity
           </span>
         </div>
         <div style={{ fontSize: "16px", fontFamily: "monospace", color: "#64748b", display: "flex" }}>

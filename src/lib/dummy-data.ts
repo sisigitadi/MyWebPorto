@@ -194,9 +194,9 @@ export const DUMMY_PROFILE: ProfileData = {
     "System Architecture",
   ],
   stats: [
-    { label: "Tahun Pengalaman", labelEn: "Years Experience", value: "4+" },
-    { label: "Proyek Selesai", labelEn: "Projects Done", value: "25+" },
-    { label: "Kepuasan Klien", labelEn: "Client Rating", value: "100%" },
+    { label: "Tahun Pengalaman", labelEn: "Years Experience", value: "24+" },
+    { label: "Proyek Selesai", labelEn: "Projects Done", value: "15+" },
+    { label: "Kepuasan Klien", labelEn: "Client Rating", value: "99,9%" },
   ],
   socialLinks: {
     github: "https://github.com/sisigitadi",
