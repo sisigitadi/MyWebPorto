@@ -98,3 +98,20 @@ describe("SEO/GEO halaman layanan", () => {
     expect(servicesForProject("ctf-judge")[0].href).toBe("/audit-keamanan-website");
   });
 });
+
+describe("navigasi kembali halaman layanan", () => {
+  it("semua halaman layanan + narasumber punya tombol Kembali ke Desktop OS", async () => {
+    const { readFileSync } = await import("node:fs");
+    const read = (p: string) => readFileSync(p, "utf8");
+    const button = read("src/components/public/back-to-desktop.tsx");
+    expect(button).toContain('href="/"');
+    expect(button).toContain("Kembali ke Desktop OS");
+    expect(button).toContain("Back to Desktop OS");
+    // LandingPageContent dipakai 10 halaman layanan, NarasumberContent 1 halaman.
+    expect(read("src/components/public/landing-page-content.tsx")).toContain("<BackToDesktop");
+    expect(read("src/components/public/narasumber-content.tsx")).toContain("<BackToDesktop");
+    // Detail proyek/artikel sudah punya nav bar Desktop OS sendiri.
+    expect(read("src/components/public/project-detail-content.tsx")).toContain("Kembali ke Desktop OS");
+    expect(read("src/components/public/article-detail-content.tsx")).toContain("article_detail_back_desktop");
+  });
+});

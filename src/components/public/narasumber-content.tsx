@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Award, Globe, Mail, Mic, MonitorSmartphone, Users } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
 import { OSWindow } from "@/components/public/os/os-window";
+import { BackToDesktop } from "@/components/public/back-to-desktop";
 import { SERVICE_LINKS } from "@/lib/landing-pages";
 import {
   NARASUMBER_AGENCY_URL,
@@ -26,7 +27,8 @@ export function NarasumberContent() {
 
   return (
     <div className="py-4 sm:py-8 md:py-14 relative overflow-hidden vt-crt-on">
-      <div className="max-w-6xl mx-auto px-2 sm:px-6 space-y-6">
+      <div className="max-w-6xl mx-auto px-2 sm:px-6 space-y-4 sm:space-y-6">
+        <BackToDesktop isEn={isEn} />
         <OSWindow
           id="narasumber"
           title="SigitOS_Explorer :: https://sigitadi.id/narasumber"
