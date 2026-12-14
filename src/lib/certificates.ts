@@ -102,3 +102,40 @@ export function getCertificateValidityStatus(
 
   return now.getTime() > expiryEnd ? "expired" : "active";
 }
+
+/**
+ * Gambar sampul bawaan untuk sertifikat sorotan (public/sertifikat/*.svg).
+ * Dipakai hanya bila imageUrl dari admin kosong; unggahan admin selalu menang.
+ * Dua narasumber adalah render asli PDF sertifikat; sisanya kartu sampul
+ * (bukan dokumen sertifikat) berisi judul, penerbit, tanggal, ID kredensial.
+ */
+const CERTIFICATE_COVER_BY_CREDENTIAL_ID: Record<string, string> = {
+  "039.SAINSTARA/JKT/XI/2026": "/sertifikat/narasumber-sainstara-cybersecurity.svg",
+  "11.127/ZOOM/PLATINDO/XI/2025": "/sertifikat/narasumber-platindo-mastering-ai.svg",
+  CSOC01112244312: "/sertifikat/soc-analyst-cyber-academy.svg",
+  H2J459XW3C: "/sertifikat/computer-science-coding-studio.svg",
+};
+
+const CERTIFICATE_COVER_BY_TITLE: Array<{ match: string; imageUrl: string }> = [
+  { match: "it security awareness", imageUrl: "/sertifikat/narasumber-sainstara-cybersecurity.svg" },
+  { match: "mastering ai tools", imageUrl: "/sertifikat/narasumber-platindo-mastering-ai.svg" },
+  { match: "soc analyst", imageUrl: "/sertifikat/soc-analyst-cyber-academy.svg" },
+  { match: "computer science", imageUrl: "/sertifikat/computer-science-coding-studio.svg" },
+  { match: "ai for government", imageUrl: "/sertifikat/ai-for-government-microsoft.svg" },
+];
+
+export function resolveCertificateImageUrl(cert: {
+  imageUrl?: string | null;
+  credentialId?: string | null;
+  title?: string | null;
+}): string | null {
+  const existing = cert.imageUrl?.trim();
+  if (existing) return existing;
+  const credentialId = cert.credentialId?.trim();
+  if (credentialId && CERTIFICATE_COVER_BY_CREDENTIAL_ID[credentialId]) {
+    return CERTIFICATE_COVER_BY_CREDENTIAL_ID[credentialId];
+  }
+  const title = (cert.title || "").toLowerCase();
+  const byTitle = CERTIFICATE_COVER_BY_TITLE.find((entry) => title.includes(entry.match));
+  return byTitle ? byTitle.imageUrl : null;
+}

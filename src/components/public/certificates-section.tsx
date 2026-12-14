@@ -253,7 +253,7 @@ export function CertificatesSection({
                                   alt={title}
                                   loading="lazy"
                                   decoding="async"
-                                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                  className="w-full h-full object-contain bg-white transition-transform duration-300 group-hover:scale-105"
                                 />
                               ) : (
                                 <div className="flex flex-col items-center justify-center gap-2 p-4 text-center text-[var(--vt-ink-soft)] font-mono">

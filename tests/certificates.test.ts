@@ -5,6 +5,7 @@ import {
   getCertificateValidityStatus,
   getPublicCredentialId,
   getVisibleCertificates,
+  resolveCertificateImageUrl,
 } from "@/lib/certificates";
 
 describe("DUMMY_CERTIFICATES (Antislop R-38 honesty gate)", () => {
@@ -115,5 +116,26 @@ describe("getVisibleCertificates & getCertificateValidityStatus", () => {
     expect(getCertificateValidityStatus(null, ref)).toBe("lifetime");
     expect(getCertificateValidityStatus("2027-01", ref)).toBe("active");
     expect(getCertificateValidityStatus("2025-12", ref)).toBe("expired");
+  });
+});
+
+describe("resolveCertificateImageUrl (sampul bawaan sertifikat sorotan)", () => {
+  it("unggahan admin selalu menang atas sampul bawaan", () => {
+    expect(
+      resolveCertificateImageUrl({ imageUrl: "/api/media/abc", credentialId: "CSOC01112244312", title: "SOC Analyst" }),
+    ).toBe("/api/media/abc");
+  });
+
+  it("memetakan ID kredensial dan judul ke sampul di public/sertifikat", () => {
+    expect(resolveCertificateImageUrl({ credentialId: "039.SAINSTARA/JKT/XI/2026" })).toBe(
+      "/sertifikat/narasumber-sainstara-cybersecurity.svg",
+    );
+    expect(resolveCertificateImageUrl({ title: "AI for Government of Indonesia Training" })).toBe(
+      "/sertifikat/ai-for-government-microsoft.svg",
+    );
+  });
+
+  it("mengembalikan null untuk sertifikat tanpa sampul bawaan", () => {
+    expect(resolveCertificateImageUrl({ title: "Ubuntu Linux Professional Certificate" })).toBeNull();
   });
 });
