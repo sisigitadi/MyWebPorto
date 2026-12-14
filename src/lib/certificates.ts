@@ -114,6 +114,7 @@ const CERTIFICATE_COVER_BY_CREDENTIAL_ID: Record<string, string> = {
   "11.127/ZOOM/PLATINDO/XI/2025": "/sertifikat/narasumber-platindo-mastering-ai.svg",
   CSOC01112244312: "/sertifikat/soc-analyst-cyber-academy.svg",
   H2J459XW3C: "/sertifikat/computer-science-coding-studio.svg",
+  KN4I83H5G3: "/sertifikat/ai-workflow-automation-coding-studio.svg",
 };
 
 const CERTIFICATE_COVER_BY_TITLE: Array<{ match: string; imageUrl: string }> = [
@@ -121,6 +122,7 @@ const CERTIFICATE_COVER_BY_TITLE: Array<{ match: string; imageUrl: string }> = [
   { match: "mastering ai tools", imageUrl: "/sertifikat/narasumber-platindo-mastering-ai.svg" },
   { match: "soc analyst", imageUrl: "/sertifikat/soc-analyst-cyber-academy.svg" },
   { match: "computer science", imageUrl: "/sertifikat/computer-science-coding-studio.svg" },
+  { match: "ai workflow automation", imageUrl: "/sertifikat/ai-workflow-automation-coding-studio.svg" },
   { match: "ai for government", imageUrl: "/sertifikat/ai-for-government-microsoft.svg" },
 ];
 
