@@ -16,9 +16,11 @@ import { getProductSlug } from "@/lib/product-link";
 import { draftMode } from "next/headers";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 
-// Optimasi Vercel Free: cache 24 jam di CDN Edge; pembaruan konten ditangani
-// on-demand oleh revalidatePath di src/lib/actions.ts saat admin mengedit data.
-export const revalidate = 86400;
+// Cache 5 menit di CDN Edge agar edit admin (statistik, profil, kartu)
+// cepat tampil di publik; revalidatePath di src/lib/actions.ts tetap
+// memicu pembaruan langsung saat admin menyimpan. Cache 24 jam sebelumnya
+// membuat perubahan statistik admin tidak kunjung tampil.
+export const revalidate = 300;
 
 // Kanonik root: URL bersih tanpa query. Varian "?lang=" sengaja tidak
 // diiklankan lagi (i18n 100% client-side → HTML-nya identik dengan kanonik;

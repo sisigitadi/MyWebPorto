@@ -7,7 +7,7 @@ import { canonicalBaseUrl } from "@/lib/canonical-host";
 import { getProductSlug } from "@/lib/product-link";
 import { buildLlmsTxt } from "@/lib/seo";
 import { resolveProfileCards } from "@/lib/profile-cards-config";
-import { EDUCATION } from "@/lib/profile-cards-meta";
+import { EDUCATION, isPublicCareerItem } from "@/lib/profile-cards-meta";
 
 /** llms.txt dinamis untuk AI crawler — GET /llms.txt (diizinkan di robots.ts). */
 export async function GET() {
@@ -32,7 +32,7 @@ export async function GET() {
       },
       // Pengalaman dari career timeline yang sama dengan yang tampil di situs
       // (settings profile_cards via admin) — bukan salinan hardcoded.
-      experience: (cards?.careerTimeline || []).map((c) => ({
+      experience: (cards?.careerTimeline || []).filter(isPublicCareerItem).map((c) => ({
         role: c.role,
         company: c.company,
         period: c.period,

@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { CertificateData } from "@/lib/dummy-data";
 import { CERTIFICATE_CATEGORY_META, getVisibleCertificates } from "@/lib/certificates";
-import { ProfileCardsConfig, EDUCATION } from "@/lib/profile-cards-meta";
+import { ProfileCardsConfig, EDUCATION, isPublicCareerItem, isPublicSkillItem } from "@/lib/profile-cards-meta";
 import { useTranslation } from "@/lib/i18n";
 
 export interface ProfileCardProps {
@@ -72,8 +72,8 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
       ? cards.workPreferences.slaDescriptionEn
       : cards.workPreferences.slaDescription) ||
     (isEn
-      ? "Direct technical consultation with rapid feasibility feedback."
-      : "Konsultasi rekayasa langsung dengan penilaian kelayakan cepat.")
+      ? "Direct consultation with a fast feasibility reply."
+      : "Konsultasi langsung, dibalas cepat dengan penilaian kelayakan.")
   ).replace(/—/g, "-");
 
   return (
@@ -108,18 +108,18 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
               <span>•</span>
               <span className="font-bold text-primary flex items-center gap-1">
                 <Clock className="h-3 w-3" />
-                <span>SLA {responseTimeSla}</span>
+                <span>{isEn ? "Response" : "Respon"}: {responseTimeSla}</span>
               </span>
             </div>
           </div>
 
-          {/* 2-Column Grid: Left (Tech Stack) & Right (Scope & Experience) */}
+          {/* 2 kolom: kiri keahlian + bidang kerja sama, kanan pengalaman + pendidikan */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-0.5">
-            {/* Kolom Kiri: Tech Stack Arsenal */}
+            {/* Kolom Kiri: Keahlian Utama + Bidang Kerja Sama */}
             <div className="space-y-2">
               <div className="flex items-center gap-1.5 pb-1 border-b border-[var(--vt-edge-lo-2)] text-[11px] font-bold text-[var(--vt-ink)]">
                 <Layers className="h-3.5 w-3.5 text-primary shrink-0" />
-                <span>{isEn ? "CORE ARSENAL" : "ARSENAL TEKNOLOGI"}</span>
+                <span>{isEn ? "CORE SKILLS" : "KEAHLIAN UTAMA"}</span>
               </div>
 
               <div className="space-y-1.5">
@@ -132,7 +132,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                         <span>{title}:</span>
                       </div>
                       <div className="flex flex-wrap gap-1">
-                        {category.items.map((tech, idx) => (
+                        {category.items.filter(isPublicSkillItem).map((tech, idx) => (
                           <span
                             key={idx}
                             className="px-1.5 py-0.5 bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs text-[var(--vt-ink)] font-bold"
@@ -145,15 +145,12 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                   );
                 })}
               </div>
-            </div>
-
-            {/* Kolom Kanan: Lingkup Kolaborasi & Rekam Jejak */}
-            <div className="space-y-2">
+            {/* Bidang kerja sama: di bawah keahlian utama */}
+            <div className="space-y-2 pt-1">
               <div className="flex items-center gap-1.5 pb-1 border-b border-[var(--vt-edge-lo-2)] text-[11px] font-bold text-[var(--vt-ink)]">
                 <Briefcase className="h-3.5 w-3.5 text-primary shrink-0" />
-                <span>{isEn ? "ENGINEERING SCOPE" : "LINGKUP REKAYASA"}</span>
+                <span>{isEn ? "COLLABORATION SCOPE" : "BIDANG KERJA SAMA"}</span>
               </div>
-
               <ul className="space-y-1 text-[11px] font-sans">
                 {cards.workPreferences.collaborationTypes.map((type, tIdx) => {
                   const title = isEn && type.titleEn ? type.titleEn : type.title;
@@ -165,15 +162,20 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                   );
                 })}
               </ul>
+            </div>
+            </div>
 
+            {/* Kolom Kanan: Pengalaman & Pendidikan */}
+            <div className="space-y-2">
               {/* Riwayat ringkas: satu baris per peran + pendidikan */}
               {cards.careerTimeline && cards.careerTimeline.length > 0 && (
-                <div className="pt-2 border-t border-[var(--vt-edge-lo-2)]/60 space-y-1">
-                  <div className="text-[10px] uppercase font-bold text-muted-foreground">
-                    {isEn ? "EXPERIENCE & EDUCATION" : "PENGALAMAN & PENDIDIKAN"}:
+                <div className="space-y-1">
+                  <div className="flex items-center gap-1.5 pb-1 border-b border-[var(--vt-edge-lo-2)] text-[11px] font-bold text-[var(--vt-ink)]">
+                    <Briefcase className="h-3.5 w-3.5 text-primary shrink-0" />
+                    <span>{isEn ? "EXPERIENCE" : "PENGALAMAN"}</span>
                   </div>
                   <ul className="space-y-0.5">
-                    {cards.careerTimeline.map((item, idx) => {
+                    {cards.careerTimeline.filter(isPublicCareerItem).map((item, idx) => {
                       const role = isEn && item.roleEn ? item.roleEn : item.role;
                       const company = (isEn && item.companyEn ? item.companyEn : item.company).replace(/—/g, "-");
                       const period = (isEn && item.periodEn ? item.periodEn : item.period).replace(/—/g, "-");
@@ -185,6 +187,12 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                         </li>
                       );
                     })}
+                  </ul>
+                  <div className="flex items-center gap-1.5 pb-1 pt-2 border-b border-[var(--vt-edge-lo-2)] text-[11px] font-bold text-[var(--vt-ink)]">
+                    <Award className="h-3.5 w-3.5 text-primary shrink-0" />
+                    <span>{isEn ? "EDUCATION" : "PENDIDIKAN"}</span>
+                  </div>
+                  <ul className="space-y-0.5">
                     {EDUCATION.map((edu) => (
                       <li key={edu.institution} className="text-[11px] leading-tight flex flex-wrap gap-x-1.5">
                         <span className="font-semibold text-[var(--vt-ink)]">{isEn ? "B.Sc. (S.Kom), Accounting & Computer Science" : edu.degree}</span>
