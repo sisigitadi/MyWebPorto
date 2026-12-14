@@ -153,7 +153,7 @@ export function OSBootLoader() {
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] bg-black text-[#37ff9b] font-mono select-none flex flex-col justify-between p-4 sm:p-8 transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[9999] bg-black text-[#37ff9b] font-mono select-none flex flex-col justify-between gap-4 overflow-y-auto p-4 sm:p-8 transition-opacity duration-500 ${
         isFading ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
       style={{
@@ -187,7 +187,7 @@ export function OSBootLoader() {
           <p className="text-white">
             MAIN PROCESSOR : Intel(R) Pentium(R) II @ 450 MHz (FSB 100MHz)
           </p>
-          <p className="flex items-center gap-2">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <span>MEMORY TEST   :</span>
             <span className="text-white font-bold">{memCount.toLocaleString()} KB</span>
             {memCount >= 65536 ? (
@@ -202,7 +202,7 @@ export function OSBootLoader() {
         {/* Boot Logs */}
         <div className="space-y-1 pt-3 text-[11px] sm:text-xs text-white/90">
           {currentStep >= 1 && (
-            <p className="flex items-center gap-2">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
               <span className="text-emerald-400">&gt;</span>
               <span>Detecting IDE Primary Master ...</span>
               <span className="text-amber-300 font-bold">SUPABASE-POSTGRES-POOLER [100GB]</span>
@@ -210,7 +210,7 @@ export function OSBootLoader() {
             </p>
           )}
           {currentStep >= 2 && (
-            <p className="flex items-center gap-2">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
               <span className="text-emerald-400">&gt;</span>
               <span>Detecting Secondary Storage ...</span>
               <span className="text-amber-300 font-bold">LOCAL-PERSISTENT-STORE</span>
@@ -218,14 +218,14 @@ export function OSBootLoader() {
             </p>
           )}
           {currentStep >= 3 && (
-            <p className="flex items-center gap-2">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
               <span className="text-emerald-400">&gt;</span>
               <span>Loading SIGIT_KERNEL.SYS &amp; Next.js 15 Engine ...</span>
               <span className="text-emerald-400 font-bold">[OK]</span>
             </p>
           )}
           {currentStep >= 4 && (
-            <p className="flex items-center gap-2">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
               <span className="text-emerald-400">&gt;</span>
               <span>Initializing Retro 90s GUI (1024x768 32-bit color) ...</span>
               <span className="text-emerald-400 font-bold">[READY]</span>
@@ -264,7 +264,7 @@ export function OSBootLoader() {
           <button
             type="button"
             onClick={handleComplete}
-            className="px-3 py-1 bg-zinc-800 hover:bg-zinc-700 text-white border border-[#37ff9b]/60 text-xs font-mono tracking-wider transition-colors ml-auto cursor-pointer"
+            className="px-4 py-2.5 min-h-[44px] bg-zinc-800 hover:bg-zinc-700 text-white border border-[#37ff9b]/60 text-xs font-mono tracking-wider transition-colors ml-auto cursor-pointer"
           >
             [ {language === "en" ? "Skip Boot >>" : "Lewati Boot >>"} ]
           </button>

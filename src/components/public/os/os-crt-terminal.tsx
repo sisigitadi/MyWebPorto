@@ -1274,16 +1274,16 @@ export function OSCrtTerminal({
       }`}
     >
       {/* Terminal Top Bar */}
-      <div className="flex items-center justify-between border-b border-[#37ff9b]/30 pb-2 mb-3 text-[11px] font-mono shrink-0">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-[#37ff9b]/30 pb-2 mb-3 text-[11px] font-mono shrink-0">
         <div className="flex items-center gap-2">
           <TerminalIcon className="h-3.5 w-3.5 text-[#37ff9b]" />
           <span className="font-bold tracking-wider text-[#37ff9b] flex items-center gap-1.5 flex-wrap">
             <span>{t.terminal_topbar_title}</span>
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-emerald-950/90 text-[9px] text-emerald-400 border border-emerald-500/40 rounded-xs">
+            <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 bg-emerald-950/90 text-[9px] text-emerald-400 border border-emerald-500/40 rounded-xs">
               <Bot className="h-2.5 w-2.5 text-sky-400" />
               {t.terminal_bot_online}
             </span>
-            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-emerald-950/80 text-[9px] text-emerald-400 border border-emerald-500/40 rounded-xs">
+            <span className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-emerald-950/80 text-[9px] text-emerald-400 border border-emerald-500/40 rounded-xs">
               <Sparkles className="h-2.5 w-2.5 text-amber-300" />
               {t.terminal_neural_ready}
             </span>
@@ -1329,7 +1329,7 @@ export function OSCrtTerminal({
             title={t.terminal_copy_title}
           >
             <Copy className="h-2.5 w-2.5" />
-            <span>{copied ? t.terminal_copied : t.terminal_copy}</span>
+            <span className="hidden xs:inline">{copied ? t.terminal_copied : t.terminal_copy}</span>
           </button>
           <button
             type="button"
@@ -1338,15 +1338,15 @@ export function OSCrtTerminal({
             title={t.terminal_reset_title}
           >
             <RotateCcw className="h-2.5 w-2.5" />
-            <span>{t.terminal_reset}</span>
+            <span className="hidden xs:inline">{t.terminal_reset}</span>
           </button>
         </div>
       </div>
 
       {/* System Resource Gauges */}
-      <div className="grid grid-cols-3 gap-2 mb-3 text-[10px] font-mono text-[#37ff9b]/80 shrink-0">
-        <div>
-          <div className="flex justify-between mb-0.5">
+      <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mb-3 text-[9px] sm:text-[10px] font-mono text-[#37ff9b]/80 shrink-0">
+        <div className="min-w-0">
+          <div className="flex justify-between gap-1 mb-0.5 min-w-0">
             <span className="flex items-center gap-1">
               <Cpu className="h-2.5 w-2.5 text-[#37ff9b]" />
               {t.terminal_gauge_nlp}
@@ -1357,8 +1357,8 @@ export function OSCrtTerminal({
             <div className={`vt-crt-fill transition-all duration-300 ${isInferencing ? "w-[100%] bg-amber-400" : "w-[3%]"}`} />
           </div>
         </div>
-        <div>
-          <div className="flex justify-between mb-0.5">
+        <div className="min-w-0">
+          <div className="flex justify-between gap-1 mb-0.5 min-w-0">
             <span>{t.terminal_gauge_ram}</span>
             <span>{t.terminal_gauge_ram_value}</span>
           </div>
@@ -1366,8 +1366,8 @@ export function OSCrtTerminal({
             <div className="vt-crt-fill w-[65%]" />
           </div>
         </div>
-        <div>
-          <div className="flex justify-between mb-0.5">
+        <div className="min-w-0">
+          <div className="flex justify-between gap-1 mb-0.5 min-w-0">
             <span>{t.terminal_gauge_db}</span>
             <span>{t.terminal_gauge_db_value}</span>
           </div>
@@ -1385,7 +1385,7 @@ export function OSCrtTerminal({
             key={s}
             type="button"
             onClick={() => executeCommandOrQuery(s)}
-            className="px-2 py-0.5 bg-[#032614] border border-[#10b981]/50 text-[#34d399] hover:bg-[#10b981] hover:text-black rounded-xs transition-colors cursor-pointer"
+            className="px-2 py-1.5 sm:py-0.5 min-h-[36px] sm:min-h-0 bg-[#032614] border border-[#10b981]/50 text-[#34d399] hover:bg-[#10b981] hover:text-black rounded-xs transition-colors cursor-pointer"
           >
             {s}
           </button>

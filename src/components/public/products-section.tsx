@@ -490,7 +490,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
 
                         {/* Top Left Promo / Status Badge */}
                         {product.badge && (
-                          <div className="absolute top-2 left-2 px-2 py-0.5 bg-amber-500 text-black text-[10px] font-pixel font-bold shadow-md flex items-center gap-1 rounded-xs max-w-[42%] sm:max-w-[50%] min-w-0">
+                          <div className="absolute top-2 left-2 px-2 py-0.5 bg-amber-500 text-black text-[10px] font-pixel font-bold shadow-md flex items-center gap-1 rounded-xs max-w-[38%] sm:max-w-[50%] min-w-0">
                             <Sparkles className="h-2.5 w-2.5 shrink-0" />
                             <span className="truncate">{product.badge}</span>
                           </div>
@@ -502,14 +502,14 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                             di dalamnya putih, jadi coretan putih di atas
                             background pink praktis tak terlihat (item #4
                             audit). Diberi badge chrome sendiri agar kontras. */}
-                        <div className="absolute top-2 right-2 flex items-center gap-1.5">
+                        <div className="absolute top-2 right-2 flex items-center gap-1.5 max-w-[58%] min-w-0">
                           {product.comparePriceLabel && (
-                            <span className="vt-btn vt-btn-chrome px-2 py-1 text-[10px] font-pixel font-normal line-through shadow-sm">
+                            <span className="vt-btn vt-btn-chrome hidden min-[430px]:inline-flex px-2 py-1 text-[10px] font-pixel font-normal line-through shadow-sm truncate">
                               {product.comparePriceLabel}
                             </span>
                           )}
-                          <div className="vt-btn vt-btn-pink px-2.5 py-1 text-xs font-pixel font-bold shadow-md">
-                            <span>{product.priceFormatted}</span>
+                          <div className="vt-btn vt-btn-pink px-2.5 py-1 text-xs font-pixel font-bold shadow-md min-w-0">
+                            <span className="truncate">{product.priceFormatted}</span>
                           </div>
                         </div>
 
