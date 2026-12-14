@@ -345,7 +345,7 @@ export function ProductDetailContent({
                       rel="noopener noreferrer nofollow"
                       className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2 px-4 text-xs font-bold font-mono text-foreground hover:bg-muted cursor-pointer flex"
                     >
-                      <MessageCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                      <MessageCircle className="h-4 w-4 text-emerald-800 dark:text-emerald-300" />
                       <span>{isEn ? "DISCUSS VIA WHATSAPP" : "KONSULTASI VIA WHATSAPP"}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>

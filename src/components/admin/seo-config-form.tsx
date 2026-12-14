@@ -49,8 +49,8 @@ const OG_TITLE_IDEAL = 60;
 const OG_DESC_IDEAL = 155;
 
 function lengthHint(value: number, ideal: number, max: number): string {
-  if (value <= ideal) return "text-emerald-600";
-  if (value <= max) return "text-amber-600";
+  if (value <= ideal) return "text-emerald-800 dark:text-emerald-300";
+  if (value <= max) return "text-amber-800 dark:text-amber-300";
   return "text-destructive";
 }
 

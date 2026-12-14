@@ -191,8 +191,8 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
               </h2>
               <p className="text-xs leading-relaxed text-muted-foreground">
                 {isEn
-                  ? `Fees depend on scope — email ${LANDING_CONTACT_EMAIL} for a quote, or use the contact form on the homepage.`
-                  : `Biaya menyesuaikan ruang lingkup — kirim email ke ${LANDING_CONTACT_EMAIL} untuk penawaran, atau pakai formulir kontak di beranda.`}
+                  ? `Fees depend on scope. Email ${LANDING_CONTACT_EMAIL} for a quote, or use the contact form on the homepage.`
+                  : `Biaya menyesuaikan ruang lingkup. Kirim email ke ${LANDING_CONTACT_EMAIL} untuk penawaran, atau pakai formulir kontak di beranda.`}
               </p>
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
                 <a href={mailHref} className="vt-btn vt-btn-chrome w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5 break-all">

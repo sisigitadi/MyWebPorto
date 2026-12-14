@@ -121,7 +121,18 @@ export function consolidateHostAlias(req: NextRequest): NextResponse | null {
   return NextResponse.redirect(target, 308);
 }
 
+/** Tolak path cacat berisi backslash / `%5C` sebelum memicu lookup halaman Next.js. */
+export function rejectMalformedPath(req: NextRequest): NextResponse | null {
+  if (req.nextUrl.pathname.includes("\\") || /%5c/i.test(req.url)) {
+    return new NextResponse("Halaman Tidak Ditemukan", { status: 404 });
+  }
+  return null;
+}
+
 function proxyWithoutClerk(req: NextRequest): NextResponse {
+  const malformed = rejectMalformedPath(req);
+  if (malformed) return malformed;
+
   const seoRedirect =
     consolidateHostAlias(req) ??
     consolidateSectionPaths(req) ??
@@ -139,6 +150,9 @@ function proxyWithoutClerk(req: NextRequest): NextResponse {
 }
 
 const clerkProxy = clerkMiddleware(async (auth, req) => {
+  const malformed = rejectMalformedPath(req);
+  if (malformed) return malformed;
+
   const seoRedirect =
     consolidateHostAlias(req) ??
     consolidateSectionPaths(req) ??

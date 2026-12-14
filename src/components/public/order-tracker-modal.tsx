@@ -234,7 +234,7 @@ function OrderTrackerModalInner({
                     className="w-full min-h-[44px] sm:min-h-0 px-3 py-2 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs font-mono font-bold text-xs uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)] focus-visible:border-[var(--vt-cyan)] placeholder:text-muted-foreground/60 disabled:opacity-60"
                   />
                   {errorMsg && (
-                    <p role="alert" className="text-red-500 font-bold text-[11px] mt-1">
+                    <p role="alert" className="text-red-700 dark:text-red-400 font-bold text-[11px] mt-1">
                       {errorMsg}
                     </p>
                   )}

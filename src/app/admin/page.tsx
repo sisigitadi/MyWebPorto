@@ -125,7 +125,7 @@ export default async function AdminDashboardPage() {
         <Card className="border-amber-500/40 bg-amber-500/5 shadow-xs">
           <CardHeader className="pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <div className="h-8 w-8 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 flex items-center justify-center shrink-0">
                 <AlertCircle className="h-4 w-4" />
               </div>
               <div>
@@ -153,13 +153,13 @@ export default async function AdminDashboardPage() {
                       <span className="font-bold text-[var(--vt-ink)]">
                         {order.invoiceNumber}
                       </span>
-                      <Badge variant="outline" className="text-[9px] uppercase border-amber-500/40 text-amber-600">
+                      <Badge variant="outline" className="text-[9px] uppercase border-amber-500/40 text-amber-800 dark:text-amber-300">
                         Menunggu Pembayaran
                       </Badge>
                     </div>
                     <div className="text-[11px] text-muted-foreground">
                       {order.customerName} ({order.customerPhone}) • Total:{" "}
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                      <span className="font-bold text-emerald-800 dark:text-emerald-300">
                         {order.currency === "USD" ? `$${order.totalAmount}` : formatIdr(order.totalAmount)}
                       </span>
                     </div>
@@ -205,7 +205,7 @@ export default async function AdminDashboardPage() {
                 variant="outline"
                 className={`text-[10px] h-5 px-1.5 font-bold ${
                   pendingOrders.length > 0
-                    ? "bg-amber-500/10 text-amber-600 border-amber-500/30 animate-pulse"
+                    ? "bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/30 animate-pulse"
                     : "border-border text-muted-foreground"
                 }`}
               >
@@ -213,7 +213,7 @@ export default async function AdminDashboardPage() {
               </Badge>
             </div>
             <p className="text-[11px] text-muted-foreground">
-              Omzet Selesai: <span className="font-bold text-emerald-600">{formatIdr(totalRevenueIdr)}</span>
+              Omzet Selesai: <span className="font-bold text-emerald-800 dark:text-emerald-300">{formatIdr(totalRevenueIdr)}</span>
             </p>
             <div className="pt-2 border-t border-border">
               <Link
@@ -381,7 +381,7 @@ export default async function AdminDashboardPage() {
                           variant="outline"
                           className={
                             project.published
-                              ? "text-[10px] h-4 px-1.5 border-emerald-500/30 text-emerald-600 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/40"
+                              ? "text-[10px] h-4 px-1.5 border-emerald-500/30 text-emerald-800 dark:text-emerald-300 bg-emerald-50/50 dark:bg-emerald-950/40"
                               : "text-[10px] h-4 px-1.5 border-border text-muted-foreground"
                           }
                         >
@@ -450,7 +450,7 @@ export default async function AdminDashboardPage() {
               </div>
               <div className="flex items-center justify-between gap-3 py-1">
                 <span className="text-muted-foreground shrink-0">Ketersediaan</span>
-                <Badge variant="outline" className="text-[10px] border-emerald-500/30 text-emerald-600 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/40">
+                <Badge variant="outline" className="text-[10px] border-emerald-500/30 text-emerald-800 dark:text-emerald-300 bg-emerald-50/50 dark:bg-emerald-950/40">
                   {profile.availableForHire ? "Tersedia untuk Proyek" : "Sedang Penuh"}
                 </Badge>
               </div>

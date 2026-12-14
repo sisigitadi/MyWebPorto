@@ -80,6 +80,30 @@ export async function withTimeout<T>(
   }
 }
 
+const DB_COOLDOWN_MS = 10_000;
+let dbCooldownUntil = 0;
+
+/** Reset circuit cooldown (khusus isolasi pengujian unit). */
+export function resetDbCooldown(): void {
+  dbCooldownUntil = 0;
+}
+
+/** Deteksi error timeout/koneksi DB termasuk cause berantai pada Drizzle/postgres-js. */
+export function isDbTimeoutOrConnectError(err: unknown): boolean {
+  let curr: unknown = err;
+  for (let depth = 0; depth < 5 && curr && typeof curr === "object"; depth++) {
+    if (curr instanceof DataTimeoutError) return true;
+    const rec = curr as { code?: unknown; errno?: unknown; message?: unknown; cause?: unknown };
+    const code = typeof rec.code === "string" ? rec.code : typeof rec.errno === "string" ? rec.errno : "";
+    const msg = typeof rec.message === "string" ? rec.message : "";
+    if (/^(CONNECT_TIMEOUT|ETIMEDOUT|57014)$/.test(code) || /CONNECT_TIMEOUT|ETIMEDOUT|57014|statement timeout/i.test(msg)) {
+      return true;
+    }
+    curr = rec.cause;
+  }
+  return false;
+}
+
 // Nilai terakhir yang berhasil dibaca per key, khusus instance ini.
 // Sengaja TIDAK ikut dibuang saat cache di-bust mutasi admin: bila DB
 // macet tepat sesudah simpan, data sebelum simpan tetap lebih benar
@@ -128,6 +152,12 @@ export async function getCachedSiteData<T>(
 
   const keyArgs = options.keyArgs ?? [];
   const key = siteDataKey(name, keyArgs);
+
+  if (Date.now() < dbCooldownUntil) {
+    const cached = getLastGood<T>(key);
+    return cached !== undefined ? cached : options.lastResort;
+  }
+
   const timeoutMs = options.timeoutMs ?? SITE_DATA_TIMEOUT_MS;
 
   let loader = cachedLoaders.get(key);
@@ -153,6 +183,10 @@ export async function getCachedSiteData<T>(
       err instanceof Error ? err.message : err
     );
     const last = getLastGood<T>(key);
+    if (isDbTimeoutOrConnectError(err)) {
+      dbCooldownUntil = Date.now() + DB_COOLDOWN_MS;
+      return last !== undefined ? last : options.lastResort;
+    }
     if (last !== undefined) return last;
     try {
       return await withTimeout(

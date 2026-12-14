@@ -262,7 +262,7 @@ export function PaymentMethodsManager({
 
         <div className="flex items-center gap-2">
           {hasChanges && (
-            <span className="text-[11px] text-amber-600 dark:text-amber-400 font-medium animate-pulse flex items-center gap-1">
+            <span className="text-[11px] text-amber-800 dark:text-amber-300 font-medium animate-pulse flex items-center gap-1">
               <AlertCircle className="h-3.5 w-3.5" />
               Perubahan belum disimpan
             </span>
@@ -288,7 +288,7 @@ export function PaymentMethodsManager({
       <div className="p-4 rounded-md border border-border bg-[var(--vt-card)] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+            <div className="h-8 w-8 rounded-full bg-blue-500/10 text-blue-800 dark:text-blue-300 flex items-center justify-center">
               <Building2 className="h-4 w-4" />
             </div>
             <div>
@@ -517,7 +517,7 @@ export function PaymentMethodsManager({
       <div className="p-4 rounded-md border border-border bg-[var(--vt-card)] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <div className="h-8 w-8 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 flex items-center justify-center">
               <QrCode className="h-4 w-4" />
             </div>
             <div>
@@ -597,7 +597,7 @@ export function PaymentMethodsManager({
       <div className="p-4 rounded-md border border-border bg-[var(--vt-card)] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <div className="h-8 w-8 rounded-full bg-indigo-500/10 text-indigo-800 dark:text-indigo-300 flex items-center justify-center">
               <Globe className="h-4 w-4" />
             </div>
             <div>
@@ -681,7 +681,7 @@ export function PaymentMethodsManager({
       <div className="p-4 rounded-md border border-border bg-[var(--vt-card)] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <div className="h-8 w-8 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 flex items-center justify-center">
               <MessageCircle className="h-4 w-4" />
             </div>
             <div>
@@ -757,7 +757,7 @@ export function PaymentMethodsManager({
       <div className={`p-4 rounded-md border transition-colors ${config.whatsappOnlyMode ? "border-emerald-500/50 bg-emerald-500/5" : "border-border bg-[var(--vt-card)]"} space-y-3`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className={`h-8 w-8 rounded-full flex items-center justify-center ${config.whatsappOnlyMode ? "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400" : "bg-muted text-muted-foreground"}`}>
+            <div className={`h-8 w-8 rounded-full flex items-center justify-center ${config.whatsappOnlyMode ? "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300" : "bg-muted text-muted-foreground"}`}>
               <MessageCircle className="h-4 w-4" />
             </div>
             <div>
@@ -805,7 +805,7 @@ export function PaymentMethodsManager({
               className={`h-8 w-8 rounded-full flex items-center justify-center ${
                 config.allowPaymentProofUpload === false
                   ? "bg-sky-500/20 text-sky-600 dark:text-sky-400"
-                  : "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400"
+                  : "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300"
               }`}
             >
               <HardDrive className="h-4 w-4" />

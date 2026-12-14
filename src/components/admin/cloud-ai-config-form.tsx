@@ -297,7 +297,7 @@ export function CloudAIConfigForm({ initial }: CloudAIConfigFormProps) {
                     <SelectItem key={m} value={m} className="font-mono text-xs">
                       {m}
                       {m === model && (
-                        <span className="text-emerald-600 dark:text-emerald-400"> · aktif</span>
+                        <span className="text-emerald-800 dark:text-emerald-300"> · aktif</span>
                       )}
                     </SelectItem>
                   ))}

@@ -63,15 +63,15 @@ export interface NarasumberProof {
 
 export const NARASUMBER_PROOF: NarasumberProof[] = [
   {
-    titleId: "Narasumber — Training IT Security Awareness and Cybersecurity Protection 2026",
-    titleEn: "Speaker — IT Security Awareness and Cybersecurity Protection Training 2026",
+    titleId: "Narasumber: Training IT Security Awareness and Cybersecurity Protection 2026",
+    titleEn: "Speaker: IT Security Awareness and Cybersecurity Protection Training 2026",
     issuer: "PT. Sainstara Media Edukasi",
     detailId: "Hotel Fave Blok M, Jakarta · 26 November 2026",
     detailEn: "Hotel Fave Blok M, Jakarta · 26 November 2026",
   },
   {
-    titleId: "Narasumber — Bimbingan Teknis: Training Mastering AI Tools and Prompt Engineering",
-    titleEn: "Speaker — Technical Guidance: Mastering AI Tools and Prompt Engineering Training",
+    titleId: "Narasumber: Bimbingan Teknis: Training Mastering AI Tools and Prompt Engineering",
+    titleEn: "Speaker: Technical Guidance: Mastering AI Tools and Prompt Engineering Training",
     issuer: "PLATINDO Pusat Pelatihan",
     detailId: "Zoom · 26–27 November 2025",
     detailEn: "Zoom · 26–27 November 2025",
@@ -79,9 +79,9 @@ export const NARASUMBER_PROOF: NarasumberProof[] = [
 ];
 
 export const NARASUMBER_ANSWER_ID =
-  "Sigit Adi Irianto adalah narasumber AI dan cybersecurity di Jakarta yang membawakan training AI tools & prompt engineering serta IT security awareness untuk perusahaan, kampus, dan institusi — onsite di Jakarta/Tangerang atau online via Zoom. Bukti resminya dua sertifikat narasumber: PT. Sainstara Media Edukasi (Jakarta, November 2026) dan PLATINDO (Zoom, November 2025), ditopang pekerjaan harian sebagai AI Trainer & LLM Evaluator sejak Juni 2024 dan pengalaman SOC Analyst Wazuh SIEM.";
+  "Sigit Adi Irianto adalah narasumber AI dan cybersecurity di Jakarta yang membawakan training AI tools & prompt engineering serta IT security awareness untuk perusahaan, kampus, dan institusi (onsite di Jakarta/Tangerang atau online via Zoom). Bukti resminya dua sertifikat narasumber: PT. Sainstara Media Edukasi (Jakarta, November 2026) dan PLATINDO (Zoom, November 2025), ditopang pekerjaan harian sebagai AI Trainer & LLM Evaluator sejak Juni 2024 dan pengalaman SOC Analyst Wazuh SIEM.";
 export const NARASUMBER_ANSWER_EN =
-  "Sigit Adi Irianto is an AI and cybersecurity speaker in Jakarta delivering AI tools & prompt engineering training and IT security awareness for companies, campuses, and institutions — onsite in Jakarta/Tangerang or online via Zoom. Official proof: two speaker certificates from PT. Sainstara Media Edukasi (Jakarta, November 2026) and PLATINDO (Zoom, November 2025), backed by daily work as an AI Trainer & LLM Evaluator since June 2024 and SOC Analyst experience with Wazuh SIEM.";
+  "Sigit Adi Irianto is an AI and cybersecurity speaker in Jakarta delivering AI tools & prompt engineering training and IT security awareness for companies, campuses, and institutions (onsite in Jakarta/Tangerang or online via Zoom). Official proof: two speaker certificates from PT. Sainstara Media Edukasi (Jakarta, November 2026) and PLATINDO (Zoom, November 2025), backed by daily work as an AI Trainer & LLM Evaluator since June 2024 and SOC Analyst experience with Wazuh SIEM.";
 
 export const NARASUMBER_PROCESS = [
   { titleId: "1. Diskusi kebutuhan", titleEn: "1. Discuss your needs", descId: "Topik, audiens, tanggal, dan format dibahas via email agar materi tepat sasaran.", descEn: "Topic, audience, date, and format are discussed by email so the material fits." },
@@ -114,10 +114,10 @@ export const NARASUMBER_FAQ: NarasumberFaq[] = [
   {
     questionId: "Apakah bisa onsite di Jakarta dan Tangerang, atau harus online?",
     answerId:
-      "Keduanya bisa. Onsite untuk Jakarta dan Tangerang, dan online via Zoom untuk peserta di kota lain — format bimtek AI Tools sebelumnya juga dibawakan via Zoom selama dua hari.",
+      "Keduanya bisa. Onsite untuk Jakarta dan Tangerang, dan online via Zoom untuk peserta di kota lain; format bimtek AI Tools sebelumnya juga dibawakan via Zoom selama dua hari.",
     questionEn: "Can you speak onsite in Jakarta and Tangerang, or only online?",
     answerEn:
-      "Both are possible. Onsite in Jakarta and Tangerang, and online via Zoom for other cities — the previous AI Tools technical guidance was delivered via Zoom over two days.",
+      "Both are possible. Onsite in Jakarta and Tangerang, and online via Zoom for other cities; the previous AI Tools technical guidance was delivered via Zoom over two days.",
   },
   {
     questionId: "Apa bukti pengalaman narasumbernya?",
@@ -151,8 +151,8 @@ export const NARASUMBER_FAQ: NarasumberFaq[] = [
   },
   {
     questionId: "Apakah materi bisa disesuaikan dengan industri kami?",
-    answerId: "Bisa. Contoh kasus dan latihan disesuaikan dengan konteks peserta — misalnya karyawan umum, mahasiswa, atau tim IT — dan dibahas sebelum hari-H agar relevan.",
+    answerId: "Bisa. Contoh kasus dan latihan disesuaikan dengan konteks peserta (misalnya karyawan umum, mahasiswa, atau tim IT) dan dibahas sebelum hari-H agar relevan.",
     questionEn: "Can the material be tailored to our industry?",
-    answerEn: "Yes. Cases and exercises are matched to the audience context — general employees, students, or IT teams — and agreed before the day so they stay relevant.",
+    answerEn: "Yes. Cases and exercises are matched to the audience context (general employees, students, or IT teams) and agreed before the day so they stay relevant.",
   },
 ];

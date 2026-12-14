@@ -57,8 +57,8 @@ export function NarasumberContent() {
               </h1>
               <p className="text-sm leading-relaxed text-muted-foreground max-w-3xl">
                 {isEn
-                  ? "Sigit Adi Irianto speaks and trains on AI tools, prompt engineering, and IT security awareness for companies, campuses, and institutions — onsite in Jakarta and Tangerang, or online via Zoom. Day to day he works as an AI Trainer & LLM Evaluator (since June 2024) with SOC Analyst experience on Wazuh SIEM, so the material comes from practice, not just theory."
-                  : "Sigit Adi Irianto membawakan materi dan training AI tools, prompt engineering, dan IT security awareness untuk perusahaan, kampus, dan institusi — onsite di Jakarta dan Tangerang, atau online via Zoom. Sehari-hari ia bekerja sebagai AI Trainer & LLM Evaluator (sejak Juni 2024) dengan pengalaman SOC Analyst memakai Wazuh SIEM, jadi materinya datang dari praktik, bukan cuma teori."}
+                  ? "Sigit Adi Irianto speaks and trains on AI tools, prompt engineering, and IT security awareness for companies, campuses, and institutions (onsite in Jakarta and Tangerang, or online via Zoom). Day to day he works as an AI Trainer & LLM Evaluator (since June 2024) with SOC Analyst experience on Wazuh SIEM, so the material comes from practice, not just theory."
+                  : "Sigit Adi Irianto membawakan materi dan training AI tools, prompt engineering, dan IT security awareness untuk perusahaan, kampus, dan institusi (onsite di Jakarta dan Tangerang, atau online via Zoom). Sehari-hari ia bekerja sebagai AI Trainer & LLM Evaluator (sejak Juni 2024) dengan pengalaman SOC Analyst memakai Wazuh SIEM, jadi materinya datang dari praktik, bukan cuma teori."}
               </p>
               <p className="text-sm leading-relaxed text-[var(--vt-ink)] max-w-3xl border-l-4 border-primary bg-muted/30 p-3">
                 {isEn ? NARASUMBER_ANSWER_EN : NARASUMBER_ANSWER_ID}
@@ -168,8 +168,8 @@ export function NarasumberContent() {
                 </h2>
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   {isEn
-                    ? "Employees who need AI and security awareness, students, and IT teams. Material is adjusted to the audience level — plain language first, technical depth when needed."
-                    : "Karyawan yang butuh kesadaran AI dan keamanan, mahasiswa, dan tim IT. Materi disesuaikan level audiens — bahasa sederhana dulu, kedalaman teknis bila dibutuhkan."}
+                    ? "Employees who need AI and security awareness, students, and IT teams. Material is adjusted to the audience level: plain language first, technical depth when needed."
+                    : "Karyawan yang butuh kesadaran AI dan keamanan, mahasiswa, dan tim IT. Materi disesuaikan level audiens: bahasa sederhana dulu, kedalaman teknis bila dibutuhkan."}
                 </p>
               </div>
             </section>
@@ -235,8 +235,8 @@ export function NarasumberContent() {
               </h2>
               <p className="text-xs leading-relaxed text-muted-foreground">
                 {isEn
-                  ? "Fees depend on topic, duration, and format — contact for a quote. Mention the topic, date, format, and expected audience size."
-                  : "Biaya menyesuaikan topik, durasi, dan format — hubungi untuk penawaran. Sebutkan topik, tanggal, format, dan perkiraan jumlah peserta."}
+                  ? "Fees depend on topic, duration, and format; contact for a quote. Mention the topic, date, format, and expected audience size."
+                  : "Biaya menyesuaikan topik, durasi, dan format; hubungi untuk penawaran. Sebutkan topik, tanggal, format, dan perkiraan jumlah peserta."}
               </p>
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
                 <a

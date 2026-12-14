@@ -26,6 +26,8 @@
  * diperbaiki tanpa menghapus riwayat.
  */
 
+import fs from "node:fs";
+import path from "node:path";
 import { sql } from "drizzle-orm";
 import { db, isDbConnected } from "@/db";
 import { isMediaId } from "@/lib/storage";
@@ -108,6 +110,8 @@ function isLocalHostname(hostname: string): boolean {
 export interface MediaUrlContext {
   /** Id yang benar-benar ada di tabel `media`. Null = jangan dicek (unknown). */
   knownMediaIds?: ReadonlySet<string> | null;
+  /** Path aset statis yang benar-benar ada di `public/` (di luar `uploads/`). */
+  knownPublicPaths?: ReadonlySet<string> | null;
 }
 
 /**
@@ -161,9 +165,41 @@ export function classifyStoredImageUrl(
     return null;
   }
 
+  if (pathname.startsWith("/") && ctx.knownPublicPaths?.has(pathname)) {
+    return null;
+  }
+
   // Path relatif lain ("/gambar/x.png", "uploads/x.png") — Next hanya
   // melayani file yang benar-benar ada di public/, sehingga 404 di produksi.
   return "unservable-path";
+}
+
+/**
+ * Kumpulkan path aset statis yang tersedia di `public/` (kecuali `uploads/`
+ * yang masuk `.gitignore`) agar referensi seperti `/sertifikat/*.svg` lolos.
+ */
+export function collectTrackedPublicPaths(
+  rootDir = path.join(process.cwd(), "public")
+): Set<string> {
+  const result = new Set<string>();
+  const walk = (dir: string, prefix: string) => {
+    let entries: fs.Dirent[];
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      if (entry.isDirectory()) {
+        if (prefix === "" && entry.name === "uploads") continue;
+        walk(path.join(dir, entry.name), `${prefix}/${entry.name}`);
+      } else if (entry.isFile()) {
+        result.add(`${prefix}/${entry.name}`.replace(/\\/g, "/"));
+      }
+    }
+  };
+  walk(rootDir, "");
+  return result;
 }
 
 export interface StoredImageRef {
@@ -286,6 +322,7 @@ export async function auditStoredImageUrls(
       String(r.id).toLowerCase()
     )
   );
+  const knownPublicPaths = collectTrackedPublicPaths();
 
   const metaRaw = await db.execute(sql`
     select c.table_name, c.column_name, c.data_type,
@@ -344,7 +381,7 @@ export async function auditStoredImageUrls(
       });
       scannedValues += refs.length;
       for (const ref of refs) {
-        const kind = classifyStoredImageUrl(ref.url, { knownMediaIds });
+        const kind = classifyStoredImageUrl(ref.url, { knownMediaIds, knownPublicPaths });
         if (!kind) continue;
         findings.push({
           field: `${column.table_name}.${ref.field}`,

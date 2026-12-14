@@ -593,7 +593,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                   <span className="font-bold">
                     {isEn ? `${totalCount} item(s) in order` : `${totalCount} item dalam pesanan`}
                   </span>
-                  <span className="font-extrabold text-emerald-600 dark:text-emerald-400 font-pixel">
+                  <span className="font-extrabold text-emerald-800 dark:text-emerald-300 font-pixel">
                     {totalAmount > 0
                       ? formatIdr(totalAmount)
                       : isEn

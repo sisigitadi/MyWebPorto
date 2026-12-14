@@ -295,7 +295,7 @@ export function RedaksiAutomationForm({ initial, cloudProvider }: RedaksiAutomat
           <div className="space-y-1 min-w-0">
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold">Auto Upload (publish langsung)</span>
-              <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400">
+              <span className="text-[10px] font-mono font-bold text-amber-800 dark:text-amber-300">
                 BUTUH IZIN
               </span>
             </div>
@@ -418,7 +418,7 @@ export function RedaksiAutomationForm({ initial, cloudProvider }: RedaksiAutomat
       </div>
 
       {cloudProvider === "off" && (
-        <p className="text-[11px] text-amber-600 dark:text-amber-400">
+        <p className="text-[11px] text-amber-800 dark:text-amber-300">
           Catatan: Cloud AI sedang OFF. Menjalankan auto-tulis akan gagal sampai
           provider diaktifkan di Kecerdasan &amp; Bot → Pengaturan Cloud AI.
         </p>

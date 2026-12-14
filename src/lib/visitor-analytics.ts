@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { sql, desc, eq, and, gte } from "drizzle-orm";
 import { db, isDbConnected } from "@/db";
 import { visitorHits } from "@/db/schema";
+import { withTimeout } from "@/lib/data-cache";
 
 function toRows<T>(result: unknown): T[] {
   if (Array.isArray(result)) return result as T[];
@@ -316,22 +317,26 @@ export async function recordVisitorHit(
         : headers?.get("x-vercel-ip-timezone")?.slice(0, 100) || null;
 
     if (isDbConnected) {
-      await db.insert(visitorHits).values({
-        ipHash,
-        path,
-        referrer: payload.referrer ? payload.referrer.slice(0, 500) : null,
-        userAgent: userAgent ? userAgent.slice(0, 500) : null,
-        browser: parsed.browser,
-        os: parsed.os,
-        device: parsed.device,
-        country: country ? country.slice(0, 10) : null,
-        city: city ? city.slice(0, 100) : null,
-        region: region ? region.slice(0, 100) : null,
-        timezone: rawTimezone,
-        asn: asn ? String(asn).slice(0, 50) : null,
-        network: readableNetwork ? readableNetwork.slice(0, 150) : null,
-        isBot: parsed.isBot,
-      });
+      await withTimeout(
+        db.insert(visitorHits).values({
+          ipHash,
+          path,
+          referrer: payload.referrer ? payload.referrer.slice(0, 500) : null,
+          userAgent: userAgent ? userAgent.slice(0, 500) : null,
+          browser: parsed.browser,
+          os: parsed.os,
+          device: parsed.device,
+          country: country ? country.slice(0, 10) : null,
+          city: city ? city.slice(0, 100) : null,
+          region: region ? region.slice(0, 100) : null,
+          timezone: rawTimezone,
+          asn: asn ? String(asn).slice(0, 50) : null,
+          network: readableNetwork ? readableNetwork.slice(0, 150) : null,
+          isBot: parsed.isBot,
+        }),
+        3_000,
+        "visitor-hit"
+      );
     }
 
     return { ok: true };

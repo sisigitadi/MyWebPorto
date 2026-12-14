@@ -200,7 +200,7 @@ export function FeaturesForm({ initial }: FeaturesFormProps) {
                       {k}
                     </code>
                     {def.dangerous && (
-                      <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400">
+                      <span className="text-[10px] font-mono font-bold text-amber-800 dark:text-amber-300">
                         BERBAHAYA
                       </span>
                     )}

@@ -28,10 +28,10 @@ const client =
   globalThis.__db_client__ ??
   postgres(connectionString, {
     prepare: false,
-    max: 2,
-    idle_timeout: 30,
-    connect_timeout: 10,
-    max_lifetime: 300,
+    max: 4,
+    idle_timeout: 20,
+    connect_timeout: 4,
+    max_lifetime: 120,
   });
 
 // Selalu simpan di globalThis (termasuk produksi) agar evaluasi ulang

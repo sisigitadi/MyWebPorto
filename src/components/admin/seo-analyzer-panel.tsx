@@ -18,7 +18,7 @@ const SEVERITY_STYLE: Record<
   warning: {
     label: "Perhatian",
     icon: AlertTriangle,
-    className: "border-amber-500 text-amber-600",
+    className: "border-amber-600 text-amber-800 dark:text-amber-300",
   },
   opportunity: {
     label: "Peluang",
@@ -73,7 +73,7 @@ export function SeoAnalyzerPanel({
         <Badge
           variant="outline"
           title="Kesiapan untuk mesin answer (ChatGPT, Gemini, Perplexity)"
-          className={analysis.geoScore >= 80 ? "border-emerald-600 text-emerald-600" : ""}
+          className={analysis.geoScore >= 80 ? "border-emerald-700 text-emerald-800 dark:text-emerald-300" : ""}
         >
           GEO {analysis.geoScore}/100
         </Badge>
@@ -82,7 +82,7 @@ export function SeoAnalyzerPanel({
             {counts.critical} kritis
           </Badge>
         ) : (
-          <Badge variant="outline" className="border-emerald-600 text-emerald-600">
+          <Badge variant="outline" className="border-emerald-700 text-emerald-800 dark:text-emerald-300">
             <CheckCircle2 className="h-3 w-3" /> tidak ada masalah kritis
           </Badge>
         )}

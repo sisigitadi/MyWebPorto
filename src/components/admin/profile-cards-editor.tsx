@@ -589,7 +589,7 @@ export function ProfileCardsEditor({ cards, onChange }: ProfileCardsEditorProps)
         <div className="space-y-3 p-3.5 bg-muted/20 border border-[var(--vt-edge-lo-2)] rounded-md">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>Sorotan Pengalaman Utama ({cards.careerTimeline.length})</span>
             </div>
             <Button

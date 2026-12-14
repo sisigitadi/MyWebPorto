@@ -14,6 +14,9 @@
   3. **Audit Responsif Shell, Target Sentuh 44px, Fokus Terlihat, & Konsolidasi Katalog:**
      - Menyelaraskan CTA *Ayo Kerja! / Let's Work!*, tombol Agency Hub & Profil dengan target sentuh minimum `44px` & ring fokus jelas, perbaikan layout mobile kartu sertifikat/RetroBot/CRT terminal, konsolidasi katalog toko (pensiun FreelanceOps & Gemini Pro 18 Bulan), serta pembaruan `scripts/vercel-ignore.mjs` untuk redeploy manual/API.
   4. **Sinkronisasi Dokumentasi:** Memperbarui `CHANGELOG.md`, `revisi.md`, dan `README.md` lalu memvalidasi dengan `npm run docs:check` (`14 tabel, 61 berkas / 719 tes`).
+  5. **Audit & Mitigasi Runtime Production (`vercel.json`, `src/db/index.ts`, `src/lib/data-cache.ts`, `src/lib/visitor-analytics.ts`, `src/proxy.ts`):**
+     - Mengarahkan Vercel Function Region ke `sin1` (`vercel.json` & konfigurasi proyek) agar co-located dengan Supabase `ap-southeast-1`, menurunkan `connect_timeout` DB ke 4 detik (`max: 4`, `idle_timeout: 20`, `max_lifetime: 120`), menambah circuit cooldown 10 detik + skip fallback DB saat timeout di `data-cache.ts`, membungkus `recordVisitorHit` dengan timeout 3 detik, dan menolak path cacat `/%5C` dengan `404` di `src/proxy.ts`.
+     - Menyelesaikan sapuan kontras WCAG AA (`*-700`/`*-800`), target sentuh 44px tombol tutup `RetroBot`, dan pembersihan em-dash non-komentar di halaman layanan/narasumber (`landing-pages.ts`, `narasumber-content.ts`, `landing-page-content.tsx`, `narasumber-content.tsx`, `article-detail-content.tsx`).
 
 ---
 

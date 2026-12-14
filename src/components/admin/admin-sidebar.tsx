@@ -345,7 +345,7 @@ export function AdminSidebar({
                           "text-[10px] h-4 px-1.5 font-bold animate-pulse",
                           isActive
                             ? "bg-amber-400 text-slate-900"
-                            : "bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30"
+                            : "bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30"
                         )}
                       >
                         {pendingOrdersCount}
@@ -355,7 +355,7 @@ export function AdminSidebar({
                         variant={isActive ? "secondary" : "outline"}
                         className={cn(
                           "text-[10px] h-4 px-1.5 font-normal",
-                          item.badge === "Aktif" && !isActive && "text-emerald-600 dark:text-emerald-400 border-emerald-500/40 bg-emerald-500/10"
+                          item.badge === "Aktif" && !isActive && "text-emerald-800 dark:text-emerald-300 border-emerald-500/40 bg-emerald-500/10"
                         )}
                       >
                         {item.badge}

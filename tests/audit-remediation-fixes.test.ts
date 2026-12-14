@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { normalizeStringArray, sanitizeNarrativeMarkdown } from "@/lib/text-normalize";
 import { ValidationError, sanitizeError } from "@/lib/error-utils";
+import { NextRequest } from "next/server";
 import { catalogUrl } from "@/lib/indexnow";
 import robots from "@/app/robots";
+import { rejectMalformedPath } from "@/proxy";
 
 describe("normalizeStringArray", () => {
   it("handles native arrays and trims/filters empty values", () => {
@@ -116,5 +118,16 @@ describe("robots.ts & catalogUrl('toko')", () => {
 
   it("supports 'toko' in catalogUrl", () => {
     expect(catalogUrl("toko").endsWith("/toko")).toBe(true);
+  });
+
+  it("rejectMalformedPath returns 404 for backslash/%5C paths and null for clean paths", () => {
+    const encoded = new NextRequest("https://sigitadi.id/%5C");
+    expect(rejectMalformedPath(encoded)?.status).toBe(404);
+
+    const nested = new NextRequest("https://sigitadi.id/foo%5cbar");
+    expect(rejectMalformedPath(nested)?.status).toBe(404);
+
+    const clean = new NextRequest("https://sigitadi.id/artikel/test");
+    expect(rejectMalformedPath(clean)).toBeNull();
   });
 });

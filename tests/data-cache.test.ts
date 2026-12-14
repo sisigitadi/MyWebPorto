@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Data Cache Next dimock sebagai cache in-memory per keyParts yang hanya
 // menyimpan hasil SUKSES — meniru kontrak unstable_cache yang diandalkan
@@ -37,9 +37,14 @@ import {
   getCachedSiteData,
   getLastGood,
   rememberLastGood,
+  resetDbCooldown,
   siteDataKeyParts,
   withTimeout,
 } from "@/lib/data-cache";
+
+beforeEach(() => {
+  resetDbCooldown();
+});
 
 describe("siteDataKeyParts", () => {
   it("stabil per getter dan membedakan argumen", () => {
@@ -122,6 +127,54 @@ describe("getCachedSiteData", () => {
         fallbackTimeoutMs: 20,
       })
     ).resolves.toEqual(["terakhir"]);
+  });
+
+  it("DataTimeoutError melewatkan options.fallback dan langsung mengembalikan last-good/lastResort", async () => {
+    rememberLastGood("site-data:uji-timeout-skip", ["bagus"]);
+    const fallback = vi.fn(async () => ["fallback"]);
+    const hanging = vi.fn(() => new Promise<string[]>(() => {}));
+
+    await expect(
+      getCachedSiteData("uji-timeout-skip", hanging, {
+        fallback,
+        lastResort: ["terakhir"],
+        timeoutMs: 20,
+      })
+    ).resolves.toEqual(["bagus"]);
+    expect(fallback).not.toHaveBeenCalled();
+  });
+
+  it("cooldown pasca timeout menahan query berikutnya hingga resetDbCooldown", async () => {
+    const fallback = vi.fn(async () => ["fallback"]);
+    const failing = vi.fn(async () => {
+      throw new DataTimeoutError("uji-cooldown", 20);
+    });
+
+    await expect(
+      getCachedSiteData("uji-cooldown-1", failing, {
+        fallback,
+        lastResort: ["aman"],
+      })
+    ).resolves.toEqual(["aman"]);
+
+    const nextLoader = vi.fn(async () => ["baru"]);
+    await expect(
+      getCachedSiteData("uji-cooldown-2", nextLoader, {
+        fallback,
+        lastResort: ["aman-2"],
+      })
+    ).resolves.toEqual(["aman-2"]);
+    expect(nextLoader).not.toHaveBeenCalled();
+    expect(fallback).not.toHaveBeenCalled();
+
+    resetDbCooldown();
+    await expect(
+      getCachedSiteData("uji-cooldown-2", nextLoader, {
+        fallback,
+        lastResort: ["aman-2"],
+      })
+    ).resolves.toEqual(["baru"]);
+    expect(nextLoader).toHaveBeenCalledTimes(1);
   });
 });
 

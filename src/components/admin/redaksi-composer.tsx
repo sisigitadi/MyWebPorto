@@ -845,7 +845,7 @@ export function RedaksiComposer({
                       className="h-24 w-42 border-2 border-[var(--vt-edge-lo-2)] object-cover rounded-xs"
                     />
                     <div className="space-y-1">
-                      <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                      <p className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">
                         ✓ Gambar cover siap digunakan
                       </p>
                       <p className="max-w-xs text-[11px] text-muted-foreground break-all font-mono">
@@ -1259,7 +1259,7 @@ export function RedaksiComposer({
                 <Badge
                   variant="outline"
                   title="Kesiapan untuk mesin answer (ChatGPT, Gemini, Perplexity)"
-                  className={seoReport.geoScore && seoReport.geoScore >= 80 ? "border-emerald-600 text-emerald-600" : ""}
+                  className={seoReport.geoScore && seoReport.geoScore >= 80 ? "border-emerald-700 text-emerald-800 dark:text-emerald-300" : ""}
                 >
                   GEO {seoReport.geoScore}/100
                 </Badge>

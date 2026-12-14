@@ -284,7 +284,7 @@ export function ArticleDetailContent({
                     </span>
                     <Link href={svc.href} className="text-sm font-bold text-foreground block hover:underline">{isEn ? svc.labelEn : svc.labelId}</Link>
                     <span className="text-xs font-mono text-muted-foreground block">
-                      {isEn ? "See scope, proof, and FAQ — or invite directly, the right package is preselected." : "Lihat ruang lingkup, bukti, dan FAQ — atau undang langsung, paketnya sudah terpilih otomatis."}
+                      {isEn ? "See scope, proof, and FAQ, or invite directly (the right package is preselected)." : "Lihat ruang lingkup, bukti, dan FAQ, atau undang langsung (paketnya sudah terpilih otomatis)."}
                     </span>
                     <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 pt-1">
                     <a

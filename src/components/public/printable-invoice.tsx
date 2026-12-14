@@ -138,7 +138,7 @@ export function PrintableInvoice({
               <h1 className="text-xl font-black text-slate-900 tracking-tight">
                 SIGIT ADI
               </h1>
-              <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+              <ShieldCheck className="h-4 w-4 text-emerald-800 shrink-0" />
             </div>
             <p className="text-xs font-semibold text-slate-600 mt-0.5">
               Software Engineer & Digital Solutions
@@ -184,7 +184,7 @@ export function PrintableInvoice({
                 <span className="block text-emerald-700 font-mono font-black text-sm tracking-widest uppercase">
                   ✓ LUNAS
                 </span>
-                <span className="block text-emerald-600 font-sans font-bold text-[9px] tracking-tight uppercase">
+                <span className="block text-emerald-800 font-sans font-bold text-[9px] tracking-tight uppercase">
                   VERIFIED BY SIGITOS
                 </span>
               </div>

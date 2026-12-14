@@ -925,7 +925,7 @@ export function RetroBot() {
                   onClick={closePanel}
                   title={t.retrobot_close}
                   aria-label={t.retrobot_close}
-                  className="vt-btn vt-btn-chrome h-9 w-9 sm:h-7 sm:w-7 p-0 flex items-center justify-center cursor-pointer hover:text-red-500"
+                  className="vt-btn vt-btn-chrome min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-7 sm:w-7 p-0 flex items-center justify-center cursor-pointer hover:text-red-700 dark:hover:text-red-400"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>

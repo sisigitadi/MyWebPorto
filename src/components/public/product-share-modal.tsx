@@ -299,18 +299,18 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
               href={buildLinkedInShareUrl(shareUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              className="vt-btn vt-btn-chrome p-2 text-center flex flex-col items-center justify-center gap-1 hover:text-blue-600 cursor-pointer text-[10px] font-bold"
+              className="vt-btn vt-btn-chrome p-2 text-center flex flex-col items-center justify-center gap-1 hover:text-blue-800 dark:hover:text-blue-300 cursor-pointer text-[10px] font-bold"
             >
-              <ExternalLink className="h-4 w-4 text-blue-600" />
+              <ExternalLink className="h-4 w-4 text-blue-800 dark:text-blue-300" />
               <span>LinkedIn</span>
             </a>
             <a
               href={buildFacebookShareUrl(shareUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              className="vt-btn vt-btn-chrome p-2 text-center flex flex-col items-center justify-center gap-1 hover:text-indigo-600 cursor-pointer text-[10px] font-bold"
+              className="vt-btn vt-btn-chrome p-2 text-center flex flex-col items-center justify-center gap-1 hover:text-indigo-800 dark:hover:text-indigo-300 cursor-pointer text-[10px] font-bold"
             >
-              <Share2 className="h-4 w-4 text-indigo-600" />
+              <Share2 className="h-4 w-4 text-indigo-800 dark:text-indigo-300" />
               <span>Facebook</span>
             </a>
           </div>

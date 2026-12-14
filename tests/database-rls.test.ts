@@ -100,7 +100,7 @@ describe.skipIf(!process.env.DATABASE_URL || process.env.DATABASE_URL.length <= 
   () => {
     it("100% tabel di schema 'public' memiliki rowsecurity = true", async () => {
       const postgres = (await import("postgres")).default;
-      const sql = postgres(process.env.DATABASE_URL!);
+      const sql = postgres(process.env.DATABASE_URL!, { prepare: false });
 
       try {
         const rows = await sql<{ tablename: string; rowsecurity: boolean }[]>`
@@ -124,7 +124,7 @@ describe.skipIf(!process.env.DATABASE_URL || process.env.DATABASE_URL.length <= 
 
     it("role 'anon' tidak memiliki akses baca/tulis langsung ke tabel privat", async () => {
       const postgres = (await import("postgres")).default;
-      const sql = postgres(process.env.DATABASE_URL!, { max: 1 });
+      const sql = postgres(process.env.DATABASE_URL!, { max: 1, prepare: false });
 
       try {
         // Simulasi transaksi sebagai role anon (persis seperti permintaan dari PostgREST publik)

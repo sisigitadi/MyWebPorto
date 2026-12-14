@@ -266,7 +266,7 @@ export function ContentShareModal({
               href={whatsappShareUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xs bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-semibold transition-colors text-center"
+              className="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xs bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 font-semibold transition-colors text-center"
             >
               <MessageCircle className="h-4 w-4 shrink-0" />
               <span>WhatsApp</span>
@@ -277,7 +277,7 @@ export function ContentShareModal({
               href={telegramShareUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xs bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 border border-sky-500/30 font-semibold transition-colors text-center"
+              className="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xs bg-sky-500/10 hover:bg-sky-500/20 text-sky-800 dark:text-sky-300 border border-sky-500/30 font-semibold transition-colors text-center"
             >
               <Send className="h-4 w-4 shrink-0" />
               <span>Telegram</span>
@@ -292,7 +292,7 @@ export function ContentShareModal({
                 navigator.clipboard.writeText(finalUrl);
                 toast.success(isEn ? "Link copied! Opening Instagram..." : "Tautan disalin! Membuka Instagram...");
               }}
-              className="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xs bg-pink-500/10 hover:bg-pink-500/20 text-pink-600 dark:text-pink-400 border border-pink-500/30 font-semibold transition-colors text-center cursor-pointer"
+              className="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xs bg-pink-500/10 hover:bg-pink-500/20 text-pink-800 dark:text-pink-300 border border-pink-500/30 font-semibold transition-colors text-center cursor-pointer"
             >
               <InstagramIcon className="h-4 w-4 shrink-0" />
               <span>Instagram</span>
@@ -303,7 +303,7 @@ export function ContentShareModal({
               href={linkedInShareUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xs bg-blue-600/10 hover:bg-blue-600/20 text-blue-600 dark:text-blue-400 border border-blue-500/30 font-semibold transition-colors text-center"
+              className="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xs bg-blue-600/10 hover:bg-blue-600/20 text-blue-800 dark:text-blue-300 border border-blue-500/30 font-semibold transition-colors text-center"
             >
               <ExternalLink className="h-4 w-4 shrink-0" />
               <span>LinkedIn</span>
@@ -314,7 +314,7 @@ export function ContentShareModal({
               href={facebookShareUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xs bg-indigo-600/10 hover:bg-indigo-600/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 font-semibold transition-colors text-center"
+              className="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xs bg-indigo-600/10 hover:bg-indigo-600/20 text-indigo-800 dark:text-indigo-300 border border-indigo-500/30 font-semibold transition-colors text-center"
             >
               <ExternalLink className="h-4 w-4 shrink-0" />
               <span>Facebook</span>

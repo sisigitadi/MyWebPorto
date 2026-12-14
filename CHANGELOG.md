@@ -4,6 +4,16 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed & Hardened: Region Vercel `sin1`, Circuit Cooldown Data Cache, Guard `/%5C`, & Sapuan Kontras/UI
+
+- **Mitigasi Timeout Database Serverless & Region Co-Location (`vercel.json`, `src/db/index.ts`, `src/lib/data-cache.ts`, `src/lib/visitor-analytics.ts`, `tests/data-cache.test.ts`)**:
+  - Mengonfigurasi `regions: ["sin1"]` pada `vercel.json` dan `serverlessFunctionRegion: "sin1"` di proyek Vercel agar fungsi serverless satu region dengan pooler Supabase `ap-southeast-1`.
+  - Menyesuaikan pool `postgres.js` (`max: 4`, `idle_timeout: 20`, `connect_timeout: 4`, `max_lifetime: 120`) agar handshake TCP gagal cepat sebelum batas `SITE_DATA_TIMEOUT_MS` 8 detik.
+  - Menambahkan deteksi `isDbTimeoutOrConnectError` (`DataTimeoutError`, `CONNECT_TIMEOUT`, `ETIMEDOUT`, `57014`) dan circuit cooldown 10 detik di `src/lib/data-cache.ts` supaya kegagalan timeout tidak menembakkan gelombang kueri kedua lewat `options.fallback()`, serta membungkus insert `recordVisitorHit` dalam batas waktu 3 detik.
+- **Guard Path Cacat & Konsistensi UI/WCAG AA (`src/proxy.ts`, `src/components/public/`, `src/components/admin/`, `src/app/admin/page.tsx`, `src/lib/landing-pages.ts`, `src/lib/narasumber-content.ts`, `tests/audit-remediation-fixes.test.ts`)**:
+  - Menambahkan `rejectMalformedPath()` di `src/proxy.ts` untuk menolak permintaan `\` / `/%5C` dengan HTTP `404`.
+  - Membersihkan em-dash non-komentar dari copy halaman layanan/narasumber & detail artikel, menaikkan kontras status/label tema terang ke varian `*-700`/`*-800`, serta menyesuaikan tombol tutup `RetroBot` mobile menjadi minimal `44x44px`.
+
 ### Added, Changed & Fixed: Landing Pages Layanan SEO/GEO, Halaman Narasumber, Sertifikat Resmi, & Audit Responsif Shell
 
 - **11 Halaman Pendaratan Layanan & Narasumber SEO/GEO (`src/lib/landing-pages.ts`, `src/lib/landing-page-seo.ts`, `src/lib/narasumber-content.ts`, `src/components/public/landing-page-content.tsx`, `src/components/public/narasumber-content.tsx`, `src/components/public/back-to-desktop.tsx`, `src/app/(public)/`)**:

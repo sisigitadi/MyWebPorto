@@ -112,6 +112,16 @@ describe("classifyStoredImageUrl — URL yang tidak akan ada di produksi", () =>
     expect(classify("javascript:alert(1)")).toBe("unservable-path");
   });
 
+  it("path aset statis di public/ diizinkan bila terdaftar, sedangkan /uploads/ tetap ditolak", () => {
+    const ctx = {
+      knownMediaIds: known,
+      knownPublicPaths: new Set(["/sertifikat/bssn-cyber-exercise.svg", "/uploads/foo.png"]),
+    };
+    expect(audit.classifyStoredImageUrl("/sertifikat/bssn-cyber-exercise.svg", ctx)).toBeNull();
+    expect(audit.classifyStoredImageUrl("/sertifikat/tidak-ada.svg", ctx)).toBe("unservable-path");
+    expect(audit.classifyStoredImageUrl("/uploads/foo.png", ctx)).toBe("legacy-uploads-path");
+  });
+
   it("data URL bersifat mandiri — tidak butuh file di server", () => {
     expect(classify("data:image/png;base64,iVBORw0KGgo=")).toBeNull();
   });

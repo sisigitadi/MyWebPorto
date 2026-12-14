@@ -15,7 +15,7 @@ export default async function Image() {
     section: "sertifikat",
     title: "Narasumber AI & Cybersecurity",
     subtitle:
-      "Training AI tools & prompt engineering, IT security awareness — onsite Jakarta/Tangerang, online via Zoom.",
+      "Training AI tools & prompt engineering, IT security awareness (onsite Jakarta/Tangerang, online via Zoom).",
     badge: "SIGITOS // NARASUMBER",
   });
   return new ImageResponse(element, { ...size });

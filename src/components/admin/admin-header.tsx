@@ -99,7 +99,7 @@ export function AdminHeader({ onToggleSidebar, dbConnected }: AdminHeaderProps) 
         <Link
           href="/admin/orders"
           className={`vt-btn vt-btn-chrome h-8 px-2 sm:px-2.5 text-[11px] font-mono font-bold gap-1.5 shrink-0 relative ${
-            pendingOrders > 0 ? "border-amber-500/50 text-amber-600 dark:text-amber-400" : ""
+            pendingOrders > 0 ? "border-amber-500/50 text-amber-800 dark:text-amber-300" : ""
           }`}
           title={
             pendingOrders > 0
