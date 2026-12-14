@@ -12,7 +12,7 @@ import { OSWindow } from "@/components/public/os/os-window";
 import { FormattedText } from "@/components/public/formatted-text";
 import { prefillContact, CONTACT_SECTION_HREF } from "@/lib/contact-link";
 import { ShareButton } from "@/components/public/share-button";
-import { serviceForProject } from "@/lib/landing-pages";
+import { servicesForProject } from "@/lib/landing-pages";
 
 function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -353,10 +353,12 @@ export function ProjectDetailContent({
               <p className="text-xs sm:text-sm font-mono text-muted-foreground max-w-lg mx-auto">
                 {ctaDesc}
               </p>
-              <p className="text-xs font-mono">
-                <Link href={serviceForProject(project.slug).href} className="font-bold text-primary hover:underline">
-                  {isEnglish ? serviceForProject(project.slug).labelEn : serviceForProject(project.slug).labelId}
-                </Link>
+              <p className="text-xs font-mono flex flex-wrap justify-center gap-x-4 gap-y-2">
+                {servicesForProject(project.slug).map((svc) => (
+                  <Link key={svc.href} href={svc.href} className="font-bold text-primary hover:underline">
+                    {isEnglish ? svc.labelEn : svc.labelId}
+                  </Link>
+                ))}
               </p>
               <div className="pt-2">
                 <Button
