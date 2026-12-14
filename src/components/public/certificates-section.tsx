@@ -221,7 +221,7 @@ export function CertificatesSection({
           <p className="text-xs sm:text-sm font-mono text-[var(--vt-ink)] font-medium mt-1 max-w-2xl">
             {t.certs_subtitle}
           </p>
-          <p className="text-[11px] font-mono mt-2 flex flex-wrap gap-x-3 gap-y-1">
+          <p className="text-xs sm:text-sm font-mono mt-3 flex flex-wrap gap-x-4 gap-y-2">
             <Link href="/narasumber" className="font-bold text-primary hover:underline">{isEn ? "Invite as AI & cybersecurity speaker" : "Undang sebagai narasumber AI & cybersecurity"}</Link>
             <Link href="/pelatihan-prompt-engineering" className="font-bold text-primary hover:underline">{isEn ? "Prompt engineering training" : "Pelatihan prompt engineering"}</Link>
             <Link href="/konsultan-wazuh-siem" className="font-bold text-primary hover:underline">{isEn ? "Wazuh SIEM consultant" : "Konsultan Wazuh SIEM"}</Link>

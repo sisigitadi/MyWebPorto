@@ -81,6 +81,17 @@ export default async function HomePage() {
           <Link href="/sertifikat">Sertifikat Narasumber &amp; Kompetensi</Link>
           <Link href="/artikel">Artikel & Publikasi Teknik</Link>
           <Link href="/toko">Produk & Template Digital</Link>
+          <Link href="/narasumber">Undang Narasumber AI &amp; Cybersecurity</Link>
+          <Link href="/audit-keamanan-website">Audit Keamanan Website &amp; Hardening Server</Link>
+          <Link href="/ai-trainer">AI Trainer &amp; LLM Evaluator</Link>
+          <Link href="/integrasi-ai">Integrasi AI &amp; Bot Otomasi Bisnis</Link>
+          <Link href="/pembuatan-web-app">Pembuatan Web App &amp; MVP Next.js</Link>
+          <Link href="/konsultan-wazuh-siem">Konsultan Wazuh SIEM &amp; Monitoring SOC</Link>
+          <Link href="/pelatihan-prompt-engineering">Pelatihan Prompt Engineering &amp; AI Tools</Link>
+          <Link href="/chatbot-whatsapp-ai">Chatbot WhatsApp AI untuk UMKM &amp; Bisnis</Link>
+          <Link href="/keamanan-siber-umkm">Keamanan Siber untuk UMKM</Link>
+          <Link href="/otomasi-workflow-ai">Otomasi Workflow AI</Link>
+          <Link href="/jasa-evaluasi-llm">Jasa Evaluasi LLM &amp; RLHF Bahasa Indonesia</Link>
         </nav>
         <section aria-label="Daftar Publikasi Artikel Teknik">
           <h2>Artikel & Catatan Rekayasa Software</h2>
