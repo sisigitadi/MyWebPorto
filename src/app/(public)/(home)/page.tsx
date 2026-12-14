@@ -16,11 +16,15 @@ import { getProductSlug } from "@/lib/product-link";
 import { draftMode } from "next/headers";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 
-// Cache 5 menit di CDN Edge agar edit admin (statistik, profil, kartu)
-// cepat tampil di publik; revalidatePath di src/lib/actions.ts tetap
-// memicu pembaruan langsung saat admin menyimpan. Cache 24 jam sebelumnya
-// membuat perubahan statistik admin tidak kunjung tampil.
-export const revalidate = 300;
+// Dinamis per request (seperti halaman daftar /sertifikat, /proyek,
+// /artikel, /toko): prerender saat build bisa membekukan fallback kosong
+// bila DB tak terbaca — Sertifikat.exe di beranda tampil "[0 ITEM]" /
+// "Belum ada sertifikat yang dipublikasikan" sesudah deploy, padahal
+// /sertifikat membaca 13 sertifikat terpublikasi dari DB yang sama.
+// ISR 300 detik tidak cukup: tiap deploy membekukan render kosong baru.
+// Beranda harus selalu membaca DB live agar profil, statistik, dan
+// sertifikat terpublikasi tampil apa adanya.
+export const dynamic = "force-dynamic";
 
 // Kanonik root: URL bersih tanpa query. Varian "?lang=" sengaja tidak
 // diiklankan lagi (i18n 100% client-side → HTML-nya identik dengan kanonik;
