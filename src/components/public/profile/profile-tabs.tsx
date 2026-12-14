@@ -113,10 +113,10 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
             </div>
           </div>
 
-          {/* 2 kolom: kiri keahlian + bidang kerja sama, kanan pengalaman + pendidikan */}
+          {/* Grid 2 baris di desktop: Keahlian|Pengalaman, lalu Bidang Kerja Sama|Pendidikan sejajar */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-0.5">
-            {/* Kolom Kiri: Keahlian Utama + Bidang Kerja Sama */}
-            <div className="space-y-2">
+            {/* Baris 1 kiri: Keahlian Utama */}
+            <div className="space-y-2 order-1">
               <div className="flex items-center gap-1.5 pb-1 border-b border-[var(--vt-edge-lo-2)] text-[11px] font-bold text-[var(--vt-ink)]">
                 <Layers className="h-3.5 w-3.5 text-primary shrink-0" />
                 <span>{isEn ? "CORE SKILLS" : "KEAHLIAN UTAMA"}</span>
@@ -145,8 +145,10 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                   );
                 })}
               </div>
-            {/* Bidang kerja sama: di bawah keahlian utama */}
-            <div className="space-y-2 pt-1">
+            </div>
+
+            {/* Baris 2 kiri: Bidang kerja sama, sejajar Pendidikan di kanan */}
+            <div className="space-y-2 order-2 md:order-3">
               <div className="flex items-center gap-1.5 pb-1 border-b border-[var(--vt-edge-lo-2)] text-[11px] font-bold text-[var(--vt-ink)]">
                 <Briefcase className="h-3.5 w-3.5 text-primary shrink-0" />
                 <span>{isEn ? "COLLABORATION SCOPE" : "BIDANG KERJA SAMA"}</span>
@@ -154,20 +156,27 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
               <ul className="space-y-1 text-[11px] font-sans">
                 {cards.workPreferences.collaborationTypes.map((type, tIdx) => {
                   const title = isEn && type.titleEn ? type.titleEn : type.title;
+                  // Frasa kunci (sebelum koma/kurung pertama) di-highlight seperti chip
+                  // Keahlian Utama agar cepat ditangkap mata; sisanya teks biasa.
+                  const splitAt = title.search(/[,\(]/);
+                  const head = (splitAt > 0 ? title.slice(0, splitAt) : title).trim();
+                  const tail = splitAt > 0 ? title.slice(splitAt).trim() : "";
                   return (
                     <li key={tIdx} className="flex items-start gap-1.5 text-[var(--vt-ink)] leading-snug">
                       <span className="text-primary font-bold font-mono shrink-0">»</span>
-                      <span>{title}</span>
+                      <span>
+                        <span className="px-1 py-px bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs font-bold">{head}</span>
+                        {tail ? <span className="font-semibold"> {tail}</span> : null}
+                      </span>
                     </li>
                   );
                 })}
               </ul>
             </div>
-            </div>
 
-            {/* Kolom Kanan: Pengalaman & Pendidikan */}
-            <div className="space-y-2">
-              {/* Riwayat ringkas: satu baris per peran + pendidikan */}
+            {/* Baris 1 kanan: Pengalaman */}
+            <div className="space-y-2 order-3 md:order-2">
+              {/* Riwayat ringkas: satu baris per peran */}
               {cards.careerTimeline && cards.careerTimeline.length > 0 && (
                 <div className="space-y-1">
                   <div className="flex items-center gap-1.5 pb-1 border-b border-[var(--vt-edge-lo-2)] text-[11px] font-bold text-[var(--vt-ink)]">
@@ -188,7 +197,14 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                       );
                     })}
                   </ul>
-                  <div className="flex items-center gap-1.5 pb-1 pt-2 border-b border-[var(--vt-edge-lo-2)] text-[11px] font-bold text-[var(--vt-ink)]">
+                </div>
+              )}
+            </div>
+
+            {/* Baris 2 kanan: Pendidikan, sejajar Bidang Kerja Sama di kiri */}
+            <div className="space-y-2 order-4">
+              <div className="space-y-1">
+                  <div className="flex items-center gap-1.5 pb-1 border-b border-[var(--vt-edge-lo-2)] text-[11px] font-bold text-[var(--vt-ink)]">
                     <Award className="h-3.5 w-3.5 text-primary shrink-0" />
                     <span>{isEn ? "EDUCATION" : "PENDIDIKAN"}</span>
                   </div>
@@ -201,8 +217,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                       </li>
                     ))}
                   </ul>
-                </div>
-              )}
+              </div>
             </div>
           </div>
 
