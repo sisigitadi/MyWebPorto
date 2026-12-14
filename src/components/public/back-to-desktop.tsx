@@ -14,7 +14,7 @@ export function BackToDesktop({ isEn }: { isEn: boolean }) {
       <Button
         asChild
         size="sm"
-        className="vt-btn vt-btn-chrome h-9 px-3 font-mono text-xs font-bold gap-1.5 cursor-pointer shrink-0 pointer-events-auto"
+        className="vt-btn vt-btn-chrome min-h-[44px] px-3 py-2 font-mono text-xs font-bold gap-1.5 cursor-pointer shrink-0 pointer-events-auto"
       >
         <Link href="/" aria-label={isEn ? "Back to Desktop OS" : "Kembali ke Desktop OS"}>
           <Monitor className="h-3.5 w-3.5 text-primary" aria-hidden="true" />

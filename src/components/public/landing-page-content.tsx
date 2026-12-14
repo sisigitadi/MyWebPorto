@@ -53,12 +53,12 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
                   {isEn ? page.answerEn : page.answerId}
                 </p>
               )}
-              <div className="flex flex-wrap gap-2 pt-1">
-                <a href={mailHref} className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial break-all">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 pt-1">
+                <a href={mailHref} className="vt-btn vt-btn-chrome w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5 break-all">
                   <Mail className="h-4 w-4" />
                   {isEn ? `Email ${LANDING_CONTACT_EMAIL}` : `Email ${LANDING_CONTACT_EMAIL}`}
                 </a>
-                <a href={agencyUrlForService(page.slug)} target="_blank" rel="noopener noreferrer" className="vt-btn vt-btn-pink px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial">
+                <a href={agencyUrlForService(page.slug)} target="_blank" rel="noopener noreferrer" className="vt-btn vt-btn-pink w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5 order-first">
                   <Globe className="h-4 w-4" />
                   {inviteLabelForService(page.slug, isEn)}
                 </a>
@@ -194,15 +194,18 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
                   ? `Fees depend on scope — email ${LANDING_CONTACT_EMAIL} for a quote, or use the contact form on the homepage.`
                   : `Biaya menyesuaikan ruang lingkup — kirim email ke ${LANDING_CONTACT_EMAIL} untuk penawaran, atau pakai formulir kontak di beranda.`}
               </p>
-              <div className="flex flex-wrap gap-2">
-                <a href={mailHref} className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial break-all">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
+                <a href={mailHref} className="vt-btn vt-btn-chrome w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5 break-all">
                   <Mail className="h-4 w-4" />
                   {LANDING_CONTACT_EMAIL}
                 </a>
-                <a href={agencyUrlForService(page.slug)} target="_blank" rel="noopener noreferrer" className="vt-btn vt-btn-pink px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial">
+                <a href={agencyUrlForService(page.slug)} target="_blank" rel="noopener noreferrer" className="vt-btn vt-btn-pink w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5 order-first">
                   <Globe className="h-4 w-4" />
                   {inviteLabelForService(page.slug, isEn)}
                 </a>
+                <Link href="/" className="vt-btn vt-btn-chrome w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5">
+                  {isEn ? "Back to Profile" : "Kembali ke Profil"}
+                </Link>
               </div>
             </section>
           </div>

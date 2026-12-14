@@ -115,3 +115,29 @@ describe("navigasi kembali halaman layanan", () => {
     expect(read("src/components/public/article-detail-content.tsx")).toContain("article_detail_back_desktop");
   });
 });
+
+describe("CTA Agency & Profil aksesibel", () => {
+  it("target sentuh >=44px, fokus terlihat, Agency pink menonjol", async () => {
+    const { readFileSync } = await import("node:fs");
+    const read = (p: string) => readFileSync(p, "utf8");
+    const css = read("src/app/globals.css");
+    expect(css).toContain(".vt-btn:focus-visible");
+    expect(css).toContain("outline: 3px solid var(--vt-ink)");
+    for (const f of [
+      "src/components/public/landing-page-content.tsx",
+      "src/components/public/narasumber-content.tsx",
+      "src/components/public/project-detail-content.tsx",
+      "src/components/public/article-detail-content.tsx",
+      "src/components/public/back-to-desktop.tsx",
+    ]) {
+      const src = read(f);
+      if (!f.endsWith("back-to-desktop.tsx")) expect(src, f).toContain("vt-btn-pink");
+      expect(src, f).toContain("min-h-[44px]");
+      expect(src, f).not.toMatch(/vt-btn[^"]*\bh-[89]\b/);
+      expect(src, f).not.toMatch(/vt-btn[^"]*\bh-10\b/);
+    }
+    expect(read("src/components/public/landing-page-content.tsx")).toContain("Kembali ke Profil");
+    expect(read("src/components/public/narasumber-content.tsx")).toContain("Undang sebagai Narasumber");
+    expect(read("src/components/public/article-detail-content.tsx")).toContain("Kembali ke Profil");
+  });
+});
