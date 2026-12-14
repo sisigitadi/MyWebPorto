@@ -104,6 +104,18 @@ export function CertificatesSection({
     return visibleCerts.filter((c) => c.category === activeCategory);
   }, [visibleCerts, activeCategory]);
 
+  // Arsip kronologis: terbaru dulu (issuedDate desc), urutan manual sebagai penentu seri.
+  // Sorotan utama di atas tetap mengikuti urutan featured dari getVisibleCertificates.
+  const archiveCerts = useMemo(
+    () =>
+      [...filteredArchiveCerts].sort((a, b) => {
+        const dateDiff = (b.issuedDate || "").localeCompare(a.issuedDate || "");
+        if (dateDiff !== 0) return dateDiff;
+        return (a.order ?? 0) - (b.order ?? 0);
+      }),
+    [filteredArchiveCerts]
+  );
+
   useGSAP(
     () => {
       if (visibleCerts.length === 0) return;
@@ -126,7 +138,14 @@ export function CertificatesSection({
 
   const formatValidity = (cert: CertificateData) => {
     const status = getCertificateValidityStatus(cert.expiryDate);
-    if (status === "lifetime") return t.certs_expiry_lifetime;
+    if (status === "lifetime") {
+      // Sertifikat acara/narasumber & penghargaan bukan lisensi berlaku:
+      // jangan klaim masa berlaku, cukup sebut jenis sertifikatnya.
+      if (cert.category === "speaker" || cert.category === "award") {
+        return isEn ? "Event certificate" : "Sertifikat acara";
+      }
+      return t.certs_expiry_lifetime;
+    }
     if (status === "expired") return `${t.certs_expiry_expired} (${cert.expiryDate})`;
     return `${t.certs_expiry_until} ${cert.expiryDate}`;
   };
@@ -411,13 +430,13 @@ export function CertificatesSection({
                 </div>
               </div>
 
-              {filteredArchiveCerts.length === 0 ? (
+              {archiveCerts.length === 0 ? (
                 <div className="text-center py-8 px-4 vt-card-inset bg-[var(--vt-card)] rounded-xs border border-dashed border-border font-mono text-xs text-[var(--vt-ink-soft)]">
                   {t.certs_filter_empty}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {filteredArchiveCerts.map((cert) => {
+                  {archiveCerts.map((cert) => {
                     const title = isEn && cert.titleEn ? cert.titleEn : cert.title;
                     const issuer = isEn && cert.issuerEn ? cert.issuerEn : cert.issuer;
                     const role = isEn && cert.roleEn ? cert.roleEn : cert.role;

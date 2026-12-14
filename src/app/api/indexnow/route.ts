@@ -4,6 +4,7 @@ import { isAdminOwnerConfigured } from "@/lib/admin-auth";
 import { isPlaceholderKey, isProduction } from "@/lib/env";
 import { getProjects, getArticles, getProducts } from "@/lib/actions";
 import { getProductSlug } from "@/lib/product-link";
+import { isPublished } from "@/lib/public-catalog";
 import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
 import {
   filterOwnUrls,
@@ -100,10 +101,10 @@ export async function POST(req: NextRequest) {
         `${host}/`,
         `${host}/proyek`,
         `${host}/artikel`,
-        ...projects.filter((p) => p.published).map((p) => `${host}/proyek/${p.slug}`),
-        ...articles.filter((a) => a.published).map((a) => `${host}/artikel/${a.slug}`),
+        ...projects.filter(isPublished).map((p) => `${host}/proyek/${p.slug}`),
+        ...articles.filter(isPublished).map((a) => `${host}/artikel/${a.slug}`),
         // Tidak ada katalog /toko — hanya detail per produk (slug bisa jatuh ke id).
-        ...products.filter((p) => p.published).map((p) => `${host}/toko/${getProductSlug(p)}`),
+        ...products.filter(isPublished).map((p) => `${host}/toko/${getProductSlug(p)}`),
       ];
     }
 

@@ -92,7 +92,7 @@ export function OrderDetailDialog({
               )}
             </DialogTitle>
             <DialogDescription className="text-xs font-mono text-[var(--vt-ink-mute)]">
-              Perbarui status pembayaran, catatan admin, atau sambungkan dengan ruang kerja proyek FreelanceOps.
+              Perbarui status pembayaran, catatan admin, atau sambungkan dengan ruang kerja proyek Agency Hub.
             </DialogDescription>
           </DialogHeader>
 
@@ -273,11 +273,11 @@ export function OrderDetailDialog({
                   )}
                 </div>
                 <p className="text-[11px] text-[var(--vt-ink-mute)]">
-                  Masukkan tautan Google Drive, Notion, GitHub repo, file download, atau ruang kerja FreelanceOps:
+                  Masukkan tautan Google Drive, Notion, GitHub repo, file download, atau ruang kerja Agency Hub:
                 </p>
                 <Input
                   type="url"
-                  placeholder="https://drive.google.com/... atau https://freelanceops.sigitadi.id/..."
+                  placeholder="https://drive.google.com/... atau https://agency.sigitadi.id/..."
                   value={editProjectUrl}
                   onChange={(e) => onEditProjectUrlChange(e.target.value)}
                   className="h-8 text-xs font-mono bg-background"

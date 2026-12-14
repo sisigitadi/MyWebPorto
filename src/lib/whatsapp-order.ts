@@ -86,7 +86,7 @@ export function buildWhatsAppOrderUrl(
       : customer.paymentMethod === "wise"
       ? "Wise Transfer"
       : customer.paymentMethod === "freelanceops"
-      ? "FreelanceOps Project Brief"
+      ? "Agency Hub Project Brief"
       : isEn
       ? "Direct WhatsApp Confirmation"
       : "Konfirmasi via WhatsApp";
@@ -174,9 +174,9 @@ export function buildSingleProductWhatsAppUrl(
 
 
 /**
- * Generate WhatsApp URL untuk brief jasa proyek / integrasi FreelanceOps.
+ * Generate WhatsApp URL untuk brief jasa proyek / integrasi Agency Hub.
  */
-export function buildFreelanceOpsBriefWhatsAppUrl(
+export function buildAgencyHubBriefWhatsAppUrl(
   phone: string | undefined,
   product: ProductData,
   customerName?: string,
@@ -192,8 +192,8 @@ export function buildFreelanceOpsBriefWhatsAppUrl(
       : `Halo Sigit, saya ingin berkonsultasi mengenai kebutuhan proyek *${productTitle(product, isEn)}*:`,
     customerName ? (isEn ? `• Client Name: ${customerName}` : `• Nama Klien: ${customerName}`) : "",
     isEn
-      ? "• Platform Workspace: FreelanceOps (https://freelanceops.sigitadi.id/)"
-      : "• Platform Ruang Kerja: FreelanceOps (https://freelanceops.sigitadi.id/)",
+      ? "• Platform Workspace: Agency Hub (https://agency.sigitadi.id/)"
+      : "• Platform Ruang Kerja: Agency Hub (https://agency.sigitadi.id/)",
     "",
     isEn
       ? "Could you please advise on your current availability and estimate? Thank you!"
@@ -263,7 +263,7 @@ export function buildFollowUpDeliveryUrl(
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
 }
 
-export function buildFollowUpFreelanceOpsUrl(
+export function buildFollowUpAgencyHubUrl(
   customerPhone: string,
   invoiceNumber: string,
   customerName: string,
@@ -273,8 +273,8 @@ export function buildFollowUpFreelanceOpsUrl(
   const text = [
     `Halo kak ${customerName || "Klien"}, terima kasih telah mempercayakan proyek Anda [${invoiceNumber}].`,
     "",
-    `Ruang kerja proyek Anda di FreelanceOps telah disiapkan:`,
-    `${projectUrl || "https://freelanceops.sigitadi.id/"}`,
+    `Ruang kerja proyek Anda di Agency Hub telah disiapkan:`,
+    `${projectUrl || "https://agency.sigitadi.id/"}`,
     "",
     "Silakan klik tautan di atas untuk meninjau brief kebutuhan, milestone pengerjaan, dan berdiskusi secara langsung. Terima kasih!",
   ].join("\n");

@@ -31,6 +31,8 @@ export function FeaturedProjectsSection({
 
   // Tampilkan semua proyek terbit (featured lebih dulu) agar tidak terpotong di beranda
   const visibleProjects = getVisibleProjects(projects);
+  const featuredCount = visibleProjects.filter((pr) => pr.featured).length;
+  const showFeaturedBadge = featuredCount > 0 && featuredCount * 2 <= visibleProjects.length;
 
   useGSAP(
     () => {
@@ -137,7 +139,7 @@ export function FeaturedProjectsSection({
                         height={300}
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                       />
-                      {project.featured && (
+                      {showFeaturedBadge && project.featured && (
                         <span className="absolute top-2 right-2 max-w-[55%] truncate font-pixel text-[10px] bg-[var(--vt-pink)] text-white px-2 py-0.5 shadow-md font-bold">
                           {language === "en" ? "FEATURED" : "UNGGULAN"}
                         </span>

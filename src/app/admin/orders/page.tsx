@@ -74,7 +74,7 @@ import {
   buildFollowUpPaymentUrl,
   buildFollowUpVerifiedUrl,
   buildFollowUpDeliveryUrl,
-  buildFollowUpFreelanceOpsUrl,
+  buildFollowUpAgencyHubUrl,
   buildFollowUpCompletionUrl,
 } from "@/lib/whatsapp-order";
 import type { Order, Customer } from "@/db/schema";
@@ -461,7 +461,7 @@ export default function AdminOrdersPage() {
             </Badge>
           </div>
           <p className="text-xs sm:text-sm text-[var(--vt-ink-mute)] font-mono mt-1">
-            Pencatatan transaksi terpusat, alur follow-up WhatsApp, tracking proyek FreelanceOps, dan direktori CRM pembeli.
+            Pencatatan transaksi terpusat, alur follow-up WhatsApp, tracking proyek Agency Hub, dan direktori CRM pembeli.
           </p>
         </div>
 
@@ -1111,8 +1111,8 @@ export default function AdminOrdersPage() {
                                   <DropdownMenuItem
                                     onClick={() => {
                                       const proj =
-                                        order.projectUrl || "https://freelanceops.sigitadi.id/";
-                                      const url = buildFollowUpFreelanceOpsUrl(
+                                        order.projectUrl || "https://agency.sigitadi.id/";
+                                      const url = buildFollowUpAgencyHubUrl(
                                         order.customerPhone,
                                         order.invoiceNumber,
                                         order.customerName,
@@ -1123,7 +1123,7 @@ export default function AdminOrdersPage() {
                                     className="gap-2 cursor-pointer"
                                   >
                                     <Briefcase className="h-3.5 w-3.5 text-primary" />
-                                    <span>Undang FreelanceOps</span>
+                                    <span>Undang Agency Hub</span>
                                   </DropdownMenuItem>
                                   <DropdownMenuItem
                                     onClick={() => {

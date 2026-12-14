@@ -3,11 +3,11 @@ import {
   formatIdr,
   formatUsd,
   buildWhatsAppOrderUrl,
-  buildFreelanceOpsBriefWhatsAppUrl,
+  buildAgencyHubBriefWhatsAppUrl,
   buildFollowUpPaymentUrl,
   buildFollowUpVerifiedUrl,
   buildFollowUpDeliveryUrl,
-  buildFollowUpFreelanceOpsUrl,
+  buildFollowUpAgencyHubUrl,
   buildFollowUpCompletionUrl,
   buildProductPromoShareText,
   buildMultiPlatformShareUrls,
@@ -33,7 +33,7 @@ const sampleProduct: ProductData = {
   purchaseType: "whatsapp",
 };
 
-const sampleFreelanceProduct: ProductData = {
+const sampleAgencyProduct: ProductData = {
   id: "prod-2",
   slug: "custom-web-dev",
   title: "Jasa Pembuatan Web & Aplikasi",
@@ -46,7 +46,7 @@ const sampleFreelanceProduct: ProductData = {
   priceAmount: 3500000,
   published: true,
   purchaseType: "freelanceops",
-  ctaUrl: "https://freelanceops.sigitadi.id/",
+  ctaUrl: "https://agency.sigitadi.id/",
 };
 
 
@@ -129,15 +129,16 @@ describe("Order System & WhatsApp Builder", () => {
   });
 
 
-  it("builds FreelanceOps brief WhatsApp URL", () => {
-    const url = buildFreelanceOpsBriefWhatsAppUrl(
+  it("builds Agency Hub brief WhatsApp URL", () => {
+    const url = buildAgencyHubBriefWhatsAppUrl(
       "081234567890",
-      sampleFreelanceProduct,
+      sampleAgencyProduct,
       "Klien Tech Indo",
       "id"
     );
     const decoded = decodeURIComponent(url);
-    expect(decoded).toContain("freelanceops.sigitadi.id");
+    expect(decoded).toContain("agency.sigitadi.id");
+    expect(decoded).not.toContain("freelanceops");
     expect(decoded).toContain("Jasa Pembuatan Web & Aplikasi");
     expect(decoded).toContain("Klien Tech Indo");
     expect(decoded).not.toContain("—");
@@ -158,15 +159,15 @@ describe("Order System & WhatsApp Builder", () => {
       "Budi",
       "https://sigitadi.id/order/INV-001"
     );
-    const freelanceOpsUrl = buildFollowUpFreelanceOpsUrl(
+    const agencyHubUrl = buildFollowUpAgencyHubUrl(
       "081234567890",
       "INV-001",
       "Budi",
-      "https://freelanceops.sigitadi.id/projects/123"
+      "https://agency.sigitadi.id/projects/123"
     );
     const completionUrl = buildFollowUpCompletionUrl("081234567890", "INV-001", "Budi");
 
-    [reminderUrl, verifiedUrl, deliveryUrl, freelanceOpsUrl, completionUrl].forEach((u) => {
+    [reminderUrl, verifiedUrl, deliveryUrl, agencyHubUrl, completionUrl].forEach((u) => {
       expect(u).toContain("https://wa.me/6281234567890");
       const decoded = decodeURIComponent(u);
       expect(decoded).not.toContain("—"); // R-02

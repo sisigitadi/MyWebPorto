@@ -27,7 +27,7 @@ import { useFeature } from "@/lib/features-context";
 import { Button } from "@/components/ui/button";
 import { OSWindow } from "@/components/public/os/os-window";
 import { useCart, buildSingleProductWhatsAppUrl } from "@/lib/cart-context";
-import { buildFreelanceOpsBriefWhatsAppUrl } from "@/lib/whatsapp-order";
+import { buildAgencyHubBriefWhatsAppUrl } from "@/lib/whatsapp-order";
 import { storeName, platformLabelFromUrl } from "@/lib/store";
 import { getProductSlug } from "@/lib/product-link";
 import { ProductShareModal } from "@/components/public/product-share-modal";
@@ -323,10 +323,10 @@ export function ProductDetailContent({
                     )}
                   </>
                 ) : product.purchaseType === "freelanceops" ? (
-                  /* 2. Tipe FreelanceOps (Jasa Proyek / Pembuatan Web & Aplikasi) */
+                  /* 2. Tipe Agency Hub (Jasa Proyek; purchaseType legacy: "freelanceops") */
                   <div className="space-y-2">
                     <a
-                      href={product.ctaUrl || "https://freelanceops.sigitadi.id/"}
+                      href={product.ctaUrl || "https://agency.sigitadi.id/"}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
                       className="vt-btn vt-btn-pink w-full justify-center items-center gap-2 py-3 px-4 text-xs font-bold font-mono text-white hover:brightness-110 cursor-pointer shadow-md flex"
@@ -334,13 +334,13 @@ export function ProductDetailContent({
                       <Briefcase className="h-4 w-4" />
                       <span>
                         {product.customButtonLabel ||
-                          (isEn ? "START PROJECT ON FREELANCEOPS" : "MULAI PROYEK DI FREELANCEOPS")}
+                          (isEn ? "START PROJECT ON AGENCY HUB" : "MULAI PROYEK DI AGENCY HUB")}
                       </span>
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
 
                     <a
-                      href={buildFreelanceOpsBriefWhatsAppUrl(adminPhone, product, undefined, isEn ? "en" : "id")}
+                      href={buildAgencyHubBriefWhatsAppUrl(adminPhone, product, undefined, isEn ? "en" : "id")}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
                       className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2 px-4 text-xs font-bold font-mono text-foreground hover:bg-muted cursor-pointer flex"
@@ -483,7 +483,7 @@ export function ProductDetailContent({
                         ? "Safe checkout with QRIS & verified confirmation."
                         : "Secured transaction via official partner platform."
                     : product.purchaseType === "freelanceops"
-                      ? "Diskusi brief, milestone, dan negosiasi aman melalui FreelanceOps."
+                      ? "Diskusi brief, milestone, dan negosiasi aman melalui Agency Hub."
                       : product.purchaseType === "whatsapp" || !product.purchaseType
                         ? "Pemesanan aman dengan verifikasi QRIS / Transfer & WhatsApp resmi."
                         : "Transaksi aman melalui platform partner resmi."}
@@ -571,7 +571,7 @@ export function ProductDetailContent({
             </a>
           ) : product.purchaseType === "freelanceops" ? (
             <a
-              href={product.ctaUrl || "https://freelanceops.sigitadi.id/"}
+              href={product.ctaUrl || "https://agency.sigitadi.id/"}
               target="_blank"
               rel="noopener noreferrer nofollow"
               className="vt-btn vt-btn-pink min-h-[44px] px-3.5 text-xs font-bold font-mono text-white flex items-center gap-1.5 cursor-pointer shadow-md"

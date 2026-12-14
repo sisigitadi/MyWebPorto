@@ -31,6 +31,7 @@ import { OrderTrackerModal } from "@/components/public/order-tracker-modal";
 import { useCart, buildSingleProductWhatsAppUrl } from "@/lib/cart-context";
 import { getStoreConfig, type StoreConfig } from "@/lib/order-actions";
 import { formatIdr } from "@/lib/whatsapp-order";
+import { isPublished } from "@/lib/public-catalog";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -82,9 +83,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
   const [showTrackerModal, setShowTrackerModal] = useState(false);
 
   // Tanpa fallback dummy: katalog kosong ditampilkan jujur sebagai empty state
-  const allProducts = ((propProducts && Array.isArray(propProducts)) ? propProducts : []).filter(
-    (p) => p.published !== false
-  );
+  const allProducts = ((propProducts && Array.isArray(propProducts)) ? propProducts : []).filter(isPublished);
 
   // Extract unique categories
   const categories = useMemo(() => {
@@ -571,9 +570,9 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                             )}
                           </>
                         ) : product.purchaseType === 'freelanceops' ? (
-                          /* 2. Jasa Proyek FreelanceOps */
+                          /* 2. Jasa Proyek Agency Hub (purchaseType legacy: "freelanceops") */
                           <a
-                            href={product.ctaUrl || 'https://freelanceops.sigitadi.id/'}
+                            href={product.ctaUrl || 'https://agency.sigitadi.id/'}
                             target="_blank"
                             rel="noopener noreferrer nofollow"
                             className="vt-btn vt-btn-pink flex-1 min-w-0 py-2 px-2.5 font-bold justify-center items-center gap-1.5 cursor-pointer text-white shadow-xs hover:brightness-110"

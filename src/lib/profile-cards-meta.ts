@@ -235,10 +235,10 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
         titleEn: "Web Performance, SEO & Accessibility Remediation",
       },
     ],
-    responseTimeSla: "< 2 Jam Kerja (Senin - Sabtu, 08:00 - 21:00 WIB)",
-    responseTimeSlaEn: "< 2 Business Hours (Mon - Sat, 08:00 - 21:00 WIB)",
-    slaDescription: "Pesan yang masuk melalui form kontak maupun WhatsApp ditinjau cepat dengan penilaian teknis langsung.",
-    slaDescriptionEn: "Inquiries received via the contact form or WhatsApp are reviewed promptly with direct technical feasibility feedback.",
+    responseTimeSla: "Respon pada Jam Kerja (Senin - Sabtu, 08:00 - 21:00 WIB)",
+    responseTimeSlaEn: "Replies during business hours (Mon - Sat, 08:00 - 21:00 WIB)",
+    slaDescription: "Pesan yang masuk melalui form kontak atau email x@sigitadi.id ditinjau dengan penilaian teknis langsung.",
+    slaDescriptionEn: "Inquiries sent via the contact form or email to x@sigitadi.id are reviewed with direct technical feasibility feedback.",
     contactPrompt: "Tertarik berkolaborasi atau membutuhkan salinan CV resmi? Klik tombol di bawah untuk mengirim pesan langsung via formulir kontak.",
     contactPromptEn: "Interested in collaborating or need an official CV copy? Click the button below to reach out directly via the contact form.",
   },
@@ -359,12 +359,29 @@ export function sanitizeProfileCards(input: unknown): ProfileCardsConfig {
                 titleEn: c?.titleEn ? String(c.titleEn) : null,
               })).filter((c) => Boolean(c.title))
             : DEFAULT_PROFILE_CARDS.workPreferences.collaborationTypes,
-          responseTimeSla: String(raw.workPreferences.responseTimeSla || DEFAULT_PROFILE_CARDS.workPreferences.responseTimeSla),
-          responseTimeSlaEn: raw.workPreferences.responseTimeSlaEn ? String(raw.workPreferences.responseTimeSlaEn) : null,
-          slaDescription: raw.workPreferences.slaDescription !== undefined && raw.workPreferences.slaDescription !== null
-            ? String(raw.workPreferences.slaDescription)
-            : DEFAULT_PROFILE_CARDS.workPreferences.slaDescription,
-          slaDescriptionEn: raw.workPreferences.slaDescriptionEn ? String(raw.workPreferences.slaDescriptionEn) : null,
+          // Nilai lama dari admin/DB yang menjanjikan respon <2 jam atau kontak
+          // WhatsApp diganti default baru (email, tanpa janji waktu respon);
+          // teks kustom admin lain tetap dipertahankan.
+          responseTimeSla: (() => {
+            const v = String(raw.workPreferences.responseTimeSla || DEFAULT_PROFILE_CARDS.workPreferences.responseTimeSla);
+            return /<\s*2\s*jam/i.test(v) ? DEFAULT_PROFILE_CARDS.workPreferences.responseTimeSla : v;
+          })(),
+          responseTimeSlaEn: (() => {
+            const v = raw.workPreferences.responseTimeSlaEn ? String(raw.workPreferences.responseTimeSlaEn) : null;
+            return v && /<\s*2\s*business hours/i.test(v)
+              ? DEFAULT_PROFILE_CARDS.workPreferences.responseTimeSlaEn
+              : v;
+          })(),
+          slaDescription: (() => {
+            const v = raw.workPreferences.slaDescription !== undefined && raw.workPreferences.slaDescription !== null
+              ? String(raw.workPreferences.slaDescription)
+              : DEFAULT_PROFILE_CARDS.workPreferences.slaDescription;
+            return /whatsapp/i.test(v) ? DEFAULT_PROFILE_CARDS.workPreferences.slaDescription : v;
+          })(),
+          slaDescriptionEn: (() => {
+            const v = raw.workPreferences.slaDescriptionEn ? String(raw.workPreferences.slaDescriptionEn) : null;
+            return v && /whatsapp/i.test(v) ? DEFAULT_PROFILE_CARDS.workPreferences.slaDescriptionEn : v;
+          })(),
           contactPrompt: String(raw.workPreferences.contactPrompt || DEFAULT_PROFILE_CARDS.workPreferences.contactPrompt),
           contactPromptEn: raw.workPreferences.contactPromptEn ? String(raw.workPreferences.contactPromptEn) : null,
         }

@@ -4,6 +4,7 @@ import { ProductDetailContent } from "@/components/public/product-detail-content
 import { getProducts, getProfile } from "@/lib/actions";
 import { safeJsonLd } from "@/lib/json-ld";
 import { getProductSlug } from "@/lib/product-link";
+import { isPublished } from "@/lib/public-catalog";
 import { buildProductSchema } from "@/lib/product-schema";
 import { localeAlternates, shareImage } from "@/lib/seo";
 import { SITE_BRAND } from "@/lib/seo-config";
@@ -21,14 +22,14 @@ export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const products = await getProducts();
-  return products.filter((p) => p.published).map((p) => ({ slug: getProductSlug(p) }));
+  return products.filter(isPublished).map((p) => ({ slug: getProductSlug(p) }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const baseUrl = canonicalBaseUrl();
   const products = await getProducts();
-  const product = products.find((p) => getProductSlug(p) === slug && p.published);
+  const product = products.find((p) => getProductSlug(p) === slug && isPublished(p));
   if (!product) {
     return {
       title: `Produk Tidak Ditemukan : ${STORE_NAME}`,
@@ -61,13 +62,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ProductDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const [products, profile] = await Promise.all([getProducts(), getProfile()]);
-  const product = products.find((p) => getProductSlug(p) === slug && p.published);
+  const product = products.find((p) => getProductSlug(p) === slug && isPublished(p));
   if (!product) notFound();
   const baseUrl = canonicalBaseUrl();
   const pageUrl = `${baseUrl}/toko/${slug}`;
 
   const otherProducts = products
-    .filter((p) => p.id !== product.id && p.published)
+    .filter((p) => p.id !== product.id && isPublished(p))
     .slice(0, 3);
 
   const breadcrumbSchema = {

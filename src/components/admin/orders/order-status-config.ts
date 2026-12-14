@@ -47,7 +47,7 @@ export const PAYMENT_METHOD_LABELS: Record<string, string> = {
   wa_direct: "WhatsApp Direct",
   paypal: "PayPal",
   wise: "Wise",
-  freelanceops: "FreelanceOps Jasa",
+  freelanceops: "Agency Hub Jasa",
 };
 
 /** Format order currency amounts consistently in IDR or USD. */

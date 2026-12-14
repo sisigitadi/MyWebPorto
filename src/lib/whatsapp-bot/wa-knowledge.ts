@@ -10,6 +10,7 @@ import { DEFAULT_STORE_CONFIG } from "@/lib/store-config";
 import { getWABotConfig } from "./wa-storage";
 import type { WABotConfig, WAKnowledgeFAQ } from "./wa-types";
 import type { ProductData, ServiceData, ProjectData, ArticleData } from "@/lib/dummy-data";
+import { isPublished } from "@/lib/public-catalog";
 
 export interface CompiledKnowledgeContext {
   systemPrompt: string;
@@ -48,7 +49,7 @@ export async function buildWhatsAppBotKnowledge(): Promise<CompiledKnowledgeCont
     ]);
 
   // Format Produk & Harga
-  const activeProducts = products.filter((p) => p.published);
+  const activeProducts = products.filter(isPublished);
   const productsText = activeProducts.length
     ? activeProducts
         .map((p, idx) => {
@@ -62,7 +63,7 @@ export async function buildWhatsAppBotKnowledge(): Promise<CompiledKnowledgeCont
     : "Belum ada produk aktif di etalase.";
 
   // Format Layanan & Jasa
-  const activeServices = services.filter((s) => s.published);
+  const activeServices = services.filter(isPublished);
   const servicesText = activeServices.length
     ? activeServices
         .map((s, idx) => `${idx + 1}. *${s.title}*: ${s.description.slice(0, 160)}`)
@@ -120,7 +121,7 @@ Nama Bot: ${botConfig.botName || "Sigit AI Assistant"}
 Pemilik Website: ${profile.name} (${profile.headline})
 Kontak Resmi: Email ${profile.email || "-"}, WhatsApp Admin ${storeConfig.adminWhatsapp || profile.phone || "-"}
 Website Utama: https://sigitadi.id
-Platform Jasa & Kolaborasi Freelance: https://freelanceops.sigitadi.id
+Agency Hub (jasa & kolaborasi proyek): https://agency.sigitadi.id
 
 === INSTRUKSI PERCAKAPAN ===
 ${botConfig.personaPrompt}
@@ -133,7 +134,7 @@ ${productsText}
 
 === LAYANAN & JASA YANG TERSEDIA ===
 ${servicesText}
-(Catatan: Untuk negosiasi dan manajemen proyek jasa terstruktur, klien juga bisa diarahkan ke https://freelanceops.sigitadi.id)
+(Catatan: Untuk negosiasi dan manajemen proyek jasa terstruktur, klien juga bisa diarahkan ke Agency Hub di https://agency.sigitadi.id)
 
 === REKENING & METODE PEMBAYARAN RESMI ===
 ${banksText}

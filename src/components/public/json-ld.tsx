@@ -3,6 +3,7 @@ import { safeJsonLd } from "@/lib/json-ld";
 import { normalizeDisplayName, SITE_BRAND } from "@/lib/seo-config";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 import { EDUCATION } from "@/lib/profile-cards-meta";
+import { isPublished } from "@/lib/public-catalog";
 
 export function JsonLdSchema({
   profile,
@@ -28,7 +29,7 @@ export function JsonLdSchema({
       : `${baseUrl}${profile.avatarUrl.startsWith("/") ? "" : "/"}${profile.avatarUrl}`
     : `${baseUrl}/opengraph-image`;
 
-  const publishedCertificates = (certificates || []).filter((c) => c.published !== false);
+  const publishedCertificates = (certificates || []).filter(isPublished);
 
   const hasCredential = publishedCertificates
     .filter((c) => c.category === "competency" || c.category === "training")
@@ -59,7 +60,8 @@ export function JsonLdSchema({
     image: avatarAbsolute,
     url: baseUrl,
     email: profile.email ? `mailto:${profile.email}` : undefined,
-    telephone: profile.phone ? `tel:${profile.phone}` : undefined,
+    // Tanpa telephone: nomor WhatsApp hanya tampil di kontak homepage,
+    // bukan di structured data yang ikut ke semua halaman (termasuk layanan).
     address: {
       "@type": "PostalAddress",
       addressLocality: profile.location || "Jakarta",
@@ -154,7 +156,6 @@ export function JsonLdSchema({
     name: `Layanan Artificial Intelligence & Cybersecurity - ${displayName}`,
     image: `${baseUrl}/opengraph-image`,
     url: baseUrl,
-    telephone: profile.phone,
     address: {
       "@type": "PostalAddress",
       addressLocality: profile.location || "Jakarta",
@@ -166,22 +167,42 @@ export function JsonLdSchema({
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Layanan Pengembangan Web & AI",
+      name: "Layanan Artificial Intelligence & Cybersecurity",
       itemListElement: [
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Pembuatan Web App & Aplikasi Full Stack",
-            description: "Pengembangan sistem web modern berbasis Next.js, React, Node.js, dan arsitektur cloud serverless berkinerja tinggi.",
+            name: "Audit Keamanan Website & Hardening Server",
+            description: "Audit keamanan website, pengecekan celah umum, dan hardening server dengan laporan temuan serta rekomendasi perbaikan yang terprioritas.",
+            url: `${baseUrl}/audit-keamanan-website`,
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Integrasi AI & Automasi Sistem",
-            description: "Penerapan solusi Large Language Models, AI Agent, chatbot interaktif, dan automasi cerdas untuk bisnis.",
+            name: "Integrasi AI & Bot Otomasi Bisnis",
+            description: "Integrasi model AI dan chatbot ke proses bisnis, termasuk otomasi workflow dan evaluasi kualitas keluaran LLM berbahasa Indonesia.",
+            url: `${baseUrl}/integrasi-ai`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Konsultan Wazuh SIEM & Monitoring SOC",
+            description: "Perancangan dan tuning Wazuh SIEM untuk monitoring keamanan, deteksi ancaman, dan triase insiden bagi tim SOC.",
+            url: `${baseUrl}/konsultan-wazuh-siem`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Narasumber AI & Keamanan Siber",
+            description: "Sesi narasumber dan pelatihan AI tools, prompt engineering, serta kesadaran keamanan siber untuk perusahaan dan institusi.",
+            url: `${baseUrl}/narasumber`,
           },
         },
       ],

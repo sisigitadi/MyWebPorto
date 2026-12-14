@@ -28,6 +28,7 @@ import { OrderTrackerModal } from "@/components/public/order-tracker-modal";
 import { useCart } from "@/lib/cart-context";
 import { getStoreConfig, type StoreConfig } from "@/lib/order-actions";
 import { formatIdr } from "@/lib/whatsapp-order";
+import { isPublished } from "@/lib/public-catalog";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -83,9 +84,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
   };
 
   const allProducts = useMemo(() => {
-    return (propProducts && Array.isArray(propProducts) ? propProducts : []).filter(
-      (p) => p.published !== false
-    );
+    return (propProducts && Array.isArray(propProducts) ? propProducts : []).filter(isPublished);
   }, [propProducts]);
 
   const categories = useMemo(() => {

@@ -292,19 +292,20 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
             </div>
           </div>
 
-          {/* Project Link if Jasa / FreelanceOps vs Digital Download */}
+          {/* Project Link if Jasa / Agency Hub vs Digital Download */}
           {order.projectUrl && (
             (() => {
-              const isFreelance = order.projectUrl.includes("freelanceops") || (order.items || []).some((it) => it.title.toLowerCase().includes("jasa") || it.title.toLowerCase().includes("proyek"));
-              if (isFreelance) {
+              // "freelanceops" tetap dikenali untuk projectUrl lama di database.
+              const isAgencyWorkspace = order.projectUrl.includes("agency.sigitadi.id") || order.projectUrl.includes("freelanceops") || (order.items || []).some((it) => it.title.toLowerCase().includes("jasa") || it.title.toLowerCase().includes("proyek"));
+              if (isAgencyWorkspace) {
                 return (
                   <div className="p-3 bg-primary/10 border border-primary/30 rounded-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in">
                     <div className="flex items-center gap-2">
                       <Briefcase className="h-5 w-5 text-primary shrink-0" />
                       <div>
-                        <p className="font-bold text-xs text-foreground">Ruang Kerja Proyek FreelanceOps Aktif</p>
+                        <p className="font-bold text-xs text-foreground">Ruang Kerja Proyek Agency Hub Aktif</p>
                         <p className="text-[11px] text-muted-foreground">
-                          Proyek Anda sedang dikelola di portal workspace FreelanceOps.
+                          Proyek Anda sedang dikelola di portal workspace Agency Hub.
                         </p>
                       </div>
                     </div>

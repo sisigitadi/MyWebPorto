@@ -1,4 +1,5 @@
 import type { CertificateCategory, CertificateData } from "@/lib/dummy-data";
+import { isPublished } from "@/lib/public-catalog";
 
 export interface CertificateCategoryMeta {
   id: CertificateCategory;
@@ -58,7 +59,7 @@ export function normalizeCertificateCategory(raw?: string | null): CertificateCa
 export function getVisibleCertificates(certs: CertificateData[] | null | undefined): CertificateData[] {
   if (!Array.isArray(certs)) return [];
   return [...certs]
-    .filter((c) => c.published !== false)
+    .filter(isPublished)
     .sort((a, b) => {
       const featDiff = Number(Boolean(b.featured)) - Number(Boolean(a.featured));
       if (featDiff !== 0) return featDiff;
