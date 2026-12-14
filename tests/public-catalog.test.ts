@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getVisibleProjects, isPublished, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
+import { getVisibleProjects, isPublished, isRetiredProductSlug, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
 
 describe("getVisibleProjects", () => {
   it("menampilkan semua proyek terbit termasuk yang tidak ditandai featured", () => {
@@ -34,6 +34,15 @@ describe("getVisibleProjects", () => {
     expect(isPublished({ published: null })).toBe(true);
     expect(isPublished(null)).toBe(false);
     expect(isPublished(undefined)).toBe(false);
+  });
+
+  it("produk pensiun tidak tayang walau published true (Gemini Pro, 14 Des 2026)", () => {
+    expect(isRetiredProductSlug("gemini-pro-18-bulan")).toBe(true);
+    expect(isPublished({ published: true, slug: "gemini-pro-18-bulan" })).toBe(false);
+    expect(isPublished({ slug: "gemini-pro-18-bulan" })).toBe(false);
+    expect(isPublished({ published: true, slug: "e-book-belajar-freelance" })).toBe(true);
+    expect(isRetiredProductSlug(null)).toBe(false);
+    expect(isRetiredProductSlug(undefined)).toBe(false);
   });
 
   it("PUBLIC_AI_CONTEXT_LIMIT cukup untuk katalog aktif (20)", () => {

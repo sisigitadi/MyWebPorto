@@ -12,6 +12,7 @@ import { parseLegacyBankInfo, normalizeBankAccounts, type BankAccountItem } from
 import { CreateOrderInputSchema, type CreateOrderInput } from "@/lib/validations";
 import { matchesImageSignature, putMedia } from "@/lib/storage";
 import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
+import { isRetiredProductSlug } from "@/lib/public-catalog";
 
 export type { BankAccountItem, CreateOrderInput };
 
@@ -320,7 +321,7 @@ export async function createOrder(input: CreateOrderInput) {
     const authoritativeItems: schema.Order["items"] = [];
     for (const item of data.items) {
       const dbProd = productMap.get(item.productId);
-      if (!dbProd || !dbProd.published) {
+      if (!dbProd || !dbProd.published || isRetiredProductSlug(dbProd.slug)) {
         return {
           success: false,
           error: `Produk "${item.title}" tidak ditemukan atau sedang tidak tersedia.`,

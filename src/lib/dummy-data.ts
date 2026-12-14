@@ -434,7 +434,7 @@ export const DUMMY_PRODUCTS: ProductData[] = [
     thumbnailUrl:
       "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop",
     ctaUrl: "https://sigitadi.id/",
-    published: true,
+    published: false, // dipensiunkan 14 Des 2026 — jangan tayang dari fallback/auto-seed
     purchaseType: "whatsapp",
     customWhatsapp: null,
     customButtonLabel: null,

@@ -10,6 +10,22 @@ export interface PublishableProject {
 
 export interface Publishable {
   published?: boolean | null;
+  slug?: string | null;
+}
+
+/**
+ * Produk yang dipensiunkan pemilik (keputusan 14 Des 2026): tidak boleh tayang
+ * di permukaan publik mana pun dan tidak bisa dipesan, walau baris DB/admin
+ * masih `published: true`. Riwayat order lama tidak disentuh. Untuk
+ * menghidupkan lagi: hapus slug dari daftar ini DAN pastikan toggle admin
+ * produk tersebut aktif.
+ */
+export const RETIRED_PRODUCT_SLUGS: ReadonlySet<string> = new Set([
+  "gemini-pro-18-bulan",
+]);
+
+export function isRetiredProductSlug(slug: string | null | undefined): boolean {
+  return typeof slug === "string" && RETIRED_PRODUCT_SLUGS.has(slug);
 }
 
 /**
@@ -28,7 +44,7 @@ export interface Publishable {
  * getArticles sebelum sampai ke permukaan publik.
  */
 export function isPublished<T extends Publishable>(item: T | null | undefined): boolean {
-  return item != null && item.published !== false;
+  return item != null && item.published !== false && !isRetiredProductSlug(item.slug);
 }
 
 /** Batas entri per kategori yang dikirim ke konteks prompt RetroBOT & llms.txt. */

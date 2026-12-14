@@ -108,7 +108,7 @@ import {
   matchesImageSignature,
   putMedia,
 } from "@/lib/storage";
-import { PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
+import { isPublished, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
 import { bustSiteDataCache, getCachedSiteData } from "@/lib/data-cache";
 
 function revalidateCatalogFeeds() {
@@ -2705,7 +2705,7 @@ export async function askSigitBot(
           slug: a.slug,
         })),
       products: products
-        .filter((p) => p.published)
+        .filter(isPublished)
         .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
         .map((p) => ({
           title: lang === "en" ? p.titleEn || p.title : p.title,
@@ -3220,7 +3220,7 @@ async function listPublishedRelatedLinks(): Promise<{ title: string; href: strin
       .filter((p) => p.published)
       .map((p) => ({ title: p.title, href: `/proyek/${p.slug}` })),
     ...products
-      .filter((p) => p.published)
+      .filter(isPublished)
       .map((p) => ({ title: p.title, href: `/toko/${getProductSlug(p)}` })),
   ];
 }
