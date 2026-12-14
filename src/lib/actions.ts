@@ -37,6 +37,7 @@ import {
   resolveCertificateCredentialUrl,
   resolveCertificateImageUrl,
 } from "@/lib/certificates";
+import { CODE_ARTICLES } from "@/lib/code-articles";
 import { translateText, isExternalTranslateEnabled, isTranslationErrorPayload } from "@/lib/translate";
 import { getProductSlug, normalizePurchaseType, slugifyProduct } from "@/lib/product-link";
 import { sanitizeError } from "@/lib/error-utils";
@@ -2143,9 +2144,14 @@ export async function reorderCertificates(items: { id: string; order: number }[]
 // ==========================================
 // ARTIKEL SERVER ACTIONS
 // ==========================================
+function mergeCodeArticles(list: ArticleData[]): ArticleData[] {
+  const slugs = new Set(list.map((a) => a.slug));
+  return [...list, ...CODE_ARTICLES.filter((a) => !slugs.has(a.slug))];
+}
+
 async function getArticlesInternal(includeScheduled: boolean, strict = false): Promise<ArticleData[]> {
   const store = getLocalStore();
-  const baseArticles = (store?.articles as ArticleData[]) || DUMMY_ARTICLES;
+  const baseArticles = mergeCodeArticles((store?.articles as ArticleData[]) || DUMMY_ARTICLES);
   const visible = (list: ArticleData[]) =>
     includeScheduled ? list : list.filter((a) => isLivePublished(a));
 
@@ -2200,7 +2206,7 @@ async function getArticlesInternal(includeScheduled: boolean, strict = false): P
     if (!list || list.length === 0) return visible(sortedBase);
 
     return visible(
-      list.map((a) => ({
+      mergeCodeArticles(list.map((a) => ({
         id: a.id,
         slug: a.slug,
         title: a.title,
@@ -2217,7 +2223,7 @@ async function getArticlesInternal(includeScheduled: boolean, strict = false): P
         order: a.order,
         createdAt: a.createdAt ? a.createdAt.toISOString() : new Date().toISOString(),
         updatedAt: a.updatedAt ? a.updatedAt.toISOString() : undefined,
-      }))
+      })))
     );
   } catch (error) {
     if (strict) throw error;
