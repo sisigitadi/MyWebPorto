@@ -78,6 +78,23 @@ export const NARASUMBER_PROOF: NarasumberProof[] = [
   },
 ];
 
+export const NARASUMBER_ANSWER_ID =
+  "Sigit Adi Irianto adalah narasumber AI dan cybersecurity di Jakarta yang membawakan training AI tools & prompt engineering serta IT security awareness untuk perusahaan, kampus, dan institusi — onsite di Jakarta/Tangerang atau online via Zoom. Bukti resminya dua sertifikat narasumber: PT. Sainstara Media Edukasi (Jakarta, November 2026) dan PLATINDO (Zoom, November 2025), ditopang pekerjaan harian sebagai AI Trainer & LLM Evaluator sejak Juni 2024 dan pengalaman SOC Analyst Wazuh SIEM.";
+export const NARASUMBER_ANSWER_EN =
+  "Sigit Adi Irianto is an AI and cybersecurity speaker in Jakarta delivering AI tools & prompt engineering training and IT security awareness for companies, campuses, and institutions — onsite in Jakarta/Tangerang or online via Zoom. Official proof: two speaker certificates from PT. Sainstara Media Edukasi (Jakarta, November 2026) and PLATINDO (Zoom, November 2025), backed by daily work as an AI Trainer & LLM Evaluator since June 2024 and SOC Analyst experience with Wazuh SIEM.";
+
+export const NARASUMBER_PROCESS = [
+  { titleId: "1. Diskusi kebutuhan", titleEn: "1. Discuss your needs", descId: "Topik, audiens, tanggal, dan format dibahas via email agar materi tepat sasaran.", descEn: "Topic, audience, date, and format are discussed by email so the material fits." },
+  { titleId: "2. Materi disesuaikan", titleEn: "2. Tailored material", descId: "Contoh dan latihan disesuaikan level peserta, dari karyawan umum sampai tim IT.", descEn: "Examples and exercises are matched to participant level, from general employees to IT teams." },
+  { titleId: "3. Sesi & tanya jawab", titleEn: "3. Session & Q&A", descId: "Penyampaian praktis dengan sesi tanya jawab; peserta pulang membawa langkah yang bisa langsung dipakai.", descEn: "Practical delivery with Q&A; participants leave with steps they can use immediately." },
+];
+
+export const NARASUMBER_RELATED = [
+  { href: "/sertifikat", labelId: "Sertifikat narasumber & kredensial", labelEn: "Speaker certificates & credentials", descId: "Dua sertifikat narasumber resmi beserta kredensial lain.", descEn: "Two official speaker certificates plus other credentials." },
+  { href: "/ai-trainer", labelId: "AI Trainer & LLM Evaluator", labelEn: "AI Trainer & LLM Evaluator", descId: "Pekerjaan harian di balik materi AI yang dibawakan.", descEn: "The daily work behind the AI material he teaches." },
+  { href: "/audit-keamanan-website", labelId: "Audit Keamanan Website & Wazuh SIEM", labelEn: "Website Security Audit & Wazuh SIEM", descId: "Praktik keamanan siber di luar ruang training.", descEn: "Cybersecurity practice beyond the training room." },
+];
+
 export interface NarasumberFaq {
   questionId: string;
   answerId: string;
@@ -125,5 +142,17 @@ export const NARASUMBER_FAQ: NarasumberFaq[] = [
     questionEn: "How do I book you or ask questions first?",
     answerEn:
       "Email x@sigitadi.id or start a project request at agency.sigitadi.id. Mention the topic, date, format, and expected audience size for a fast, accurate reply.",
+  },
+  {
+    questionId: "Berapa lama durasi sesinya, dan apakah ada praktik langsung?",
+    answerId: "Durasi menyesuaikan acara: seminar singkat, workshop setengah/penuh hari, sampai bimtek dua hari seperti yang pernah dibawakan via Zoom. Untuk topik AI tools, peserta praktik langsung menyusun dan memeriksa prompt, bukan hanya mendengar teori.",
+    questionEn: "How long are sessions, and is there hands-on practice?",
+    answerEn: "Duration fits the event: a short seminar, a half/full-day workshop, or two-day technical guidance like the Zoom session already delivered. For AI tools topics, participants practice writing and checking prompts, not just hear theory.",
+  },
+  {
+    questionId: "Apakah materi bisa disesuaikan dengan industri kami?",
+    answerId: "Bisa. Contoh kasus dan latihan disesuaikan dengan konteks peserta — misalnya karyawan umum, mahasiswa, atau tim IT — dan dibahas sebelum hari-H agar relevan.",
+    questionEn: "Can the material be tailored to our industry?",
+    answerEn: "Yes. Cases and exercises are matched to the audience context — general employees, students, or IT teams — and agreed before the day so they stay relevant.",
   },
 ];

@@ -7,6 +7,10 @@ import { OSWindow } from "@/components/public/os/os-window";
 import { SERVICE_LINKS } from "@/lib/landing-pages";
 import {
   NARASUMBER_AGENCY_URL,
+  NARASUMBER_ANSWER_EN,
+  NARASUMBER_ANSWER_ID,
+  NARASUMBER_PROCESS,
+  NARASUMBER_RELATED,
   NARASUMBER_FAQ,
   NARASUMBER_PROOF,
   NARASUMBER_TOPICS,
@@ -34,6 +38,11 @@ export function NarasumberContent() {
           }
         >
           <div className="space-y-8">
+            <nav aria-label="Breadcrumb" className="text-[11px] font-mono text-muted-foreground">
+              <Link href="/" className="hover:underline font-bold">{isEn ? "Home" : "Beranda"}</Link>
+              {" / "}
+              <span aria-current="page">{isEn ? "AI & Cybersecurity Speaker" : "Narasumber AI & Cybersecurity"}</span>
+            </nav>
             {/* Pembuka */}
             <section className="space-y-3">
               <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary">
@@ -48,6 +57,9 @@ export function NarasumberContent() {
                 {isEn
                   ? "Sigit Adi Irianto speaks and trains on AI tools, prompt engineering, and IT security awareness for companies, campuses, and institutions — onsite in Jakarta and Tangerang, or online via Zoom. Day to day he works as an AI Trainer & LLM Evaluator (since June 2024) with SOC Analyst experience on Wazuh SIEM, so the material comes from practice, not just theory."
                   : "Sigit Adi Irianto membawakan materi dan training AI tools, prompt engineering, dan IT security awareness untuk perusahaan, kampus, dan institusi — onsite di Jakarta dan Tangerang, atau online via Zoom. Sehari-hari ia bekerja sebagai AI Trainer & LLM Evaluator (sejak Juni 2024) dengan pengalaman SOC Analyst memakai Wazuh SIEM, jadi materinya datang dari praktik, bukan cuma teori."}
+              </p>
+              <p className="text-sm leading-relaxed text-[var(--vt-ink)] max-w-3xl border-l-4 border-primary bg-muted/30 p-3">
+                {isEn ? NARASUMBER_ANSWER_EN : NARASUMBER_ANSWER_ID}
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
                 <a
@@ -120,6 +132,20 @@ export function NarasumberContent() {
               </p>
             </section>
 
+            <section className="space-y-3">
+              <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+                {isEn ? "How Booking Works" : "Cara Mengundang"}
+              </h2>
+              <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {NARASUMBER_PROCESS.map((step) => (
+                  <li key={step.titleId} className="p-4 border border-border rounded bg-muted/30 space-y-1.5">
+                    <h3 className="text-sm font-bold text-[var(--vt-ink)]">{isEn ? step.titleEn : step.titleId}</h3>
+                    <p className="text-xs leading-relaxed text-muted-foreground">{isEn ? step.descEn : step.descId}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
             {/* Format & audiens */}
             <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="p-4 border border-border rounded bg-muted/30 space-y-1.5">
@@ -166,6 +192,22 @@ export function NarasumberContent() {
                   </details>
                 ))}
               </div>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+                {isEn ? "Proof & Further Reading" : "Bukti & Bacaan Terkait"}
+              </h2>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {NARASUMBER_RELATED.map((rel) => (
+                  <li key={rel.href}>
+                    <Link href={rel.href} className="block p-3 border border-border rounded bg-muted/30 hover:border-primary space-y-0.5">
+                      <span className="text-sm font-bold text-primary hover:underline">{isEn ? rel.labelEn : rel.labelId}</span>
+                      <span className="block text-xs leading-relaxed text-muted-foreground">{isEn ? rel.descEn : rel.descId}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </section>
 
             {/* Layanan lain */}
