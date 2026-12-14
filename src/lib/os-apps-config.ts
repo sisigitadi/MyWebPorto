@@ -14,6 +14,7 @@
 import { cache } from "react";
 import { z } from "zod";
 import { getSetting, setSetting } from "@/lib/settings";
+import { getCachedSiteData } from "@/lib/data-cache";
 import {
   APP_IDS,
   appHumanLabel,
@@ -74,13 +75,13 @@ function normalize(input: unknown): OSAppConfig[] {
   return ordered.map((a, i) => ({ id: a.id, enabled: a.enabled, order: i }));
 }
 
-const resolveOSAppsCached = cache(async (preview: boolean): Promise<ResolvedOSApps> => {
+async function resolveOSAppsInternal(preview: boolean, strict = false): Promise<ResolvedOSApps> {
   let stored: unknown = null;
   if (preview) {
     stored = await getSetting<unknown>(`${SETTING_KEY}:draft`);
   }
   if (!stored) {
-    stored = await getSetting<unknown>(SETTING_KEY);
+    stored = await getSetting<unknown>(SETTING_KEY, { strict: strict && !preview });
   }
   const apps = normalize(stored);
 
@@ -97,6 +98,18 @@ const resolveOSAppsCached = cache(async (preview: boolean): Promise<ResolvedOSAp
     enabled: apps.filter((a) => a.enabled),
     source: stored ? "admin" : "default",
   };
+}
+
+const resolveOSAppsCached = cache(async (preview: boolean): Promise<ResolvedOSApps> => {
+  if (preview) return resolveOSAppsInternal(true, false);
+  return getCachedSiteData("os-apps", () => resolveOSAppsInternal(false, true), {
+    fallback: () => resolveOSAppsInternal(false, false),
+    lastResort: {
+      apps: DEFAULT_OS_APPS.map((a) => ({ ...a })),
+      enabled: DEFAULT_OS_APPS.map((a) => ({ ...a })),
+      source: "default" as const,
+    },
+  });
 });
 
 export async function resolveOSApps(options?: { preview?: boolean }): Promise<ResolvedOSApps> {

@@ -16,18 +16,25 @@ declare global {
 
 const connectionString = process.env.DATABASE_URL || "postgres://dummy:dummy@localhost/dummy";
 
+// Serverless: tiap instance hangat memegang pool-nya sendiri, jadi `max`
+// besar per instance cepat menghabiskan jatah koneksi pooler (Supabase)
+// saat banyak instance hidup bersamaan — query lalu antre/macet dan
+// halaman force-dynamic ikut menggantung. Data publik kini di-cache
+// (src/lib/data-cache.ts), jadi 2 koneksi per instance cukup; timeout
+// pendek membuat koneksi macet cepat dilepas, bukan ditahan 10-15 detik.
 const client =
   globalThis.__db_client__ ??
   postgres(connectionString, {
     prepare: false,
-    max: 10,
-    idle_timeout: 15,
-    connect_timeout: 10,
+    max: 2,
+    idle_timeout: 5,
+    connect_timeout: 5,
+    max_lifetime: 300,
   });
 
-if (process.env.NODE_ENV !== "production") {
-  globalThis.__db_client__ = client;
-}
+// Selalu simpan di globalThis (termasuk produksi) agar evaluasi ulang
+// modul dalam instance yang sama tidak membuat pool baru.
+globalThis.__db_client__ = client;
 
 export const db = drizzle(client, { schema });
 

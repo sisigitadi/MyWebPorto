@@ -15,6 +15,7 @@
  */
 import { cache } from "react";
 import { getSetting, setSetting } from "@/lib/settings";
+import { getCachedSiteData } from "@/lib/data-cache";
 import {
   EDITABLE_KEYS,
   EDITABLE_KEY_SET,
@@ -69,14 +70,14 @@ function normalizeLang(input: unknown): LangOverlay {
   return out;
 }
 
-const resolveUIStringsCached = cache(async (preview: boolean): Promise<UIStrings> => {
+async function resolveUIStringsInternal(preview: boolean, strict = false): Promise<UIStrings> {
   try {
     let stored: unknown = null;
     if (preview) {
       stored = await getSetting<unknown>(`${SETTING_KEY}:draft`);
     }
     if (!stored) {
-      stored = await getSetting<unknown>(SETTING_KEY);
+      stored = await getSetting<unknown>(SETTING_KEY, { strict: strict && !preview });
     }
     const id = normalizeLang(
       stored && typeof stored === "object" ? (stored as Record<string, unknown>).id : undefined
@@ -87,9 +88,18 @@ const resolveUIStringsCached = cache(async (preview: boolean): Promise<UIStrings
     const hasAny = Object.keys(id).length > 0 || Object.keys(en).length > 0;
     return { id, en, source: hasAny ? "admin" : "default" };
   } catch (err) {
+    if (strict) throw err;
     console.warn(`Gagal membaca setting "${SETTING_KEY}":`, err);
     return { ...EMPTY, id: {}, en: {} };
   }
+}
+
+const resolveUIStringsCached = cache(async (preview: boolean): Promise<UIStrings> => {
+  if (preview) return resolveUIStringsInternal(true, false);
+  return getCachedSiteData("ui-strings", () => resolveUIStringsInternal(false, true), {
+    fallback: () => resolveUIStringsInternal(false, false),
+    lastResort: { ...EMPTY, id: {}, en: {} },
+  });
 });
 
 export async function resolveUIStrings(options?: { preview?: boolean }): Promise<UIStrings> {
