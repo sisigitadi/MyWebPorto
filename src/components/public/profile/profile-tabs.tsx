@@ -30,7 +30,11 @@ export interface ProfileCardProps {
 export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
   const { t, language } = useTranslation();
   const isEn = language === "en";
-  const highlightCerts = getVisibleCertificates(certificates).slice(0, 3);
+  // Sorotan profil = sertifikat featured (SOROTAN UTAMA di /sertifikat),
+  // maksimal 4; bila belum ada yang featured, ambil 4 terbit teratas.
+  const visibleCerts = getVisibleCertificates(certificates);
+  const featuredCerts = visibleCerts.filter((cert) => cert.featured);
+  const highlightCerts = (featuredCerts.length > 0 ? featuredCerts : visibleCerts).slice(0, 4);
 
   const getCategoryIcon = (iconName: string) => {
     switch (iconName) {
@@ -243,43 +247,58 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                   <Award className="h-3.5 w-3.5 text-primary shrink-0" />
                   <span>{t.certs_profile_title}</span>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    window.dispatchEvent(new CustomEvent("switch-os-app", { detail: "sertifikat" }));
-                  }}
-                  className="text-[10px] font-mono font-bold text-primary hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+                <Link
+                  href="/sertifikat"
+                  className="text-[10px] font-mono font-bold text-primary hover:underline inline-flex items-center gap-0.5"
                 >
                   <span>{t.certs_profile_cta}</span>
                   <ArrowUpRight className="h-3 w-3 shrink-0" />
-                </button>
+                </Link>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
                 {highlightCerts.map((cert) => {
                   const certTitle = isEn && cert.titleEn ? cert.titleEn : cert.title;
                   const certIssuer = isEn && cert.issuerEn ? cert.issuerEn : cert.issuer;
                   const catMeta = CERTIFICATE_CATEGORY_META[cert.category];
                   return (
-                    <div
+                    <Link
                       key={cert.id}
-                      className="p-2 vt-card-inset bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs flex flex-col justify-between gap-1"
+                      href="/sertifikat"
+                      aria-label={`${certTitle} - ${certIssuer}`}
+                      className="group p-2 vt-card-inset bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs flex flex-col gap-1 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
-                      <div className="flex items-center justify-between gap-1">
+                      {cert.imageUrl ? (
+                        <span className="block w-full aspect-[4/3] overflow-hidden rounded-2xs border border-[var(--vt-edge-lo)] bg-white">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={cert.imageUrl}
+                            alt={certTitle}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                          />
+                        </span>
+                      ) : (
+                        <span className="flex w-full aspect-[4/3] items-center justify-center rounded-2xs border border-[var(--vt-edge-lo)] bg-[var(--vt-paper)]">
+                          <Award className="h-8 w-8 text-primary" />
+                        </span>
+                      )}
+                      <span className="flex items-center justify-between gap-1">
                         <span className="text-[9px] font-mono font-bold uppercase text-primary truncate">
                           {isEn ? catMeta.shortTagEn : catMeta.shortTagId}
                         </span>
                         <span className="text-[9px] font-mono text-muted-foreground shrink-0">
                           {cert.issuedDate}
                         </span>
-                      </div>
-                      <p className="text-[11px] font-sans font-bold text-[var(--vt-ink)] leading-snug line-clamp-2">
+                      </span>
+                      <span className="text-[11px] font-sans font-bold text-[var(--vt-ink)] leading-snug line-clamp-2 group-hover:underline">
                         {certTitle}
-                      </p>
-                      <p className="text-[10px] font-mono text-muted-foreground truncate">
+                      </span>
+                      <span className="text-[10px] font-mono text-muted-foreground truncate">
                         {certIssuer}
-                      </p>
-                    </div>
+                      </span>
+                    </Link>
                   );
                 })}
               </div>
