@@ -133,9 +133,24 @@ describe("resolveCertificateImageUrl (sampul bawaan sertifikat sorotan)", () => 
     expect(resolveCertificateImageUrl({ title: "AI for Government of Indonesia Training" })).toBe(
       "/sertifikat/ai-for-government-microsoft.svg",
     );
+    expect(resolveCertificateImageUrl({ title: "Penetration Testing Professional Certificate" })).toBe(
+      "/sertifikat/penetration-testing-cybrary.svg",
+    );
+    expect(resolveCertificateImageUrl({ title: "Ubuntu Linux Professional Certificate" })).toBe(
+      "/sertifikat/ubuntu-linux-canonical.svg",
+    );
+    expect(
+      resolveCertificateImageUrl({ title: "Indonesia Cross-Sectoral Cyber Exercise (Malware Stealer Scenario)" }),
+    ).toBe("/sertifikat/bssn-cyber-exercise.svg");
+    expect(resolveCertificateImageUrl({ title: "Security Monitoring dengan Wazuh" })).toBe(
+      "/sertifikat/security-monitoring-wazuh-taalenta.svg",
+    );
+    expect(
+      resolveCertificateImageUrl({ title: "AI Productivity and AI API Integration for Developers" }),
+    ).toBe("/sertifikat/ai-productivity-hacktiv8.svg");
   });
 
   it("mengembalikan null untuk sertifikat tanpa sampul bawaan", () => {
-    expect(resolveCertificateImageUrl({ title: "Ubuntu Linux Professional Certificate" })).toBeNull();
+    expect(resolveCertificateImageUrl({ title: "Sertifikat Tanpa Gambar Bawaan" })).toBeNull();
   });
 });
