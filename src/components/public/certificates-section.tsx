@@ -338,7 +338,7 @@ export function CertificatesSection({
                                   <button
                                     type="button"
                                     onClick={() => setSelectedCert(cert)}
-                                    className="vt-btn vt-btn-chrome px-3 py-1.5 min-h-[44px] sm:min-h-[34px] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                                    className="vt-btn vt-btn-chrome px-3 py-1.5 min-h-[44px] sm:min-h-[34px] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer flex-1 basis-[8.5rem] whitespace-nowrap [overflow-wrap:normal]"
                                   >
                                     <Eye className="h-3.5 w-3.5" />
                                     <span>{t.certs_view_btn}</span>
@@ -348,7 +348,7 @@ export function CertificatesSection({
                                       href={cert.credentialUrl}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="vt-btn vt-btn-blue px-3 py-1.5 min-h-[44px] sm:min-h-[34px] text-xs font-bold inline-flex items-center gap-1.5"
+                                      className="vt-btn vt-btn-blue px-3 py-1.5 min-h-[44px] sm:min-h-[34px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 basis-[8.5rem] whitespace-nowrap [overflow-wrap:normal]"
                                     >
                                       <span>{t.certs_verify_btn}</span>
                                       <ExternalLink className="h-3.5 w-3.5" />
@@ -476,11 +476,11 @@ export function CertificatesSection({
                           </div>
                         </div>
 
-                        <div className="pt-2 border-t border-[var(--vt-edge-lo-2)] flex items-center justify-between gap-2">
+                        <div className="pt-2 border-t border-[var(--vt-edge-lo-2)] flex flex-wrap items-center gap-2">
                           <button
                             type="button"
                             onClick={() => setSelectedCert(cert)}
-                            className="vt-btn vt-btn-chrome px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center gap-1 cursor-pointer flex-1 justify-center"
+                            className="vt-btn vt-btn-chrome px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center gap-1 cursor-pointer flex-1 basis-[8.5rem] justify-center whitespace-nowrap [overflow-wrap:normal]"
                           >
                             <Eye className="h-3 w-3 shrink-0" />
                             <span>{t.certs_view_btn}</span>
@@ -490,7 +490,7 @@ export function CertificatesSection({
                               href={cert.credentialUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="vt-btn vt-btn-blue px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center gap-1 shrink-0"
+                              className="vt-btn vt-btn-blue px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center justify-center gap-1 flex-1 basis-[8.5rem] whitespace-nowrap [overflow-wrap:normal]"
                               aria-label={`${t.certs_verify_btn}: ${title}`}
                             >
                               <span>{t.certs_verify_btn}</span>

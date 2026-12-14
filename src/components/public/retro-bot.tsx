@@ -1117,17 +1117,19 @@ export function RetroBot() {
         {/* Hovertip kecil: pesan acak muncul saat kursor di atas avatar
             (hanya saat panel tertutup, agar tidak menumpuk greeting). */}
         {hoverTip && !isOpen && (
-          <div className="rb-tip-in absolute bottom-full right-0 mb-2 w-40 max-w-[calc(100vw-1rem)] vt-window p-1.5 shadow-lg">
+          <div className="rb-tip-in absolute bottom-full right-0 mb-2 vt-window p-1.5 shadow-lg" style={{ width: "min(10rem, calc(100vw - 1rem))", maxWidth: "calc(100vw - 1rem)" }}>
             <p className="font-mono text-[9px] text-[var(--vt-ink)] leading-relaxed">
               {hoverTip}
             </p>
           </div>
         )}
 
+        {/* Lebar via style inline: .vt-window{max-width:100%} akan memampatkan
+            gelembung ke lebar avatar (~64px) bila hanya mengandalkan w-48. */}
         {/* Gelembung sapaan sekali tampil (bisa di-dismiss); sembunyi saat panel
             terbuka agar tidak menumpuk di atas panel. */}
         {showGreeting && !isOpen && (
-          <div className="rb-pop absolute bottom-full right-0 mb-2 w-48 max-w-[calc(100vw-1rem)] vt-window p-2 shadow-lg">
+          <div className="rb-pop absolute bottom-full right-0 mb-2 vt-window p-2 shadow-lg" style={{ width: "min(12rem, calc(100vw - 1rem))", maxWidth: "calc(100vw - 1rem)" }}>
             <button
               type="button"
               onClick={dismissGreeting}
