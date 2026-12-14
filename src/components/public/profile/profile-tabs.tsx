@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { CertificateData } from "@/lib/dummy-data";
 import { CERTIFICATE_CATEGORY_META, getVisibleCertificates } from "@/lib/certificates";
-import { ProfileCardsConfig, EDUCATION } from "@/lib/profile-cards-meta";
+import { ProfileCardsConfig, EDUCATION, isPublicCareerItem } from "@/lib/profile-cards-meta";
 import { useTranslation } from "@/lib/i18n";
 
 export interface ProfileCardProps {
@@ -175,7 +175,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                     <span>{isEn ? "EXPERIENCE" : "PENGALAMAN"}</span>
                   </div>
                   <ul className="space-y-0.5">
-                    {cards.careerTimeline.map((item, idx) => {
+                    {cards.careerTimeline.filter(isPublicCareerItem).map((item, idx) => {
                       const role = isEn && item.roleEn ? item.roleEn : item.role;
                       const company = (isEn && item.companyEn ? item.companyEn : item.company).replace(/—/g, "-");
                       const period = (isEn && item.periodEn ? item.periodEn : item.period).replace(/—/g, "-");

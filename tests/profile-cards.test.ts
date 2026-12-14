@@ -21,7 +21,8 @@ describe("profile-cards-meta & sanitizer", () => {
     expect(roles).toContain("AI Trainer & LLM Evaluator");
     expect(roles).toContain("SOC Analyst");
     expect(roles).not.toContain("Lead Full-Stack Developer & AI Architect");
-    expect(DEFAULT_PROFILE_CARDS.careerTimeline).toHaveLength(6);
+    expect(DEFAULT_PROFILE_CARDS.careerTimeline).toHaveLength(5);
+    expect(roles).not.toContain("Senior Programmer");
   });
 
   it("workPreferences tidak menyediakan link download langsung melainkan jaminan respon & prompt kontak", () => {

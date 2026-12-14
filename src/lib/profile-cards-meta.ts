@@ -72,6 +72,21 @@ export const EDUCATION: EducationItem[] = [
   },
 ];
 
+/**
+ * Peran yang sengaja tidak ditampilkan di publik (keputusan pemilik,
+ * 14 Des 2026: daftar pengalaman publik cukup 2 kementerian + 2 swasta
+ * + freelance). Data timeline di admin TIDAK dihapus; filter ini hanya
+ * menyaring tampilan profil dan llms.txt agar konsisten.
+ */
+export function isPublicCareerItem(item: Pick<CareerItem, "role" | "company">): boolean {
+  const role = item.role.trim().toLowerCase();
+  const company = item.company.trim().toLowerCase();
+  const hidden =
+    role === "senior programmer" &&
+    (company.includes("dalam negeri") || company.includes("home affairs") || company.includes("kemendagri"));
+  return !hidden;
+}
+
 export interface PhilosophyItem {
   id: string;
   principle: string;
@@ -149,18 +164,6 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
       description: "Mengelola 5+ layanan web containerized dengan monitoring Wazuh SIEM dan server hardening.",
       descriptionEn: "Managed 5+ containerized web services with Wazuh SIEM monitoring and server hardening.",
       badges: ["Wazuh SIEM", "Docker", "Linux"],
-    },
-    {
-      id: "role-senior-programmer-kemendagri",
-      period: "Okt - Des 2025",
-      periodEn: "Oct - Dec 2025",
-      role: "Senior Programmer",
-      roleEn: "Senior Programmer",
-      company: "Kementerian Dalam Negeri RI",
-      companyEn: "Ministry of Home Affairs, Indonesia",
-      description: "Backend dan 10+ endpoint REST API untuk sistem tata kelola digital, 5.000+ record per hari.",
-      descriptionEn: "Backend and 10+ REST API endpoints for a digital governance system, 5,000+ records per day.",
-      badges: ["REST API", "Backend", "PostgreSQL"],
     },
     {
       id: "role-soc-prospera",
