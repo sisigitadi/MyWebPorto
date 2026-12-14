@@ -844,7 +844,7 @@ for (const page of LANDING_PAGES) {
  */
 export function serviceForArticle(slug: string, tags: string[] = []): { href: string; labelId: string; labelEn: string } | null {
   const hay = `${slug} ${tags.join(" ")}`.toLowerCase();
-  if (/(umkm|security-awareness|phishing)/.test(hay)) {
+  if (/(keamanan.*umkm|umkm.*keamanan|security-awareness|phishing)/.test(hay)) {
     return { href: "/keamanan-siber-umkm", labelId: "Keamanan Siber untuk UMKM", labelEn: "Cybersecurity for SMEs" };
   }
   if (/(workflow|otomasi-dokumen|otomasi-laporan)/.test(hay)) {
