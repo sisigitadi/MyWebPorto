@@ -4,6 +4,18 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added, Changed & Fixed: Landing Pages Layanan SEO/GEO, Halaman Narasumber, Sertifikat Resmi, & Audit Responsif Shell
+
+- **11 Halaman Pendaratan Layanan & Narasumber SEO/GEO (`src/lib/landing-pages.ts`, `src/lib/landing-page-seo.ts`, `src/lib/narasumber-content.ts`, `src/components/public/landing-page-content.tsx`, `src/components/public/narasumber-content.tsx`, `src/components/public/back-to-desktop.tsx`, `src/app/(public)/`)**:
+  - Menambahkan halaman dedicated dwibahasa untuk `/narasumber`, `/audit-keamanan-website`, `/ai-trainer`, `/integrasi-ai`, `/pembuatan-web-app`, `/konsultan-wazuh-siem`, `/pelatihan-prompt-engineering`, `/chatbot-whatsapp-ai`, `/keamanan-siber-umkm`, `/otomasi-workflow-ai`, dan `/jasa-evaluasi-llm` lengkap dengan dynamic `opengraph-image.tsx`, JSON-LD `Service` + `FAQPage`, serta navigasi kembali ke Desktop OS.
+  - Memperkaya metadata situs, `Person.alumniOf`, dan `llms.txt` dengan riwayat pendidikan formal serta tautan internal kontekstual antar layanan, artikel, proyek, sertifikat, dan Agency Hub; pengujian di `tests/landing-pages.test.ts` & `tests/narasumber-content.test.ts`.
+- **Sertifikat Resmi, Kartu Profil Terverifikasi, & Konsolidasi Produk/CTA (`public/sertifikat/`, `src/lib/profile-cards-meta.ts`, `src/lib/dummy-data.ts`, `src/components/public/`)**:
+  - Menambahkan 13 aset SVG sertifikat asli beserta tautan verifikasi resmi bawaan, sorotan 4 sertifikat berklik menuju `/sertifikat` pada tab Profil, pemisahan blok pendidikan & penyejajaran bidang kerja sama, serta pembaruan fallback `careerTimeline`/`credentials`.
+  - Menyeragamkan label CTA utama menjadi *Ayo Kerja! / Let's Work!* dengan prominence CTA Agency & Profil (`min-h-[44px]` & `focus-visible:ring-*`), memensiunkan FreelanceOps & produk Gemini Pro 18 Bulan agar katalog toko konsisten, dan menyederhanakan alur kontak WhatsApp ke beranda.
+- **Audit Responsif Mobile, Shell SigitOS, & Ketahanan DB Admin (`src/app/globals.css`, `src/db/index.ts`, `src/lib/system-status.ts`, `scripts/vercel-ignore.mjs`)**:
+  - Menuntaskan audit mobile overflow, ukuran target sentuh `>= 44px`, penumpukan tombol aksi kartu sertifikat, batas lebar gelembung RetroBot, title clamp profil, CRT gauges, dan boot loader.
+  - Mencegah badge *Supabase Offline* palsu di panel admin melalui probe DB 6 detik dan idle pool 30 detik, serta memperbaiki `scripts/vercel-ignore.mjs` agar redeploy manual/API pada SHA yang sama (`VERCEL_FORCE_NO_BUILD_CACHE === '1'` atau `prevSha === headSha`) tidak dibatalkan sebagai perubahan *docs-only*.
+
 ### Fixed: Halaman Publik Menggantung Saat DB Macet (Data Cache + Pool Serverless)
 
 - **Akar masalah**: halaman publik `force-dynamic` membaca database di setiap request (beranda: 9 getter katalog/settings sekaligus). Query yang macet tidak pernah mencapai blok `catch` getter, sehingga halaman menggantung sampai timeout platform (terukur 14 Des 2026: `/toko` & beranda >20 detik tanpa TTFB; halaman layanan statis <1 detik). Pool `postgres.js` `max: 10` per instance serverless memperparah antrean koneksi pooler.

@@ -1,7 +1,19 @@
 # DRAF REVISI & RENCANA KERJA TEKNIS
 
 **Status:** Selesai & Terverifikasi — Siap Dideploy ke Produksi  
-**Terakhir Diperbarui:** 2026-12-09 (Iterasi 13: Audit Komprehensif Keamanan, God Mode Kartu Profil, Aksesibilitas WCAG AA, & Refaktorisasi Arsitektur)
+**Terakhir Diperbarui:** 2026-12-14 (Iterasi 14: Landing Pages Layanan SEO/GEO, Halaman Narasumber, Data Cache Serverless, Aksesibilitas CTA 44px & Dokumentasi Deploy)
+
+---
+
+## Riwayat Eksekusi Iterasi 14 (Ekspansi Halaman Layanan SEO/GEO, Data Cache, & Audit Responsif)
+- **Pekerjaan:**
+  1. **Ekspansi 11 Halaman Pendaratan Layanan & Narasumber (`src/lib/landing-pages.ts`, `src/lib/landing-page-seo.ts`, `src/lib/narasumber-content.ts`):**
+     - Menambahkan rute publik `/narasumber` dan 10 halaman layanan spesialis (`/audit-keamanan-website`, `/ai-trainer`, `/integrasi-ai`, `/pembuatan-web-app`, `/konsultan-wazuh-siem`, `/pelatihan-prompt-engineering`, `/chatbot-whatsapp-ai`, `/keamanan-siber-umkm`, `/otomasi-workflow-ai`, `/jasa-evaluasi-llm`) lengkap dengan `opengraph-image.tsx`, JSON-LD terstruktur, `alumniOf` & `llms.txt` pendidikan, serta tautan internal kontekstual antar layanan, artikel, proyek, dan sertifikat.
+  2. **Sertifikat Asli, Data Cache, & Ketahanan DB Serverless (`public/sertifikat/`, `src/lib/data-cache.ts`, `src/db/index.ts`):**
+     - Menambahkan 13 aset sertifikat SVG asli & tautan verifikasi resmi bawaan pada profil/katalog, serta Data Cache `unstable_cache` (revalidate 300s, tag `site-data`, fallback last-good) dan pool serverless ringkas (`max: 2`, timeout 5s, probe DB 6s) agar halaman publik tidak menggantung saat database melambat.
+  3. **Audit Responsif Shell, Target Sentuh 44px, Fokus Terlihat, & Konsolidasi Katalog:**
+     - Menyelaraskan CTA *Ayo Kerja! / Let's Work!*, tombol Agency Hub & Profil dengan target sentuh minimum `44px` & ring fokus jelas, perbaikan layout mobile kartu sertifikat/RetroBot/CRT terminal, konsolidasi katalog toko (pensiun FreelanceOps & Gemini Pro 18 Bulan), serta pembaruan `scripts/vercel-ignore.mjs` untuk redeploy manual/API.
+  4. **Sinkronisasi Dokumentasi:** Memperbarui `CHANGELOG.md`, `revisi.md`, dan `README.md` lalu memvalidasi dengan `npm run docs:check` (`14 tabel, 61 berkas / 719 tes`).
 
 ---
 

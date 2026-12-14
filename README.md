@@ -102,7 +102,10 @@ src/
 |   |   |-- page.tsx       # Beranda SigitOS
 |   |   |-- proyek/        # Katalog + detail proyek
 |   |   |-- artikel/       # Katalog + detail artikel
+|   |   |-- narasumber/    # Landing page narasumber AI & cybersecurity + OG
 |   |   |-- order/         # Pelacakan pesanan publik & invoice
+|   |   |-- sertifikat/    # Katalog & sorotan sertifikat resmi
+|   |   |-- <layanan>/     # 10 landing page layanan SEO/GEO + dynamic OG
 |   |   `-- toko/[slug]/    # Detail produk shareable
 |   |-- admin/             # Panel admin terproteksi (single-owner)
 |   |   |-- orders/        # Manajemen pesanan toko & invoice
@@ -153,6 +156,9 @@ src/
 |   |   |-- retro-bot.tsx         # Asisten AI melayang sadar-halaman
 |   |   |-- retro-bot-avatar.tsx  # Avatar + efek (scan ring, burst, dll)
 |   |   |-- cart-dialog.tsx       # Keranjang + checkout WhatsApp
+|   |   |-- landing-page-content.tsx  # Template landing page layanan SEO/GEO
+|   |   |-- narasumber-content.tsx    # Halaman narasumber AI & cybersecurity
+|   |   |-- back-to-desktop.tsx       # Navigasi kembali ke Desktop OS
 |   |   `-- ...            # Section publik (hero, proyek, produk, dll)
 |   `-- ui/                # Komponen UI berbasis shadcn
 |-- db/
@@ -160,6 +166,12 @@ src/
 |   `-- schema.ts          # Skema 14 tabel (lihat "Model Data")
 `-- lib/
     |-- actions.ts         # Server Actions CRUD, query, askSigitBot, listCloudModels
+    |-- data-cache.ts      # Data Cache Next (300s) + last-good fallback + invalidasi tag
+    |-- landing-pages.ts   # Registry & konten 10 halaman layanan SEO/GEO
+    |-- landing-page-seo.ts    # Metadata & JSON-LD Service + FAQPage landing page
+    |-- narasumber-content.ts  # Konten & data narasumber dwibahasa
+    |-- slug-guard.ts      # Validasi keunikan slug lintas local store & DB
+    |-- aibot-cloud.ts     # Dispatcher Cloud AI untuk Sigit_Bot terminal
     |-- ai-engine.ts       # Mesin NLP/ML lokal (TF-IDF) untuk terminal & bot
     |-- ai-provider.ts     # Cloud dispatcher (prompt builder + gaya jawaban + Gemini REST)
     |-- ai-providers.ts    # Registry provider (client-safe): 10 provider, default, env var
