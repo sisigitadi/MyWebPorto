@@ -12,7 +12,7 @@ import { OSWindow } from "@/components/public/os/os-window";
 import { FormattedText } from "@/components/public/formatted-text";
 import { prefillContact, CONTACT_SECTION_HREF } from "@/lib/contact-link";
 import { ShareButton } from "@/components/public/share-button";
-import { servicesForProject } from "@/lib/landing-pages";
+import { servicesForProject, agencyUrlForService, inviteLabelForService } from "@/lib/landing-pages";
 
 function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -112,6 +112,8 @@ export function ProjectDetailContent({
     ? `Hello ${profile.name || "Sigit"},\n\nI came across "${title}" on your portfolio and would like to explore collaboration or a similar project.`
     : `Halo ${profile.name || "Sigit"},\n\nSaya melihat proyek "${title}" di portofolio Anda dan tertarik mendiskusikan peluang kerja sama atau proyek serupa.`;
   const ctaDesc = t.detail_cta_box_desc.replace("{name}", profile.name || "Sigit");
+  const primaryService = servicesForProject(project.slug)[0];
+  const primaryServiceSlug = primaryService.href.replace(/^\//, "");
 
   return (
     <div ref={containerRef} className="py-6 md:py-10 vt-crt-on">
@@ -178,6 +180,30 @@ export function ProjectDetailContent({
               <p className="text-xs sm:text-sm font-mono text-[var(--vt-ink)] leading-relaxed mobile-safe-text">
                 {summary}
               </p>
+
+              {/* CTA undang utama: langsung terlihat di bawah ringkasan,
+                  mengarah ke Agency Hub dengan paket layanan terpilih. */}
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <Button
+                  asChild
+                  size="default"
+                  className="vt-btn-pink h-10 px-5 font-mono font-bold text-xs uppercase gap-2"
+                >
+                  <a href={agencyUrlForService(primaryServiceSlug)}>
+                    <Mail className="h-4 w-4" />
+                    <span>{inviteLabelForService(primaryServiceSlug, isEnglish)}</span>
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  size="default"
+                  className="vt-btn h-10 px-4 font-mono font-bold text-xs gap-1.5"
+                >
+                  <Link href={primaryService.href}>
+                    {isEnglish ? primaryService.labelEn : primaryService.labelId}
+                  </Link>
+                </Button>
+              </div>
             </div>
 
             {/* Media Frame */}
@@ -352,13 +378,6 @@ export function ProjectDetailContent({
               </h3>
               <p className="text-xs sm:text-sm font-mono text-muted-foreground max-w-lg mx-auto">
                 {ctaDesc}
-              </p>
-              <p className="text-xs font-mono flex flex-wrap justify-center gap-x-4 gap-y-2">
-                {servicesForProject(project.slug).map((svc) => (
-                  <Link key={svc.href} href={svc.href} className="font-bold text-primary hover:underline">
-                    {isEnglish ? svc.labelEn : svc.labelId}
-                  </Link>
-                ))}
               </p>
               <div className="pt-2">
                 <Button

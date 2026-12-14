@@ -23,6 +23,13 @@ export function inviteLabelForService(slug: string, isEn: boolean): string {
   if (slug === "pelatihan-prompt-engineering") return isEn ? "Book Prompt Engineering Training" : "Undang Pelatihan Prompt Engineering";
   if (slug === "konsultan-wazuh-siem") return isEn ? "Request a Wazuh SIEM Quote" : "Minta Penawaran Konsultan Wazuh SIEM";
   if (slug === "audit-keamanan-website") return isEn ? "Request a Security Audit Quote" : "Minta Penawaran Audit Keamanan";
+  if (slug === "jasa-evaluasi-llm") return isEn ? "Request an LLM Evaluation Quote" : "Minta Penawaran Evaluasi LLM";
+  if (slug === "integrasi-ai") return isEn ? "Request an AI Integration Quote" : "Minta Penawaran Integrasi AI";
+  if (slug === "pembuatan-web-app") return isEn ? "Request a Web App Quote" : "Minta Penawaran Web App";
+  if (slug === "otomasi-workflow-ai") return isEn ? "Request an AI Automation Quote" : "Minta Penawaran Otomasi AI";
+  if (slug === "chatbot-whatsapp-ai") return isEn ? "Request a WhatsApp Chatbot Quote" : "Minta Penawaran Chatbot WhatsApp";
+  if (slug === "keamanan-siber-umkm") return isEn ? "Request an SME Security Quote" : "Minta Penawaran Keamanan UMKM";
+  if (slug === "ai-trainer") return isEn ? "Hire an AI Trainer" : "Undang AI Trainer";
   return isEn ? "Request a Quote" : "Minta Penawaran";
 }
 
