@@ -53,8 +53,12 @@ export function buildLandingSchemas(page: LandingPage) {
       url: baseUrl,
       jobTitle: page.jobTitle,
       email: LANDING_CONTACT_EMAIL,
+      knowsAbout: page.keywords,
+      address: { "@type": "PostalAddress", addressLocality: "Tangerang", addressRegion: "Banten", addressCountry: "ID" },
       sameAs: ["https://www.linkedin.com/in/sigitadi", "https://github.com/sisigitadi"],
     },
+    audience: { "@type": "Audience", audienceType: page.audienceId },
+    mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl, inLanguage: "id-ID" },
     areaServed: [
       { "@type": "City", name: "Jakarta" },
       { "@type": "City", name: "Tangerang" },

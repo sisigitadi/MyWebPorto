@@ -21,6 +21,7 @@ import { FormattedText } from "@/components/public/formatted-text";
 import { ArticleData, ProfileData } from "@/lib/dummy-data";
 import { prefillContact, CONTACT_SECTION_HREF } from "@/lib/contact-link";
 import { ShareButton } from "@/components/public/share-button";
+import { serviceForArticle } from "@/lib/landing-pages";
 export interface RelatedArticlePreview {
   id: string;
   slug: string;
@@ -271,6 +272,24 @@ export function ArticleDetailContent({
                 </a>
               </Button>
             </div>
+
+            {(() => {
+              const svc = serviceForArticle(article.slug, article.tags || []);
+              if (!svc) return null;
+              return (
+                <div className="pt-6">
+                  <Link href={svc.href} className="block p-4 border border-primary/50 rounded bg-muted/30 hover:border-primary space-y-1">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary block">
+                      {isEn ? "Related Service by Sigit Adi Irianto" : "Layanan Terkait oleh Sigit Adi Irianto"}
+                    </span>
+                    <span className="text-sm font-bold text-foreground block">{isEn ? svc.labelEn : svc.labelId}</span>
+                    <span className="text-xs font-mono text-muted-foreground block">
+                      {isEn ? "See scope, proof, and FAQ — contact via email x@sigitadi.id." : "Lihat ruang lingkup, bukti, dan FAQ — kontak via email x@sigitadi.id."}
+                    </span>
+                  </Link>
+                </div>
+              );
+            })()}
 
             {/* Related Articles (if any) */}
             {relatedArticles.length > 0 && (
