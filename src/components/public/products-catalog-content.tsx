@@ -148,8 +148,8 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
   };
 
   return (
-    <div ref={containerRef} className="py-8 md:py-14 relative overflow-hidden h-full w-full overflow-y-auto vt-scrollbar vt-crt-on">
-      <div className="max-w-6xl mx-auto px-3 sm:px-6 space-y-6">
+    <div ref={containerRef} className="py-4 sm:py-8 md:py-14 relative overflow-hidden h-full w-full overflow-y-auto vt-scrollbar vt-crt-on">
+      <div className="max-w-6xl mx-auto px-2 sm:px-6 space-y-6">
         <OSWindow
           id="products-catalog"
           title="SigitOS_Explorer :: https://sigitadi.id/toko"
@@ -157,7 +157,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
           statusText={`Total records: ${allProducts.length} digital products | Status: MOUNTED // READY`}
         >
           {/* Explorer Navigation Bar - Single Row Compact */}
-          <div className="mb-6 p-2 rounded bg-muted/40 border border-border flex items-center justify-between gap-1.5 sm:gap-2 text-xs font-mono">
+          <div className="mb-6 p-2 rounded bg-muted/40 border border-border flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 text-xs font-mono">
             <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
               <Link
                 href="/"
@@ -230,7 +230,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                   title={isEn ? "Open Shopping Cart" : "Buka Keranjang Belanja"}
                 >
                   <ShoppingCart className="h-3.5 w-3.5" />
-                  <span className="hidden xs:inline">{isEn ? "Cart" : "Keranjang"}</span>
+                  <span className="hidden sm:inline">{isEn ? "Cart" : "Keranjang"}</span>
                   <span className="px-1.5 py-0.2 rounded-xs bg-white text-black font-extrabold text-[10px]">
                     {totalCount}
                   </span>
@@ -264,7 +264,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={isEn ? "Search..." : "Cari..."}
-                  className="w-full pl-8 pr-3 py-1.5 bg-[var(--vt-paper)] border border-[var(--vt-edge-lo-2)] rounded-xs text-xs outline-none focus:border-primary"
+                  className="w-full pl-8 pr-3 py-2.5 sm:py-1.5 min-h-[44px] sm:min-h-0 bg-[var(--vt-paper)] border border-[var(--vt-edge-lo-2)] rounded-xs text-base sm:text-xs outline-none focus:border-primary"
                 />
               </div>
 
@@ -276,7 +276,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                     value={sortBy}
                     aria-label={isEn ? "Sort products" : "Urutkan produk"}
                     onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                    className="bg-[var(--vt-paper)] border border-[var(--vt-edge-lo-2)] rounded-xs px-2.5 py-1.5 text-xs outline-none font-bold text-[var(--vt-ink)] cursor-pointer"
+                    className="bg-[var(--vt-paper)] border border-[var(--vt-edge-lo-2)] rounded-xs px-2.5 py-2.5 sm:py-1.5 min-h-[44px] sm:min-h-0 max-w-[46vw] sm:max-w-none text-base sm:text-xs outline-none font-bold text-[var(--vt-ink)] cursor-pointer"
                   >
                     <option value="default">{isEn ? "Latest" : "Terbaru"}</option>
                     <option value="price_asc">{isEn ? "Lowest" : "Termurah"}</option>
@@ -288,7 +288,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                   <button
                     type="button"
                     onClick={() => setViewMode("grid")}
-                    className={`p-1.5 transition-colors cursor-pointer rounded-2xs ${viewMode === "grid"
+                    className={`p-2.5 sm:p-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center transition-colors cursor-pointer rounded-2xs ${viewMode === "grid"
                       ? "bg-primary text-primary-foreground font-bold"
                       : "text-muted-foreground hover:text-foreground"
                       }`}
@@ -300,7 +300,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                   <button
                     type="button"
                     onClick={() => setViewMode("list")}
-                    className={`p-1.5 transition-colors cursor-pointer rounded-2xs ${viewMode === "list"
+                    className={`p-2.5 sm:p-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center transition-colors cursor-pointer rounded-2xs ${viewMode === "list"
                       ? "bg-primary text-primary-foreground font-bold"
                       : "text-muted-foreground hover:text-foreground"
                       }`}
@@ -320,7 +320,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
               <button
                 type="button"
                 onClick={() => setSelectedCategory("all")}
-                className={`px-2.5 py-1 text-[11px] font-bold rounded-xs cursor-pointer transition-colors shrink-0 ${selectedCategory === "all"
+                className={`px-2.5 py-2 sm:py-1 min-h-[40px] sm:min-h-0 text-[11px] font-bold rounded-xs cursor-pointer transition-colors shrink-0 ${selectedCategory === "all"
                   ? "bg-primary text-primary-foreground font-extrabold shadow-xs"
                   : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground border border-border/60"
                   }`}
@@ -346,7 +346,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-2.5 py-1 text-[11px] font-bold rounded-xs cursor-pointer transition-colors shrink-0 ${selectedCategory.toLowerCase() === cat.toLowerCase()
+                    className={`px-2.5 py-2 sm:py-1 min-h-[40px] sm:min-h-0 text-[11px] font-bold rounded-xs cursor-pointer transition-colors shrink-0 ${selectedCategory.toLowerCase() === cat.toLowerCase()
                       ? "bg-primary text-primary-foreground font-extrabold shadow-xs"
                       : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground border border-border/60"
                       }`}
@@ -378,7 +378,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                COMPACT EXPLORER LIST VIEW
                ======================================================= */
             <div className="overflow-x-auto border border-border rounded-xs bg-[var(--vt-paper)] shadow-inner">
-              <table className="w-full text-left font-mono text-xs border-collapse">
+              <table className="w-full min-w-[540px] text-left font-mono text-xs border-collapse">
                 <thead>
                   <tr className="bg-[var(--vt-chrome)] border-b-2 border-[var(--vt-edge-lo-2)] text-[10px] text-[var(--vt-ink-mute)] uppercase tracking-wider">
                     <th className="py-2.5 px-3 font-bold">{isEn ? "Product / Item" : "Produk / Item"}</th>
@@ -409,7 +409,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                               <Package className="h-5 w-5 text-[#ffd400] shrink-0" />
                             )}
                             <div className="min-w-0">
-                              <span className="font-bold font-display line-clamp-1 text-xs sm:text-sm">
+                              <span className="font-bold font-display line-clamp-2 text-xs sm:text-sm break-words">
                                 {title}
                               </span>
                               <span className="text-[10px] text-muted-foreground block sm:hidden">
@@ -485,7 +485,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
             /* =======================================================
                GRID VIEW
                ======================================================= */
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
               {filteredProducts.map((product, index) => {
                 const title = isEn && product.titleEn ? product.titleEn : product.title;
                 const description = isEn && product.descriptionEn ? product.descriptionEn : product.description;
@@ -503,7 +503,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                           : `Release: Ready // Instant Delivery`
                       }
                       className="h-full flex-1 shadow-sm hover:border-primary/50 transition-colors"
-                      bodyClassName="flex flex-col justify-between h-full space-y-3.5"
+                      bodyClassName="flex flex-col justify-between h-full space-y-3.5 p-3 sm:p-4"
                     >
                       <div className="space-y-3">
                         {/* Thumbnail */}
@@ -516,7 +516,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                               className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                             />
                             {product.badge && (
-                              <span className="absolute top-2 left-2 bg-[#ffd400] text-black text-[9px] font-pixel font-bold px-1.5 py-0.5 border border-black shadow">
+                              <span className="absolute top-2 left-2 max-w-[55%] truncate bg-[#ffd400] text-black text-[9px] font-pixel font-bold px-1.5 py-0.5 border border-black shadow">
                                 {product.badge}
                               </span>
                             )}

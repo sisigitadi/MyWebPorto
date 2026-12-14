@@ -195,7 +195,7 @@ export function ArticleDetailContent({
                 />
               </div>
 
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-pixel tracking-tight text-foreground leading-tight">
+              <h1 className="text-[22px] sm:text-3xl md:text-4xl font-bold font-pixel tracking-tight text-foreground leading-tight break-words">
                 {title}
               </h1>
 
@@ -221,7 +221,7 @@ export function ArticleDetailContent({
 
             {/* Cover Image */}
             {article.imageUrl && (
-              <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded border-2 border-border overflow-hidden bg-black/60 shadow-inner">
+              <div className="relative aspect-[16/9] md:aspect-[16/9] w-full rounded border-2 border-border overflow-hidden bg-black/60 shadow-inner">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={article.imageUrl}

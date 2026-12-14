@@ -182,7 +182,7 @@ export function ProductDetailContent({
           title={`${title}.zip`}
           icon={<Package className="h-3.5 w-3.5 text-[#ffd400]" />}
           statusText={`Product_Details // ${product.category || "Digital Product"} // Ready`}
-          bodyClassName="p-4 sm:p-6 space-y-6 font-mono text-xs"
+          bodyClassName="p-3 sm:p-6 space-y-6 font-mono text-xs"
         >
           <div className="grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-start">
             {/* Gallery Section */}
@@ -193,14 +193,14 @@ export function ProductDetailContent({
 
                 {/* Badge if present */}
                 {product.badge && (
-                  <div className="absolute top-2 left-2 px-2.5 py-1 bg-amber-500 text-black text-[11px] font-pixel font-bold shadow-md flex items-center gap-1 rounded-xs">
-                    <Sparkles className="h-3 w-3" />
-                    <span>{product.badge}</span>
+                  <div className="absolute top-2 left-2 max-w-[45%] truncate px-2.5 py-1 bg-amber-500 text-black text-[11px] font-pixel font-bold shadow-md flex items-center gap-1 rounded-xs">
+                    <Sparkles className="h-3 w-3 shrink-0" />
+                    <span className="truncate min-w-0">{product.badge}</span>
                   </div>
                 )}
 
                 {/* Price Display */}
-                <div className="absolute top-2 right-2 flex items-center gap-1.5">
+                <div className="absolute top-2 right-2 max-w-[55%] flex flex-wrap justify-end items-center gap-1.5">
                   {product.comparePriceLabel && (
                     <span className="vt-btn vt-btn-chrome px-2 py-1 text-[10px] font-pixel font-normal line-through shadow-sm">
                       {product.comparePriceLabel}
@@ -257,14 +257,14 @@ export function ProductDetailContent({
                   )}
                 </div>
 
-                <h1 className="mt-2 text-xl sm:text-2xl font-bold font-display text-[var(--vt-ink)] leading-tight">
+                <h1 className="mt-2 text-xl sm:text-2xl font-bold font-display break-words text-[var(--vt-ink)] leading-tight">
                   {title}
                 </h1>
               </div>
 
               {/* Description Body */}
               <div className="p-3 bg-[var(--vt-card)] vt-card-inset rounded-xs border border-[var(--vt-edge-lo-2)]">
-                <p className="text-xs sm:text-sm font-mono font-medium leading-relaxed text-[var(--vt-ink)] whitespace-pre-line">
+                <p className="text-xs sm:text-sm font-mono font-medium leading-relaxed text-[var(--vt-ink)] whitespace-pre-line break-words [overflow-wrap:anywhere]">
                   {description}
                 </p>
               </div>
@@ -500,7 +500,7 @@ export function ProductDetailContent({
               <Package className="h-4 w-4 text-primary" />
               <span>{isEn ? "Other Digital Products" : "Produk Digital Lainnya"}</span>
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {relatedProducts.slice(0, 3).map((rel) => {
                 const relTitle = isEn && rel.titleEn ? rel.titleEn : rel.title;
                 const relDesc = isEn && rel.descriptionEn ? rel.descriptionEn : rel.description;
@@ -532,7 +532,7 @@ export function ProductDetailContent({
       </div>
 
       {/* Sticky Floating Mobile Buy Dock */}
-      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--vt-chrome)] border-t-2 border-[var(--vt-edge-hi)] p-2.5 px-3 flex items-center justify-between gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.35)]">
+      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--vt-chrome)] border-t-2 border-[var(--vt-edge-hi)] pt-2.5 px-3 pb-[max(0.625rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.35)]">
         <div className="flex flex-col min-w-0 pr-1">
           <span className="text-[10px] font-mono font-bold text-muted-foreground uppercase truncate">
             {title}

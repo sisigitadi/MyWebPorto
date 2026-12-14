@@ -263,19 +263,65 @@ body {
   color: #ffffff;
 }
 
+.mobile-safe-text,
+.mobile-safe-copy,
+.mobile-safe-inline,
+.mobile-safe-path {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.mobile-safe-path {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* Anti-overflow global: shadow jendela/tombol dan kata panjang tidak boleh
+   menciptakan scroll horizontal atau teks keluar kotak di layar sempit. */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+.vt-window {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.vt-window h1,
+.vt-window h2,
+.vt-window h3,
+.vt-window p,
+.vt-window li {
+  overflow-wrap: anywhere;
+}
+
+.vt-btn {
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 640px) {
-  .mobile-safe-text,
-  .mobile-safe-copy,
-  .mobile-safe-inline,
-  .mobile-safe-path {
-    overflow-wrap: anywhere;
-    word-break: break-word;
+  /* Target sentuh caption jendela 24px terlalu kecil & rapat di mobile. */
+  .vt-titlebar-btn {
+    width: 36px;
+    height: 36px;
   }
 
-  .mobile-safe-path {
-    display: inline-block;
-    max-width: 100%;
-    white-space: normal;
+  /* Cegah auto-zoom iOS saat fokus input (font <16px). */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
   }
 }
 

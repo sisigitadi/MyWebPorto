@@ -170,7 +170,7 @@ export function ProjectDetailContent({
                 </span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-pixel tracking-tight text-foreground leading-tight">
+              <h1 className="text-[22px] sm:text-3xl md:text-4xl font-bold font-pixel tracking-tight text-foreground leading-tight break-words">
                 {title}
               </h1>
 
@@ -180,7 +180,7 @@ export function ProjectDetailContent({
             </div>
 
             {/* Media Frame */}
-            <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded border-2 border-border overflow-hidden bg-black/60 shadow-inner">
+            <div className="relative aspect-[16/9] md:aspect-[16/9] w-full rounded border-2 border-border overflow-hidden bg-black/60 shadow-inner">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={project.thumbnailUrl}
@@ -270,7 +270,7 @@ export function ProjectDetailContent({
                   <Terminal className="h-4 w-4 text-primary" />
                   <span>{t.detail_related_projects_title}</span>
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {relatedProjects.slice(0, 3).map((rel) => {
                     const relTitle = isEnglish && rel.titleEn ? rel.titleEn : rel.title;
                     const relSummary = isEnglish && rel.summaryEn ? rel.summaryEn : rel.summary;

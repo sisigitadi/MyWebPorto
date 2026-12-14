@@ -109,7 +109,7 @@ export function FeaturedProjectsSection({
             <p className="font-bold text-sm text-[var(--vt-ink)]">{t.projects_empty}</p>
           </div>
         ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {visibleProjects.map((project, index) => {
             const title = (language === "en" && project.titleEn) ? project.titleEn : project.title;
             const summary = (language === "en" && project.summaryEn)
@@ -122,7 +122,7 @@ export function FeaturedProjectsSection({
                   title={`Project_${String(index + 1).padStart(2, "0")}.exe`}
                   icon={<FolderGit2 className="h-3 w-3 text-[#ffd400]" />}
                   className="h-full flex-1"
-                  bodyClassName="flex flex-col justify-between h-full space-y-4"
+                  bodyClassName="flex flex-col justify-between h-full space-y-4 p-3 sm:p-4"
                 >
                   <div className="space-y-3">
                     {/* Thumbnail with retro sunken bevel */}
@@ -138,7 +138,7 @@ export function FeaturedProjectsSection({
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                       />
                       {project.featured && (
-                        <span className="absolute top-2 right-2 font-pixel text-[10px] bg-[var(--vt-pink)] text-white px-2 py-0.5 shadow-md font-bold">
+                        <span className="absolute top-2 right-2 max-w-[55%] truncate font-pixel text-[10px] bg-[var(--vt-pink)] text-white px-2 py-0.5 shadow-md font-bold">
                           {language === "en" ? "FEATURED" : "UNGGULAN"}
                         </span>
                       )}

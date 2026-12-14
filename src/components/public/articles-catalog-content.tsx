@@ -29,8 +29,8 @@ export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps
   };
 
   return (
-    <div className="py-8 md:py-14 relative overflow-hidden h-full w-full overflow-y-auto vt-scrollbar vt-crt-on">
-      <div className="max-w-6xl mx-auto px-3 sm:px-6 space-y-6">
+    <div className="py-4 sm:py-8 md:py-14 relative overflow-hidden h-full w-full overflow-y-auto vt-scrollbar vt-crt-on">
+      <div className="max-w-6xl mx-auto px-2 sm:px-6 space-y-6">
         <OSWindow
           id="articles-catalog"
           title="SigitOS_Explorer :: https://sigitadi.id/artikel"
@@ -120,7 +120,7 @@ export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {articles.map((article, index) => {
                 const title = isEn && article.titleEn ? article.titleEn : article.title;
                 const summary = isEn && article.summaryEn ? article.summaryEn : article.summary;

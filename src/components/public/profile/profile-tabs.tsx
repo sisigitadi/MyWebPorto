@@ -90,7 +90,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
       <div className="border-2 border-[var(--vt-edge-hi-2)] bg-[var(--vt-paper)] rounded-xs shadow-inner overflow-hidden font-mono text-xs">
         {/* Header Bar Retro */}
         <div className="flex items-center justify-between border-b-2 border-[var(--vt-edge-lo-2)] bg-[var(--vt-chrome)] px-2.5 py-1 text-[11px] sm:text-xs">
-          <div className="flex items-center gap-1.5 font-bold text-[var(--vt-ink)] truncate">
+          <div className="flex items-center gap-1.5 font-bold text-[var(--vt-ink)] truncate min-w-0 flex-1">
             <Terminal className="h-3.5 w-3.5 text-primary shrink-0" />
             <span className="truncate">PROFILE_SPECIFICATION.SYS</span>
           </div>
@@ -108,7 +108,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
               <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
               <span>{statusBadge}</span>
             </div>
-            <div className="flex items-center gap-2 text-muted-foreground text-[10px] font-semibold">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground text-[10px] font-semibold min-w-0">
               <span>{locationTimezone}</span>
               <span>•</span>
               <span className="font-bold text-primary flex items-center gap-1">
@@ -121,7 +121,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
           {/* Grid 2 baris di desktop: Keahlian|Pengalaman, lalu Bidang Kerja Sama|Pendidikan sejajar */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-0.5">
             {/* Baris 1 kiri: Keahlian Utama */}
-            <div className="space-y-2 order-1">
+            <div className="space-y-2 order-1 min-w-0">
               <div className="flex items-center gap-1.5 pb-1 border-b border-[var(--vt-edge-lo-2)] text-[11px] font-bold text-[var(--vt-ink)]">
                 <Layers className="h-3.5 w-3.5 text-primary shrink-0" />
                 <span>{isEn ? "CORE SKILLS" : "KEAHLIAN UTAMA"}</span>
@@ -140,7 +140,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                         {category.items.filter(isPublicSkillItem).map((tech, idx) => (
                           <span
                             key={idx}
-                            className="px-1.5 py-0.5 bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs text-[var(--vt-ink)] font-bold"
+                            className="px-1.5 py-0.5 bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs text-[var(--vt-ink)] font-bold max-w-full break-words"
                           >
                             {tech}
                           </span>
@@ -153,7 +153,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
             </div>
 
             {/* Baris 2 kiri: Bidang kerja sama, sejajar Pendidikan di kanan */}
-            <div className="space-y-2 order-2 md:order-3">
+            <div className="space-y-2 order-2 md:order-3 min-w-0">
               <div className="flex items-center gap-1.5 pb-1 border-b border-[var(--vt-edge-lo-2)] text-[11px] font-bold text-[var(--vt-ink)]">
                 <Briefcase className="h-3.5 w-3.5 text-primary shrink-0" />
                 <span>{isEn ? "COLLABORATION SCOPE" : "BIDANG KERJA SAMA"}</span>
@@ -180,9 +180,9 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                       <span className="text-primary font-bold font-mono shrink-0">»</span>
                       <span>
                         {scopeHref ? (
-                          <a href={scopeHref} className="px-1 py-px bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs font-bold hover:underline">{head}</a>
+                          <a href={scopeHref} className="inline-block max-w-full px-1 py-px bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs font-bold hover:underline break-words align-top">{head}</a>
                         ) : (
-                          <span className="px-1 py-px bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs font-bold">{head}</span>
+                          <span className="inline-block max-w-full px-1 py-px bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs font-bold break-words align-top">{head}</span>
                         )}
                         {tail ? <span className="font-semibold"> {tail}</span> : null}
                       </span>
@@ -193,7 +193,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
             </div>
 
             {/* Baris 1 kanan: Pengalaman */}
-            <div className="space-y-2 order-3 md:order-2">
+            <div className="space-y-2 order-3 md:order-2 min-w-0">
               {/* Riwayat ringkas: satu baris per peran */}
               {cards.careerTimeline && cards.careerTimeline.length > 0 && (
                 <div className="space-y-1">
@@ -220,7 +220,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
             </div>
 
             {/* Baris 2 kanan: Pendidikan, sejajar Bidang Kerja Sama di kiri */}
-            <div className="space-y-2 order-4">
+            <div className="space-y-2 order-4 min-w-0">
               <div className="space-y-1">
                   <div className="flex items-center gap-1.5 pb-1 border-b border-[var(--vt-edge-lo-2)] text-[11px] font-bold text-[var(--vt-ink)]">
                     <Award className="h-3.5 w-3.5 text-primary shrink-0" />
@@ -249,7 +249,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                 </div>
                 <Link
                   href="/sertifikat"
-                  className="text-[10px] font-mono font-bold text-primary hover:underline inline-flex items-center gap-0.5"
+                  className="text-[10px] font-mono font-bold text-primary hover:underline inline-flex items-center gap-0.5 shrink-0 min-h-[32px]"
                 >
                   <span>{t.certs_profile_cta}</span>
                   <ArrowUpRight className="h-3 w-3 shrink-0" />
@@ -266,7 +266,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                       key={cert.id}
                       href="/sertifikat"
                       aria-label={`${certTitle} - ${certIssuer}`}
-                      className="group p-2 vt-card-inset bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs flex flex-col gap-1 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      className="group min-w-0 p-2 vt-card-inset bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs flex flex-col gap-1 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                       {cert.imageUrl ? (
                         <span className="block w-full aspect-[4/3] overflow-hidden rounded-2xs border border-[var(--vt-edge-lo)] bg-white">
@@ -295,7 +295,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                       <span className="text-[11px] font-sans font-bold text-[var(--vt-ink)] leading-snug line-clamp-2 group-hover:underline">
                         {certTitle}
                       </span>
-                      <span className="text-[10px] font-mono text-muted-foreground truncate">
+                      <span className="text-[10px] font-mono text-muted-foreground break-words leading-snug">
                         {certIssuer}
                       </span>
                     </Link>
@@ -304,7 +304,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
               </div>
               <Link
                 href="/narasumber"
-                className="text-[10px] font-mono font-bold text-primary hover:underline inline-flex items-center gap-0.5"
+                className="text-[10px] font-mono font-bold text-primary hover:underline inline-flex items-center gap-0.5 shrink-0 min-h-[32px]"
               >
                 <span>{isEn ? "Invite as AI & cybersecurity speaker" : "Undang sebagai narasumber AI & cybersecurity"}</span>
                 <ArrowUpRight className="h-3 w-3 shrink-0" />
@@ -314,9 +314,9 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
 
           {/* Footer Card: Jaminan Konsultasi & SLA */}
           <div className="pt-2 border-t border-[var(--vt-edge-lo-2)] flex items-center justify-between text-[10px] text-muted-foreground gap-2">
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 min-w-0 flex-1">
               <CheckCircle2 className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span className="truncate">{slaDescription}</span>
+              <span className="break-words">{slaDescription}</span>
             </div>
             <span className="text-primary font-bold shrink-0 hidden sm:inline">
               VERIFIED // READY

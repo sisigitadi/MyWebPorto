@@ -276,7 +276,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
             className="w-full shadow-md"
           >
             <div className="overflow-x-auto">
-              <table className="w-full text-left font-mono text-xs border-collapse">
+              <table className="w-full min-w-[520px] text-left font-mono text-xs border-collapse">
                 <thead>
                   <tr className="bg-[var(--vt-chrome)] border-b-2 border-[var(--vt-edge-lo-2)] text-[10px] text-[var(--vt-ink-mute)] uppercase tracking-wider">
                     <th className="py-2 px-3 font-bold">{language === "en" ? "Document / Title" : "Dokumen / Judul"}</th>
@@ -302,7 +302,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                           >
                             <FileText className="h-4 w-4 shrink-0 text-[var(--vt-amber)] mt-0.5" />
                             <div className="min-w-0">
-                              <span className="font-bold font-display line-clamp-1 text-xs sm:text-sm">
+                              <span className="font-bold font-display line-clamp-2 text-xs sm:text-sm break-words">
                                 {title}
                               </span>
                               <span className="text-[10px] text-[var(--vt-ink-mute)] block sm:hidden">
@@ -352,7 +352,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
           /* =======================================================
              GRID VIEW (Visual Card) — Dibatasi visibleCount
              ======================================================= */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {displayedArticles.map((article, index) => {
               const title =
                 language === "en" && article.titleEn
@@ -393,7 +393,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                               className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                             />
                             {article.featured && (
-                              <span className="absolute top-2 left-2 bg-[var(--vt-amber)] text-black text-[9px] font-pixel font-bold px-1.5 py-0.5 border border-black shadow">
+                              <span className="absolute top-2 left-2 max-w-[60%] truncate bg-[var(--vt-amber)] text-black text-[9px] font-pixel font-bold px-1.5 py-0.5 border border-black shadow">
                                 {language === "en" ? "FEATURED" : "UNGGULAN"}
                               </span>
                             )}

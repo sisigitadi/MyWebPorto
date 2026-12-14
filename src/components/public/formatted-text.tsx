@@ -23,7 +23,7 @@ function renderInline(str: string): React.ReactNode {
           <Link
             key={match.index}
             href={href}
-            className="text-primary underline font-bold hover:text-primary/80 underline-offset-2"
+            className="text-primary underline font-bold hover:text-primary/80 underline-offset-2 break-words [overflow-wrap:anywhere]"
           >
             {label}
           </Link>
@@ -35,7 +35,7 @@ function renderInline(str: string): React.ReactNode {
             href={href}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="text-primary underline font-bold hover:text-primary/80 underline-offset-2"
+            className="text-primary underline font-bold hover:text-primary/80 underline-offset-2 break-words [overflow-wrap:anywhere]"
           >
             {label}
           </a>
@@ -128,7 +128,7 @@ export function FormattedText({ text }: { text: string }) {
       elements.push(
         <blockquote
           key={key}
-          className="border-l-4 border-primary bg-muted/40 p-4 rounded-r font-mono text-xs sm:text-sm text-[var(--vt-ink)] italic my-4"
+          className="border-l-4 border-primary bg-muted/40 p-4 rounded-r font-mono text-xs sm:text-sm text-[var(--vt-ink)] italic my-4 break-words [overflow-wrap:anywhere]"
         >
           {renderInline(bTrimmed.replace(/^>\s+/, ""))}
         </blockquote>
@@ -145,7 +145,7 @@ export function FormattedText({ text }: { text: string }) {
       elements.push(
         <ul
           key={key}
-          className="list-disc list-inside space-y-1.5 my-3 text-xs sm:text-sm font-mono text-[var(--vt-ink)]"
+          className="list-disc list-inside space-y-1.5 my-3 text-xs sm:text-sm font-mono text-[var(--vt-ink)] break-words [overflow-wrap:anywhere]"
         >
           {lines.map((line, lIdx) => (
             <li key={lIdx} className="leading-relaxed">
@@ -161,7 +161,7 @@ export function FormattedText({ text }: { text: string }) {
       elements.push(
         <ol
           key={key}
-          className="list-decimal list-inside space-y-1.5 my-3 text-xs sm:text-sm font-mono text-[var(--vt-ink)]"
+          className="list-decimal list-inside space-y-1.5 my-3 text-xs sm:text-sm font-mono text-[var(--vt-ink)] break-words [overflow-wrap:anywhere]"
         >
           {lines.map((line, lIdx) => (
             <li key={lIdx} className="leading-relaxed">

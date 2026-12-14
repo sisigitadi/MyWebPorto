@@ -67,8 +67,8 @@ export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps
   );
 
   return (
-    <div ref={containerRef} className="py-8 md:py-14 relative overflow-hidden vt-crt-on">
-      <div className="max-w-6xl mx-auto px-3 sm:px-6 space-y-6">
+    <div ref={containerRef} className="py-4 sm:py-8 md:py-14 relative overflow-hidden vt-crt-on">
+      <div className="max-w-6xl mx-auto px-2 sm:px-6 space-y-6">
         {/* Main Explorer Window */}
         <OSWindow
           id="projects-catalog"
@@ -155,7 +155,7 @@ export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps
               <p>{t.projects_empty}</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {projects.map((project, idx) => {
                 const title = language === "en" && project.titleEn ? project.titleEn : project.title;
                 const summary =
@@ -194,7 +194,7 @@ export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps
 
                       <div className="space-y-2 flex-1">
                         <Link href={`/proyek/${project.slug}`}>
-                          <h2 className="text-sm md:text-base font-bold font-mono tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-1">
+                          <h2 className="text-sm md:text-base font-bold font-mono tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-2 break-words">
                             {title}
                           </h2>
                         </Link>
