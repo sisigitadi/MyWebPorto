@@ -1,37 +1,87 @@
-import { describe, it, expect } from "vitest";
-import { LANDING_PAGES, SERVICE_LINKS, getLandingPage, serviceForArticle } from "@/lib/landing-pages";
+import { describe, expect, it } from "vitest";
+import {
+  LANDING_CONTACT_EMAIL,
+  LANDING_PAGES,
+  SERVICE_LINKS,
+  getLandingPage,
+} from "@/lib/landing-pages";
+import { buildLandingMetadata, buildLandingSchemas } from "@/lib/landing-page-seo";
+import { buildLlmsTxt } from "@/lib/seo";
 
-describe("landing pages layanan keyword", () => {
-  it("memuat halaman topik baru dengan bukti terverifikasi", () => {
-    for (const slug of ["konsultan-wazuh-siem", "pelatihan-prompt-engineering", "chatbot-whatsapp-ai"]) {
-      const page = getLandingPage(slug);
-      expect(page.path).toBe(`/${slug}`);
-      expect(page.answerId).toContain("Sigit Adi Irianto");
-      expect(page.process).toHaveLength(3);
-      expect(page.faq.length).toBeGreaterThanOrEqual(6);
-      expect(page.related?.length).toBeGreaterThanOrEqual(3);
+describe("halaman layanan keyword", () => {
+  it("memuat tujuh bidang dengan konten bilingual lengkap", () => {
+    expect(LANDING_PAGES.map((p) => p.path)).toEqual([
+      "/audit-keamanan-website",
+      "/ai-trainer",
+      "/integrasi-ai",
+      "/pembuatan-web-app",
+      "/konsultan-wazuh-siem",
+      "/pelatihan-prompt-engineering",
+      "/chatbot-whatsapp-ai",
+    ]);
+    for (const page of LANDING_PAGES) {
+      expect(page.topics.length).toBeGreaterThanOrEqual(4);
       expect(page.proof.length).toBeGreaterThanOrEqual(3);
+      expect(page.faq.length).toBeGreaterThanOrEqual(4);
+      expect(page.h1Id.length).toBeGreaterThan(10);
+      expect(page.h1En.length).toBeGreaterThan(10);
+      expect(getLandingPage(page.slug)).toBe(page);
     }
   });
 
-  it("semua halaman: slug unik, kontak email saja, tanpa nomor WhatsApp", () => {
-    const slugs = LANDING_PAGES.map((p) => p.slug);
-    expect(new Set(slugs).size).toBe(slugs.length);
+  it("kontak hanya email, tanpa nomor WhatsApp/telepon", () => {
+    expect(LANDING_CONTACT_EMAIL).toBe("x@sigitadi.id");
     const all = JSON.stringify(LANDING_PAGES);
-    expect(all).not.toMatch(/wa\.me|6285117616631/);
-    expect(all).toContain("x@sigitadi.id");
+    expect(all).not.toContain("6285117616631");
+    expect(all).not.toContain("wa.me");
+    for (const page of LANDING_PAGES) {
+      const { serviceSchema } = buildLandingSchemas(page);
+      expect(serviceSchema.provider.email).toBe("x@sigitadi.id");
+      expect(JSON.stringify(serviceSchema)).not.toContain("telephone");
+      expect(JSON.stringify(serviceSchema)).not.toContain("servicePhone");
+    }
   });
 
-  it("tautan silang layanan mencakup semua halaman", () => {
-    const hrefs = SERVICE_LINKS.map((l) => l.href);
-    for (const page of LANDING_PAGES) expect(hrefs).toContain(page.path);
-    expect(hrefs).toContain("/narasumber");
+  it("metadata, schema FAQ, tautan silang, dan llms.txt lengkap", () => {
+    for (const page of LANDING_PAGES) {
+      const meta = buildLandingMetadata(page);
+      expect(meta.title).toBe(page.metaTitle);
+      expect(meta.alternates?.canonical).toContain(page.path);
+      const { faqSchema } = buildLandingSchemas(page);
+      expect(faqSchema?.["@type"]).toBe("FAQPage");
+    }
+    expect(SERVICE_LINKS.map((l) => l.href)).toContain("/narasumber");
+    expect(SERVICE_LINKS).toHaveLength(8);
+    const out = buildLlmsTxt({
+      baseUrl: "https://sigitadi.id",
+      profile: { name: "Sigit Adi Irianto", headline: "AI | Cybersecurity", bio: "Bio.", skills: [] },
+      services: [],
+      projects: [],
+      articles: [],
+    });
+    for (const page of LANDING_PAGES) {
+      expect(out).toContain(`(https://sigitadi.id${page.path})`);
+    }
   });
+});
 
-  it("artikel diarahkan ke layanan topik yang tepat", () => {
+describe("SEO/GEO halaman layanan", () => {
+  it("jawaban langsung, proses, tautan terkait, FAQ diperluas", async () => {
+    const { serviceForArticle } = await import("@/lib/landing-pages");
+    for (const page of LANDING_PAGES) {
+      expect(page.answerId).toContain("Sigit Adi Irianto");
+      expect(page.answerEn).toContain("Sigit Adi Irianto");
+      expect(page.process?.length).toBe(3);
+      expect(page.related?.length).toBeGreaterThanOrEqual(3);
+      expect(page.faq.length).toBeGreaterThanOrEqual(6);
+      for (const rel of page.related ?? []) expect(rel.href.startsWith("/")).toBe(true);
+    }
+    expect(serviceForArticle("linux-server-hardening-untuk-developer")?.href).toBe("/audit-keamanan-website");
+    expect(serviceForArticle("membuat-gambar-di-gemini-panduan-teknis-integrasi-api")?.href).toBe("/integrasi-ai");
+    expect(serviceForArticle("arsitektur-retro-os-nextjs-15")?.href).toBe("/pembuatan-web-app");
     expect(serviceForArticle("monitoring-wazuh-siem-untuk-server")?.href).toBe("/konsultan-wazuh-siem");
     expect(serviceForArticle("pelatihan-prompt-engineering-karyawan")?.href).toBe("/pelatihan-prompt-engineering");
     expect(serviceForArticle("chatbot-whatsapp-untuk-umkm")?.href).toBe("/chatbot-whatsapp-ai");
-    expect(serviceForArticle("panduan-ssh-untuk-mengamankan-akses-server")?.href).toBe("/audit-keamanan-website");
+    expect(serviceForArticle("topik-lain")).toBeNull();
   });
 });
