@@ -74,6 +74,8 @@ export default function NarasumberPage() {
       url: baseUrl,
       jobTitle: "AI Trainer & LLM Evaluator, SOC Analyst",
       email: NARASUMBER_EMAIL,
+      knowsAbout: ["narasumber AI", "prompt engineering", "IT security awareness", "LLM evaluation", "Wazuh SIEM"],
+      address: { "@type": "PostalAddress", addressLocality: "Tangerang", addressRegion: "Banten", addressCountry: "ID" },
       sameAs: [
         "https://www.linkedin.com/in/sigitadi",
         "https://github.com/sisigitadi",
@@ -89,6 +91,8 @@ export default function NarasumberPage() {
       serviceUrl: pageUrl,
       serviceEmail: NARASUMBER_EMAIL,
     },
+    audience: { "@type": "Audience", audienceType: "Perusahaan, kampus, dan institusi yang mengadakan training AI atau IT security awareness" },
+    mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl, inLanguage: "id-ID" },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Topik Narasumber",

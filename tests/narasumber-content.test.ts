@@ -46,3 +46,12 @@ describe("konten narasumber", () => {
     expect(out).toContain("[Narasumber AI & Cybersecurity](https://sigitadi.id/narasumber)");
   });
 });
+
+describe("SEO/GEO narasumber", () => {
+  it("jawaban langsung dan FAQ diperluas", async () => {
+    const m = await import("@/lib/narasumber-content");
+    expect(m.NARASUMBER_ANSWER_ID).toContain("Sigit Adi Irianto");
+    expect(m.NARASUMBER_FAQ.length).toBeGreaterThanOrEqual(7);
+    expect(m.NARASUMBER_RELATED.length).toBeGreaterThanOrEqual(3);
+  });
+});

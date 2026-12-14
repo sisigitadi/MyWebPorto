@@ -61,3 +61,21 @@ describe("halaman layanan keyword", () => {
     }
   });
 });
+
+describe("SEO/GEO halaman layanan", () => {
+  it("jawaban langsung, proses, tautan terkait, FAQ diperluas", async () => {
+    const { serviceForArticle } = await import("@/lib/landing-pages");
+    for (const page of LANDING_PAGES) {
+      expect(page.answerId).toContain("Sigit Adi Irianto");
+      expect(page.answerEn).toContain("Sigit Adi Irianto");
+      expect(page.process?.length).toBe(3);
+      expect(page.related?.length).toBeGreaterThanOrEqual(3);
+      expect(page.faq.length).toBeGreaterThanOrEqual(6);
+      for (const rel of page.related ?? []) expect(rel.href.startsWith("/")).toBe(true);
+    }
+    expect(serviceForArticle("linux-server-hardening-untuk-developer")?.href).toBe("/audit-keamanan-website");
+    expect(serviceForArticle("membuat-gambar-di-gemini-panduan-teknis-integrasi-api")?.href).toBe("/integrasi-ai");
+    expect(serviceForArticle("arsitektur-retro-os-nextjs-15")?.href).toBe("/pembuatan-web-app");
+    expect(serviceForArticle("topik-lain")).toBeNull();
+  });
+});

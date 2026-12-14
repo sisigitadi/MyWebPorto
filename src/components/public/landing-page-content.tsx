@@ -30,6 +30,11 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
           statusText={isEn ? page.h1En : page.h1Id}
         >
           <div className="space-y-8">
+            <nav aria-label="Breadcrumb" className="text-[11px] font-mono text-muted-foreground">
+              <Link href="/" className="hover:underline font-bold">{isEn ? "Home" : "Beranda"}</Link>
+              {" / "}
+              <span aria-current="page">{page.serviceName}</span>
+            </nav>
             <section className="space-y-3">
               <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary">
                 {isEn ? page.eyebrowEn : page.eyebrowId}
@@ -40,6 +45,11 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
               <p className="text-sm leading-relaxed text-muted-foreground max-w-3xl">
                 {isEn ? page.introEn : page.introId}
               </p>
+              {(page.answerId || page.answerEn) && (
+                <p className="text-sm leading-relaxed text-[var(--vt-ink)] max-w-3xl border-l-4 border-primary bg-muted/30 p-3">
+                  {isEn ? page.answerEn : page.answerId}
+                </p>
+              )}
               <div className="flex flex-wrap gap-2 pt-1">
                 <a href={mailHref} className="vt-btn vt-btn-chrome px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5">
                   <Mail className="h-4 w-4" />
@@ -88,6 +98,22 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
               </p>
             </section>
 
+            {page.process && page.process.length > 0 && (
+              <section className="space-y-3">
+                <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+                  {isEn ? "How It Works" : "Cara Kerjanya"}
+                </h2>
+                <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {page.process.map((step) => (
+                    <li key={step.titleId} className="p-4 border border-border rounded bg-muted/30 space-y-1.5">
+                      <h3 className="text-sm font-bold text-[var(--vt-ink)]">{isEn ? step.titleEn : step.titleId}</h3>
+                      <p className="text-xs leading-relaxed text-muted-foreground">{isEn ? step.descEn : step.descId}</p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
             <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="p-4 border border-border rounded bg-muted/30 space-y-1.5">
                 <h2 className="text-sm font-bold text-[var(--vt-ink)] flex items-center gap-2">
@@ -122,6 +148,24 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
                 ))}
               </div>
             </section>
+
+            {page.related && page.related.length > 0 && (
+              <section className="space-y-3">
+                <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+                  {isEn ? "Proof & Further Reading" : "Bukti & Bacaan Terkait"}
+                </h2>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {page.related.map((rel) => (
+                    <li key={rel.href}>
+                      <Link href={rel.href} className="block p-3 border border-border rounded bg-muted/30 hover:border-primary space-y-0.5">
+                        <span className="text-sm font-bold text-primary hover:underline">{isEn ? rel.labelEn : rel.labelId}</span>
+                        <span className="block text-xs leading-relaxed text-muted-foreground">{isEn ? rel.descEn : rel.descId}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             <section className="space-y-2">
               <h2 className="text-base font-bold text-[var(--vt-ink)]">
