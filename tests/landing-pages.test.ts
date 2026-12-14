@@ -9,7 +9,7 @@ import { buildLandingMetadata, buildLandingSchemas } from "@/lib/landing-page-se
 import { buildLlmsTxt } from "@/lib/seo";
 
 describe("halaman layanan keyword", () => {
-  it("memuat tujuh bidang dengan konten bilingual lengkap", () => {
+  it("memuat sepuluh bidang dengan konten bilingual lengkap", () => {
     expect(LANDING_PAGES.map((p) => p.path)).toEqual([
       "/audit-keamanan-website",
       "/ai-trainer",
@@ -18,6 +18,9 @@ describe("halaman layanan keyword", () => {
       "/konsultan-wazuh-siem",
       "/pelatihan-prompt-engineering",
       "/chatbot-whatsapp-ai",
+      "/keamanan-siber-umkm",
+      "/otomasi-workflow-ai",
+      "/jasa-evaluasi-llm",
     ]);
     for (const page of LANDING_PAGES) {
       expect(page.topics.length).toBeGreaterThanOrEqual(4);
@@ -51,7 +54,7 @@ describe("halaman layanan keyword", () => {
       expect(faqSchema?.["@type"]).toBe("FAQPage");
     }
     expect(SERVICE_LINKS.map((l) => l.href)).toContain("/narasumber");
-    expect(SERVICE_LINKS).toHaveLength(8);
+    expect(SERVICE_LINKS).toHaveLength(11);
     const out = buildLlmsTxt({
       baseUrl: "https://sigitadi.id",
       profile: { name: "Sigit Adi Irianto", headline: "AI | Cybersecurity", bio: "Bio.", skills: [] },
@@ -82,6 +85,9 @@ describe("SEO/GEO halaman layanan", () => {
     expect(serviceForArticle("monitoring-wazuh-siem-untuk-server")?.href).toBe("/konsultan-wazuh-siem");
     expect(serviceForArticle("pelatihan-prompt-engineering-karyawan")?.href).toBe("/pelatihan-prompt-engineering");
     expect(serviceForArticle("chatbot-whatsapp-untuk-umkm")?.href).toBe("/chatbot-whatsapp-ai");
+    expect(serviceForArticle("keamanan-siber-untuk-umkm")?.href).toBe("/keamanan-siber-umkm");
+    expect(serviceForArticle("otomasi-workflow-ai-untuk-tim")?.href).toBe("/otomasi-workflow-ai");
+    expect(serviceForArticle("evaluasi-llm-dan-rlhf-bahasa-indonesia")?.href).toBe("/jasa-evaluasi-llm");
     expect(serviceForArticle("topik-lain")).toBeNull();
   });
 });
