@@ -33,8 +33,9 @@ export const metadata: Metadata = {
   },
 };
 
-// Cache 24 jam di CDN Edge; pembaruan ditangani on-demand oleh revalidatePath.
-export const revalidate = 86400;
+// Cache 5 menit: render kosong/basi (mis. DB tak terbaca saat deploy)
+// tidak terkunci 24 jam; revalidatePath admin tetap memicu pembaruan langsung.
+export const revalidate = 300;
 
 export default async function ProductsPage() {
   const [rawProducts, profile] = await Promise.all([getProducts(), getProfile()]);
