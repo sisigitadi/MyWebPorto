@@ -279,8 +279,8 @@ export async function generateDynamicMetadata(): Promise<Metadata> {
   const profile = await getProfile();
   const appUrl = canonicalBaseUrl();
 
-  const defaultTitle = "Sigit Adi Portfolio";
-  const description = profile.bio;
+  const defaultTitle = `${profile.name} — ${profile.headline || "Artificial Intelligence | Cybersecurity"}`;
+  const description = profile.bio; // diganti og.description di bawah bila override admin ada
 
   // Open Graph & token verifikasi: override admin (settings "seo") → turunan
   // profil. Dipakai bersama route /opengraph-image.tsx agar tag & gambar
@@ -296,37 +296,31 @@ export async function generateDynamicMetadata(): Promise<Metadata> {
     metadataBase: new URL(appUrl),
     title: {
       default: defaultTitle,
-      template: `%s | ${defaultTitle}`,
+      template: `%s | ${profile.name}`,
     },
-    description,
+    description: og.description || description,
     keywords: [
       defaultTitle,
       profile.name,
       profile.headline,
-      "Full Stack Developer",
-      "Portfolio Developer Indonesia",
-      "Next.js Developer",
-      "React",
-      "TypeScript",
-      "Jasa Pembuatan Website",
-      "Software Engineer Jakarta",
-      "AI Developer Indonesia",
-      "Artificial Intelligence Indonesia",
-      "Generative AI Indonesia",
-      "LLM Integration",
+      "AI Trainer Indonesia",
+      "LLM Evaluator",
+      "Prompt Engineering",
+      "SOC Analyst Indonesia",
+      "Wazuh SIEM",
       "Cybersecurity Indonesia",
-      "Web Security Audit",
-      "OWASP Developer",
-      "Linux Server Hardening",
-      "Windows Security",
-      "macOS Security",
-      "DevSecOps Indonesia",
+      "Narasumber AI",
+      "Narasumber Cybersecurity",
+      "Jasa Pembuatan Website",
+      "Next.js Developer",
+      "TypeScript",
+      "Artificial Intelligence Indonesia",
       ...(profile.skills || []),
     ],
     authors: [{ name: profile.name, url: appUrl }],
     creator: profile.name,
     publisher: profile.name,
-    alternates: localeAlternates(appUrl),
+    alternates: { ...localeAlternates(appUrl), types: { "application/rss+xml": `${appUrl}/feed.xml` } },
     openGraph: {
       type: "website",
       // Locale default situs ini id_ID (domain .id dan rute kanonik Bahasa Indonesia).
@@ -334,7 +328,7 @@ export async function generateDynamicMetadata(): Promise<Metadata> {
       url: appUrl,
       title: og.title || defaultTitle,
       description: og.description,
-      siteName: defaultTitle,
+      siteName: profile.name,
       images:
         og.imageUrl === "/opengraph-image"
           ? [
@@ -351,7 +345,7 @@ export async function generateDynamicMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: og.title,
       description: og.description,
-      creator: profile.socialLinks?.twitter ? `@${profile.socialLinks.twitter.split("/").pop()}` : "@developer",
+      ...(profile.socialLinks?.twitter ? { creator: `@${profile.socialLinks.twitter.split("/").pop()}` } : {}),
       images: [og.imageUrl],
     },
     // Token verifikasi Google Search Console & Bing Webmaster (msvalidate.01).
@@ -427,4 +421,5 @@ export function buildFaqPageSchema(faqItems: FaqItem[]) {
     })),
   };
 }
+
 

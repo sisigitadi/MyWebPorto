@@ -57,12 +57,12 @@ const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION || "";
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
   title: {
-    default: "Sigit Adi Portfolio",
-    template: "%s | Sigit Adi Portfolio",
+    default: "Sigit Adi Irianto — Artificial Intelligence & Cybersecurity",
+    template: "%s | Sigit Adi Irianto",
   },
-  description: "Portofolio profesional Sigit Adi Irianto menampilkan karya pengembangan web modern, sistem berbasis AI, arsitektur cloud, dan solusi full-stack.",
+  description: "Praktisi AI dan cybersecurity: AI Trainer & LLM Evaluator, SOC Analyst (Wazuh SIEM), narasumber pelatihan AI dan keamanan siber.",
   keywords: [
-    "Sigit Adi Portfolio",
+    "Sigit Adi Irianto",
     "Sigit Adi Irianto",
     "Web Developer Indonesia",
     "Full Stack Engineer",
@@ -85,21 +85,21 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     url: appUrl,
-    title: "Sigit Adi Portfolio",
+    title: "Sigit Adi Irianto",
     description: "Jelajahi portofolio interaktif SigitOS dengan sistem modern, karya unggulan, dan integrasi kecerdasan buatan.",
-    siteName: "Sigit Adi Portfolio",
+    siteName: "Sigit Adi Irianto",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Sigit Adi Portfolio",
+        alt: "Sigit Adi Irianto",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sigit Adi Portfolio",
+    title: "Sigit Adi Irianto",
     description: "Portofolio digital interaktif Sigit Adi Irianto berbasis Next.js dan SigitOS.",
     images: ["/opengraph-image"],
   },
@@ -150,3 +150,4 @@ export default async function RootLayout({
       </html>
   );
 }
+
