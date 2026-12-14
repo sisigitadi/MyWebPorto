@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getVisibleProjects, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
+import { getVisibleProjects, isPublished, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
 
 describe("getVisibleProjects", () => {
   it("menampilkan semua proyek terbit termasuk yang tidak ditandai featured", () => {
@@ -22,6 +22,18 @@ describe("getVisibleProjects", () => {
     expect(getVisibleProjects(null)).toEqual([]);
     expect(getVisibleProjects(undefined)).toEqual([]);
     expect(getVisibleProjects([])).toEqual([]);
+  });
+
+  it("isPublished: hanya false eksplisit yang menyembunyikan (default DB true)", () => {
+    expect(isPublished({ published: true })).toBe(true);
+    expect(isPublished({ published: false })).toBe(false);
+    // Data fallback/legacy tanpa field = terbit, sama seperti default DB
+    // `published notNull default true` dan simpan admin `published ?? true`.
+    expect(isPublished({})).toBe(true);
+    expect(isPublished({ published: undefined })).toBe(true);
+    expect(isPublished({ published: null })).toBe(true);
+    expect(isPublished(null)).toBe(false);
+    expect(isPublished(undefined)).toBe(false);
   });
 
   it("PUBLIC_AI_CONTEXT_LIMIT cukup untuk katalog aktif (20)", () => {

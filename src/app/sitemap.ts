@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { getProjects, getArticles, getProducts, getCertificates } from "@/lib/actions";
 import { getProductSlug } from "@/lib/product-link";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
+import { isPublished } from "@/lib/public-catalog";
 
 // Wajib dynamic: saat `next build`, isDbConnected sengaja false sehingga build-time
 // fallback ke DUMMY_* (proyek baru dari DB tidak ikut). Runtime dynamic memastikan
@@ -50,10 +51,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return latestMs ? new Date(latestMs) : undefined;
   };
 
-  const latestProjectDate = getLatestTimestamp(projects.filter((p) => p.published));
-  const latestArticleDate = getLatestTimestamp(articles.filter((a) => a.published));
-  const latestProductDate = getLatestTimestamp(products.filter((p) => p.published));
-  const latestCertificateDate = getLatestTimestamp(certificates.filter((c) => c.published));
+  const latestProjectDate = getLatestTimestamp(projects.filter(isPublished));
+  const latestArticleDate = getLatestTimestamp(articles.filter(isPublished));
+  const latestProductDate = getLatestTimestamp(products.filter(isPublished));
+  const latestCertificateDate = getLatestTimestamp(certificates.filter(isPublished));
 
   const allTimestamps = [latestProjectDate, latestArticleDate, latestProductDate, latestCertificateDate]
     .filter((d): d is Date => Boolean(d))
@@ -112,7 +113,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const projectRoutes: MetadataRoute.Sitemap = projects
-    .filter((p) => p.published)
+    .filter(isPublished)
     .map((p) => ({
       url: `${baseUrl}/proyek/${p.slug}`,
       lastModified: new Date(p.updatedAt || p.createdAt || Date.now()),
@@ -122,7 +123,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
   const articleRoutes: MetadataRoute.Sitemap = articles
-    .filter((a) => a.published)
+    .filter(isPublished)
     .map((a) => ({
       url: `${baseUrl}/artikel/${a.slug}`,
       lastModified: new Date(a.updatedAt || a.createdAt || Date.now()),
@@ -132,7 +133,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
   const productRoutes: MetadataRoute.Sitemap = products
-    .filter((p) => p.published)
+    .filter(isPublished)
     .map((p) => ({
       url: `${baseUrl}/toko/${getProductSlug(p)}`,
       lastModified: p.updatedAt || p.createdAt ? new Date(p.updatedAt || p.createdAt!) : undefined,

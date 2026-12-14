@@ -466,7 +466,7 @@ export default function AdminProductsPage() {
             Katalog Produk Digital, Jasa & Template
           </h1>
           <p className="text-sm text-[var(--vt-ink-mute)]">
-            Kelola template kode, jasa proyek FreelanceOps, ebook, dan aset digital dengan nomor WA admin terpusat.
+            Kelola template kode, jasa proyek Agency Hub, ebook, dan aset digital dengan nomor WA admin terpusat.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -774,7 +774,7 @@ export default function AdminProductsPage() {
                     <TableCell>
                       {product.purchaseType === "freelanceops" ? (
                         <Badge className="bg-primary text-primary-foreground text-[10px]">
-                          FreelanceOps
+                          Agency Hub
                         </Badge>
                       ) : product.purchaseType === "whatsapp_custom" ? (
                         <Badge variant="outline" className="text-emerald-600 border-emerald-500 text-[10px]">
@@ -1228,14 +1228,14 @@ export default function AdminProductsPage() {
                     const nextVal = e.target.value as "whatsapp" | "whatsapp_custom" | "freelanceops" | "external" | "referral" | "affiliate";
                     setFormPurchaseType(nextVal);
                     if (nextVal === "freelanceops" && !formCtaUrl) {
-                      setFormCtaUrl("https://freelanceops.sigitadi.id/");
+                      setFormCtaUrl("https://agency.sigitadi.id/");
                     }
                   }}
                   className="flex h-9 w-full rounded-md border border-[var(--vt-edge-lo-2)] bg-[var(--vt-paper)] px-3 py-1 text-xs shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                 >
                   <option value="whatsapp">Toko Digital (Keranjang & Express Checkout Web)</option>
                   <option value="whatsapp_custom">Pesanan Khusus / Nego (Langsung Chat WhatsApp)</option>
-                  <option value="freelanceops">Jasa / Proyek (Portal FreelanceOps)</option>
+                  <option value="freelanceops">Jasa / Proyek (Portal Agency Hub)</option>
                   <option value="external">Toko Online / Platform Eksternal</option>
                   <option value="referral">Link Referral (Direct Link)</option>
                   <option value="affiliate">Link Affiliate (Direct Link)</option>
@@ -1244,11 +1244,11 @@ export default function AdminProductsPage() {
 
               <div className="space-y-2">
                 <Label htmlFor="ctaUrl" className="text-xs font-medium text-[var(--vt-ink)]">
-                  URL Tujuan (FreelanceOps / Eksternal / Affiliate / Referral)
+                  URL Tujuan (Agency Hub / Eksternal / Affiliate / Referral)
                 </Label>
                 <Input
                   id="ctaUrl"
-                  placeholder="https://freelanceops.sigitadi.id/..."
+                  placeholder="https://agency.sigitadi.id/..."
                   value={formCtaUrl || ""}
                   onChange={(e) => setFormCtaUrl(e.target.value)}
                   className="text-xs bg-[var(--vt-paper)] border-[var(--vt-edge-lo-2)]"
@@ -1275,7 +1275,7 @@ export default function AdminProductsPage() {
                 </Label>
                 <Input
                   id="customButtonLabel"
-                  placeholder="Mis: Mulai Proyek di FreelanceOps"
+                  placeholder="Mis: Mulai Proyek di Agency Hub"
                   value={formCustomButtonLabel || ""}
                   onChange={(e) => setFormCustomButtonLabel(e.target.value)}
                   className="text-xs bg-[var(--vt-paper)] border-[var(--vt-edge-lo-2)]"

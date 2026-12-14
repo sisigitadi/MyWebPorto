@@ -549,7 +549,7 @@ export async function getOrderByInvoice(invoiceNumber: string) {
 }
 
 /**
- * Memperbarui status pesanan, catatan admin, atau tautan proyek FreelanceOps.
+ * Memperbarui status pesanan, catatan admin, atau tautan proyek Agency Hub.
  */
 export async function updateOrderStatus(
   orderId: string,

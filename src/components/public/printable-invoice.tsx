@@ -247,7 +247,7 @@ export function PrintableInvoice({
           <div className="flex justify-between items-center border-b border-slate-200/80 pb-1.5">
             <span className="text-slate-500">Tipe Transaksi:</span>
             <span className="font-bold text-slate-800">
-              {order.projectUrl ? "Jasa Layanan FreelanceOps" : "Produk Digital & Lisensi"}
+              {order.projectUrl ? "Jasa Layanan Agency Hub" : "Produk Digital & Lisensi"}
             </span>
           </div>
           <div className="flex justify-between items-center pt-0.5">

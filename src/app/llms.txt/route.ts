@@ -8,6 +8,7 @@ import { getProductSlug } from "@/lib/product-link";
 import { buildLlmsTxt } from "@/lib/seo";
 import { resolveProfileCards } from "@/lib/profile-cards-config";
 import { EDUCATION, isPublicCareerItem } from "@/lib/profile-cards-meta";
+import { isPublished } from "@/lib/public-catalog";
 
 /** llms.txt dinamis untuk AI crawler — GET /llms.txt (diizinkan di robots.ts). */
 export async function GET() {
@@ -39,11 +40,11 @@ export async function GET() {
         description: c.description,
       })),
       education: EDUCATION,
-      services: services.filter((s) => s.published !== false).map((s) => s.title),
-      projects: projects.filter((p) => p.published).map((p) => ({ title: p.title, slug: p.slug, summary: p.summary })),
-      articles: articles.filter((a) => a.published).map((a) => ({ title: a.title, slug: a.slug, summary: a.summary })),
+      services: services.filter(isPublished).map((s) => s.title),
+      projects: projects.filter(isPublished).map((p) => ({ title: p.title, slug: p.slug, summary: p.summary })),
+      articles: articles.filter(isPublished).map((a) => ({ title: a.title, slug: a.slug, summary: a.summary })),
       certificates: certificates
-        .filter((c) => c.published)
+        .filter(isPublished)
         .map((c) => ({
           title: c.title,
           issuer: c.issuer,
@@ -53,7 +54,7 @@ export async function GET() {
         })),
       // Slug publik produk bisa jatuh ke id bila slug kosong (lihat getProductSlug).
       products: products
-        .filter((p) => p.published)
+        .filter(isPublished)
         .map((p) => ({ title: p.title, slug: getProductSlug(p), summary: p.description })),
     });
     return new Response(body, {

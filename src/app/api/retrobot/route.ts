@@ -9,7 +9,7 @@ import { resolveCloudAIConfig, isCloudAIConfigEnabled, getAnswerStyleBudget } fr
 import { getApiStyle } from "@/lib/ai-providers";
 import { resolveFeatures } from "@/lib/features-config";
 import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
-import { PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
+import { isPublished, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
 import {
   buildWhatsAppBotKnowledge,
   detectAndLookupInvoice,
@@ -221,18 +221,21 @@ export async function POST(req: NextRequest) {
       bioEn: profile.bioEn,
       location: profile.location,
       email: profile.email,
-      phone: profile.phone,
+      // Tanpa phone: RetroBot tampil di semua halaman publik (termasuk
+      // layanan yang kontaknya email-only). Nomor WhatsApp hanya di kontak
+      // homepage; terminal homepage memakai jalur askSigitBot terpisah.
+      phone: undefined,
       availableForHire: profile.availableForHire,
       skills: profile.skills || [],
       socialLinks: profile.socialLinks,
       services: services
-        .filter((s) => s.published !== false)
+        .filter(isPublished)
         .map((s) => (effectiveLang === "en" ? s.titleEn || s.title : s.title)),
       servicesEn: services
-        .filter((s) => s.published !== false)
+        .filter(isPublished)
         .map((s) => s.titleEn || s.title),
       projects: projects
-        .filter((p) => p.published)
+        .filter(isPublished)
         .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
         .map((p) => ({
           title: effectiveLang === "en" ? p.titleEn || p.title : p.title,
@@ -240,7 +243,7 @@ export async function POST(req: NextRequest) {
           slug: p.slug,
         })),
       articles: articles
-        .filter((a) => a.published)
+        .filter(isPublished)
         .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
         .map((a) => ({
           title: effectiveLang === "en" ? a.titleEn || a.title : a.title,
@@ -248,7 +251,7 @@ export async function POST(req: NextRequest) {
           slug: a.slug,
         })),
       products: products
-        .filter((p) => p.published)
+        .filter(isPublished)
         .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
         .map((p) => ({
           title: effectiveLang === "en" ? p.titleEn || p.title : p.title,
@@ -258,7 +261,7 @@ export async function POST(req: NextRequest) {
           slug: p.slug || undefined,
         })),
       certificates: certificates
-        .filter((c) => c.published)
+        .filter(isPublished)
         .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
         .map((c) => ({
           title: effectiveLang === "en" ? c.titleEn || c.title : c.title,

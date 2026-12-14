@@ -18,6 +18,10 @@ export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps
   const [copied, setCopied] = useState(false);
   const isEn = language === "en";
   const pageAddress = "https://sigitadi.id/artikel";
+  // Badge FEATURED hanya bila artikel featured minoritas (<= separuh);
+  // bila mayoritas featured, labelnya tidak lagi membedakan apa pun.
+  const featuredCount = articles.filter((a) => a.featured).length;
+  const showFeaturedBadge = featuredCount > 0 && featuredCount * 2 <= articles.length;
 
   const handleCopyAddress = () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -78,12 +82,12 @@ export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <ShareButton
-                title={isEn ? "Tech Articles & Architecture Insights - Sigit Adi Irianto" : "Artikel & Wawasan Teknologi - Sigit Adi Irianto"}
+                title={isEn ? "AI & Cybersecurity Articles - Sigit Adi Irianto" : "Artikel AI & Keamanan Siber - Sigit Adi Irianto"}
                 url="/artikel"
                 summary={
                   isEn
-                    ? "In-depth technical articles, software architecture guides, Next.js tips, AI systems integration, and modern engineering insights by Sigit Adi Irianto."
-                    : "Kumpulan artikel mendalam, panduan arsitektur software engineering, tips Next.js, integrasi sistem AI, dan wawasan rekayasa teknologi modern."
+                    ? "Practical articles on artificial intelligence, LLM evaluation, cybersecurity, SOC monitoring, and secure web systems by Sigit Adi Irianto."
+                    : "Artikel praktis seputar artificial intelligence, evaluasi LLM, keamanan siber, monitoring SOC, dan sistem web yang aman oleh Sigit Adi Irianto."
                 }
                 badge={isEn ? "ARTICLES" : "ARTIKEL"}
                 thumbnailUrl="/artikel/opengraph-image"
@@ -144,7 +148,7 @@ export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps
                           alt={title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
-                        {article.featured && (
+                        {showFeaturedBadge && article.featured && (
                           <span className="absolute top-2 left-2 bg-[var(--vt-amber)] text-black text-[9px] font-pixel font-bold px-1.5 py-0.5 border border-black shadow">
                             FEATURED
                           </span>

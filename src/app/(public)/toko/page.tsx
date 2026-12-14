@@ -5,6 +5,7 @@ import { localeAlternates, shareImage } from "@/lib/seo";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 import { STORE_NAME } from "@/lib/store";
 import { getProductSlug } from "@/lib/product-link";
+import { isPublished } from "@/lib/public-catalog";
 import { ProductsCatalogContent } from "@/components/public/products-catalog-content";
 
 const baseUrl = canonicalBaseUrl();
@@ -41,7 +42,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ProductsPage() {
   const [rawProducts, profile] = await Promise.all([getProducts(), getProfile()]);
-  const products = rawProducts.filter((p) => p.published);
+  const products = rawProducts.filter(isPublished);
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",

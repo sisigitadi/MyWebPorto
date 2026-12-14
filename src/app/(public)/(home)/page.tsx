@@ -15,6 +15,7 @@ import { resolveOSApps } from "@/lib/os-apps-config";
 import { getProductSlug } from "@/lib/product-link";
 import { draftMode } from "next/headers";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
+import { isPublished } from "@/lib/public-catalog";
 
 // Dinamis per request (seperti halaman daftar /sertifikat, /proyek,
 // /artikel, /toko): prerender saat build bisa membekukan fallback kosong
@@ -53,7 +54,7 @@ export default async function HomePage() {
     resolveOSApps({ preview: isPreview }),
   ]);
 
-  const products = isPreview ? rawProducts : rawProducts.filter((p) => p.published);
+  const products = isPreview ? rawProducts : rawProducts.filter(isPublished);
   const { enabled: appsConfig } = appsResult;
 
   return (
@@ -85,7 +86,7 @@ export default async function HomePage() {
           <h2>Artikel & Catatan Rekayasa Software</h2>
           <ul>
             {articles
-              .filter((a) => a.published)
+              .filter(isPublished)
               .map((a) => (
                 <li key={a.id}>
                   <Link href={`/artikel/${a.slug}`}>{a.title}</Link>
@@ -98,7 +99,7 @@ export default async function HomePage() {
           <h2>Portofolio Proyek Rekayasa</h2>
           <ul>
             {projects
-              .filter((p) => p.published)
+              .filter(isPublished)
               .map((p) => (
                 <li key={p.id}>
                   <Link href={`/proyek/${p.slug}`}>{p.title}</Link>
@@ -111,7 +112,7 @@ export default async function HomePage() {
           <h2>Produk Digital & Source Code Siap Pakai</h2>
           <ul>
             {products
-              .filter((p) => p.published)
+              .filter(isPublished)
               .map((p) => (
                 <li key={p.id}>
                   <Link href={`/toko/${getProductSlug(p)}`}>{p.title}</Link>
@@ -120,12 +121,12 @@ export default async function HomePage() {
               ))}
           </ul>
         </section>
-        {certificates.filter((c) => c.published).length > 0 && (
+        {certificates.filter(isPublished).length > 0 && (
           <section aria-label="Daftar Sertifikat Narasumber dan Kompetensi">
             <h2>Sertifikat Narasumber &amp; Kompetensi</h2>
             <ul>
               {certificates
-                .filter((c) => c.published)
+                .filter(isPublished)
                 .map((c) => (
                   <li key={c.id}>
                     <Link href="/sertifikat">{c.title}</Link>

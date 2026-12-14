@@ -167,8 +167,8 @@ export async function generateWhatsAppReply(
   } else {
     localReply =
       lang === "en"
-        ? `Hello! Thank you for reaching out. I've received your message. You can explore my portfolio, services, and digital products at https://sigitadi.id, or track project collaboration at https://freelanceops.sigitadi.id. Mas Sigit will also get back to you shortly!`
-        : `Halo! Terima kasih telah menghubungi kami. Pesan Anda telah kami terima. Anda dapat melihat katalog produk, portofolio, dan layanan kami di https://sigitadi.id, atau kolaborasi jasa di https://freelanceops.sigitadi.id. Mas Sigit juga akan segera merespons Anda kembali!`;
+        ? `Hello! Thank you for reaching out. I've received your message. You can explore my portfolio, services, and digital products at https://sigitadi.id, or track project collaboration at https://agency.sigitadi.id. Mas Sigit will also get back to you shortly!`
+        : `Halo! Terima kasih telah menghubungi kami. Pesan Anda telah kami terima. Anda dapat melihat katalog produk, portofolio, dan layanan kami di https://sigitadi.id, atau kolaborasi jasa di https://agency.sigitadi.id. Mas Sigit juga akan segera merespons Anda kembali!`;
   }
   localReply = formatForWhatsApp(localReply);
 

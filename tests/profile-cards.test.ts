@@ -28,6 +28,12 @@ describe("profile-cards-meta & sanitizer", () => {
   it("workPreferences tidak menyediakan link download langsung melainkan jaminan respon & prompt kontak", () => {
     const prefs = DEFAULT_PROFILE_CARDS.workPreferences;
     expect(prefs.responseTimeSla).toContain("Jam");
+    // Tanpa janji respon <2 jam; kontak lewat email, bukan WhatsApp.
+    expect(prefs.responseTimeSla).not.toContain("< 2");
+    expect(prefs.responseTimeSlaEn).not.toContain("< 2");
+    expect(prefs.slaDescription).toContain("x@sigitadi.id");
+    expect(prefs.slaDescription).not.toContain("WhatsApp");
+    expect(prefs.slaDescriptionEn).not.toContain("WhatsApp");
     expect(prefs.contactPrompt).toBeDefined();
     expect(prefs.slaDescription).toBeDefined();
     // Memastikan tidak ada field cvUrl langsung di kartu profil untuk privasi resume

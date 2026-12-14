@@ -66,7 +66,7 @@ export const DEFAULT_FAQS: WAKnowledgeFAQ[] = [
   {
     id: "faq-5",
     question: "Bagaimana jika saya ingin diskusi proyek khusus atau kustom?",
-    answer: "Anda bisa langsung menyampaikan detail kebutuhan Anda di chat ini, atau Mas Sigit dapat menjadwalkan sesi meeting online / konsultasi via platform FreelanceOps (freelanceops.sigitadi.id).",
+    answer: "Anda bisa langsung menyampaikan detail kebutuhan Anda di chat ini, atau Mas Sigit dapat menjadwalkan sesi meeting online / konsultasi via Agency Hub (agency.sigitadi.id).",
     category: "umum",
     enabled: true,
     updatedAt: new Date().toISOString(),
