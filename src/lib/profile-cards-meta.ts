@@ -373,9 +373,9 @@ export function sanitizeProfileCards(input: unknown): ProfileCardsConfig {
               : v;
           })(),
           slaDescription: (() => {
-            const v = raw.workPreferences.slaDescription !== undefined && raw.workPreferences.slaDescription !== null
+            const v: string = raw.workPreferences.slaDescription !== undefined && raw.workPreferences.slaDescription !== null
               ? String(raw.workPreferences.slaDescription)
-              : DEFAULT_PROFILE_CARDS.workPreferences.slaDescription;
+              : (DEFAULT_PROFILE_CARDS.workPreferences.slaDescription ?? "");
             return /whatsapp/i.test(v) ? (DEFAULT_PROFILE_CARDS.workPreferences.slaDescription ?? v) : v;
           })(),
           slaDescriptionEn: (() => {
