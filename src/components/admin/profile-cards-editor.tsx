@@ -103,7 +103,7 @@ export function ProfileCardsEditor({ cards, onChange }: ProfileCardsEditorProps)
   const handleAddCollabType = () => {
     const updated = [
       ...cards.workPreferences.collaborationTypes,
-      { title: "Lingkup Rekayasa Baru", titleEn: "New Engineering Scope" },
+      { title: "Bidang Kerja Sama Baru", titleEn: "New Collaboration Scope" },
     ];
     handleUpdatePreferences("collaborationTypes", updated);
   };
@@ -137,7 +137,7 @@ export function ProfileCardsEditor({ cards, onChange }: ProfileCardsEditorProps)
       roleEn: "New Role",
       company: "Nama Perusahaan / Proyek",
       companyEn: "Company / Project Name",
-      description: "Deskripsi tanggung jawab dan pencapaian rekayasa...",
+      description: "Deskripsi tanggung jawab dan pencapaian kerja...",
       descriptionEn: "Description of responsibilities and achievements...",
       badges: ["Next.js", "TypeScript"],
     };
@@ -436,7 +436,7 @@ export function ProfileCardsEditor({ cards, onChange }: ProfileCardsEditorProps)
                 rows={2}
                 value={cards.workPreferences.slaDescription ?? ""}
                 onChange={(e) => handleUpdatePreferences("slaDescription", e.target.value)}
-                placeholder="Konsultasi rekayasa langsung dengan penilaian kelayakan cepat."
+                placeholder="Konsultasi langsung, dibalas cepat dengan penilaian kelayakan."
                 className="text-xs"
               />
             </div>
@@ -454,13 +454,13 @@ export function ProfileCardsEditor({ cards, onChange }: ProfileCardsEditorProps)
         </div>
 
         {/* ========================================================
-            GRUP 2: LINGKUP REKAYASA & KOLABORASI
+            GRUP 2: BIDANG KERJA SAMA
             ======================================================== */}
         <div className="space-y-3 p-3.5 bg-muted/20 border border-[var(--vt-edge-lo-2)] rounded-md">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
               <Briefcase className="h-3.5 w-3.5 text-primary" />
-              <span>Lingkup Rekayasa &amp; Kolaborasi ({cards.workPreferences.collaborationTypes.length})</span>
+              <span>Bidang Kerja Sama ({cards.workPreferences.collaborationTypes.length})</span>
             </div>
             <Button
               type="button"
@@ -504,12 +504,12 @@ export function ProfileCardsEditor({ cards, onChange }: ProfileCardsEditorProps)
         </div>
 
         {/* ========================================================
-            GRUP 3: ARSENAL STACK TEKNOLOGI
+            GRUP 3: KEAHLIAN UTAMA
             ======================================================== */}
         <div className="space-y-3 p-3.5 bg-muted/20 border border-[var(--vt-edge-lo-2)] rounded-md">
           <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
             <Layers className="h-3.5 w-3.5 text-primary" />
-            <span>Arsenal Stack Teknologi Utama ({cards.techStack.length} Kategori)</span>
+            <span>Keahlian Utama ({cards.techStack.length} Kategori)</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
