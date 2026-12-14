@@ -190,36 +190,6 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                   );
                 })}
               </ul>
-              {/* Tautan internal ke semua halaman topik layanan (SEO) */}
-              <nav aria-label={isEn ? "Service topic pages" : "Halaman topik layanan"} className="pt-1">
-                <div className="text-[10px] font-mono font-bold text-muted-foreground pb-1">
-                  {isEn ? "SERVICE TOPICS" : "TOPIK LAYANAN"}
-                </div>
-                <ul className="flex flex-wrap gap-1">
-                  {[
-                    { href: "/narasumber", id: "Narasumber AI & Cybersecurity", en: "AI & Cybersecurity Speaker" },
-                    { href: "/audit-keamanan-website", id: "Audit Keamanan Website", en: "Website Security Audit" },
-                    { href: "/ai-trainer", id: "AI Trainer & LLM Evaluator", en: "AI Trainer & LLM Evaluator" },
-                    { href: "/integrasi-ai", id: "Integrasi AI untuk Bisnis", en: "AI Integration for Business" },
-                    { href: "/pembuatan-web-app", id: "Pembuatan Web App & MVP", en: "Web App & MVP Development" },
-                    { href: "/konsultan-wazuh-siem", id: "Konsultan Wazuh SIEM", en: "Wazuh SIEM Consultant" },
-                    { href: "/pelatihan-prompt-engineering", id: "Pelatihan Prompt Engineering", en: "Prompt Engineering Training" },
-                    { href: "/chatbot-whatsapp-ai", id: "Chatbot WhatsApp AI", en: "WhatsApp AI Chatbot" },
-                    { href: "/keamanan-siber-umkm", id: "Keamanan Siber UMKM", en: "Cybersecurity for MSMEs" },
-                    { href: "/otomasi-workflow-ai", id: "Otomasi Workflow AI", en: "AI Workflow Automation" },
-                    { href: "/jasa-evaluasi-llm", id: "Jasa Evaluasi LLM", en: "LLM Evaluation Services" },
-                  ].map((topic) => (
-                    <li key={topic.href} className="min-w-0">
-                      <Link
-                        href={topic.href}
-                        className="inline-block max-w-full px-1.5 py-0.5 bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs text-[10px] font-bold text-[var(--vt-ink)] hover:underline hover:border-primary break-words"
-                      >
-                        {isEn ? topic.en : topic.id}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
             </div>
 
             {/* Baris 1 kanan: Pengalaman */}
