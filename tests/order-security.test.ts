@@ -12,6 +12,10 @@ vi.mock("react", () => ({
 
 vi.mock("next/cache", () => ({
   revalidatePath: vi.fn(),
+  // data-cache.ts: di test tanpa DB cache dilewati; passthrough cukup.
+  unstable_cache: (fn: () => Promise<unknown>) => fn,
+  updateTag: vi.fn(),
+  revalidateTag: vi.fn(),
 }));
 
 vi.mock("next/headers", () => ({

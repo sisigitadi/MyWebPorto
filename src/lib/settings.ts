@@ -37,7 +37,11 @@ function unwrapDoubleEncodedJson(val: unknown): unknown {
   return val;
 }
 
-async function fetchSettingRaw(key: string): Promise<unknown> {
+async function fetchSettingRaw(key: string, strict = false): Promise<unknown> {
+  if (strict && !isDbConnected) {
+    // Jalur cache data publik: fallback tidak boleh ikut ter-cache.
+    throw new Error(`getSetting strict "${key}": database tidak terhubung`);
+  }
   if (isDbConnected) {
     try {
       const rows = await db.select().from(settings).where(eq(settings.key, key)).limit(1);
@@ -45,6 +49,7 @@ async function fetchSettingRaw(key: string): Promise<unknown> {
         return unwrapDoubleEncodedJson(rows[0].value ?? null);
       }
     } catch (dbErr) {
+      if (strict) throw dbErr;
       console.warn(`getSetting: DB query gagal untuk "${key}", beralih ke fallback lokal:`, dbErr);
     }
   }
@@ -55,7 +60,17 @@ async function fetchSettingRaw(key: string): Promise<unknown> {
 const getRequestSettingsCache = cache(() => new Map<string, unknown>());
 
 /** Baca satu pengaturan (ter-parse), atau null bila tidak ada / gagal. Ter-memoize per-request. */
-export async function getSetting<T>(key: string): Promise<T | null> {
+export async function getSetting<T>(
+  key: string,
+  options?: { strict?: boolean }
+): Promise<T | null> {
+  if (options?.strict) {
+    // Untuk loader Data Cache (src/lib/data-cache.ts): error DB harus
+    // melempar agar fallback tidak ter-cache, dan memo per-request
+    // dilewati agar hasil fallback request ini tidak menyamar jadi data DB.
+    const val = await fetchSettingRaw(key, true);
+    return (val as T) ?? null;
+  }
   try {
     if (process.env.NODE_ENV === "test" || process.env.VITEST) {
       const val = await fetchSettingRaw(key);

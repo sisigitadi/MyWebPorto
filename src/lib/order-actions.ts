@@ -18,6 +18,7 @@ export type { BankAccountItem, CreateOrderInput };
 
 import { cache } from "react";
 import { revalidatePath } from "next/cache";
+import { bustSiteDataCache, getCachedSiteData } from "@/lib/data-cache";
 import {
   DEFAULT_STORE_CONFIG,
   type InternationalPaymentConfig,
@@ -32,10 +33,11 @@ export type { InternationalPaymentConfig, PaymentMethodsConfig, StoreConfig };
  * Mengambil konfigurasi toko terpusat dari tabel settings (key "store_config").
  * Bila belum pernah diatur, fallback otomatis ke paymentQrUrl & paymentBankInfo di profil.
  */
-const getStoreConfigInternal = cache(async (): Promise<StoreConfig> => {
+async function getStoreConfigInternal(strict = false): Promise<StoreConfig> {
   const profile = await getProfile().catch(() => null);
 
   if (!isDbConnected) {
+    if (strict) throw new Error("getStoreConfig strict: database tidak terhubung");
     return {
       ...DEFAULT_STORE_CONFIG,
       adminWhatsapp: profile?.phone || "",
@@ -89,6 +91,7 @@ const getStoreConfigInternal = cache(async (): Promise<StoreConfig> => {
       allowPaymentProofUpload: true,
     };
   } catch (err) {
+    if (strict) throw err;
     console.error("[order-actions] getStoreConfig gagal:", err);
     return {
       ...DEFAULT_STORE_CONFIG,
@@ -99,10 +102,17 @@ const getStoreConfigInternal = cache(async (): Promise<StoreConfig> => {
       allowPaymentProofUpload: true,
     };
   }
-});
+}
+
+const getStoreConfigCached = cache(async (): Promise<StoreConfig> =>
+  getCachedSiteData("store-config", () => getStoreConfigInternal(true), {
+    fallback: () => getStoreConfigInternal(false),
+    lastResort: DEFAULT_STORE_CONFIG,
+  })
+);
 
 export async function getStoreConfig(): Promise<StoreConfig> {
-  return getStoreConfigInternal();
+  return getStoreConfigCached();
 }
 
 /**
@@ -184,7 +194,9 @@ export async function saveStoreConfig(data: Partial<StoreConfig>) {
       detail: `Memperbarui konfigurasi metode pembayaran & rekening (WA: ${updated.adminWhatsapp || "-"}, ${updatedBankAccounts.length} rekening)`,
     });
 
-    // Revalidasi rute yang terpengaruh konfigurasi toko
+    // Revalidasi rute yang terpengaruh konfigurasi toko (+ profil ikut
+    // berubah di atas, jadi cache data publik dibuang sekalian)
+    bustSiteDataCache();
     revalidatePath("/");
     revalidatePath("/(public)", "layout");
     revalidatePath("/toko");
