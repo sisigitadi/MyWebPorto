@@ -87,6 +87,16 @@ export function isPublicCareerItem(item: Pick<CareerItem, "role" | "company">): 
   return !hidden;
 }
 
+/**
+ * Item keahlian yang sengaja tidak ditampilkan (keputusan pemilik,
+ * 14 Des 2026, agar Keahlian Utama ringkas). Disaring di tampilan
+ * supaya tetap berlaku walau data admin menimpa default kode.
+ */
+const HIDDEN_SKILL_ITEMS = new Set(["gemini api", "audit keamanan web", "fastapi", "otomasi sistem"]);
+export function isPublicSkillItem(item: string): boolean {
+  return !HIDDEN_SKILL_ITEMS.has(item.trim().toLowerCase());
+}
+
 export interface PhilosophyItem {
   id: string;
   principle: string;
@@ -114,28 +124,28 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
       title: "AI & LLM",
       titleEn: "AI & LLM",
       iconName: "cpu",
-      items: ["LLM Evaluation", "Prompt Engineering", "Gemini API", "AI Workflow Automation", "n8n"],
+      items: ["LLM Evaluation", "Prompt Engineering", "AI Workflow Automation", "n8n"],
     },
     {
       id: "cybersecurity-soc",
       title: "Cybersecurity & SOC",
       titleEn: "Cybersecurity & SOC",
       iconName: "shield",
-      items: ["Wazuh SIEM", "SOC Monitoring", "Incident Response", "Audit Keamanan Web", "Linux Hardening"],
+      items: ["Wazuh SIEM", "SOC Monitoring", "Incident Response", "Linux Hardening"],
     },
     {
       id: "web-development",
       title: "Pengembangan Web",
       titleEn: "Web Development",
       iconName: "layout",
-      items: ["TypeScript", "JavaScript", "Next.js", "React", "Tailwind CSS", "Node.js", "FastAPI"],
+      items: ["TypeScript", "JavaScript", "Next.js", "React", "Tailwind CSS", "Node.js"],
     },
     {
       id: "infrastructure-data",
       title: "Infrastruktur & Data",
       titleEn: "Infrastructure & Data",
       iconName: "server",
-      items: ["Python", "SQL", "PostgreSQL", "Docker", "Linux Server", "Otomasi Sistem"],
+      items: ["Python", "SQL", "PostgreSQL", "Docker", "Linux Server"],
     },
   ],
   // Riwayat nyata pemilik (sumber: admin/LinkedIn, terverifikasi 14 Des 2026).

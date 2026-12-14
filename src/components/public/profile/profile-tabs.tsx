@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { CertificateData } from "@/lib/dummy-data";
 import { CERTIFICATE_CATEGORY_META, getVisibleCertificates } from "@/lib/certificates";
-import { ProfileCardsConfig, EDUCATION, isPublicCareerItem } from "@/lib/profile-cards-meta";
+import { ProfileCardsConfig, EDUCATION, isPublicCareerItem, isPublicSkillItem } from "@/lib/profile-cards-meta";
 import { useTranslation } from "@/lib/i18n";
 
 export interface ProfileCardProps {
@@ -132,7 +132,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                         <span>{title}:</span>
                       </div>
                       <div className="flex flex-wrap gap-1">
-                        {category.items.map((tech, idx) => (
+                        {category.items.filter(isPublicSkillItem).map((tech, idx) => (
                           <span
                             key={idx}
                             className="px-1.5 py-0.5 bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs text-[var(--vt-ink)] font-bold"
