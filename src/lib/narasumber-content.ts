@@ -9,7 +9,7 @@
 
 export const NARASUMBER_PATH = "/narasumber";
 export const NARASUMBER_EMAIL = "x@sigitadi.id";
-export const NARASUMBER_AGENCY_URL = "https://agency.sigitadi.id/";
+export const NARASUMBER_AGENCY_URL = "https://agency.sigitadi.id/?layanan=narasumber";
 
 export interface NarasumberTopic {
   titleId: string;

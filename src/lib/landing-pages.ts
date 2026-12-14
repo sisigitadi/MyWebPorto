@@ -12,6 +12,20 @@
 export const LANDING_CONTACT_EMAIL = "x@sigitadi.id";
 export const LANDING_AGENCY_URL = "https://agency.sigitadi.id/";
 
+/** Tautan undangan/penawaran: Agency Hub dengan paket layanan terpilih otomatis. */
+export function agencyUrlForService(slug: string): string {
+  return `${LANDING_AGENCY_URL}?layanan=${encodeURIComponent(slug)}`;
+}
+
+/** Label CTA undangan yang natural per layanan (satu CTA utama per halaman). */
+export function inviteLabelForService(slug: string, isEn: boolean): string {
+  if (slug === "narasumber") return isEn ? "Invite as Speaker" : "Undang sebagai Narasumber";
+  if (slug === "pelatihan-prompt-engineering") return isEn ? "Book Prompt Engineering Training" : "Undang Pelatihan Prompt Engineering";
+  if (slug === "konsultan-wazuh-siem") return isEn ? "Request a Wazuh SIEM Quote" : "Minta Penawaran Konsultan Wazuh SIEM";
+  if (slug === "audit-keamanan-website") return isEn ? "Request a Security Audit Quote" : "Minta Penawaran Audit Keamanan";
+  return isEn ? "Request a Quote" : "Minta Penawaran";
+}
+
 export interface LandingTopic { titleId: string; titleEn: string; descId: string; descEn: string }
 export interface LandingProof { titleId: string; titleEn: string; issuer: string; detailId: string; detailEn: string }
 export interface LandingFaq { questionId: string; answerId: string; questionEn: string; answerEn: string }

@@ -76,7 +76,7 @@ export function NarasumberContent() {
                   className="vt-btn vt-btn-chrome px-3 sm:px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-initial"
                 >
                   <Globe className="h-4 w-4" />
-                  {isEn ? "Start a Request at Agency Hub" : "Mulai Permintaan di Agency Hub"}
+                  {isEn ? "Invite as Speaker" : "Undang sebagai Narasumber"}
                 </a>
               </div>
             </section>
