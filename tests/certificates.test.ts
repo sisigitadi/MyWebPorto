@@ -5,6 +5,7 @@ import {
   getCertificateValidityStatus,
   getPublicCredentialId,
   getVisibleCertificates,
+  resolveCertificateCredentialUrl,
   resolveCertificateImageUrl,
 } from "@/lib/certificates";
 
@@ -164,5 +165,42 @@ describe("resolveCertificateImageUrl (sampul bawaan sertifikat sorotan)", () => 
 
   it("mengembalikan null untuk sertifikat tanpa sampul bawaan", () => {
     expect(resolveCertificateImageUrl({ title: "Sertifikat Tanpa Gambar Bawaan" })).toBeNull();
+  });
+});
+
+describe("resolveCertificateCredentialUrl (tautan verifikasi resmi)", () => {
+  it("isian admin https selalu menang", () => {
+    expect(
+      resolveCertificateCredentialUrl({ credentialUrl: "https://example.com/verify", credentialId: "H2J459XW3C" }),
+    ).toBe("https://example.com/verify");
+  });
+
+  it("memetakan ID/judul ke halaman verifikasi resmi yang ada", () => {
+    expect(resolveCertificateCredentialUrl({ credentialId: "H2J459XW3C" })).toBe(
+      "https://member.codingstudio.id/certificate/H2J459XW3C",
+    );
+    expect(resolveCertificateCredentialUrl({ credentialId: "KN4I83H5G3" })).toBe(
+      "https://member.codingstudio.id/certificate/KN4I83H5G3",
+    );
+    expect(resolveCertificateCredentialUrl({ title: "AI Foundation Deep Dive" })).toBe(
+      "https://member.codingstudio.id/certificate/Q0H7OHCHYW",
+    );
+    expect(resolveCertificateCredentialUrl({ title: "Computer Systems Engineering" })).toBe(
+      "https://member.codingstudio.id/certificate/UV2WH6HAK7",
+    );
+    expect(resolveCertificateCredentialUrl({ credentialId: "CSOC01112244312" })).toBe(
+      "https://www.cyberacademy.id/certificate/CSOC01112244312",
+    );
+    expect(resolveCertificateCredentialUrl({ title: "Penetration Testing Professional Certificate" })).toContain(
+      "linkedin.com/learning/certificates/80c5412",
+    );
+    expect(resolveCertificateCredentialUrl({ title: "Ubuntu Linux Professional Certificate" })).toContain(
+      "linkedin.com/learning/certificates/d7176ff",
+    );
+  });
+
+  it("null untuk sertifikat tanpa halaman verifikasi resmi", () => {
+    expect(resolveCertificateCredentialUrl({ title: "AI for Government of Indonesia Training" })).toBeNull();
+    expect(resolveCertificateCredentialUrl({ title: "Security Monitoring dengan Wazuh" })).toBeNull();
   });
 });
