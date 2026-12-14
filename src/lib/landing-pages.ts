@@ -13,6 +13,8 @@ export const LANDING_AGENCY_URL = "https://agency.sigitadi.id/";
 export interface LandingTopic { titleId: string; titleEn: string; descId: string; descEn: string }
 export interface LandingProof { titleId: string; titleEn: string; issuer: string; detailId: string; detailEn: string }
 export interface LandingFaq { questionId: string; answerId: string; questionEn: string; answerEn: string }
+export interface LandingRelated { href: string; labelId: string; labelEn: string; descId: string; descEn: string }
+export interface LandingStep { titleId: string; titleEn: string; descId: string; descEn: string }
 
 export interface LandingPage {
   slug: string;
@@ -49,6 +51,11 @@ export interface LandingPage {
   serviceType: string;
   jobTitle: string;
   llmsLine: string;
+  /** Paragraf jawaban langsung (quotable AI search): siapa, bisa apa, bukti, di mana. */
+  answerId?: string;
+  answerEn?: string;
+  process?: LandingStep[];
+  related?: LandingRelated[];
 }
 
 const contactFaq = (needId: string, needEn: string): LandingFaq => ({
@@ -279,6 +286,120 @@ export const LANDING_PAGES: LandingPage[] = [
     llmsLine: "Pembuatan web app & MVP Next.js/TypeScript untuk UMKM dan institusi, dengan integrasi AI dan keamanan sejak awal.",
   },
 ];
+
+
+/** Jawaban langsung, proses, dan tautan terkait per halaman (SEO/GEO). */
+const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" | "process" | "related">> = {
+  "audit-keamanan-website": {
+    answerId: "Sigit Adi Irianto adalah SOC Analyst dan konsultan Wazuh SIEM di Jakarta/Tangerang yang melayani audit keamanan website, hardening server Linux, dan implementasi monitoring Wazuh untuk perusahaan dan institusi di Indonesia, onsite maupun remote. Bukti pengalamannya: SOC Analyst di PT. Prospera Consulting Engineers (2025), koordinator penanganan insiden siber di Kementerian Dalam Negeri (2024), dan sertifikat SOC Analyst dari Cyber Academy Indonesia.",
+    answerEn: "Sigit Adi Irianto is a SOC Analyst and Wazuh SIEM consultant in Jakarta/Tangerang providing website security audits, Linux server hardening, and Wazuh monitoring implementation for companies and institutions in Indonesia, onsite or remote. Proof: SOC Analyst at PT. Prospera Consulting Engineers (2025), cyber incident handling coordinator at the Ministry of Home Affairs (2024), and a SOC Analyst certificate from Cyber Academy Indonesia.",
+    process: [
+      { titleId: "1. Pemetaan aset & risiko", titleEn: "1. Asset & risk mapping", descId: "Menentukan website/server yang diaudit, data yang dilindungi, dan ancaman yang paling relevan.", descEn: "Defining the websites/servers in scope, the data to protect, and the most relevant threats." },
+      { titleId: "2. Audit & laporan prioritas", titleEn: "2. Audit & prioritized report", descId: "Pemeriksaan celah dengan laporan tingkat risiko dan urutan perbaikan yang realistis untuk tim Anda.", descEn: "Weakness checks with a risk-rated report and a realistic fix order for your team." },
+      { titleId: "3. Hardening & monitoring", titleEn: "3. Hardening & monitoring", descId: "Perbaikan konfigurasi dan, bila perlu, pemasangan Wazuh SIEM agar serangan berikutnya terdeteksi dini.", descEn: "Configuration fixes and, where needed, Wazuh SIEM setup so the next attack is detected early." },
+    ],
+    related: [
+      { href: "/sertifikat", labelId: "Sertifikat SOC Analyst & kredensial", labelEn: "SOC Analyst certificate & credentials", descId: "Bukti sertifikasi keamanan yang tercatat resmi.", descEn: "Officially recorded security certifications." },
+      { href: "/proyek/sentinel-soc", labelId: "Proyek Sentinel SOC", labelEn: "Sentinel SOC project", descId: "Dasbor monitoring keamanan siber yang pernah dibangun.", descEn: "A cybersecurity monitoring dashboard he built." },
+      { href: "/artikel/linux-server-hardening-untuk-developer", labelId: "Artikel: Linux Server Hardening", labelEn: "Article: Linux Server Hardening", descId: "Checklist hardening server dari pengalaman praktik.", descEn: "A server-hardening checklist from hands-on practice." },
+      { href: "/artikel/panduan-ssh-untuk-mengamankan-akses-server", labelId: "Artikel: Panduan SSH Aman", labelEn: "Article: Secure SSH Guide", descId: "Mengamankan akses server jarak jauh dengan SSH.", descEn: "Securing remote server access with SSH." },
+    ],
+  },
+  "ai-trainer": {
+    answerId: "Sigit Adi Irianto adalah AI Trainer & LLM Evaluator asal Indonesia yang sejak Juni 2024 mengevaluasi 1.000+ pasangan prompt-respons untuk platform evaluasi AI, menilai faktualitas, kepatuhan instruksi, keamanan, dan kewajaran bahasa Indonesia. Ia juga narasumber bimtek Mastering AI Tools and Prompt Engineering (PLATINDO, 2025) dan pembuat PromptMatrix 2.0, platform benchmarking prompt multi-LLM.",
+    answerEn: "Sigit Adi Irianto is an Indonesian AI Trainer & LLM Evaluator who since June 2024 has evaluated 1,000+ prompt-response pairs for AI evaluation platforms, judging factuality, instruction-following, safety, and natural Indonesian. He is also a Mastering AI Tools and Prompt Engineering technical-guidance speaker (PLATINDO, 2025) and builder of PromptMatrix 2.0, a multi-LLM prompt benchmarking platform.",
+    process: [
+      { titleId: "1. Tentukan yang dinilai", titleEn: "1. Define what is judged", descId: "Faktualitas, instruksi, keamanan, atau nuansa bahasa — rubriknya disepakati di awal.", descEn: "Factuality, instructions, safety, or language nuance — the rubric is agreed upfront." },
+      { titleId: "2. Evaluasi & pengujian prompt", titleEn: "2. Evaluation & prompt testing", descId: "Jawaban model dinilai dan prompt diuji dengan skenario nyata, termasuk perbandingan antar-model.", descEn: "Model answers are judged and prompts tested with real scenarios, including cross-model comparison." },
+      { titleId: "3. Rekomendasi perbaikan", titleEn: "3. Improvement recommendations", descId: "Hasil dirangkum jadi pola kesalahan dan langkah perbaikan yang bisa langsung dikerjakan tim.", descEn: "Results are summarized into error patterns and fixes your team can act on directly." },
+    ],
+    related: [
+      { href: "/proyek/promptmatrix-2-0", labelId: "Proyek PromptMatrix 2.0", labelEn: "PromptMatrix 2.0 project", descId: "Benchmarking prompt dengan perbandingan multi-LLM paralel.", descEn: "Prompt benchmarking with parallel multi-LLM comparison." },
+      { href: "/narasumber", labelId: "Narasumber AI & Cybersecurity", labelEn: "AI & Cybersecurity speaker", descId: "Training AI tools dan prompt engineering untuk tim.", descEn: "AI tools and prompt engineering training for teams." },
+      { href: "/artikel/integrasi-ai-generatif-aman-untuk-aplikasi-bisnis", labelId: "Artikel: Integrasi AI Generatif yang Aman", labelEn: "Article: Safe Generative AI Integration", descId: "Prompt injection, data sensitif, dan validasi hasil AI.", descEn: "Prompt injection, sensitive data, and AI output validation." },
+      { href: "/sertifikat", labelId: "Sertifikat AI & kredensial", labelEn: "AI certificates & credentials", descId: "Sertifikat AI dari Microsoft, Hacktiv8, dan Coding Studio.", descEn: "AI certificates from Microsoft, Hacktiv8, and Coding Studio." },
+    ],
+  },
+  "integrasi-ai": {
+    answerId: "Sigit Adi Irianto menyediakan jasa integrasi AI untuk UMKM dan institusi di Indonesia: bot otomasi, sistem WhatsApp untuk bisnis, dan workflow LLM yang terhubung ke data perusahaan, dirancang dengan keamanan data dan serah-terima ke admin manusia. Latar belakangnya AI Trainer & LLM Evaluator sejak 2024 plus cybersecurity, jadi integrasinya tidak asal jalan.",
+    answerEn: "Sigit Adi Irianto provides AI integration services for SMEs and institutions in Indonesia: automation bots, WhatsApp systems for business, and LLM workflows connected to company data, designed with data safety and human handover. His background as an AI Trainer & LLM Evaluator since 2024 plus cybersecurity means integrations are built properly, not just made to run.",
+    process: [
+      { titleId: "1. Petakan prosesnya", titleEn: "1. Map the process", descId: "Proses mana yang berulang dan layak dibantu AI, data apa yang boleh diakses bot.", descEn: "Which repetitive process AI should help with, and what data the bot may access." },
+      { titleId: "2. Bangun & uji terbatas", titleEn: "2. Build & pilot", descId: "Bot/workflow dibuat dan diuji dengan skenario nyata sebelum dipakai pelanggan.", descEn: "The bot/workflow is built and tested with real scenarios before customers use it." },
+      { titleId: "3. Serah terima & pantau", titleEn: "3. Handover & monitor", descId: "Admin dilatih menangani eskalasi, dan kualitas jawaban bot dipantau berkala.", descEn: "Admins are trained on escalations, and bot answer quality is monitored regularly." },
+    ],
+    related: [
+      { href: "/ai-trainer", labelId: "AI Trainer & LLM Evaluator", labelEn: "AI Trainer & LLM Evaluator", descId: "Kenapa kualitas jawaban AI-nya terjaga: dievaluasi dari sisi evaluator.", descEn: "Why AI answer quality holds up: judged from the evaluator side." },
+      { href: "/artikel/integrasi-ai-generatif-aman-untuk-aplikasi-bisnis", labelId: "Artikel: Integrasi AI Generatif yang Aman", labelEn: "Article: Safe Generative AI Integration", descId: "Panduan keamanan integrasi AI untuk aplikasi bisnis.", descEn: "Security guidance for AI integration in business apps." },
+      { href: "/proyek/glosarium-ai-ml-data", labelId: "Proyek Glosarium AI 1.410 Entri", labelEn: "AI Glossary project, 1,410 entries", descId: "Glosarium AI/ML/Data bahasa Indonesia yang ia bangun.", descEn: "The Indonesian AI/ML/Data glossary he built." },
+      { href: "/pembuatan-web-app", labelId: "Pembuatan Web App & MVP", labelEn: "Web App & MVP development", descId: "Butuh aplikasinya sekalian? Web app Next.js dengan AI di dalamnya.", descEn: "Need the app too? Next.js web apps with AI inside." },
+    ],
+  },
+  "pembuatan-web-app": {
+    answerId: "Sigit Adi Irianto adalah developer web app Next.js dan TypeScript di Jakarta/Tangerang yang membangun MVP, SaaS kustom, dan sistem operasional untuk UMKM dan institusi di Indonesia, dengan integrasi AI dan keamanan sejak awal. Contoh karyanya yang bisa dicoba: sigitadi.id dengan CMS sendiri, Glosarium AI 1.410 entri, SmartCV, dan Sentinel SOC.",
+    answerEn: "Sigit Adi Irianto is a Next.js and TypeScript web app developer in Jakarta/Tangerang building MVPs, custom SaaS, and operational systems for SMEs and institutions in Indonesia, with AI integration and security from day one. Work you can try: sigitadi.id with its own CMS, the 1,410-entry AI Glossary, SmartCV, and Sentinel SOC.",
+    process: [
+      { titleId: "1. Sepakati fitur inti", titleEn: "1. Agree the core features", descId: "MVP difokuskan ke fitur yang paling menentukan, bukan semua keinginan sekaligus.", descEn: "The MVP focuses on the features that matter most, not every wish at once." },
+      { titleId: "2. Bangun dengan pratinjau", titleEn: "2. Build with previews", descId: "Anda mencoba versi berjalan secara berkala dan memberi masukan sebelum jauh.", descEn: "You try running versions regularly and give feedback before it goes too far." },
+      { titleId: "3. Serah terima & kembangkan", titleEn: "3. Handover & grow", descId: "Struktur sistem dijelaskan saat serah terima; fondasinya siap dikembangkan bertahap.", descEn: "The system structure is explained at handover; the foundation is ready to grow in stages." },
+    ],
+    related: [
+      { href: "/proyek", labelId: "Semua proyek web app", labelEn: "All web app projects", descId: "Glosarium AI, SmartCV, Sentinel SOC, dan lainnya.", descEn: "AI Glossary, SmartCV, Sentinel SOC, and more." },
+      { href: "/integrasi-ai", labelId: "Integrasi AI & Bot Otomasi", labelEn: "AI Integration & Automation Bots", descId: "Tambahkan asisten AI dan otomasi ke aplikasi Anda.", descEn: "Add AI assistants and automation to your app." },
+      { href: "/audit-keamanan-website", labelId: "Audit Keamanan Website", labelEn: "Website Security Audit", descId: "Sudah punya web? Periksa keamanannya sebelum insiden.", descEn: "Already have a website? Check its security before an incident." },
+      { href: "/artikel/arsitektur-retro-os-nextjs-15", labelId: "Artikel: Arsitektur Retro OS Next.js", labelEn: "Article: Retro OS Next.js Architecture", descId: "Di balik layar membangun sigitadi.id dengan Next.js.", descEn: "Behind the scenes of building sigitadi.id with Next.js." },
+    ],
+  },
+};
+
+for (const page of LANDING_PAGES) {
+  Object.assign(page, LANDING_EXTRAS[page.slug]);
+}
+
+/** FAQ tambahan per halaman: pertanyaan nyata pencari jasa. */
+const LANDING_EXTRA_FAQ: Record<string, LandingFaq[]> = {
+  "audit-keamanan-website": [
+    { questionId: "Apakah audit mengganggu website yang sedang berjalan?", answerId: "Tidak. Pemeriksaan dirancang tidak mengganggu layanan; pengujian yang berisiko dibahas dan dijadwalkan dulu bersama Anda.", questionEn: "Will the audit disrupt our live website?", answerEn: "No. Checks are designed to avoid disrupting service; anything risky is discussed and scheduled with you first." },
+    { questionId: "Kami belum punya tim SOC, apakah Wazuh tetap masuk akal?", answerId: "Masuk akal bila dirancang ramping: agen dan aturan deteksi seperlunya, alert yang sedikit tapi penting, dan playbook sederhana. Tujuannya terlihat saat ada serangan, bukan menambah beban.", questionEn: "We have no SOC team yet — does Wazuh still make sense?", answerEn: "Yes, if kept lean: only the agents and detection rules you need, few but important alerts, and simple playbooks. The goal is visibility during an attack, not extra burden." },
+  ],
+  "ai-trainer": [
+    { questionId: "Apa bedanya AI trainer dengan prompt engineer biasa?", answerId: "AI trainer/LLM evaluator menilai kualitas jawaban model secara sistematis — faktualitas, instruksi, keamanan — sedangkan prompt engineer fokus menyusun prompt. Pengalaman evaluasi membuat prompt yang disusun teruji, bukan sekadar terasa bagus.", questionEn: "How is an AI trainer different from a prompt engineer?", answerEn: "An AI trainer/LLM evaluator systematically judges model answer quality — factuality, instructions, safety — while a prompt engineer focuses on writing prompts. Evaluation experience means prompts are tested, not just felt to be good." },
+    { questionId: "Apakah bisa kerja sama remote dari luar Indonesia?", answerId: "Bisa. Kerja evaluasi dan pengujian prompt dilakukan remote; komunikasi via email dan dokumen bersama. Pelatihan tim bisa online via Zoom.", questionEn: "Can you collaborate remotely from outside Indonesia?", answerEn: "Yes. Evaluation and prompt testing are remote, via email and shared documents. Team training can run online via Zoom." },
+  ],
+  "integrasi-ai": [
+    { questionId: "Proses apa yang paling cocok dibantu AI duluan?", answerId: "Yang berulang dan polanya jelas: menjawab pertanyaan pelanggan yang sama, merangkum, mengklasifikasi, dan memindahkan data antar-sistem. Mulai dari satu proses, buktikan hasilnya, baru perluas.", questionEn: "Which process should AI help with first?", answerEn: "Repetitive, well-patterned work: answering the same customer questions, summarizing, classifying, and moving data between systems. Start with one process, prove it, then expand." },
+    { questionId: "Apakah harus ganti sistem yang sudah ada?", answerId: "Umumnya tidak. Integrasi AI menempel ke proses dan kanal yang sudah jalan, termasuk WhatsApp bisnis yang sudah dipakai pelanggan Anda.", questionEn: "Do we have to replace our existing systems?", answerEn: "Usually not. AI integration attaches to processes and channels already running, including the business WhatsApp your customers already use." },
+  ],
+  "pembuatan-web-app": [
+    { questionId: "Kenapa Next.js, bukan WordPress?", answerId: "Untuk sistem kerja dan aplikasi interaktif, Next.js memberi kecepatan, keamanan, dan ruang tumbuh yang lebih baik. Untuk sekadar halaman promosi sederhana, itu akan dikatakan terus terang di awal.", questionEn: "Why Next.js instead of WordPress?", answerEn: "For work systems and interactive apps, Next.js gives better speed, security, and room to grow. For a simple promo page, that will be said honestly upfront." },
+    { questionId: "Apakah web app-nya bisa sekalian ada fitur AI?", answerId: "Bisa — asisten, pencarian cerdas, atau otomasi di dalam aplikasi, dengan validasi hasil AI dan batasan data yang jelas.", questionEn: "Can the web app include AI features?", answerEn: "Yes — assistants, smart search, or automation inside the app, with AI output validation and clear data limits." },
+  ],
+};
+
+for (const page of LANDING_PAGES) {
+  page.faq = [...page.faq.slice(0, 2), ...(LANDING_EXTRA_FAQ[page.slug] ?? []), ...page.faq.slice(2)];
+}
+
+/**
+ * Layanan terkait untuk CTA di akhir artikel, berdasarkan slug/tag.
+ * Mengembalikan null bila artikel tidak nyambung ke layanan mana pun.
+ */
+export function serviceForArticle(slug: string, tags: string[] = []): { href: string; labelId: string; labelEn: string } | null {
+  const hay = `${slug} ${tags.join(" ")}`.toLowerCase();
+  if (/(ssh|hardening|malware|serangan-siber|cybersecurity|keamanan|security|wazuh|siem|soc)/.test(hay)) {
+    return { href: "/audit-keamanan-website", labelId: "Jasa Audit Keamanan Website & Konsultan Wazuh SIEM", labelEn: "Website Security Audit & Wazuh SIEM Consulting" };
+  }
+  if (/(prompt|llm|evaluasi|ai-trainer)/.test(hay)) {
+    return { href: "/ai-trainer", labelId: "AI Trainer & LLM Evaluator Indonesia", labelEn: "Indonesian AI Trainer & LLM Evaluator" };
+  }
+  if (/(gemini|chatgpt|integrasi-ai|generatif|bot|otomasi)/.test(hay)) {
+    return { href: "/integrasi-ai", labelId: "Jasa Integrasi AI & Bot Otomasi untuk Bisnis", labelEn: "AI Integration & Automation Bot Services" };
+  }
+  if (/(nextjs|retro-os|web-app|saas|portofolio)/.test(hay)) {
+    return { href: "/pembuatan-web-app", labelId: "Jasa Pembuatan Web App & MVP Next.js", labelEn: "Next.js Web App & MVP Development" };
+  }
+  return null;
+}
 
 export function getLandingPage(slug: string): LandingPage {
   const page = LANDING_PAGES.find((p) => p.slug === slug);

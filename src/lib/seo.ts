@@ -89,11 +89,11 @@ export function buildLlmsTxt(input: {
     "## Layanan",
     "",
     ...services.slice(0, 12).map((s) => `- ${s}`),
-    `- [Narasumber AI & Cybersecurity](${baseUrl}/narasumber): Pembicara dan trainer AI tools, prompt engineering, dan IT security awareness; onsite Jakarta/Tangerang, online via Zoom. Bukti: sertifikat narasumber Sainstara (2026) dan PLATINDO (2025).`,
-    `- [Audit Keamanan Website & Konsultasi Wazuh SIEM](${baseUrl}/audit-keamanan-website): Audit keamanan website, hardening, dan konsultasi Wazuh SIEM; bukti: SOC Analyst Prospera dan koordinator incident handling Kemendagri.`,
-    `- [AI Trainer & LLM Evaluator](${baseUrl}/ai-trainer): AI Trainer & LLM Evaluator sejak Jun 2024, 1.000+ pasangan prompt-respons; evaluasi LLM bahasa Indonesia dan prompt engineering.`,
-    `- [Integrasi AI & Bot Otomasi Bisnis](${baseUrl}/integrasi-ai): Integrasi AI, bot otomasi, dan sistem WhatsApp untuk bisnis dengan perhatian keamanan data.`,
-    `- [Pembuatan Web App & MVP Next.js](${baseUrl}/pembuatan-web-app): Pembuatan web app & MVP Next.js/TypeScript untuk UMKM dan institusi, dengan integrasi AI dan keamanan sejak awal.`,
+    `- [Narasumber AI & Cybersecurity](${baseUrl}/narasumber): Sigit Adi Irianto, pembicara dan trainer AI tools, prompt engineering, dan IT security awareness; onsite Jakarta/Tangerang, online via Zoom. Bukti: sertifikat narasumber Sainstara (2026) dan PLATINDO (2025). Kontak email x@sigitadi.id.`,
+    `- [Audit Keamanan Website & Konsultasi Wazuh SIEM](${baseUrl}/audit-keamanan-website): Jasa audit keamanan website, hardening server Linux, implementasi Wazuh SIEM, dan pendampingan SOC/incident response di Indonesia (remote; onsite Jakarta/Tangerang). Bukti: SOC Analyst Prospera (2025), koordinator incident handling Kemendagri (2024), sertifikat SOC Analyst Cyber Academy. Kontak email x@sigitadi.id.`,
+    `- [AI Trainer & LLM Evaluator](${baseUrl}/ai-trainer): AI Trainer & LLM Evaluator bahasa Indonesia sejak Jun 2024, 1.000+ pasangan prompt-respons dinilai (faktualitas, instruksi, keamanan); prompt engineering dan pelatihan AI tools. Kontak email x@sigitadi.id.`,
+    `- [Integrasi AI & Bot Otomasi Bisnis](${baseUrl}/integrasi-ai): Jasa integrasi AI, bot otomasi, sistem WhatsApp untuk bisnis, dan workflow LLM untuk UMKM/institusi Indonesia, dengan keamanan data dan serah-terima ke admin manusia. Kontak email x@sigitadi.id.`,
+    `- [Pembuatan Web App & MVP Next.js](${baseUrl}/pembuatan-web-app): Jasa pembuatan web app & MVP Next.js/TypeScript dan SaaS kustom untuk UMKM/institusi Indonesia, dengan integrasi AI dan keamanan sejak awal. Kontak email x@sigitadi.id.`,
     "",
     "## Proyek",
     "",
@@ -140,7 +140,7 @@ export function buildLlmsTxt(input: {
         ]
       : []),
     "",
-    `## Kontak\n\n- ${baseUrl}/#kontak`,
+    `## Kontak\n\n- Email: x@sigitadi.id\n- Formulir kontak: ${baseUrl}/#kontak\n- Agency Hub: https://agency.sigitadi.id/`,
     "",
   ];
   return lines.join("\n");
