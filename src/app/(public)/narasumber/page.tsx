@@ -7,7 +7,7 @@ import {
   NARASUMBER_FAQ,
   NARASUMBER_PATH,
   NARASUMBER_TOPICS,
-  NARASUMBER_WHATSAPP,
+  NARASUMBER_EMAIL,
 } from "@/lib/narasumber-content";
 
 const baseUrl = canonicalBaseUrl();
@@ -73,7 +73,7 @@ export default function NarasumberPage() {
       name: "Sigit Adi Irianto",
       url: baseUrl,
       jobTitle: "AI Trainer & LLM Evaluator, SOC Analyst",
-      telephone: `+${NARASUMBER_WHATSAPP}`,
+      email: NARASUMBER_EMAIL,
       sameAs: [
         "https://www.linkedin.com/in/sigitadi",
         "https://github.com/sisigitadi",
@@ -87,7 +87,7 @@ export default function NarasumberPage() {
     availableChannel: {
       "@type": "ServiceChannel",
       serviceUrl: pageUrl,
-      servicePhone: `+${NARASUMBER_WHATSAPP}`,
+      serviceEmail: NARASUMBER_EMAIL,
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",

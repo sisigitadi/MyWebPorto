@@ -1,0 +1,168 @@
+"use client";
+
+import Link from "next/link";
+import { Award, Globe, Mail, MonitorSmartphone, Users } from "lucide-react";
+import { useTranslation } from "@/lib/i18n";
+import { OSWindow } from "@/components/public/os/os-window";
+import {
+  LANDING_AGENCY_URL,
+  LANDING_CONTACT_EMAIL,
+  SERVICE_LINKS,
+  type LandingPage,
+} from "@/lib/landing-pages";
+
+export function LandingPageContent({ page }: { page: LandingPage }) {
+  const { language } = useTranslation();
+  const isEn = language === "en";
+  const mailSubject = encodeURIComponent(
+    isEn ? `Inquiry: ${page.serviceName}` : `Pertanyaan: ${page.serviceName}`
+  );
+  const mailHref = `mailto:${LANDING_CONTACT_EMAIL}?subject=${mailSubject}`;
+  const related = SERVICE_LINKS.filter((l) => l.href !== page.path);
+
+  return (
+    <div className="py-8 md:py-14 relative overflow-hidden vt-crt-on">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 space-y-6">
+        <OSWindow
+          id={page.slug}
+          title={`SigitOS_Explorer :: https://sigitadi.id${page.path}`}
+          icon={<Globe className="h-4 w-4 text-amber-300" />}
+          statusText={isEn ? page.h1En : page.h1Id}
+        >
+          <div className="space-y-8">
+            <section className="space-y-3">
+              <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary">
+                {isEn ? page.eyebrowEn : page.eyebrowId}
+              </p>
+              <h1 className="text-2xl sm:text-3xl font-bold text-[var(--vt-ink)] leading-tight">
+                {isEn ? page.h1En : page.h1Id}
+              </h1>
+              <p className="text-sm leading-relaxed text-muted-foreground max-w-3xl">
+                {isEn ? page.introEn : page.introId}
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                <a href={mailHref} className="vt-btn vt-btn-chrome px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5">
+                  <Mail className="h-4 w-4" />
+                  {isEn ? `Email ${LANDING_CONTACT_EMAIL}` : `Email ${LANDING_CONTACT_EMAIL}`}
+                </a>
+                <a href={LANDING_AGENCY_URL} target="_blank" rel="noopener noreferrer" className="vt-btn px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5">
+                  <Globe className="h-4 w-4" />
+                  {isEn ? "Start a Request at Agency Hub" : "Mulai Permintaan di Agency Hub"}
+                </a>
+              </div>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+                {isEn ? page.topicsHeadingEn : page.topicsHeadingId}
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {page.topics.map((topic) => (
+                  <article key={topic.titleId} className="p-4 vt-card-inset bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs space-y-1.5">
+                    <h3 className="text-sm font-bold text-[var(--vt-ink)] leading-snug">{isEn ? topic.titleEn : topic.titleId}</h3>
+                    <p className="text-xs leading-relaxed text-muted-foreground">{isEn ? topic.descEn : topic.descId}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-lg font-bold text-[var(--vt-ink)] flex items-center gap-2">
+                <Award className="h-5 w-5 text-primary" />
+                {isEn ? page.proofHeadingEn : page.proofHeadingId}
+              </h2>
+              <ul className="space-y-2">
+                {page.proof.map((proof) => (
+                  <li key={proof.titleId} className="p-3 border border-border rounded bg-muted/30 space-y-0.5">
+                    <p className="text-sm font-bold text-[var(--vt-ink)] leading-snug">{isEn ? proof.titleEn : proof.titleId}</p>
+                    <p className="text-xs font-mono text-muted-foreground">
+                      {proof.issuer} · {isEn ? proof.detailEn : proof.detailId}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-muted-foreground">
+                <Link href={page.proofLinkHref} className="font-bold text-primary hover:underline">
+                  {isEn ? page.proofLinkEn : page.proofLinkId}
+                </Link>
+              </p>
+            </section>
+
+            <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="p-4 border border-border rounded bg-muted/30 space-y-1.5">
+                <h2 className="text-sm font-bold text-[var(--vt-ink)] flex items-center gap-2">
+                  <MonitorSmartphone className="h-4 w-4 text-primary" />
+                  {isEn ? "Format" : "Format"}
+                </h2>
+                <p className="text-xs leading-relaxed text-muted-foreground">{isEn ? page.formatEn : page.formatId}</p>
+              </div>
+              <div className="p-4 border border-border rounded bg-muted/30 space-y-1.5">
+                <h2 className="text-sm font-bold text-[var(--vt-ink)] flex items-center gap-2">
+                  <Users className="h-4 w-4 text-primary" />
+                  {isEn ? "Who It Is For" : "Untuk Siapa"}
+                </h2>
+                <p className="text-xs leading-relaxed text-muted-foreground">{isEn ? page.audienceEn : page.audienceId}</p>
+              </div>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+                {isEn ? "Frequently Asked Questions" : "Pertanyaan Umum"}
+              </h2>
+              <div className="space-y-2">
+                {page.faq.map((faq) => (
+                  <details key={faq.questionId} className="p-3 border border-border rounded bg-muted/30">
+                    <summary className="text-sm font-bold text-[var(--vt-ink)] cursor-pointer">
+                      {isEn ? faq.questionEn : faq.questionId}
+                    </summary>
+                    <p className="text-xs leading-relaxed text-muted-foreground pt-2">
+                      {isEn ? faq.answerEn : faq.answerId}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="text-base font-bold text-[var(--vt-ink)]">
+                {isEn ? "Other Services" : "Layanan Lainnya"}
+              </h2>
+              <ul className="flex flex-wrap gap-2">
+                {related.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="vt-btn px-3 py-2 min-h-[44px] text-xs font-bold inline-flex items-center">
+                      {isEn ? link.labelEn : link.labelId}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="p-4 vt-card-inset bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs space-y-2">
+              <h2 className="text-base font-bold text-[var(--vt-ink)]">
+                {isEn ? page.ctaHeadingEn : page.ctaHeadingId}
+              </h2>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {isEn
+                  ? `Fees depend on scope — email ${LANDING_CONTACT_EMAIL} for a quote, or use the contact form on the homepage.`
+                  : `Biaya menyesuaikan ruang lingkup — kirim email ke ${LANDING_CONTACT_EMAIL} untuk penawaran, atau pakai formulir kontak di beranda.`}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <a href={mailHref} className="vt-btn vt-btn-chrome px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5">
+                  <Mail className="h-4 w-4" />
+                  {LANDING_CONTACT_EMAIL}
+                </a>
+                <Link href="/#kontak" className="vt-btn px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5">
+                  {isEn ? "Contact Form" : "Formulir Kontak"}
+                </Link>
+                <Link href="/" className="vt-btn px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5">
+                  {isEn ? "Back to Profile" : "Kembali ke Profil"}
+                </Link>
+              </div>
+            </section>
+          </div>
+        </OSWindow>
+      </div>
+    </div>
+  );
+}

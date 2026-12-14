@@ -162,11 +162,24 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                   const splitAt = title.search(/[,\(]/);
                   const head = (splitAt > 0 ? title.slice(0, splitAt) : title).trim();
                   const tail = splitAt > 0 ? title.slice(splitAt).trim() : "";
+                  const scopeHref = /web app|mvp/i.test(title)
+                    ? "/pembuatan-web-app"
+                    : /integrasi ai|bot otomasi/i.test(title)
+                      ? "/integrasi-ai"
+                      : /audit keamanan|siem/i.test(title)
+                        ? "/audit-keamanan-website"
+                        : /performa|seo/i.test(title)
+                          ? "/pembuatan-web-app"
+                          : null;
                   return (
                     <li key={tIdx} className="flex items-start gap-1.5 text-[var(--vt-ink)] leading-snug">
                       <span className="text-primary font-bold font-mono shrink-0">»</span>
                       <span>
-                        <span className="px-1 py-px bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs font-bold">{head}</span>
+                        {scopeHref ? (
+                          <a href={scopeHref} className="px-1 py-px bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs font-bold hover:underline">{head}</a>
+                        ) : (
+                          <span className="px-1 py-px bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs font-bold">{head}</span>
+                        )}
                         {tail ? <span className="font-semibold"> {tail}</span> : null}
                       </span>
                     </li>

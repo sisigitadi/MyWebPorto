@@ -1,25 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { Award, Globe, MessageCircle, Mic, MonitorSmartphone, Users } from "lucide-react";
+import { Award, Globe, Mail, Mic, MonitorSmartphone, Users } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
 import { OSWindow } from "@/components/public/os/os-window";
+import { SERVICE_LINKS } from "@/lib/landing-pages";
 import {
   NARASUMBER_AGENCY_URL,
   NARASUMBER_FAQ,
   NARASUMBER_PROOF,
   NARASUMBER_TOPICS,
-  NARASUMBER_WHATSAPP,
+  NARASUMBER_EMAIL,
 } from "@/lib/narasumber-content";
 
 export function NarasumberContent() {
   const { language } = useTranslation();
   const isEn = language === "en";
-  const waText = encodeURIComponent(
-    isEn
-      ? "Hello Sigit, I would like to ask about inviting you as a speaker (topic, date, format)."
-      : "Halo Sigit, saya ingin bertanya soal mengundang sebagai narasumber (topik, tanggal, format)."
-  );
+  const mailHref = `mailto:${NARASUMBER_EMAIL}?subject=${encodeURIComponent(
+    isEn ? "Speaker invitation inquiry" : "Pertanyaan undangan narasumber"
+  )}`;
 
   return (
     <div className="py-8 md:py-14 relative overflow-hidden vt-crt-on">
@@ -52,13 +51,11 @@ export function NarasumberContent() {
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
                 <a
-                  href={`https://wa.me/${NARASUMBER_WHATSAPP}?text=${waText}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={mailHref}
                   className="vt-btn vt-btn-chrome px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5"
                 >
-                  <MessageCircle className="h-4 w-4" />
-                  {isEn ? "Ask via WhatsApp" : "Tanya via WhatsApp"}
+                  <Mail className="h-4 w-4" />
+                  {isEn ? `Email ${NARASUMBER_EMAIL}` : `Email ${NARASUMBER_EMAIL}`}
                 </a>
                 <a
                   href={NARASUMBER_AGENCY_URL}
@@ -171,6 +168,22 @@ export function NarasumberContent() {
               </div>
             </section>
 
+            {/* Layanan lain */}
+            <section className="space-y-2">
+              <h2 className="text-base font-bold text-[var(--vt-ink)]">
+                {isEn ? "Other Services" : "Layanan Lainnya"}
+              </h2>
+              <ul className="flex flex-wrap gap-2">
+                {SERVICE_LINKS.filter((l) => l.href !== "/narasumber").map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="vt-btn px-3 py-2 min-h-[44px] text-xs font-bold inline-flex items-center">
+                      {isEn ? link.labelEn : link.labelId}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
             {/* CTA penutup */}
             <section className="p-4 vt-card-inset bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs space-y-2">
               <h2 className="text-base font-bold text-[var(--vt-ink)]">
@@ -183,14 +196,18 @@ export function NarasumberContent() {
               </p>
               <div className="flex flex-wrap gap-2">
                 <a
-                  href={`https://wa.me/${NARASUMBER_WHATSAPP}?text=${waText}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={mailHref}
                   className="vt-btn vt-btn-chrome px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5"
                 >
-                  <MessageCircle className="h-4 w-4" />
-                  WhatsApp {NARASUMBER_WHATSAPP}
+                  <Mail className="h-4 w-4" />
+                  {NARASUMBER_EMAIL}
                 </a>
+                <Link
+                  href="/#kontak"
+                  className="vt-btn px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  {isEn ? "Contact Form" : "Formulir Kontak"}
+                </Link>
                 <Link
                   href="/"
                   className="vt-btn px-4 py-2 min-h-[44px] text-xs font-bold inline-flex items-center gap-1.5"
