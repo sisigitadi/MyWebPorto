@@ -16,6 +16,7 @@ export type Language = "id" | "en";
 
 export interface Translations {
   hero_cta_contact: string;
+  hero_cta_request_project: string;
   // Navigation & Header
   nav_home: string;
   nav_projects: string;

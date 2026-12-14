@@ -278,7 +278,7 @@ const getProfileInternal = cache(async (): Promise<ProfileData> => {
           socialLinks: {
             github: "https://github.com/sisigitadi",
             linkedin: "https://www.linkedin.com/in/sigitadi/",
-            portfolio: "https://porto.sigitadi.id/",
+            portfolio: "https://sigitadi.id/",
           },
         };
         await db.insert(schema.profiles).values(cleanDefault).onConflictDoNothing();

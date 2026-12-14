@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { CertificateData } from "@/lib/dummy-data";
 import { CERTIFICATE_CATEGORY_META, getVisibleCertificates } from "@/lib/certificates";
-import { ProfileCardsConfig } from "@/lib/profile-cards-meta";
+import { ProfileCardsConfig, EDUCATION } from "@/lib/profile-cards-meta";
 import { useTranslation } from "@/lib/i18n";
 
 export interface ProfileCardProps {
@@ -166,24 +166,33 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                 })}
               </ul>
 
-              {/* Highlight Rekam Jejak Karir Ringkas */}
+              {/* Riwayat ringkas: satu baris per peran + pendidikan */}
               {cards.careerTimeline && cards.careerTimeline.length > 0 && (
                 <div className="pt-2 border-t border-[var(--vt-edge-lo-2)]/60 space-y-1">
                   <div className="text-[10px] uppercase font-bold text-muted-foreground">
-                    {isEn ? "EXPERIENCE HIGHLIGHT" : "SOROTAN PENGALAMAN"}:
+                    {isEn ? "EXPERIENCE & EDUCATION" : "PENGALAMAN & PENDIDIKAN"}:
                   </div>
-                  {cards.careerTimeline.slice(0, 1).map((item, idx) => {
-                    const role = isEn && item.roleEn ? item.roleEn : item.role;
-                    const company = (isEn && item.companyEn ? item.companyEn : item.company).replace(/—/g, "-");
-                    const period = (isEn && item.periodEn ? item.periodEn : item.period).replace(/—/g, "-");
-                    return (
-                      <div key={item.id || idx} className="text-[11px] leading-tight">
-                        <span className="font-bold text-[var(--vt-ink)]">{role}</span>{" "}
-                        <span className="text-primary font-semibold">@ {company}</span>{" "}
-                        <span className="text-muted-foreground text-[10px]">({period})</span>
-                      </div>
-                    );
-                  })}
+                  <ul className="space-y-0.5">
+                    {cards.careerTimeline.map((item, idx) => {
+                      const role = isEn && item.roleEn ? item.roleEn : item.role;
+                      const company = (isEn && item.companyEn ? item.companyEn : item.company).replace(/—/g, "-");
+                      const period = (isEn && item.periodEn ? item.periodEn : item.period).replace(/—/g, "-");
+                      return (
+                        <li key={item.id || idx} className="text-[11px] leading-tight flex flex-wrap gap-x-1.5">
+                          <span className={idx === 0 ? "font-bold text-[var(--vt-ink)]" : "font-semibold text-[var(--vt-ink)]"}>{role}</span>
+                          <span className="text-primary font-semibold">@ {company}</span>
+                          <span className="text-muted-foreground text-[10px]">({period})</span>
+                        </li>
+                      );
+                    })}
+                    {EDUCATION.map((edu) => (
+                      <li key={edu.institution} className="text-[11px] leading-tight flex flex-wrap gap-x-1.5">
+                        <span className="font-semibold text-[var(--vt-ink)]">{isEn ? "B.Sc. (S.Kom), Accounting & Computer Science" : edu.degree}</span>
+                        <span className="text-primary font-semibold">@ {edu.institution}</span>
+                        <span className="text-muted-foreground text-[10px]">({edu.period})</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
             </div>
