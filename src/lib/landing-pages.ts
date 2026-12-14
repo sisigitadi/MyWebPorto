@@ -124,7 +124,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ctaHeadingId: "Minta Audit Keamanan",
     ctaHeadingEn: "Request a Security Audit",
     serviceName: "Audit Keamanan Website & Hardening Server",
-    serviceType: "Audit keamanan website dan hardening server"
+    serviceType: "Audit keamanan website dan hardening server",
     jobTitle: "SOC Analyst, AI Trainer & LLM Evaluator",
     llmsLine: "Audit keamanan website dan hardening server; bukti: SOC Analyst Prospera dan koordinator incident handling Kemendagri.",
   },
@@ -293,7 +293,7 @@ export const LANDING_PAGES: LandingPage[] = [
     metaTitle: "Konsultan Wazuh SIEM & Monitoring SOC Indonesia",
     metaDescription:
       "Konsultasi dan implementasi Wazuh SIEM oleh Sigit Adi Irianto: pemasangan agen, aturan deteksi, triage alert, dan playbook incident response. Pengalaman SOC di kementerian dan swasta, Jakarta/Tangerang dan remote Indonesia.",
-    keywords: ["jasa implementasi Wazuh", "monitoring SOC", "SIEM open source", "freelance SOC analyst Wazuh", "deteksi serangan server"],
+    keywords: ["konsultan Wazuh SIEM Indonesia", "jasa implementasi Wazuh", "monitoring SOC", "SIEM open source", "freelance SOC analyst Wazuh", "deteksi serangan server"],
     ogTitle: "Konsultan Wazuh SIEM & Monitoring SOC",
     ogSubtitle: "Implementasi Wazuh SIEM, aturan deteksi, dan playbook triage dari pengalaman SOC Analyst — Jakarta/Tangerang & remote.",
     ogBadge: "SIGITOS // WAZUH SIEM",
