@@ -15,6 +15,15 @@ describe("profile-cards-meta & sanitizer", () => {
     expect(DEFAULT_PROFILE_CARDS.philosophy.length).toBeGreaterThanOrEqual(4);
   });
 
+
+  it("fallback careerTimeline berisi riwayat nyata pemilik, bukan peran karangan", () => {
+    const roles = DEFAULT_PROFILE_CARDS.careerTimeline.map((c) => c.role);
+    expect(roles).toContain("AI Trainer & LLM Evaluator");
+    expect(roles).toContain("SOC Analyst");
+    expect(roles).not.toContain("Lead Full-Stack Developer & AI Architect");
+    expect(DEFAULT_PROFILE_CARDS.careerTimeline).toHaveLength(6);
+  });
+
   it("workPreferences tidak menyediakan link download langsung melainkan jaminan respon & prompt kontak", () => {
     const prefs = DEFAULT_PROFILE_CARDS.workPreferences;
     expect(prefs.responseTimeSla).toContain("Jam");
