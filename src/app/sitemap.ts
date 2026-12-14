@@ -88,7 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
       images: [`${baseUrl}/narasumber/opengraph-image`],
     },
-    ...["/audit-keamanan-website", "/ai-trainer", "/integrasi-ai", "/pembuatan-web-app"].map(
+    ...["/audit-keamanan-website", "/ai-trainer", "/integrasi-ai", "/pembuatan-web-app", "/konsultan-wazuh-siem", "/pelatihan-prompt-engineering", "/chatbot-whatsapp-ai", "/keamanan-siber-umkm", "/otomasi-workflow-ai", "/jasa-evaluasi-llm"].map(
       (path) => ({
         url: `${baseUrl}${path}`,
         lastModified: latestGlobalDate,
