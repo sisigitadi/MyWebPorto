@@ -334,13 +334,13 @@ export function CertificatesSection({
                                   ) : null}
                                 </div>
 
-                                <div className="flex flex-wrap items-center gap-2">
+                                <div className="grid w-full shrink-0 max-w-full grid-cols-1 gap-2 min-[480px]:w-auto min-[480px]:grid-cols-2">
                                   <button
                                     type="button"
                                     onClick={() => setSelectedCert(cert)}
-                                    className="vt-btn vt-btn-chrome px-3 py-1.5 min-h-[44px] sm:min-h-[34px] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer flex-1 basis-[8.5rem] whitespace-nowrap [overflow-wrap:normal]"
+                                    className="vt-btn vt-btn-chrome w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[34px] text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap [overflow-wrap:normal]"
                                   >
-                                    <Eye className="h-3.5 w-3.5" />
+                                    <Eye className="h-3.5 w-3.5 shrink-0" />
                                     <span>{t.certs_view_btn}</span>
                                   </button>
                                   {cert.credentialUrl && (
@@ -348,10 +348,10 @@ export function CertificatesSection({
                                       href={cert.credentialUrl}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="vt-btn vt-btn-blue px-3 py-1.5 min-h-[44px] sm:min-h-[34px] text-xs font-bold inline-flex items-center justify-center gap-1.5 flex-1 basis-[8.5rem] whitespace-nowrap [overflow-wrap:normal]"
+                                      className="vt-btn vt-btn-blue w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[34px] text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap [overflow-wrap:normal]"
                                     >
                                       <span>{t.certs_verify_btn}</span>
-                                      <ExternalLink className="h-3.5 w-3.5" />
+                                      <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                                     </a>
                                   )}
                                 </div>
@@ -476,11 +476,11 @@ export function CertificatesSection({
                           </div>
                         </div>
 
-                        <div className="pt-2 border-t border-[var(--vt-edge-lo-2)] flex flex-wrap items-center gap-2">
+                        <div className="pt-2 border-t border-[var(--vt-edge-lo-2)] grid grid-cols-1 gap-2">
                           <button
                             type="button"
                             onClick={() => setSelectedCert(cert)}
-                            className="vt-btn vt-btn-chrome px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center gap-1 cursor-pointer flex-1 basis-[8.5rem] justify-center whitespace-nowrap [overflow-wrap:normal]"
+                            className="vt-btn vt-btn-chrome w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center gap-1 cursor-pointer justify-center whitespace-nowrap [overflow-wrap:normal]"
                           >
                             <Eye className="h-3 w-3 shrink-0" />
                             <span>{t.certs_view_btn}</span>
@@ -490,7 +490,7 @@ export function CertificatesSection({
                               href={cert.credentialUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="vt-btn vt-btn-blue px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center justify-center gap-1 flex-1 basis-[8.5rem] whitespace-nowrap [overflow-wrap:normal]"
+                              className="vt-btn vt-btn-blue w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center justify-center gap-1 whitespace-nowrap [overflow-wrap:normal]"
                               aria-label={`${t.certs_verify_btn}: ${title}`}
                             >
                               <span>{t.certs_verify_btn}</span>
@@ -591,7 +591,7 @@ export function CertificatesSection({
                     className="vt-btn vt-btn-blue px-4 py-2 min-h-[44px] text-xs font-mono font-bold inline-flex items-center gap-2"
                   >
                     <span>{t.certs_verify_btn}</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                   </a>
                 </div>
               )}
