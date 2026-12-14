@@ -159,3 +159,59 @@ export function resolveCertificateImageUrl(cert: {
   const byTitle = CERTIFICATE_COVER_BY_TITLE.find((entry) => title.includes(entry.match));
   return byTitle ? byTitle.imageUrl : null;
 }
+
+/**
+ * Tautan verifikasi resmi bawaan, hanya untuk sertifikat yang halaman
+ * verifikasi publiknya memang ada. Dipakai bila credentialUrl admin kosong;
+ * isian admin selalu menang. Sertifikat tanpa halaman verifikasi resmi
+ * (narasumber, BSSN, Wazuh/Taalenta, Hacktiv8, Microsoft) sengaja tidak
+ * diberi tautan karangan.
+ */
+const CERTIFICATE_CREDENTIAL_URL_BY_ID: Record<string, string> = {
+  H2J459XW3C: "https://member.codingstudio.id/certificate/H2J459XW3C",
+  KN4I83H5G3: "https://member.codingstudio.id/certificate/KN4I83H5G3",
+  Q0H7OHCHYW: "https://member.codingstudio.id/certificate/Q0H7OHCHYW",
+  UV2WH6HAK7: "https://member.codingstudio.id/certificate/UV2WH6HAK7",
+  CSOC01112244312: "https://www.cyberacademy.id/certificate/CSOC01112244312",
+  "80c541206a1d1ad728fe37874531a5b6b50c84436b48b1fbbe3f19f16b70194f":
+    "https://www.linkedin.com/learning/certificates/80c541206a1d1ad728fe37874531a5b6b50c84436b48b1fbbe3f19f16b70194f",
+  "d7176ff8dea5b115130b95434e283a311c6cca37251cecf5f7d49fc46e7b7cb1":
+    "https://www.linkedin.com/learning/certificates/d7176ff8dea5b115130b95434e283a311c6cca37251cecf5f7d49fc46e7b7cb1",
+};
+
+const CERTIFICATE_CREDENTIAL_URL_BY_TITLE: Array<{ match: string; credentialUrl: string }> = [
+  { match: "computer science", credentialUrl: "https://member.codingstudio.id/certificate/H2J459XW3C" },
+  { match: "ai workflow automation", credentialUrl: "https://member.codingstudio.id/certificate/KN4I83H5G3" },
+  { match: "ai foundation deep dive", credentialUrl: "https://member.codingstudio.id/certificate/Q0H7OHCHYW" },
+  {
+    match: "computer systems engineering",
+    credentialUrl: "https://member.codingstudio.id/certificate/UV2WH6HAK7",
+  },
+  { match: "soc analyst", credentialUrl: "https://www.cyberacademy.id/certificate/CSOC01112244312" },
+  {
+    match: "penetration testing",
+    credentialUrl:
+      "https://www.linkedin.com/learning/certificates/80c541206a1d1ad728fe37874531a5b6b50c84436b48b1fbbe3f19f16b70194f",
+  },
+  {
+    match: "ubuntu linux",
+    credentialUrl:
+      "https://www.linkedin.com/learning/certificates/d7176ff8dea5b115130b95434e283a311c6cca37251cecf5f7d49fc46e7b7cb1",
+  },
+];
+
+export function resolveCertificateCredentialUrl(cert: {
+  credentialUrl?: string | null;
+  credentialId?: string | null;
+  title?: string | null;
+}): string | null {
+  const existing = cert.credentialUrl?.trim();
+  if (existing && /^https:\/\//i.test(existing)) return existing;
+  const credentialId = cert.credentialId?.trim();
+  if (credentialId && CERTIFICATE_CREDENTIAL_URL_BY_ID[credentialId]) {
+    return CERTIFICATE_CREDENTIAL_URL_BY_ID[credentialId];
+  }
+  const title = (cert.title || "").toLowerCase();
+  const byTitle = CERTIFICATE_CREDENTIAL_URL_BY_TITLE.find((entry) => title.includes(entry.match));
+  return byTitle ? byTitle.credentialUrl : null;
+}

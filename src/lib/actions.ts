@@ -32,7 +32,11 @@ import {
   type CertificateData,
   type ProfileData,
 } from "@/lib/dummy-data";
-import { normalizeCertificateCategory, resolveCertificateImageUrl } from "@/lib/certificates";
+import {
+  normalizeCertificateCategory,
+  resolveCertificateCredentialUrl,
+  resolveCertificateImageUrl,
+} from "@/lib/certificates";
 import { translateText, isExternalTranslateEnabled, isTranslationErrorPayload } from "@/lib/translate";
 import { getProductSlug, normalizePurchaseType, slugifyProduct } from "@/lib/product-link";
 import { sanitizeError } from "@/lib/error-utils";
@@ -1781,6 +1785,7 @@ const getCertificatesInternal = cache(async (): Promise<CertificateData[]> => {
         featured: Boolean(c.featured),
         published: c.published ?? true,
         imageUrl: resolveCertificateImageUrl(c),
+        credentialUrl: resolveCertificateCredentialUrl(c),
       }))
       .sort((a, b) => {
         const orderDiff = (a.order ?? 0) - (b.order ?? 0);
@@ -1814,7 +1819,7 @@ const getCertificatesInternal = cache(async (): Promise<CertificateData[]> => {
       expiryDate: c.expiryDate || null,
       credentialId: c.credentialId || null,
       showCredentialId: Boolean(c.showCredentialId),
-      credentialUrl: c.credentialUrl || null,
+      credentialUrl: resolveCertificateCredentialUrl(c),
       imageUrl: resolveCertificateImageUrl(c),
       description: c.description || null,
       descriptionEn: c.descriptionEn && !isTranslationErrorPayload(c.descriptionEn) ? c.descriptionEn : null,
