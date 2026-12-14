@@ -28,7 +28,7 @@ export const revalidate = 300;
 // localeAlternates() di src/lib/seo.ts.
 export const metadata = {
   title: {
-    absolute: "Sigit Adi Portfolio",
+    absolute: "Sigit Adi Irianto — Artificial Intelligence & Cybersecurity",
   },
   alternates: {
     canonical: canonicalBaseUrl(),
@@ -151,3 +151,4 @@ export default async function HomePage() {
     </div>
   );
 }
+
