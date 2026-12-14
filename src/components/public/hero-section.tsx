@@ -2,7 +2,7 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, MapPin, User, Mail } from "lucide-react";
+import { ArrowRight, MapPin, User, Mail, Rocket } from "lucide-react";
 import { CertificateData, ProfileData } from "@/lib/dummy-data";
 import { ProfileCardsConfig, DEFAULT_PROFILE_CARDS } from "@/lib/profile-cards-meta";
 import { ProfileTabs } from "@/components/public/profile/profile-tabs";
@@ -117,13 +117,23 @@ export function HeroSection({ profile, profileCards, certificates = [], onOpenCo
 
       {/* CTA & Location Footer */}
       <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-2">
+        <a
+          href="https://agency.sigitadi.id/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="vt-btn vt-btn-pink vt-btn-sweep px-4 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider font-mono text-center flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5"
+        >
+          <Rocket className="h-3.5 w-3.5" />
+          <span>{t.hero_cta_request_project}</span>
+        </a>
+
         <Link
           href="/proyek"
           onClick={() => {
             const event = new CustomEvent("switch-os-app", { detail: "proyek" });
             window.dispatchEvent(event);
           }}
-          className="vt-btn vt-btn-pink vt-btn-sweep px-4 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider font-mono text-center flex-1 sm:flex-initial inline-flex items-center justify-center gap-1"
+          className="vt-btn vt-btn-chrome px-4 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider font-mono text-center flex-1 sm:flex-initial inline-flex items-center justify-center gap-1"
         >
           <span>{t.hero_cta_portfolio}</span>
           <ArrowRight className="h-3.5 w-3.5 ml-1 inline" />

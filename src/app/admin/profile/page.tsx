@@ -65,7 +65,7 @@ const SOCIAL_LINK_FIELDS: Array<{
   { key: "discord", label: "Discord URL", placeholder: "https://discord.gg/invite" },
   { key: "slack", label: "Slack URL", placeholder: "https://join.slack.com/..." },
   { key: "reddit", label: "Reddit URL", placeholder: "https://reddit.com/user/username" },
-  { key: "portfolio", label: "Portofolio URL", placeholder: "https://porto.sigitadi.id/" },
+  { key: "portfolio", label: "Portofolio URL", placeholder: "https://sigitadi.id/" },
 ];
 
 export default function AdminProfilePage() {

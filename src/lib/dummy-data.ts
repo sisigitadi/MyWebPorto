@@ -202,7 +202,7 @@ export const DUMMY_PROFILE: ProfileData = {
     github: "https://github.com/sisigitadi",
     linkedin: "https://www.linkedin.com/in/sigitadi/",
     instagram: "https://instagram.com/si.sigitadi/",
-    portfolio: "https://porto.sigitadi.id/",
+    portfolio: "https://sigitadi.id/",
     twitter: "",
   },
 };
