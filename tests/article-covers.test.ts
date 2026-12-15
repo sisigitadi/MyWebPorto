@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 import { OLD_ARTICLE_COVER_SLUGS, resolveArticleImageUrl } from "../src/lib/article-covers";
 
 describe("cover retro-OS artikel lama", () => {
-  it("16 slug terdaftar dan berkas SVG-nya ada serta unik", () => {
-    expect(OLD_ARTICLE_COVER_SLUGS).toHaveLength(16);
-    expect(new Set(OLD_ARTICLE_COVER_SLUGS).size).toBe(16);
+  it("17 slug terdaftar dan berkas SVG-nya ada serta unik", () => {
+    expect(OLD_ARTICLE_COVER_SLUGS).toHaveLength(17);
+    expect(new Set(OLD_ARTICLE_COVER_SLUGS).size).toBe(17);
     const contents = OLD_ARTICLE_COVER_SLUGS.map((slug) => {
       const path = `public/artikel/${slug}.svg`;
       expect(existsSync(path), path).toBe(true);
@@ -14,7 +14,7 @@ describe("cover retro-OS artikel lama", () => {
       expect(svg).toContain("SIGITADI.ID //");
       return svg;
     });
-    expect(new Set(contents).size).toBe(16);
+    expect(new Set(contents).size).toBe(17);
   });
 
   it("Unsplash/kosong diganti cover lokal, media DB tetap menang", () => {
@@ -22,11 +22,17 @@ describe("cover retro-OS artikel lama", () => {
     expect(resolveArticleImageUrl(slug, "https://images.unsplash.com/photo-1?w=800")).toBe(`/artikel/${slug}.svg`);
     expect(resolveArticleImageUrl(slug, null)).toBe(`/artikel/${slug}.svg`);
     expect(resolveArticleImageUrl(slug, "/api/media/abc-123")).toBe("/api/media/abc-123");
-    // Cover media DB artikel video ChatGPT tidak disentuh.
-    for (const kept of ["membuat-video-di-chatgpt"]) {
-      expect(resolveArticleImageUrl(kept, "/api/media/xyz")).toBe("/api/media/xyz");
-      expect(OLD_ARTICLE_COVER_SLUGS).not.toContain(kept);
-    }
+    // Media DB video ChatGPT diganti cover lokal agar seragam;
+    // media lain dari admin tetap menang.
+    expect(
+      resolveArticleImageUrl(
+        "membuat-video-di-chatgpt",
+        "/api/media/0b15a13f-7953-49ec-b55e-9c95bf9d6767",
+      ),
+    ).toBe("/artikel/membuat-video-di-chatgpt.svg");
+    expect(resolveArticleImageUrl("membuat-video-di-chatgpt", "/api/media/baru")).toBe(
+      "/api/media/baru",
+    );
     // Media DB SSH yang hilang diganti cover lokal; media lain tetap menang.
     expect(
       resolveArticleImageUrl(
