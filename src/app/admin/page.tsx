@@ -30,9 +30,15 @@ import { getOrders } from "@/lib/order-actions";
 import { getWABotState } from "@/lib/whatsapp-bot/wa-service";
 import { formatIdr } from "@/lib/whatsapp-order";
 import { isLivePublished } from "@/lib/publish";
+import { withTimeout } from "@/lib/data-cache";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
+// Dashboard admin membaca DB langsung (orders tidak di-cache) di atas pool
+// kecil (max 2): saat koneksi pooler dingin, render sah bisa melewati batas
+// fungsi default dan berakhir 504 (15 Des 2026). Beri ruang napas; loader
+// di bawah tetap dibatasi timeout sendiri agar halaman tidak menggantung.
+export const maxDuration = 60;
 
 export default async function AdminDashboardPage() {
   const [
@@ -43,12 +49,26 @@ export default async function AdminDashboardPage() {
     products,
     ordersResult,
   ] = await Promise.all([
-    currentUser(),
-    getProfile(),
-    getProjects({ includeScheduled: true }),
-    getServices(),
-    getProducts(),
-    getOrders().catch(() => ({ success: false, orders: [], total: 0 })),
+    // Semua loader dibatasi: satu query/API yang macet (pool antre, Clerk
+    // lambat) tidak boleh menahan seluruh dashboard sampai 504 platform.
+    // Fallback kosong hanya untuk metrik ringkasan; data asli tetap di DB
+    // dan tampil pada muat berikutnya saat koneksi hangat.
+    withTimeout(currentUser(), 5_000, "admin:currentUser").catch(() => null),
+    withTimeout(getProfile(), 8_000, "admin:profile").catch(
+      () => ({ name: "Admin" }) as Awaited<ReturnType<typeof getProfile>>
+    ),
+    withTimeout(
+      getProjects({ includeScheduled: true }),
+      8_000,
+      "admin:projects"
+    ).catch(() => []),
+    withTimeout(getServices(), 8_000, "admin:services").catch(() => []),
+    withTimeout(getProducts(), 8_000, "admin:products").catch(() => []),
+    withTimeout(getOrders(), 8_000, "admin:orders").catch(() => ({
+      success: false,
+      orders: [],
+      total: 0,
+    })),
   ]);
 
   const orders = Array.isArray(ordersResult)
