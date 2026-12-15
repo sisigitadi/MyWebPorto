@@ -859,49 +859,6 @@ for (const page of LANDING_PAGES) {
   if (limit) page.faq = [...page.faq, limit];
 }
 
-/**
- * Layanan terkait untuk CTA di akhir artikel, berdasarkan slug/tag.
- * Mengembalikan null bila artikel tidak nyambung ke layanan mana pun.
- */
-export function serviceForArticle(slug: string, tags: string[] = []): { href: string; labelId: string; labelEn: string } | null {
-  const hay = `${slug} ${tags.join(" ")}`.toLowerCase();
-  if (/(narasumber|seminar|webinar|pembicara)/.test(hay)) {
-    return { href: "/narasumber", labelId: "Undang Narasumber AI & Cybersecurity", labelEn: "Invite an AI & Cybersecurity Speaker" };
-  }
-  if (/(keamanan.*umkm|umkm.*keamanan|security-awareness|phishing)/.test(hay)) {
-    return { href: "/keamanan-siber-umkm", labelId: "Keamanan Siber untuk UMKM", labelEn: "Cybersecurity for SMEs" };
-  }
-  if (/(workflow|otomasi)/.test(hay)) {
-    return { href: "/otomasi-workflow-ai", labelId: "Otomasi Workflow AI untuk Bisnis", labelEn: "AI Workflow Automation for Businesses" };
-  }
-  if (/(rlhf|anotasi|evaluasi-llm)/.test(hay)) {
-    return { href: "/jasa-evaluasi-llm", labelId: "Jasa Evaluasi LLM & RLHF Bahasa Indonesia", labelEn: "Indonesian LLM Evaluation & RLHF Services" };
-  }
-  if (/(wazuh|siem|soc|monitoring-keamanan)/.test(hay)) {
-    return { href: "/konsultan-wazuh-siem", labelId: "Konsultan Wazuh SIEM & Monitoring SOC", labelEn: "Wazuh SIEM Consultant & SOC Monitoring" };
-  }
-  if (/(ssh|hardening|malware|serangan-siber|cybersecurity|keamanan|security)/.test(hay)) {
-    return { href: "/audit-keamanan-website", labelId: "Jasa Audit Keamanan Website & Hardening Server", labelEn: "Website Security Audit & Server Hardening" };
-  }
-  if (/(prompt-engineering|pelatihan-ai|training-ai|bimtek)/.test(hay)) {
-    return { href: "/pelatihan-prompt-engineering", labelId: "Pelatihan Prompt Engineering & AI Tools", labelEn: "Prompt Engineering & AI Tools Training" };
-  }
-  if (/(prompt|llm|evaluasi|ai-trainer)/.test(hay)) {
-    return { href: "/ai-trainer", labelId: "AI Trainer & LLM Evaluator Indonesia", labelEn: "Indonesian AI Trainer & LLM Evaluator" };
-  }
-  if (/(whatsapp|chatbot)/.test(hay)) {
-    return { href: "/chatbot-whatsapp-ai", labelId: "Jasa Chatbot WhatsApp AI untuk UMKM & Bisnis", labelEn: "WhatsApp AI Chatbot Services for SMEs & Businesses" };
-  }
-  if (/(gemini|chatgpt|integrasi-ai|generatif|bot)/.test(hay)) {
-    return { href: "/integrasi-ai", labelId: "Jasa Integrasi AI & Bot Otomasi untuk Bisnis", labelEn: "AI Integration & Automation Bot Services" };
-  }
-  if (/(nextjs|retro-os|web-app|saas|portofolio)/.test(hay)) {
-    return { href: "/pembuatan-web-app", labelId: "Jasa Pembuatan Web App & MVP Next.js", labelEn: "Next.js Web App & MVP Development" };
-  }
-  return null;
-}
-
-/** Layanan terkait untuk CTA di akhir detail proyek, berdasarkan slug. */
 type ServiceLink = { href: string; labelId: string; labelEn: string };
 const SVC = {
   narasumber: { href: "/narasumber", labelId: "Undang Narasumber AI & Cybersecurity", labelEn: "Invite an AI & Cybersecurity Speaker" },
@@ -916,6 +873,58 @@ const SVC = {
   otomasi: { href: "/otomasi-workflow-ai", labelId: "Otomasi Workflow AI untuk Bisnis", labelEn: "AI Workflow Automation for Businesses" },
   evaluasi: { href: "/jasa-evaluasi-llm", labelId: "Jasa Evaluasi LLM & RLHF Bahasa Indonesia", labelEn: "Indonesian LLM Evaluation & RLHF Services" },
 } satisfies Record<string, ServiceLink>;
+
+/**
+ * Peta eksplisit 17 artikel lama (sebelum artikel SEO terkurasi di
+ * code-articles.ts). Slug persis menang atas tag: tag keamanan generik
+ * sebelumnya menyeret artikel Gemini/integrasi/mading ke audit, dan
+ * artikel dashboard halaqah ke AI trainer, sementara tiga artikel
+ * web-app tidak dapat CTA sama sekali.
+ */
+const ARTICLE_SERVICE_BY_SLUG: Record<string, ServiceLink> = {
+  "panduan-ssh-untuk-mengamankan-akses-server": SVC.audit,
+  "anatomi-malware-worm-replikasi-dan-mitigasi": SVC.audit,
+  "arsitektur-retro-os-nextjs-15": SVC.webApp,
+  "membuat-video-di-chatgpt": SVC.integrasi,
+  "membuat-gambar-di-gemini-panduan-teknis-integrasi-api": SVC.integrasi,
+  "anatomi-serangan-siber-web-dan-mitigasi": SVC.audit,
+  "optimasi-server-actions-drizzle-orm": SVC.webApp,
+  "tips-freelance-developer-pemula": SVC.webApp,
+  "membangun-dashboard-halaqah-digitalisasi-presensi-santri-dan-evaluasi-kurikulum-taklim": SVC.otomasi,
+  "studi-kasus-pojok-baca-digital-nextjs-postgresql": SVC.webApp,
+  "studi-kasus-mading-online-sekolah-cms-editorial": SVC.webApp,
+  "studi-kasus-sistem-kasir-umkm-offline-first": SVC.webApp,
+  "integrasi-ai-generatif-aman-untuk-aplikasi-bisnis": SVC.integrasi,
+  "dasar-cybersecurity-untuk-aplikasi-web-modern": SVC.audit,
+  "linux-server-hardening-untuk-developer": SVC.audit,
+  "windows-security-hardening-untuk-workstation-dan-server": SVC.audit,
+  "macos-security-privacy-untuk-developer": SVC.audit,
+};
+
+/**
+ * Layanan terkait untuk CTA di akhir artikel, berdasarkan slug/tag.
+ * Mengembalikan null bila artikel tidak nyambung ke layanan mana pun.
+ * Urutan aturan generik: topik spesifik (narasumber, UMKM, chatbot,
+ * Wazuh, otomasi, evaluasi, pelatihan, integrasi AI, web app) sebelum
+ * kata keamanan/prompt generik, agar tag pendamping tidak membajak CTA.
+ */
+export function serviceForArticle(slug: string, tags: string[] = []): ServiceLink | null {
+  const exact = ARTICLE_SERVICE_BY_SLUG[slug.toLowerCase()];
+  if (exact) return exact;
+  const hay = `${slug} ${tags.join(" ")}`.toLowerCase();
+  if (/(narasumber|seminar|webinar|pembicara)/.test(hay)) return SVC.narasumber;
+  if (/(keamanan.*umkm|umkm.*keamanan|security-awareness|phishing)/.test(hay)) return SVC.umkm;
+  if (/(whatsapp|chatbot)/.test(hay)) return SVC.chatbot;
+  if (/(wazuh|siem|soc|monitoring-keamanan)/.test(hay)) return SVC.wazuh;
+  if (/(workflow|otomasi)/.test(hay)) return SVC.otomasi;
+  if (/(rlhf|anotasi|evaluasi-llm)/.test(hay)) return SVC.evaluasi;
+  if (/(prompt-engineering|pelatihan-ai|training-ai|bimtek)/.test(hay)) return SVC.pelatihan;
+  if (/(gemini|chatgpt|integrasi-ai|generatif)/.test(hay)) return SVC.integrasi;
+  if (/(nextjs|retro-os|web-app|saas|portofolio|drizzle|server-actions|mading|kasir|freelance|dashboard|pojok-baca|cms)/.test(hay)) return SVC.webApp;
+  if (/(ssh|hardening|malware|serangan-siber|cybersecurity|keamanan|security)/.test(hay)) return SVC.audit;
+  if (/(prompt|llm|evaluasi|ai-trainer)/.test(hay)) return SVC.aiTrainer;
+  return null;
+}
 
 /**
  * Layanan terkait per proyek, disebar mengikuti topik proyeknya (maks 2 tautan

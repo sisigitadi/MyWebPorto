@@ -141,3 +141,37 @@ describe("CTA Agency & Profil aksesibel", () => {
     expect(read("src/components/public/article-detail-content.tsx")).toContain("Kembali ke Profil");
   });
 });
+
+describe("CTA 17 artikel lama", () => {
+  it("slug eksplisit menang atas tag dan semua dapat CTA", async () => {
+    const { serviceForArticle } = await import("@/lib/landing-pages");
+    const expected: Record<string, string> = {
+      "panduan-ssh-untuk-mengamankan-akses-server": "/audit-keamanan-website",
+      "anatomi-malware-worm-replikasi-dan-mitigasi": "/audit-keamanan-website",
+      "arsitektur-retro-os-nextjs-15": "/pembuatan-web-app",
+      "membuat-video-di-chatgpt": "/integrasi-ai",
+      "membuat-gambar-di-gemini-panduan-teknis-integrasi-api": "/integrasi-ai",
+      "anatomi-serangan-siber-web-dan-mitigasi": "/audit-keamanan-website",
+      "optimasi-server-actions-drizzle-orm": "/pembuatan-web-app",
+      "tips-freelance-developer-pemula": "/pembuatan-web-app",
+      "membangun-dashboard-halaqah-digitalisasi-presensi-santri-dan-evaluasi-kurikulum-taklim": "/otomasi-workflow-ai",
+      "studi-kasus-pojok-baca-digital-nextjs-postgresql": "/pembuatan-web-app",
+      "studi-kasus-mading-online-sekolah-cms-editorial": "/pembuatan-web-app",
+      "studi-kasus-sistem-kasir-umkm-offline-first": "/pembuatan-web-app",
+      "integrasi-ai-generatif-aman-untuk-aplikasi-bisnis": "/integrasi-ai",
+      "dasar-cybersecurity-untuk-aplikasi-web-modern": "/audit-keamanan-website",
+      "linux-server-hardening-untuk-developer": "/audit-keamanan-website",
+      "windows-security-hardening-untuk-workstation-dan-server": "/audit-keamanan-website",
+      "macos-security-privacy-untuk-developer": "/audit-keamanan-website",
+    };
+    expect(Object.keys(expected)).toHaveLength(17);
+    for (const [slug, href] of Object.entries(expected)) {
+      // Tag keamanan generik tidak boleh membajak CTA artikel non-audit.
+      expect(serviceForArticle(slug, ["Cybersecurity", "keamanan"])?.href, slug).toBe(href);
+    }
+    // Aturan generik terurut: integrasi/web-app sebelum keamanan generik.
+    expect(serviceForArticle("integrasi-gemini-aman", ["security"])?.href).toBe("/integrasi-ai");
+    expect(serviceForArticle("mading-sekolah", ["keamanan"])?.href).toBe("/pembuatan-web-app");
+    expect(serviceForArticle("dashboard-presensi", ["prompt"])?.href).toBe("/pembuatan-web-app");
+  });
+});

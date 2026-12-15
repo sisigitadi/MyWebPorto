@@ -38,6 +38,7 @@ import {
   resolveCertificateImageUrl,
 } from "@/lib/certificates";
 import { CODE_ARTICLES } from "@/lib/code-articles";
+import { resolveArticleImageUrl } from "@/lib/article-covers";
 import { translateText, isExternalTranslateEnabled, isTranslationErrorPayload } from "@/lib/translate";
 import { getProductSlug, normalizePurchaseType, slugifyProduct } from "@/lib/product-link";
 import { sanitizeError } from "@/lib/error-utils";
@@ -2146,7 +2147,13 @@ export async function reorderCertificates(items: { id: string; order: number }[]
 // ==========================================
 function mergeCodeArticles(list: ArticleData[]): ArticleData[] {
   const slugs = new Set(list.map((a) => a.slug));
-  return [...list, ...CODE_ARTICLES.filter((a) => !slugs.has(a.slug))];
+  // Cover retro-OS lokal menggantikan Unsplash pada 13 artikel lama;
+  // gambar media DB (termasuk 4 cover lama lain) tetap menang.
+  const withCovers = list.map((a) => ({
+    ...a,
+    imageUrl: resolveArticleImageUrl(a.slug, a.imageUrl),
+  }));
+  return [...withCovers, ...CODE_ARTICLES.filter((a) => !slugs.has(a.slug))];
 }
 
 async function getArticlesInternal(includeScheduled: boolean, strict = false): Promise<ArticleData[]> {
