@@ -8,6 +8,11 @@ import { db, isDbConnected } from "@/db";
 import { AdminLayoutShell } from "@/components/admin/admin-layout-shell";
 import { ThemeProvider } from "@/components/public/os/theme-context";
 import { getProfile } from "@/lib/actions";
+import { withTimeout } from "@/lib/data-cache";
+
+// Lihat catatan maxDuration di page.tsx dashboard: render admin sah saat
+// DB dingin tidak boleh dipotong batas fungsi default menjadi 504.
+export const maxDuration = 60;
 
 export const metadata: Metadata = {
   title: "Admin Dashboard - MyWebPorto",
@@ -58,7 +63,16 @@ export default async function AdminLayout({
     notFound();
   }
 
-  const [profile, dbConnected] = await Promise.all([getProfile(), probeDb()]);
+  const [profile, dbConnected] = await Promise.all([
+    // Profil hanya untuk nama/avatar header: jangan tahan seluruh admin
+    // bila baca DB macet (getProfile sendiri berlapis cache+fallback,
+    // tetapi antrean pool tetap bisa melewati batasnya).
+    withTimeout(getProfile(), 8_000, "admin-layout:profile").catch(() => ({
+      name: "Admin",
+      avatarUrl: "",
+    })),
+    probeDb(),
+  ]);
 
   const content = (
     <ThemeProvider>
