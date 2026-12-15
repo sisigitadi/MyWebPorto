@@ -111,12 +111,10 @@ export function buildLlmsTxt(input: {
     "",
     "## Artikel",
     "",
-    ...articles
-      .slice(0, 20)
-      .map((a) => {
-        const sum = cleanSummary(a.summary);
-        return `- [${a.title}](${baseUrl}/artikel/${a.slug})${sum ? `: ${sum}` : ""}`;
-      }),
+    ...articles.map((a) => {
+      const sum = cleanSummary(a.summary);
+      return `- [${a.title}](${baseUrl}/artikel/${a.slug})${sum ? `: ${sum}` : ""}`;
+    }),
     "",
     ...(certificates && certificates.length > 0
       ? [
