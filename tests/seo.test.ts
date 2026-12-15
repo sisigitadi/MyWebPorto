@@ -23,7 +23,7 @@ describe("buildLlmsTxt", () => {
     expect(out).toContain("https://sigitadi.id/#kontak");
   });
 
-  it("membatasi jumlah entri agar tetap ringan", () => {
+  it("membatasi proyek tetapi menampilkan semua artikel di llms.txt", () => {
     const many = Array.from({ length: 50 }, (_, i) => ({ title: `P${i}`, slug: `p${i}` }));
     const out = buildLlmsTxt({
       baseUrl: "https://sigitadi.id",
@@ -33,6 +33,7 @@ describe("buildLlmsTxt", () => {
       articles: many,
     });
     expect(out.match(/\/proyek\/p\d+/g)?.length).toBeLessThanOrEqual(20);
+    expect(out.match(/\/artikel\/p\d+/g)?.length).toBe(50);
   });
 
   it("memasukkan section toko bila ada produk publish", () => {
