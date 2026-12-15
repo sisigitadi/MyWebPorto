@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 import { OLD_ARTICLE_COVER_SLUGS, resolveArticleImageUrl } from "../src/lib/article-covers";
 
 describe("cover retro-OS artikel lama", () => {
-  it("14 slug terdaftar dan berkas SVG-nya ada serta unik", () => {
-    expect(OLD_ARTICLE_COVER_SLUGS).toHaveLength(14);
-    expect(new Set(OLD_ARTICLE_COVER_SLUGS).size).toBe(14);
+  it("16 slug terdaftar dan berkas SVG-nya ada serta unik", () => {
+    expect(OLD_ARTICLE_COVER_SLUGS).toHaveLength(16);
+    expect(new Set(OLD_ARTICLE_COVER_SLUGS).size).toBe(16);
     const contents = OLD_ARTICLE_COVER_SLUGS.map((slug) => {
       const path = `public/artikel/${slug}.svg`;
       expect(existsSync(path), path).toBe(true);
@@ -14,7 +14,7 @@ describe("cover retro-OS artikel lama", () => {
       expect(svg).toContain("SIGITADI.ID //");
       return svg;
     });
-    expect(new Set(contents).size).toBe(14);
+    expect(new Set(contents).size).toBe(16);
   });
 
   it("Unsplash/kosong diganti cover lokal, media DB tetap menang", () => {
@@ -22,12 +22,8 @@ describe("cover retro-OS artikel lama", () => {
     expect(resolveArticleImageUrl(slug, "https://images.unsplash.com/photo-1?w=800")).toBe(`/artikel/${slug}.svg`);
     expect(resolveArticleImageUrl(slug, null)).toBe(`/artikel/${slug}.svg`);
     expect(resolveArticleImageUrl(slug, "/api/media/abc-123")).toBe("/api/media/abc-123");
-    // Tiga cover media DB artikel lama lain tidak disentuh.
-    for (const kept of [
-      "membuat-video-di-chatgpt",
-      "membuat-gambar-di-gemini-panduan-teknis-integrasi-api",
-      "membangun-dashboard-halaqah-digitalisasi-presensi-santri-dan-evaluasi-kurikulum-taklim",
-    ]) {
+    // Cover media DB artikel video ChatGPT tidak disentuh.
+    for (const kept of ["membuat-video-di-chatgpt"]) {
       expect(resolveArticleImageUrl(kept, "/api/media/xyz")).toBe("/api/media/xyz");
       expect(OLD_ARTICLE_COVER_SLUGS).not.toContain(kept);
     }
@@ -40,6 +36,25 @@ describe("cover retro-OS artikel lama", () => {
     ).toBe("/artikel/panduan-ssh-untuk-mengamankan-akses-server.svg");
     expect(
       resolveArticleImageUrl("panduan-ssh-untuk-mengamankan-akses-server", "/api/media/baru"),
+    ).toBe("/api/media/baru");
+    // Media DB Gemini/halaqah yang salah pasang diganti cover lokal;
+    // media lain dari admin tetap menang.
+    expect(
+      resolveArticleImageUrl(
+        "membuat-gambar-di-gemini-panduan-teknis-integrasi-api",
+        "/api/media/6bce3bf7-c95e-4a2a-ace6-04be64303c5f",
+      ),
+    ).toBe("/artikel/membuat-gambar-di-gemini-panduan-teknis-integrasi-api.svg");
+    expect(
+      resolveArticleImageUrl(
+        "membangun-dashboard-halaqah-digitalisasi-presensi-santri-dan-evaluasi-kurikulum-taklim",
+        "/api/media/3f069a13-121d-485a-9daa-7596533d5412",
+      ),
+    ).toBe(
+      "/artikel/membangun-dashboard-halaqah-digitalisasi-presensi-santri-dan-evaluasi-kurikulum-taklim.svg",
+    );
+    expect(
+      resolveArticleImageUrl("membuat-gambar-di-gemini-panduan-teknis-integrasi-api", "/api/media/baru"),
     ).toBe("/api/media/baru");
     expect(resolveArticleImageUrl("artikel-lain", "https://images.unsplash.com/photo-2")).toBe(
       "https://images.unsplash.com/photo-2",

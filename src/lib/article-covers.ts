@@ -1,8 +1,9 @@
 /**
- * Cover retro-OS untuk 14 artikel lama: 13 yang gambarnya masih Unsplash,
- * plus Panduan SSH yang media DB-nya tampil hilang di live (15 Des 2026).
- * Tiga artikel lama lain (video ChatGPT, gambar Gemini, dashboard
- * halaqah) sudah memakai media DB sendiri dan tidak disentuh di sini.
+ * Cover retro-OS untuk 16 artikel lama: 13 yang gambarnya masih Unsplash,
+ * Panduan SSH yang media DB-nya tampil hilang di live, plus gambar Gemini
+ * (logo SA generik) dan dashboard halaqah (laptop Wazuh) yang cover media
+ * DB-nya tidak nyambung dengan judul (15 Des 2026). Artikel video ChatGPT
+ * memakai media DB sendiri dan tidak disentuh di sini.
  *
  * Resolusi: cover lokal hanya menggantikan gambar Unsplash (atau kosong)
  * pada slug terdaftar. Bila admin memasang gambar DB/media lain lewat
@@ -23,15 +24,22 @@ export const OLD_ARTICLE_COVER_SLUGS = [
   "windows-security-hardening-untuk-workstation-dan-server",
   "macos-security-privacy-untuk-developer",
   "panduan-ssh-untuk-mengamankan-akses-server",
+  "membuat-gambar-di-gemini-panduan-teknis-integrasi-api",
+  "membangun-dashboard-halaqah-digitalisasi-presensi-santri-dan-evaluasi-kurikulum-taklim",
 ] as const;
 
 const COVER_SLUGS: ReadonlySet<string> = new Set(OLD_ARTICLE_COVER_SLUGS);
 
-// Media DB cover SSH yang tampil hilang di live; hanya ID ini yang
-// digantikan cover lokal, gambar DB lain dari admin tetap menang.
-const BROKEN_COVER_MEDIA: Readonly<Record<string, string>> = {
+// Media DB cover lama yang hilang (SSH) atau salah pasang (Gemini,
+// halaqah); hanya ID ini yang digantikan cover lokal, gambar DB lain
+// dari admin tetap menang.
+const OVERRIDE_COVER_MEDIA: Readonly<Record<string, string>> = {
   "panduan-ssh-untuk-mengamankan-akses-server":
     "572cf64d-2e85-489d-9512-0d3dd3611c57",
+  "membuat-gambar-di-gemini-panduan-teknis-integrasi-api":
+    "6bce3bf7-c95e-4a2a-ace6-04be64303c5f",
+  "membangun-dashboard-halaqah-digitalisasi-presensi-santri-dan-evaluasi-kurikulum-taklim":
+    "3f069a13-121d-485a-9daa-7596533d5412",
 };
 
 export function resolveArticleImageUrl(
@@ -43,7 +51,7 @@ export function resolveArticleImageUrl(
     if (
       !current ||
       /(^|\.)unsplash\.com/i.test(current) ||
-      (BROKEN_COVER_MEDIA[slug] && current.includes(BROKEN_COVER_MEDIA[slug]))
+      (OVERRIDE_COVER_MEDIA[slug] && current.includes(OVERRIDE_COVER_MEDIA[slug]))
     ) {
       return `/artikel/${slug}.svg`;
     }
