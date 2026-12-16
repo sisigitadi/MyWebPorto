@@ -76,6 +76,7 @@ import {
 } from "@/lib/ui-strings-config";
 import { saveProfileCards } from "@/lib/profile-cards-config";
 import { sanitizeProfileCards } from "@/lib/profile-cards-meta";
+import { alignHomepageServices } from "@/lib/service-taxonomy";
 import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
 import { headers, draftMode } from "next/headers";
 import {
@@ -897,7 +898,7 @@ async function getServicesInternal(strict = false): Promise<ServiceData[]> {
   const sortedBase = [...baseServices].sort((a, b) => a.order - b.order);
   if (!isDbConnected) {
     if (strict) throw new Error("getServices strict: database tidak terhubung");
-    return sortedBase;
+    return alignHomepageServices(sortedBase);
   }
   try {
     const list = await db.query.services.findMany({
@@ -922,9 +923,9 @@ async function getServicesInternal(strict = false): Promise<ServiceData[]> {
       } catch (seedErr) {
         console.warn("Auto-seed services dilewati:", seedErr);
       }
-      return sortedBase;
+      return alignHomepageServices(sortedBase);
     }
-    return list.map((s) => ({
+    return alignHomepageServices(list.map((s) => ({
       id: s.id,
       order: s.order,
       title: s.title,
@@ -932,17 +933,17 @@ async function getServicesInternal(strict = false): Promise<ServiceData[]> {
       description: s.description,
       descriptionEn: s.descriptionEn && !isTranslationErrorPayload(s.descriptionEn) ? s.descriptionEn : null,
       published: s.published ?? true,
-    }));
+    })));
   } catch (error) {
     if (strict) throw error;
     console.warn("Database query getServices gagal, menggunakan data lokal:", error);
     const sorted = [...baseServices].sort((a, b) => a.order - b.order);
-    return sorted.map((s, idx) => ({
+    return alignHomepageServices(sorted.map((s, idx) => ({
       ...s,
       order: s.order ?? idx + 1,
       titleEn: s.titleEn && !isTranslationErrorPayload(s.titleEn) ? s.titleEn : null,
       descriptionEn: s.descriptionEn && !isTranslationErrorPayload(s.descriptionEn) ? s.descriptionEn : null,
-    }));
+    })));
   }
 }
 

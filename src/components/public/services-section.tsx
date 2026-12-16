@@ -181,7 +181,13 @@ export function ServicesSection({ services: propServices, profile, compact = fal
 
                     {/* Title */}
                     <h3 className="text-base sm:text-lg font-bold font-mono text-[var(--vt-ink)] leading-snug">
-                      {title}
+                      {service.href ? (
+                        <a href={service.href} className="hover:underline underline-offset-4">
+                          {title}
+                        </a>
+                      ) : (
+                        title
+                      )}
                     </h3>
 
                     {/* Summary Description in Inter font-sans for high readability */}
@@ -219,19 +225,32 @@ export function ServicesSection({ services: propServices, profile, compact = fal
                     )}
                   </div>
 
-                  {/* Mail Action CTA */}
+                  {/* CTA: halaman layanan bila ada, selain itu form kontak */}
                   <div className="pt-3 border-t border-border/80">
-                    <a
-                      href={CONTACT_SECTION_HREF}
-                      onClick={() => prefillContact({ subject: subjectText, body: bodyText })}
-                      className="vt-btn vt-btn-chrome w-full py-2 px-3 text-xs font-bold font-mono text-foreground justify-between group flex items-center"
-                    >
-                      <span className="inline-flex items-center gap-1.5">
-                        <Mail className="h-3.5 w-3.5 text-primary" />
-                        <span>{t.services_cta}</span>
-                      </span>
-                      <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                    </a>
+                    {service.href ? (
+                      <a
+                        href={service.href}
+                        className="vt-btn vt-btn-chrome w-full py-2 px-3 text-xs font-bold font-mono text-foreground justify-between group flex items-center"
+                      >
+                        <span className="inline-flex items-center gap-1.5">
+                          <Briefcase className="h-3.5 w-3.5 text-primary" />
+                          <span>{language === "en" ? "View This Service" : "Lihat Layanan Ini"}</span>
+                        </span>
+                        <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+                      </a>
+                    ) : (
+                      <a
+                        href={CONTACT_SECTION_HREF}
+                        onClick={() => prefillContact({ subject: subjectText, body: bodyText })}
+                        className="vt-btn vt-btn-chrome w-full py-2 px-3 text-xs font-bold font-mono text-foreground justify-between group flex items-center"
+                      >
+                        <span className="inline-flex items-center gap-1.5">
+                          <Mail className="h-3.5 w-3.5 text-primary" />
+                          <span>{t.services_cta}</span>
+                        </span>
+                        <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+                      </a>
+                    )}
                   </div>
                 </OSWindow>
               </div>
