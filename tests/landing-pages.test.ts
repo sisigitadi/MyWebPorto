@@ -73,8 +73,12 @@ describe("SEO/GEO halaman layanan", () => {
   it("jawaban langsung, proses, tautan terkait, FAQ diperluas", async () => {
     const { serviceForArticle } = await import("@/lib/landing-pages");
     for (const page of LANDING_PAGES) {
-      expect(page.answerId).toContain("Sigit Adi Irianto");
-      expect(page.answerEn).toContain("Sigit Adi Irianto");
+      expect(page.answerId).toMatch(/^Saya\b/);
+      expect(page.answerEn).toMatch(/^I\b/);
+      expect(page.answerId).not.toContain("Sigit Adi Irianto");
+      expect(page.answerEn).not.toContain("Sigit Adi Irianto");
+      expect(page.introId).not.toContain("Sigit Adi Irianto");
+      expect(page.introEn).not.toContain("Sigit Adi Irianto");
       expect(page.process?.length).toBe(3);
       expect(page.related?.length).toBeGreaterThanOrEqual(3);
       expect(page.faq.length).toBeGreaterThanOrEqual(6);

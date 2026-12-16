@@ -79,9 +79,9 @@ export const NARASUMBER_PROOF: NarasumberProof[] = [
 ];
 
 export const NARASUMBER_ANSWER_ID =
-  "Sigit Adi Irianto adalah narasumber AI dan cybersecurity di Jakarta yang membawakan training AI tools & prompt engineering serta IT security awareness untuk perusahaan, kampus, dan institusi — onsite di Jakarta/Tangerang atau online via Zoom. Bukti resminya dua sertifikat narasumber: PT. Sainstara Media Edukasi (Jakarta, November 2026) dan PLATINDO (Zoom, November 2025), ditopang pekerjaan harian sebagai AI Trainer & LLM Evaluator sejak Juni 2024 dan pengalaman SOC Analyst Wazuh SIEM.";
+  "Saya adalah narasumber AI dan cybersecurity di Jakarta yang membawakan training AI tools & prompt engineering serta IT security awareness untuk perusahaan, kampus, dan institusi — onsite di Jakarta/Tangerang atau online via Zoom. Bukti resmi saya: dua sertifikat narasumber: PT. Sainstara Media Edukasi (Jakarta, November 2026) dan PLATINDO (Zoom, November 2025), ditopang pekerjaan harian sebagai AI Trainer & LLM Evaluator sejak Juni 2024 dan pengalaman SOC Analyst Wazuh SIEM.";
 export const NARASUMBER_ANSWER_EN =
-  "Sigit Adi Irianto is an AI and cybersecurity speaker in Jakarta delivering AI tools & prompt engineering training and IT security awareness for companies, campuses, and institutions — onsite in Jakarta/Tangerang or online via Zoom. Official proof: two speaker certificates from PT. Sainstara Media Edukasi (Jakarta, November 2026) and PLATINDO (Zoom, November 2025), backed by daily work as an AI Trainer & LLM Evaluator since June 2024 and SOC Analyst experience with Wazuh SIEM.";
+  "I am an AI and cybersecurity speaker in Jakarta delivering AI tools & prompt engineering training and IT security awareness for companies, campuses, and institutions — onsite in Jakarta/Tangerang or online via Zoom. Official proof: two speaker certificates from PT. Sainstara Media Edukasi (Jakarta, November 2026) and PLATINDO (Zoom, November 2025), backed by daily work as an AI Trainer & LLM Evaluator since June 2024 and SOC Analyst experience with Wazuh SIEM.";
 
 export const NARASUMBER_PROCESS = [
   { titleId: "1. Diskusi kebutuhan", titleEn: "1. Discuss your needs", descId: "Topik, audiens, tanggal, dan format dibahas via email agar materi tepat sasaran.", descEn: "Topic, audience, date, and format are discussed by email so the material fits." },

@@ -115,9 +115,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Jasa Audit Keamanan Website & Hardening Server di Indonesia",
     h1En: "Website Security Audit & Server Hardening in Indonesia",
     introId:
-      "Sigit Adi Irianto membantu perusahaan dan institusi memeriksa keamanan website, mengeraskan (hardening) server, dan memasang monitoring Wazuh SIEM. Pengalamannya bukan cuma memindai: ia pernah jadi SOC Analyst dan koordinator penanganan insiden siber, jadi temuan audit diterjemahkan jadi langkah perbaikan yang masuk akal, bukan sekadar daftar celah.",
+      "Saya membantu perusahaan dan institusi memeriksa keamanan website, mengeraskan (hardening) server, dan memasang monitoring Wazuh SIEM. Pengalaman saya bukan cuma memindai: saya pernah jadi SOC Analyst dan koordinator penanganan insiden siber, jadi temuan audit diterjemahkan jadi langkah perbaikan yang masuk akal, bukan sekadar daftar celah.",
     introEn:
-      "Sigit Adi Irianto helps companies and institutions audit website security, harden servers, and set up Wazuh SIEM monitoring. His experience goes beyond scanning: he has worked as a SOC Analyst and cyber incident handling coordinator, so audit findings become practical fixes, not just a list of holes.",
+      "I help companies and institutions audit website security, harden servers, and set up Wazuh SIEM monitoring. My experience goes beyond scanning: I have worked as a SOC Analyst and cyber incident handling coordinator, so audit findings become practical fixes, not just a list of holes.",
     topicsHeadingId: "Layanan yang Dikerjakan",
     topicsHeadingEn: "Services Offered",
     topics: [
@@ -168,9 +168,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "AI Trainer & LLM Evaluator Bahasa Indonesia",
     h1En: "Indonesian AI Trainer & LLM Evaluator",
     introId:
-      "Sejak Juni 2024 Sigit Adi Irianto bekerja sebagai AI Trainer & LLM Evaluator untuk platform evaluasi AI: menilai 1.000+ pasangan prompt-respons dari sisi faktualitas, kepatuhan instruksi, dan keamanan. Pengalaman itu dipakai untuk membantu tim yang membangun atau memakai LLM berbahasa Indonesia agar jawabannya akurat dan aman.",
+      "Sejak Juni 2024 saya bekerja sebagai AI Trainer & LLM Evaluator untuk platform evaluasi AI: menilai 1.000+ pasangan prompt-respons dari sisi faktualitas, kepatuhan instruksi, dan keamanan. Pengalaman itu dipakai untuk membantu tim yang membangun atau memakai LLM berbahasa Indonesia agar jawabannya akurat dan aman.",
     introEn:
-      "Since June 2024 Sigit Adi Irianto has worked as an AI Trainer & LLM Evaluator for AI evaluation platforms: judging 1,000+ prompt-response pairs for factuality, instruction-following, and safety. That experience helps teams building or using Indonesian-language LLMs keep answers accurate and safe.",
+      "Since June 2024 I have worked as an AI Trainer & LLM Evaluator for AI evaluation platforms: judging 1,000+ prompt-response pairs for factuality, instruction-following, and safety. That experience helps teams building or using Indonesian-language LLMs keep answers accurate and safe.",
     topicsHeadingId: "Bidang Kerja Sama",
     topicsHeadingEn: "Collaboration Areas",
     topics: [
@@ -221,9 +221,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Jasa Integrasi AI & Bot Otomasi untuk Bisnis di Indonesia",
     h1En: "AI Integration & Automation Bot Services for Businesses in Indonesia",
     introId:
-      "Sigit Adi Irianto membantu bisnis memakai AI di proses yang nyata: menjawab pelanggan, merapikan alur kerja, dan mengotomasi tugas berulang — termasuk sistem WhatsApp untuk bisnis. Karena latar belakangnya juga cybersecurity, integrasi dirancang dengan perhatian ke keamanan data, bukan asal jalan.",
+      "Saya membantu bisnis memakai AI di proses yang nyata: menjawab pelanggan, merapikan alur kerja, dan mengotomasi tugas berulang — termasuk sistem WhatsApp untuk bisnis. Karena latar belakang saya juga cybersecurity, integrasi dirancang dengan perhatian ke keamanan data, bukan asal jalan.",
     introEn:
-      "Sigit Adi Irianto helps businesses use AI in real processes: answering customers, tidying workflows, and automating repetitive tasks — including WhatsApp systems for business. With a cybersecurity background, integrations are designed with data safety in mind, not just made to run.",
+      "I help businesses use AI in real processes: answering customers, tidying workflows, and automating repetitive tasks — including WhatsApp systems for business. With a cybersecurity background, integrations are designed with data safety in mind, not just made to run.",
     topicsHeadingId: "Layanan yang Dikerjakan",
     topicsHeadingEn: "Services Offered",
     topics: [
@@ -275,9 +275,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Jasa Pembuatan Aplikasi Web Next.js di Indonesia",
     h1En: "Next.js Web Application Development in Indonesia",
     introId:
-      "Sigit Adi Irianto membangun aplikasi web dengan Next.js dan TypeScript untuk UMKM dan institusi yang butuh sistem kerja, bukan sekadar halaman promosi: ada login, peran pengguna, data yang diolah, dashboard, dan laporan. Ini beda dari pembuatan website yang fokusnya tampil dan ditemukan orang; aplikasi web fokusnya menjalankan proses. Keunggulannya gabungan tiga hal: teknologi modern, bisa diintegrasikan AI, dan dibangun dengan kesadaran keamanan sejak awal.",
+      "Saya membangun aplikasi web dengan Next.js dan TypeScript untuk UMKM dan institusi yang butuh sistem kerja, bukan sekadar halaman promosi: ada login, peran pengguna, data yang diolah, dashboard, dan laporan. Ini beda dari pembuatan website yang fokusnya tampil dan ditemukan orang; aplikasi web fokusnya menjalankan proses. Keunggulannya gabungan tiga hal: teknologi modern, bisa diintegrasikan AI, dan dibangun dengan kesadaran keamanan sejak awal.",
     introEn:
-      "Sigit Adi Irianto builds web applications with Next.js and TypeScript for SMEs and institutions that need a work system, not just a promo page: login, user roles, processed data, dashboards, and reports. That differs from website development, which focuses on being seen and found; a web application focuses on running a process. The edge is the combination: modern technology, AI integration when useful, and security awareness from day one.",
+      "I build web applications with Next.js and TypeScript for SMEs and institutions that need a work system, not just a promo page: login, user roles, processed data, dashboards, and reports. That differs from website development, which focuses on being seen and found; a web application focuses on running a process. The edge is the combination: modern technology, AI integration when useful, and security awareness from day one.",
     topicsHeadingId: "Layanan yang Dikerjakan",
     topicsHeadingEn: "Services Offered",
     topics: [
@@ -330,9 +330,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Jasa Pembuatan Website untuk UMKM & Bisnis di Indonesia",
     h1En: "Website Development for SMEs & Businesses in Indonesia",
     introId:
-      "Sigit Adi Irianto membuat website untuk UMKM, profesional, dan organisasi yang perlu tampil meyakinkan dan mudah ditemukan orang: profil perusahaan, landing page, portofolio, sampai toko online. Isinya halaman dan konten yang bisa Anda kelola sendiri lewat CMS, tanpa harus paham teknis. Ini beda dari aplikasi web yang menjalankan proses dengan login dan data; website fokusnya presentasi dan pemasaran, dibangun cepat, rapi di HP, dan dengan kesadaran keamanan sejak awal.",
+      "Saya membuat website untuk UMKM, profesional, dan organisasi yang perlu tampil meyakinkan dan mudah ditemukan orang: profil perusahaan, landing page, portofolio, sampai toko online. Isinya halaman dan konten yang bisa Anda kelola sendiri lewat CMS, tanpa harus paham teknis. Ini beda dari aplikasi web yang menjalankan proses dengan login dan data; website fokusnya presentasi dan pemasaran, dibangun cepat, rapi di HP, dan dengan kesadaran keamanan sejak awal.",
     introEn:
-      "Sigit Adi Irianto builds websites for SMEs, professionals, and organizations that need to look credible and be easy to find: company profiles, landing pages, portfolios, and online stores. The content is pages you can manage yourself through a CMS, no technical skill required. That differs from a web application that runs a process with login and data; a website focuses on presentation and marketing, built fast, tidy on phones, and security-aware from day one.",
+      "I build websites for SMEs, professionals, and organizations that need to look credible and be easy to find: company profiles, landing pages, portfolios, and online stores. The content is pages you can manage yourself through a CMS, no technical skill required. That differs from a web application that runs a process with login and data; a website focuses on presentation and marketing, built fast, tidy on phones, and security-aware from day one.",
     topicsHeadingId: "Jenis Website yang Dikerjakan",
     topicsHeadingEn: "Website Types Offered",
     topics: [
@@ -384,9 +384,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Konsultan Wazuh SIEM & Monitoring Keamanan SOC di Indonesia",
     h1En: "Wazuh SIEM Consultant & SOC Security Monitoring in Indonesia",
     introId:
-      "Banyak organisasi baru tahu servernya diserang setelah kejadian, karena log-nya tidak ada yang membaca. Sigit Adi Irianto membantu memasang Wazuh SIEM — sistem monitoring keamanan open source — dari agen di server, aturan deteksi, sampai alur triage alert yang realistis untuk tim kecil. Pengalamannya menangani alert Wazuh dalam skala kementerian dan sebagai SOC Analyst di perusahaan swasta.",
+      "Banyak organisasi baru tahu servernya diserang setelah kejadian, karena log-nya tidak ada yang membaca. Saya membantu memasang Wazuh SIEM — sistem monitoring keamanan open source — dari agen di server, aturan deteksi, sampai alur triage alert yang realistis untuk tim kecil. Pengalaman saya menangani alert Wazuh dalam skala kementerian dan sebagai SOC Analyst di perusahaan swasta.",
     introEn:
-      "Many organizations only learn their server was attacked after the fact, because nobody reads the logs. Sigit Adi Irianto helps deploy Wazuh SIEM — the open-source security monitoring platform — from server agents and detection rules to alert-triage flows that are realistic for small teams. His experience includes handling Wazuh alerts at ministry scale and as a SOC Analyst in the private sector.",
+      "Many organizations only learn their server was attacked after the fact, because nobody reads the logs. I help deploy Wazuh SIEM — the open-source security monitoring platform — from server agents and detection rules to alert-triage flows that are realistic for small teams. My experience includes handling Wazuh alerts at ministry scale and as a SOC Analyst in the private sector.",
     topicsHeadingId: "Layanan yang Dikerjakan",
     topicsHeadingEn: "Services Offered",
     topics: [
@@ -437,9 +437,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Pelatihan Prompt Engineering & AI Tools untuk Perusahaan",
     h1En: "Prompt Engineering & AI Tools Training for Companies",
     introId:
-      "Karyawan yang asal bertanya ke AI akan mendapat jawaban asal. Sigit Adi Irianto melatih tim memakai prompt engineering dan AI tools secara praktis: menyusun instruksi yang jelas, memeriksa kebenaran hasil, dan menjaga data perusahaan tetap aman. Ia narasumber bimtek Mastering AI Tools and Prompt Engineering dan sehari-hari mengevaluasi kualitas jawaban LLM, jadi materinya dari sisi yang tahu persis di mana AI sering salah.",
+      "Karyawan yang asal bertanya ke AI akan mendapat jawaban asal. Saya melatih tim memakai prompt engineering dan AI tools secara praktis: menyusun instruksi yang jelas, memeriksa kebenaran hasil, dan menjaga data perusahaan tetap aman. Saya narasumber bimtek Mastering AI Tools and Prompt Engineering dan sehari-hari mengevaluasi kualitas jawaban LLM, jadi materinya dari sisi yang tahu persis di mana AI sering salah.",
     introEn:
-      "Employees who ask AI carelessly get careless answers. Sigit Adi Irianto trains teams in practical prompt engineering and AI tools: writing clear instructions, verifying output, and keeping company data safe. He is an official Mastering AI Tools and Prompt Engineering guidance speaker and evaluates LLM answer quality daily, so the material comes from someone who knows exactly where AI goes wrong.",
+      "Employees who ask AI carelessly get careless answers. I train teams in practical prompt engineering and AI tools: writing clear instructions, verifying output, and keeping company data safe. I am an official Mastering AI Tools and Prompt Engineering guidance speaker and evaluate LLM answer quality daily, so the material comes from someone who knows exactly where AI goes wrong.",
     topicsHeadingId: "Materi Pelatihan",
     topicsHeadingEn: "Training Material",
     topics: [
@@ -491,9 +491,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Jasa Chatbot WhatsApp AI untuk UMKM & Bisnis di Indonesia",
     h1En: "WhatsApp AI Chatbot Services for SMEs & Businesses in Indonesia",
     introId:
-      "Pelanggan Indonesia bertanya lewat WhatsApp, dan pertanyaan yang sama berulang setiap hari: harga, stok, jam buka, cara pesan. Sigit Adi Irianto membangun chatbot WhatsApp berbasis AI yang menjawab dari data bisnis Anda sendiri — bukan jawaban karangan — dan meneruskan ke admin manusia saat pertanyaan di luar cakupan. Ia membangun sistem bot WhatsApp untuk bisnisnya sendiri dan mengevaluasi kualitas jawaban LLM sebagai AI Trainer, jadi botnya dijaga agar tidak asal menjawab.",
+      "Pelanggan Indonesia bertanya lewat WhatsApp, dan pertanyaan yang sama berulang setiap hari: harga, stok, jam buka, cara pesan. Saya membangun chatbot WhatsApp berbasis AI yang menjawab dari data bisnis Anda sendiri — bukan jawaban karangan — dan meneruskan ke admin manusia saat pertanyaan di luar cakupan. Saya membangun sistem bot WhatsApp untuk bisnis saya sendiri dan mengevaluasi kualitas jawaban LLM sebagai AI Trainer, jadi botnya dijaga agar tidak asal menjawab.",
     introEn:
-      "Indonesian customers ask via WhatsApp, and the same questions repeat daily: prices, stock, opening hours, how to order. Sigit Adi Irianto builds AI WhatsApp chatbots that answer from your own business data — not made-up answers — and hand over to a human admin when a question is out of scope. He built a WhatsApp bot system for his own business and evaluates LLM answer quality as an AI Trainer, so the bot is kept from answering carelessly.",
+      "Indonesian customers ask via WhatsApp, and the same questions repeat daily: prices, stock, opening hours, how to order. I build AI WhatsApp chatbots that answer from your own business data — not made-up answers — and hand over to a human admin when a question is out of scope. I built a WhatsApp bot system for my own business and evaluate LLM answer quality as an AI Trainer, so the bot is kept from answering carelessly.",
     topicsHeadingId: "Yang Dibangun",
     topicsHeadingEn: "What Gets Built",
     topics: [
@@ -544,9 +544,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Keamanan Siber untuk UMKM di Indonesia",
     h1En: "Cybersecurity for SMEs in Indonesia",
     introId:
-      "UMKM diserang bukan karena kecil, tapi karena dianggap mudah: kata sandi lemah, karyawan mudah tertipu phishing, website tidak pernah diperiksa. Sigit Adi Irianto membantu UMKM menutup celah paling berisiko dulu — audit website, pelatihan security awareness karyawan, dan monitoring yang ramping — dengan bahasa yang dipahami pemilik usaha, bukan jargon SOC perusahaan besar.",
+      "UMKM diserang bukan karena kecil, tapi karena dianggap mudah: kata sandi lemah, karyawan mudah tertipu phishing, website tidak pernah diperiksa. Saya membantu UMKM menutup celah paling berisiko dulu — audit website, pelatihan security awareness karyawan, dan monitoring yang ramping — dengan bahasa yang dipahami pemilik usaha, bukan jargon SOC perusahaan besar.",
     introEn:
-      "SMEs get attacked not because they are small, but because they look easy: weak passwords, employees who fall for phishing, websites never checked. Sigit Adi Irianto helps SMEs close the riskiest gaps first — website audit, employee security-awareness training, and lean monitoring — in language business owners understand, not big-company SOC jargon.",
+      "SMEs get attacked not because they are small, but because they look easy: weak passwords, employees who fall for phishing, websites never checked. I help SMEs close the riskiest gaps first — website audit, employee security-awareness training, and lean monitoring — in language business owners understand, not big-company SOC jargon.",
     topicsHeadingId: "Yang Dikerjakan untuk UMKM",
     topicsHeadingEn: "What SMEs Get",
     topics: [
@@ -597,9 +597,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Otomasi Workflow AI untuk Bisnis & Tim Operasional",
     h1En: "AI Workflow Automation for Businesses & Operations Teams",
     introId:
-      "Pekerjaan yang paling menguras tim biasanya bukan yang sulit, tapi yang berulang: menyalin data antar-sistem, menyusun laporan yang sama, memilah dokumen masuk. Sigit Adi Irianto mengotomasi workflow seperti itu dengan AI — dokumen dibaca dan dirangkum otomatis, data dipindahkan antar-aplikasi, laporan tersusun sendiri — dengan titik validasi manusia di tempat yang tidak boleh salah. Ia pemegang sertifikat AI Workflow Automation dan berpengalaman mengevaluasi kualitas hasil LLM.",
+      "Pekerjaan yang paling menguras tim biasanya bukan yang sulit, tapi yang berulang: menyalin data antar-sistem, menyusun laporan yang sama, memilah dokumen masuk. Saya mengotomasi workflow seperti itu dengan AI — dokumen dibaca dan dirangkum otomatis, data dipindahkan antar-aplikasi, laporan tersusun sendiri — dengan titik validasi manusia di tempat yang tidak boleh salah. Saya pemegang sertifikat AI Workflow Automation dan berpengalaman mengevaluasi kualitas hasil LLM.",
     introEn:
-      "The work that drains teams most is rarely the hard work — it's the repetitive work: copying data between systems, assembling the same report, sorting incoming documents. Sigit Adi Irianto automates such workflows with AI — documents read and summarized automatically, data moved between apps, reports assembled on their own — with human validation where errors are not acceptable. He holds an AI Workflow Automation certificate and evaluates LLM output quality professionally.",
+      "The work that drains teams most is rarely the hard work — it's the repetitive work: copying data between systems, assembling the same report, sorting incoming documents. I automate such workflows with AI — documents read and summarized automatically, data moved between apps, reports assembled on their own — with human validation where errors are not acceptable. I hold an AI Workflow Automation certificate and evaluates LLM output quality professionally.",
     topicsHeadingId: "Workflow yang Diotomasi",
     topicsHeadingEn: "Workflows Automated",
     topics: [
@@ -650,9 +650,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Jasa Evaluasi LLM & RLHF Bahasa Indonesia",
     h1En: "Indonesian LLM Evaluation & RLHF Services",
     introId:
-      "Model AI yang menjawab bahasa Indonesia dengan lancar belum tentu benar. Sigit Adi Irianto menyediakan jasa evaluasi LLM untuk platform AI dan tim produk: menilai pasangan prompt-respons dari faktualitas, kepatuhan instruksi, keamanan, dan kewajaran bahasa, termasuk pekerjaan gaya RLHF dan pemeriksaan kualitas anotasi. Sejak Juni 2024 ia telah mengevaluasi 1.000+ pasangan prompt-respons untuk platform evaluasi AI.",
+      "Model AI yang menjawab bahasa Indonesia dengan lancar belum tentu benar. Saya menyediakan jasa evaluasi LLM untuk platform AI dan tim produk: menilai pasangan prompt-respons dari faktualitas, kepatuhan instruksi, keamanan, dan kewajaran bahasa, termasuk pekerjaan gaya RLHF dan pemeriksaan kualitas anotasi. Sejak Juni 2024 saya telah mengevaluasi 1.000+ pasangan prompt-respons untuk platform evaluasi AI.",
     introEn:
-      "An AI model that answers Indonesian fluently is not necessarily correct. Sigit Adi Irianto provides LLM evaluation services for AI platforms and product teams: judging prompt-response pairs for factuality, instruction-following, safety, and language naturalness, including RLHF-style work and annotation quality checks. Since June 2024 he has evaluated 1,000+ prompt-response pairs for AI evaluation platforms.",
+      "An AI model that answers Indonesian fluently is not necessarily correct. I provide LLM evaluation services for AI platforms and product teams: judging prompt-response pairs for factuality, instruction-following, safety, and language naturalness, including RLHF-style work and annotation quality checks. Since June 2024 I have evaluated 1,000+ prompt-response pairs for AI evaluation platforms.",
     topicsHeadingId: "Layanan Evaluasi",
     topicsHeadingEn: "Evaluation Services",
     topics: [
@@ -676,7 +676,7 @@ export const LANDING_PAGES: LandingPage[] = [
     audienceId: "Platform evaluasi AI, tim produk LLM berbahasa Indonesia, dan penyedia data anotasi yang butuh penilai berpengalaman.",
     audienceEn: "AI evaluation platforms, Indonesian LLM product teams, and annotation providers needing an experienced judge.",
     faq: [
-      { questionId: "Apa bedanya halaman ini dengan profil AI Trainer?", answerId: "Profil AI Trainer menjelaskan siapa Sigit dan pengalamannya; halaman ini untuk kebutuhan jasa evaluasi konkret: rubrik, volume, dan jenis penilaian yang bisa dikerjakan.", questionEn: "How is this different from the AI Trainer profile?", answerEn: "The AI Trainer profile explains who Sigit is and his experience; this page is for concrete evaluation engagements: rubrics, volume, and judgment types." },
+      { questionId: "Apa bedanya halaman ini dengan profil AI Trainer?", answerId: "Profil AI Trainer menjelaskan siapa saya dan pengalaman saya; halaman ini untuk kebutuhan jasa evaluasi konkret: rubrik, volume, dan jenis penilaian yang bisa dikerjakan.", questionEn: "How is this different from the AI Trainer profile?", answerEn: "The AI Trainer profile explains who I am and my experience; this page is for concrete evaluation engagements: rubrics, volume, and judgment types." },
       { questionId: "Bisakah mengikuti rubrik evaluasi kami?", answerId: "Bisa. Pekerjaan evaluasi platform memang berbasis rubrik; yang dibawa adalah ketelitian faktualitas, nuansa bahasa Indonesia, dan kesadaran keamanan.", questionEn: "Can you follow our evaluation rubric?", answerEn: "Yes. Platform evaluation work is rubric-based; what he brings is factuality rigor, Indonesian nuance, and safety awareness." },
       costFaq("jenis penilaian, volume, dan durasi kerja sama", "judgment type, volume, and engagement duration"),
       contactFaq("jenis evaluasi yang dibutuhkan dan perkiraan volumenya", "the evaluation type needed and rough volume"),
@@ -694,8 +694,8 @@ export const LANDING_PAGES: LandingPage[] = [
 /** Jawaban langsung, proses, dan tautan terkait per halaman (SEO/GEO). */
 const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" | "process" | "related">> = {
   "audit-keamanan-website": {
-    answerId: "Sigit Adi Irianto adalah SOC Analyst dan konsultan Wazuh SIEM di Jakarta/Tangerang yang melayani audit keamanan website, hardening server Linux, dan implementasi monitoring Wazuh untuk perusahaan dan institusi di Indonesia, onsite maupun remote. Bukti pengalamannya: SOC Analyst di PT. Prospera Consulting Engineers (2025), koordinator penanganan insiden siber di Kementerian Dalam Negeri (2024), dan sertifikat SOC Analyst dari Cyber Academy Indonesia.",
-    answerEn: "Sigit Adi Irianto is a SOC Analyst and Wazuh SIEM consultant in Jakarta/Tangerang providing website security audits, Linux server hardening, and Wazuh monitoring implementation for companies and institutions in Indonesia, onsite or remote. Proof: SOC Analyst at PT. Prospera Consulting Engineers (2025), cyber incident handling coordinator at the Ministry of Home Affairs (2024), and a SOC Analyst certificate from Cyber Academy Indonesia.",
+    answerId: "Saya adalah SOC Analyst dan konsultan Wazuh SIEM di Jakarta/Tangerang yang melayani audit keamanan website, hardening server Linux, dan implementasi monitoring Wazuh untuk perusahaan dan institusi di Indonesia, onsite maupun remote. Bukti pengalaman saya: SOC Analyst di PT. Prospera Consulting Engineers (2025), koordinator penanganan insiden siber di Kementerian Dalam Negeri (2024), dan sertifikat SOC Analyst dari Cyber Academy Indonesia.",
+    answerEn: "I am a SOC Analyst and Wazuh SIEM consultant in Jakarta/Tangerang providing website security audits, Linux server hardening, and Wazuh monitoring implementation for companies and institutions in Indonesia, onsite or remote. Proof: SOC Analyst at PT. Prospera Consulting Engineers (2025), cyber incident handling coordinator at the Ministry of Home Affairs (2024), and a SOC Analyst certificate from Cyber Academy Indonesia.",
     process: [
       { titleId: "1. Pemetaan aset & risiko", titleEn: "1. Asset & risk mapping", descId: "Menentukan website/server yang diaudit, data yang dilindungi, dan ancaman yang paling relevan.", descEn: "Defining the websites/servers in scope, the data to protect, and the most relevant threats." },
       { titleId: "2. Audit & laporan prioritas", titleEn: "2. Audit & prioritized report", descId: "Pemeriksaan celah dengan laporan tingkat risiko dan urutan perbaikan yang realistis untuk tim Anda.", descEn: "Weakness checks with a risk-rated report and a realistic fix order for your team." },
@@ -709,8 +709,8 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
     ],
   },
   "ai-trainer": {
-    answerId: "Sigit Adi Irianto adalah AI Trainer & LLM Evaluator asal Indonesia yang sejak Juni 2024 mengevaluasi 1.000+ pasangan prompt-respons untuk platform evaluasi AI, menilai faktualitas, kepatuhan instruksi, keamanan, dan kewajaran bahasa Indonesia. Ia juga narasumber bimtek Mastering AI Tools and Prompt Engineering (PLATINDO, 2025) dan pembuat PromptMatrix 2.0, platform benchmarking prompt multi-LLM.",
-    answerEn: "Sigit Adi Irianto is an Indonesian AI Trainer & LLM Evaluator who since June 2024 has evaluated 1,000+ prompt-response pairs for AI evaluation platforms, judging factuality, instruction-following, safety, and natural Indonesian. He is also a Mastering AI Tools and Prompt Engineering technical-guidance speaker (PLATINDO, 2025) and builder of PromptMatrix 2.0, a multi-LLM prompt benchmarking platform.",
+    answerId: "Saya adalah AI Trainer & LLM Evaluator asal Indonesia yang sejak Juni 2024 mengevaluasi 1.000+ pasangan prompt-respons untuk platform evaluasi AI, menilai faktualitas, kepatuhan instruksi, keamanan, dan kewajaran bahasa Indonesia. Saya juga narasumber bimtek Mastering AI Tools and Prompt Engineering (PLATINDO, 2025) dan pembuat PromptMatrix 2.0, platform benchmarking prompt multi-LLM.",
+    answerEn: "I am an Indonesian AI Trainer & LLM Evaluator who since June 2024 have evaluated 1,000+ prompt-response pairs for AI evaluation platforms, judging factuality, instruction-following, safety, and natural Indonesian. I am also a Mastering AI Tools and Prompt Engineering technical-guidance speaker (PLATINDO, 2025) and builder of PromptMatrix 2.0, a multi-LLM prompt benchmarking platform.",
     process: [
       { titleId: "1. Tentukan yang dinilai", titleEn: "1. Define what is judged", descId: "Faktualitas, instruksi, keamanan, atau nuansa bahasa — rubriknya disepakati di awal.", descEn: "Factuality, instructions, safety, or language nuance — the rubric is agreed upfront." },
       { titleId: "2. Evaluasi & pengujian prompt", titleEn: "2. Evaluation & prompt testing", descId: "Jawaban model dinilai dan prompt diuji dengan skenario nyata, termasuk perbandingan antar-model.", descEn: "Model answers are judged and prompts tested with real scenarios, including cross-model comparison." },
@@ -724,8 +724,8 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
     ],
   },
   "integrasi-ai": {
-    answerId: "Sigit Adi Irianto menyediakan jasa integrasi AI untuk UMKM dan institusi di Indonesia: bot otomasi, sistem WhatsApp untuk bisnis, dan workflow LLM yang terhubung ke data perusahaan, dirancang dengan keamanan data dan serah-terima ke admin manusia. Latar belakangnya AI Trainer & LLM Evaluator sejak 2024 plus cybersecurity, jadi integrasinya tidak asal jalan.",
-    answerEn: "Sigit Adi Irianto provides AI integration services for SMEs and institutions in Indonesia: automation bots, WhatsApp systems for business, and LLM workflows connected to company data, designed with data safety and human handover. His background as an AI Trainer & LLM Evaluator since 2024 plus cybersecurity means integrations are built properly, not just made to run.",
+    answerId: "Saya menyediakan jasa integrasi AI untuk UMKM dan institusi di Indonesia: bot otomasi, sistem WhatsApp untuk bisnis, dan workflow LLM yang terhubung ke data perusahaan, dirancang dengan keamanan data dan serah-terima ke admin manusia. Latar belakang saya AI Trainer & LLM Evaluator sejak 2024 plus cybersecurity, jadi integrasinya tidak asal jalan.",
+    answerEn: "I provide AI integration services for SMEs and institutions in Indonesia: automation bots, WhatsApp systems for business, and LLM workflows connected to company data, designed with data safety and human handover. My background as an AI Trainer & LLM Evaluator since 2024 plus cybersecurity means integrations are built properly, not just made to run.",
     process: [
       { titleId: "1. Petakan prosesnya", titleEn: "1. Map the process", descId: "Proses mana yang berulang dan layak dibantu AI, data apa yang boleh diakses bot.", descEn: "Which repetitive process AI should help with, and what data the bot may access." },
       { titleId: "2. Bangun & uji terbatas", titleEn: "2. Build & pilot", descId: "Bot/workflow dibuat dan diuji dengan skenario nyata sebelum dipakai pelanggan.", descEn: "The bot/workflow is built and tested with real scenarios before customers use it." },
@@ -739,8 +739,8 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
     ],
   },
   "pembuatan-web-app": {
-    answerId: "Sigit Adi Irianto adalah developer aplikasi web Next.js dan TypeScript di Jakarta/Tangerang yang membangun sistem login, dashboard, SaaS kustom, dan sistem operasional untuk UMKM dan institusi di Indonesia, dengan pilihan paket MVP, Standar, atau Lengkap, plus integrasi AI dan keamanan sejak awal. Contoh karyanya yang bisa dicoba: sigitadi.id dengan CMS sendiri, Glosarium AI 1.410 entri, SmartCV, dan Sentinel SOC.",
-    answerEn: "Sigit Adi Irianto is a Next.js and TypeScript web application developer in Jakarta/Tangerang building login systems, dashboards, custom SaaS, and operational systems for SMEs and institutions in Indonesia, with MVP, Standard, or Complete package sizes, plus AI integration and security from day one. Work you can try: sigitadi.id with its own CMS, the 1,410-entry AI Glossary, SmartCV, and Sentinel SOC.",
+    answerId: "Saya adalah developer aplikasi web Next.js dan TypeScript di Jakarta/Tangerang yang membangun sistem login, dashboard, SaaS kustom, dan sistem operasional untuk UMKM dan institusi di Indonesia, dengan pilihan paket MVP, Standar, atau Lengkap, plus integrasi AI dan keamanan sejak awal. Contoh karya saya yang bisa dicoba: sigitadi.id dengan CMS sendiri, Glosarium AI 1.410 entri, SmartCV, dan Sentinel SOC.",
+    answerEn: "I am a Next.js and TypeScript web application developer in Jakarta/Tangerang building login systems, dashboards, custom SaaS, and operational systems for SMEs and institutions in Indonesia, with MVP, Standard, or Complete package sizes, plus AI integration and security from day one. Work you can try: sigitadi.id with its own CMS, the 1,410-entry AI Glossary, SmartCV, and Sentinel SOC.",
     process: [
       { titleId: "1. Sepakati proses & paketnya", titleEn: "1. Agree the process & package", descId: "Pengguna, peran, dan data yang diolah dipetakan; ukuran paket MVP, Standar, atau Lengkap dipilih sesuai kebutuhan.", descEn: "Users, roles, and data are mapped; the MVP, Standard, or Complete package size is chosen to fit." },
       { titleId: "2. Bangun dengan pratinjau", titleEn: "2. Build with previews", descId: "Anda mencoba versi berjalan secara berkala dan memberi masukan sebelum jauh.", descEn: "You try running versions regularly and give feedback before it goes too far." },
@@ -754,8 +754,8 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
     ],
   },
   "pembuatan-website": {
-    answerId: "Sigit Adi Irianto menyediakan jasa pembuatan website untuk UMKM, profesional, dan organisasi di Indonesia: website profil perusahaan, landing page, portofolio, dan toko online dengan CMS yang bisa dikelola sendiri, dibangun cepat, rapi di HP, dan aman. Contoh karyanya yang bisa dibuka: sigitadi.id dengan CMS sendiri dan Glosarium AI. Untuk sistem login, data, dan dashboard, layanannya terpisah sebagai pembuatan aplikasi web.",
-    answerEn: "Sigit Adi Irianto provides website development for SMEs, professionals, and organizations in Indonesia: company profile websites, landing pages, portfolios, and online stores with a self-managed CMS, built fast, tidy on phones, and secure. Work you can open: sigitadi.id with its own CMS and the AI Glossary. For login systems, data, and dashboards, the separate service is web application development.",
+    answerId: "Saya menyediakan jasa pembuatan website untuk UMKM, profesional, dan organisasi di Indonesia: website profil perusahaan, landing page, portofolio, dan toko online dengan CMS yang bisa dikelola sendiri, dibangun cepat, rapi di HP, dan aman. Contoh karya saya yang bisa dibuka: sigitadi.id dengan CMS sendiri dan Glosarium AI. Untuk sistem login, data, dan dashboard, layanannya terpisah sebagai pembuatan aplikasi web.",
+    answerEn: "I provide website development for SMEs, professionals, and organizations in Indonesia: company profile websites, landing pages, portfolios, and online stores with a self-managed CMS, built fast, tidy on phones, and secure. Work you can open: sigitadi.id with its own CMS and the AI Glossary. For login systems, data, and dashboards, the separate service is web application development.",
     process: [
       { titleId: "1. Sepakati halaman & materi", titleEn: "1. Agree pages & materials", descId: "Jenis website, halaman yang dibutuhkan, dan materi yang sudah ada dipetakan; yang belum ada dibantu susun.", descEn: "Website type, needed pages, and existing materials are mapped; missing pieces get help being prepared." },
       { titleId: "2. Desain & bangun dengan pratinjau", titleEn: "2. Design & build with previews", descId: "Anda melihat pratinjau berjalan di HP dan memberi masukan sebelum website diluncurkan.", descEn: "You see a running preview on your phone and give feedback before launch." },
@@ -769,8 +769,8 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
     ],
   },
   "konsultan-wazuh-siem": {
-    answerId: "Sigit Adi Irianto adalah konsultan Wazuh SIEM di Jakarta/Tangerang yang mengimplementasikan monitoring keamanan open source Wazuh untuk perusahaan dan institusi di Indonesia: pemasangan agen, aturan deteksi, tuning alert, dan playbook triage incident response, onsite maupun remote. Bukti pengalamannya: koordinator penanganan insiden siber di Kementerian Dalam Negeri (2024) menangani alert Wazuh SIEM dan FortiWeb, SOC Analyst di PT. Prospera Consulting Engineers (2025), dan sertifikat monitoring Wazuh serta SOC Analyst.",
-    answerEn: "Sigit Adi Irianto is a Wazuh SIEM consultant in Jakarta/Tangerang implementing open-source Wazuh security monitoring for companies and institutions in Indonesia: agent deployment, detection rules, alert tuning, and incident-response triage playbooks, onsite or remote. Proof: cyber incident handling coordinator at the Ministry of Home Affairs (2024) handling Wazuh SIEM and FortiWeb alerts, SOC Analyst at PT. Prospera Consulting Engineers (2025), and Wazuh monitoring and SOC Analyst certificates.",
+    answerId: "Saya adalah konsultan Wazuh SIEM di Jakarta/Tangerang yang mengimplementasikan monitoring keamanan open source Wazuh untuk perusahaan dan institusi di Indonesia: pemasangan agen, aturan deteksi, tuning alert, dan playbook triage incident response, onsite maupun remote. Bukti pengalaman saya: koordinator penanganan insiden siber di Kementerian Dalam Negeri (2024) menangani alert Wazuh SIEM dan FortiWeb, SOC Analyst di PT. Prospera Consulting Engineers (2025), dan sertifikat monitoring Wazuh serta SOC Analyst.",
+    answerEn: "I am a Wazuh SIEM consultant in Jakarta/Tangerang implementing open-source Wazuh security monitoring for companies and institutions in Indonesia: agent deployment, detection rules, alert tuning, and incident-response triage playbooks, onsite or remote. Proof: cyber incident handling coordinator at the Ministry of Home Affairs (2024) handling Wazuh SIEM and FortiWeb alerts, SOC Analyst at PT. Prospera Consulting Engineers (2025), and Wazuh monitoring and SOC Analyst certificates.",
     process: [
       { titleId: "1. Petakan aset & ancaman", titleEn: "1. Map assets & threats", descId: "Server dan aplikasi mana yang paling penting, serangan apa yang paling mungkin, log apa yang tersedia.", descEn: "Which servers and apps matter most, which attacks are most likely, and what logs exist." },
       { titleId: "2. Pasang & tuning Wazuh", titleEn: "2. Deploy & tune Wazuh", descId: "Manager dan agen dipasang, aturan deteksi disesuaikan, alert di-tuning sampai yang muncul benar-benar penting.", descEn: "Manager and agents deployed, detection rules tailored, alerts tuned until only what matters surfaces." },
@@ -784,8 +784,8 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
     ],
   },
   "pelatihan-prompt-engineering": {
-    answerId: "Sigit Adi Irianto menyediakan pelatihan prompt engineering dan AI tools untuk perusahaan, instansi, dan komunitas di Indonesia, onsite di Jakarta/Tangerang atau online via Zoom. Ia narasumber bimtek Mastering AI Tools and Prompt Engineering (PLATINDO, November 2025) dan AI Trainer & LLM Evaluator sejak Juni 2024 yang telah mengevaluasi 1.000+ pasangan prompt-respons, sehingga materi training-nya praktis, teruji, dan menekankan pemeriksaan kebenaran serta keamanan data.",
-    answerEn: "Sigit Adi Irianto provides prompt engineering and AI tools training for companies, agencies, and communities in Indonesia, onsite in Jakarta/Tangerang or online via Zoom. He is a Mastering AI Tools and Prompt Engineering technical-guidance speaker (PLATINDO, November 2025) and an AI Trainer & LLM Evaluator since June 2024 who has evaluated 1,000+ prompt-response pairs, so his training is practical, tested, and emphasizes output verification and data safety.",
+    answerId: "Saya menyediakan pelatihan prompt engineering dan AI tools untuk perusahaan, instansi, dan komunitas di Indonesia, onsite di Jakarta/Tangerang atau online via Zoom. Saya narasumber bimtek Mastering AI Tools and Prompt Engineering (PLATINDO, November 2025) dan AI Trainer & LLM Evaluator sejak Juni 2024 yang telah mengevaluasi 1.000+ pasangan prompt-respons, sehingga materi training saya praktis, teruji, dan menekankan pemeriksaan kebenaran serta keamanan data.",
+    answerEn: "I provide prompt engineering and AI tools training for companies, agencies, and communities in Indonesia, onsite in Jakarta/Tangerang or online via Zoom. I am a Mastering AI Tools and Prompt Engineering technical-guidance speaker (PLATINDO, November 2025) and an AI Trainer & LLM Evaluator since June 2024 who has evaluated 1,000+ prompt-response pairs, so my training is practical, tested, and emphasizes output verification and data safety.",
     process: [
       { titleId: "1. Kenali peserta & pekerjaannya", titleEn: "1. Know the participants & their work", descId: "Bidang kerja dan level peserta dipetakan agar contoh latihannya relevan, bukan contoh generik.", descEn: "Participants' field and level are mapped so exercises are relevant, not generic examples." },
       { titleId: "2. Latihan langsung, bukan ceramah", titleEn: "2. Hands-on practice, not lectures", descId: "Peserta menyusun prompt untuk pekerjaan mereka sendiri dan langsung melihat beda hasilnya.", descEn: "Participants write prompts for their own work and immediately see the difference in results." },
@@ -799,8 +799,8 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
     ],
   },
   "chatbot-whatsapp-ai": {
-    answerId: "Sigit Adi Irianto menyediakan jasa pembuatan chatbot WhatsApp berbasis AI untuk UMKM dan bisnis di Indonesia: bot menjawab pertanyaan pelanggan dari data bisnis Anda sendiri, meneruskan pertanyaan rumit ke admin manusia, dan dirancang dengan keamanan data pelanggan. Bukti kemampuannya: sistem bot WhatsApp yang ia bangun untuk bisnisnya sendiri, pengalaman AI Trainer & LLM Evaluator sejak 2024 menilai faktualitas jawaban AI, dan latar belakang cybersecurity.",
-    answerEn: "Sigit Adi Irianto provides AI WhatsApp chatbot development for SMEs and businesses in Indonesia: the bot answers customer questions from your own business data, hands complex questions to a human admin, and is designed with customer-data safety. Proof: a WhatsApp bot system he built for his own business, AI Trainer & LLM Evaluator experience since 2024 judging AI answer factuality, and a cybersecurity background.",
+    answerId: "Saya menyediakan jasa pembuatan chatbot WhatsApp berbasis AI untuk UMKM dan bisnis di Indonesia: bot menjawab pertanyaan pelanggan dari data bisnis Anda sendiri, meneruskan pertanyaan rumit ke admin manusia, dan dirancang dengan keamanan data pelanggan. Bukti kemampuan saya: sistem bot WhatsApp yang saya bangun untuk bisnis saya sendiri, pengalaman AI Trainer & LLM Evaluator sejak 2024 menilai faktualitas jawaban AI, dan latar belakang cybersecurity.",
+    answerEn: "I provide AI WhatsApp chatbot development for SMEs and businesses in Indonesia: the bot answers customer questions from your own business data, hands complex questions to a human admin, and is designed with customer-data safety. Proof: a WhatsApp bot system I built for my own business, AI Trainer & LLM Evaluator experience since 2024 judging AI answer factuality, and a cybersecurity background.",
     process: [
       { titleId: "1. Kumpulkan data bisnis", titleEn: "1. Gather business data", descId: "Katalog, harga, FAQ, dan aturan layanan Anda dijadikan basis pengetahuan bot.", descEn: "Your catalog, prices, FAQ, and service rules become the bot's knowledge base." },
       { titleId: "2. Bangun & uji bersama admin", titleEn: "2. Build & test with your admin", descId: "Bot diuji dengan pertanyaan pelanggan nyata; jawaban yang meleset diperbaiki sebelum go-live.", descEn: "The bot is tested with real customer questions; off-target answers are fixed before go-live." },
@@ -814,8 +814,8 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
     ],
   },
   "keamanan-siber-umkm": {
-    answerId: "Sigit Adi Irianto menyediakan layanan keamanan siber untuk UMKM di Indonesia: audit keamanan website dan akun bisnis, pelatihan security awareness karyawan, dan monitoring Wazuh yang ramping tanpa tim SOC sendiri, remote maupun onsite Jakarta/Tangerang. Bukti pengalamannya: narasumber Training IT Security Awareness and Cybersecurity Protection (PT. Sainstara Media Edukasi, 2026), SOC Analyst di PT. Prospera (2025), dan koordinator penanganan insiden siber Kemendagri (2024).",
-    answerEn: "Sigit Adi Irianto provides cybersecurity services for SMEs in Indonesia: website and business-account security audits, employee security-awareness training, and lean Wazuh monitoring without an in-house SOC team, remote or onsite in Jakarta/Tangerang. Proof: IT Security Awareness and Cybersecurity Protection training speaker (PT. Sainstara Media Edukasi, 2026), SOC Analyst at PT. Prospera (2025), and Ministry of Home Affairs cyber incident handling coordinator (2024).",
+    answerId: "Saya menyediakan layanan keamanan siber untuk UMKM di Indonesia: audit keamanan website dan akun bisnis, pelatihan security awareness karyawan, dan monitoring Wazuh yang ramping tanpa tim SOC sendiri, remote maupun onsite Jakarta/Tangerang. Bukti pengalaman saya: narasumber Training IT Security Awareness and Cybersecurity Protection (PT. Sainstara Media Edukasi, 2026), SOC Analyst di PT. Prospera (2025), dan koordinator penanganan insiden siber Kemendagri (2024).",
+    answerEn: "I provide cybersecurity services for SMEs in Indonesia: website and business-account security audits, employee security-awareness training, and lean Wazuh monitoring without an in-house SOC team, remote or onsite in Jakarta/Tangerang. Proof: IT Security Awareness and Cybersecurity Protection training speaker (PT. Sainstara Media Edukasi, 2026), SOC Analyst at PT. Prospera (2025), and Ministry of Home Affairs cyber incident handling coordinator (2024).",
     process: [
       { titleId: "1. Cek celah paling berisiko", titleEn: "1. Check the riskiest gaps", descId: "Website, email, dan akun penting diperiksa; temuan diurutkan dari yang paling mungkin dipakai penyerang.", descEn: "Website, email, and key accounts checked; findings ordered by what attackers are most likely to use." },
       { titleId: "2. Latih karyawan", titleEn: "2. Train employees", descId: "Karyawan belajar mengenali phishing dan penipuan transfer dengan contoh yang dekat dengan pekerjaan mereka.", descEn: "Employees learn to spot phishing and transfer scams with examples close to their own work." },
@@ -829,8 +829,8 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
     ],
   },
   "otomasi-workflow-ai": {
-    answerId: "Sigit Adi Irianto menyediakan jasa otomasi workflow AI untuk UMKM dan institusi di Indonesia: otomasi dokumen dan laporan, pemindahan data antar-sistem, dan klasifikasi permintaan masuk, dengan validasi manusia di titik kritis. Bukti kemampuannya: sertifikat AI Workflow Automation Mastery From 0 (Coding Studio, Desember 2026), pengalaman AI Trainer & LLM Evaluator sejak 2024, dan portal Agency Hub dengan alur proyek terotomasi.",
-    answerEn: "Sigit Adi Irianto provides AI workflow automation services for SMEs and institutions in Indonesia: document and report automation, data movement between systems, and incoming-request classification, with human validation at critical points. Proof: AI Workflow Automation Mastery From 0 certificate (Coding Studio, December 2026), AI Trainer & LLM Evaluator experience since 2024, and the Agency Hub portal with automated project flows.",
+    answerId: "Saya menyediakan jasa otomasi workflow AI untuk UMKM dan institusi di Indonesia: otomasi dokumen dan laporan, pemindahan data antar-sistem, dan klasifikasi permintaan masuk, dengan validasi manusia di titik kritis. Bukti kemampuan saya: sertifikat AI Workflow Automation Mastery From 0 (Coding Studio, Desember 2026), pengalaman AI Trainer & LLM Evaluator sejak 2024, dan portal Agency Hub dengan alur proyek terotomasi.",
+    answerEn: "I provide AI workflow automation services for SMEs and institutions in Indonesia: document and report automation, data movement between systems, and incoming-request classification, with human validation at critical points. Proof: AI Workflow Automation Mastery From 0 certificate (Coding Studio, December 2026), AI Trainer & LLM Evaluator experience since 2024, and the Agency Hub portal with automated project flows.",
     process: [
       { titleId: "1. Petakan workflow berulang", titleEn: "1. Map repetitive workflows", descId: "Pekerjaan salin-tempel dan laporan berulang diinventarisasi, dipilih yang dampaknya paling besar.", descEn: "Copy-paste work and repetitive reports are inventoried; the highest-impact one is chosen first." },
       { titleId: "2. Bangun & uji data nyata", titleEn: "2. Build & test with real data", descId: "Workflow AI dibangun dan diuji dengan dokumen/data Anda, titik validasi manusia ditetapkan.", descEn: "The AI workflow is built and tested with your documents/data; human validation points are set." },
@@ -844,8 +844,8 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
     ],
   },
   "jasa-evaluasi-llm": {
-    answerId: "Sigit Adi Irianto menyediakan jasa evaluasi LLM dan pekerjaan gaya RLHF bahasa Indonesia untuk platform AI dan tim produk, secara remote: penilaian faktualitas, kepatuhan instruksi, keamanan jawaban, dan pemeriksaan kualitas anotasi data. Sejak Juni 2024 ia telah mengevaluasi 1.000+ pasangan prompt-respons untuk platform evaluasi AI, dan membangun PromptMatrix 2.0 untuk benchmarking prompt multi-LLM.",
-    answerEn: "Sigit Adi Irianto provides Indonesian LLM evaluation and RLHF-style services for AI platforms and product teams, remotely: factuality, instruction-following, and answer-safety judging, plus data-annotation quality checks. Since June 2024 he has evaluated 1,000+ prompt-response pairs for AI evaluation platforms, and built PromptMatrix 2.0 for multi-LLM prompt benchmarking.",
+    answerId: "Saya menyediakan jasa evaluasi LLM dan pekerjaan gaya RLHF bahasa Indonesia untuk platform AI dan tim produk, secara remote: penilaian faktualitas, kepatuhan instruksi, keamanan jawaban, dan pemeriksaan kualitas anotasi data. Sejak Juni 2024 saya telah mengevaluasi 1.000+ pasangan prompt-respons untuk platform evaluasi AI, dan membangun PromptMatrix 2.0 untuk benchmarking prompt multi-LLM.",
+    answerEn: "I provide Indonesian LLM evaluation and RLHF-style services for AI platforms and product teams, remotely: factuality, instruction-following, and answer-safety judging, plus data-annotation quality checks. Since June 2024 I have evaluated 1,000+ prompt-response pairs for AI evaluation platforms, and built PromptMatrix 2.0 for multi-LLM prompt benchmarking.",
     process: [
       { titleId: "1. Sepakati rubrik & contoh", titleEn: "1. Agree rubric & examples", descId: "Kriteria penilaian dan contoh kasus tepi diselaraskan sebelum volume besar dikerjakan.", descEn: "Judging criteria and edge-case examples are aligned before large volume begins." },
       { titleId: "2. Evaluasi konsisten", titleEn: "2. Consistent evaluation", descId: "Pasangan prompt-respons dinilai dengan ketelitian faktualitas dan nuansa bahasa Indonesia.", descEn: "Prompt-response pairs judged with factuality rigor and Indonesian nuance." },
