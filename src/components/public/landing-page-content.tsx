@@ -58,7 +58,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
                   <Mail className="h-4 w-4" />
                   {isEn ? `Email ${LANDING_CONTACT_EMAIL}` : `Email ${LANDING_CONTACT_EMAIL}`}
                 </a>
-                <a href={agencyUrlForService(page.slug)} target="_blank" rel="noopener noreferrer" className="vt-btn vt-btn-pink w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5 order-first">
+                <a href={agencyUrlForService(page.agencySlug ?? page.slug)} target="_blank" rel="noopener noreferrer" className="vt-btn vt-btn-pink w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5 order-first">
                   <Globe className="h-4 w-4" />
                   {inviteLabelForService(page.slug, isEn)}
                 </a>
@@ -199,7 +199,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
                   <Mail className="h-4 w-4" />
                   {LANDING_CONTACT_EMAIL}
                 </a>
-                <a href={agencyUrlForService(page.slug)} target="_blank" rel="noopener noreferrer" className="vt-btn vt-btn-pink w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5 order-first">
+                <a href={agencyUrlForService(page.agencySlug ?? page.slug)} target="_blank" rel="noopener noreferrer" className="vt-btn vt-btn-pink w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5 order-first">
                   <Globe className="h-4 w-4" />
                   {inviteLabelForService(page.slug, isEn)}
                 </a>

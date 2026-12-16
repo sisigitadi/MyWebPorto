@@ -9,12 +9,13 @@ import { buildLandingMetadata, buildLandingSchemas } from "@/lib/landing-page-se
 import { buildLlmsTxt } from "@/lib/seo";
 
 describe("halaman layanan keyword", () => {
-  it("memuat sepuluh bidang dengan konten bilingual lengkap", () => {
+  it("memuat sebelas bidang dengan konten bilingual lengkap", () => {
     expect(LANDING_PAGES.map((p) => p.path)).toEqual([
       "/audit-keamanan-website",
       "/ai-trainer",
       "/integrasi-ai",
       "/pembuatan-web-app",
+      "/pembuatan-website",
       "/konsultan-wazuh-siem",
       "/pelatihan-prompt-engineering",
       "/chatbot-whatsapp-ai",
@@ -54,7 +55,7 @@ describe("halaman layanan keyword", () => {
       expect(faqSchema?.["@type"]).toBe("FAQPage");
     }
     expect(SERVICE_LINKS.map((l) => l.href)).toContain("/narasumber");
-    expect(SERVICE_LINKS).toHaveLength(11);
+    expect(SERVICE_LINKS).toHaveLength(12);
     const out = buildLlmsTxt({
       baseUrl: "https://sigitadi.id",
       profile: { name: "Sigit Adi Irianto", headline: "AI | Cybersecurity", bio: "Bio.", skills: [] },

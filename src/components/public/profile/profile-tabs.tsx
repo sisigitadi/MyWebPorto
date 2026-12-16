@@ -166,8 +166,10 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                   const splitAt = title.search(/[,\(]/);
                   const head = (splitAt > 0 ? title.slice(0, splitAt) : title).trim();
                   const tail = splitAt > 0 ? title.slice(splitAt).trim() : "";
-                  const scopeHref = /web app|mvp/i.test(title)
+                  const scopeHref = /aplikasi web/i.test(title)
                     ? "/pembuatan-web-app"
+                    : /pembuatan website/i.test(title)
+                      ? "/pembuatan-website"
                     : /integrasi ai|bot otomasi/i.test(title)
                       ? "/integrasi-ai"
                       : /audit keamanan|siem/i.test(title)

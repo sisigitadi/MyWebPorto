@@ -1,6 +1,7 @@
 /**
  * Halaman layanan keyword (selain /narasumber): audit keamanan website,
- * AI trainer, integrasi AI, pembuatan web app, konsultan Wazuh SIEM,
+ * AI trainer, integrasi AI, pembuatan aplikasi web, pembuatan website,
+ * konsultan Wazuh SIEM,
  * pelatihan prompt engineering, chatbot WhatsApp AI, keamanan siber UMKM,
  * otomasi workflow AI, jasa evaluasi LLM.
  *
@@ -25,7 +26,8 @@ export function inviteLabelForService(slug: string, isEn: boolean): string {
   if (slug === "audit-keamanan-website") return isEn ? "Request a Security Audit Quote" : "Minta Penawaran Audit Keamanan";
   if (slug === "jasa-evaluasi-llm") return isEn ? "Request an LLM Evaluation Quote" : "Minta Penawaran Evaluasi LLM";
   if (slug === "integrasi-ai") return isEn ? "Request an AI Integration Quote" : "Minta Penawaran Integrasi AI";
-  if (slug === "pembuatan-web-app") return isEn ? "Request a Web App Quote" : "Minta Penawaran Web App";
+  if (slug === "pembuatan-web-app") return isEn ? "Request a Web Application Quote" : "Minta Penawaran Aplikasi Web";
+  if (slug === "pembuatan-website") return isEn ? "Request a Website Quote" : "Minta Penawaran Website";
   if (slug === "otomasi-workflow-ai") return isEn ? "Request an AI Automation Quote" : "Minta Penawaran Otomasi AI";
   if (slug === "chatbot-whatsapp-ai") return isEn ? "Request a WhatsApp Chatbot Quote" : "Minta Penawaran Chatbot WhatsApp";
   if (slug === "keamanan-siber-umkm") return isEn ? "Request an SME Security Quote" : "Minta Penawaran Keamanan UMKM";
@@ -41,6 +43,8 @@ export interface LandingStep { titleId: string; titleEn: string; descId: string;
 
 export interface LandingPage {
   slug: string;
+  /** Slug preselect Agency Hub bila beda dari slug halaman (taksonomi Agency). */
+  agencySlug?: string;
   path: string;
   metaTitle: string;
   metaDescription: string;
@@ -257,28 +261,30 @@ export const LANDING_PAGES: LandingPage[] = [
   },
   {
     slug: "pembuatan-web-app",
+    agencySlug: "pembuatan-aplikasi-web",
     path: "/pembuatan-web-app",
-    metaTitle: "Jasa Pembuatan Web App & MVP Next.js",
+    metaTitle: "Jasa Pembuatan Aplikasi Web Next.js",
     metaDescription:
-      "Pembuatan web app dan MVP cepat dengan Next.js & TypeScript oleh Sigit Adi Irianto — posisi web app + AI + aman untuk UMKM dan institusi, bukan website murah sekali jadi.",
-    keywords: ["jasa pembuatan web app", "pembuatan MVP Next.js", "web app Next.js Indonesia", "jasa website UMKM", "pengembangan SaaS kustom", "web app TypeScript"],
-    ogTitle: "Pembuatan Web App & MVP Next.js",
-    ogSubtitle: "Web app dan MVP Next.js/TypeScript dengan AI dan keamanan sejak awal — untuk UMKM dan institusi.",
-    ogBadge: "SIGITOS // WEB APP",
-    eyebrowId: "Pengembangan Web // Next.js & TypeScript",
-    eyebrowEn: "Web Development // Next.js & TypeScript",
-    h1Id: "Jasa Pembuatan Web App & MVP Next.js di Indonesia",
-    h1En: "Next.js Web App & MVP Development in Indonesia",
+      "Pembuatan aplikasi web dengan Next.js & TypeScript oleh Sigit Adi Irianto: sistem login, peran pengguna, data, dashboard, dan laporan untuk UMKM dan institusi. Paket MVP, Standar, atau Lengkap.",
+    keywords: ["jasa pembuatan aplikasi web", "pembuatan aplikasi web Next.js", "aplikasi web Indonesia", "sistem dashboard bisnis", "pengembangan SaaS kustom", "aplikasi web TypeScript"],
+    ogTitle: "Pembuatan Aplikasi Web Next.js",
+    ogSubtitle: "Aplikasi web Next.js/TypeScript: login, data, dashboard, laporan — dengan AI dan keamanan sejak awal.",
+    ogBadge: "SIGITOS // APLIKASI WEB",
+    eyebrowId: "Website & Aplikasi // Aplikasi Web",
+    eyebrowEn: "Website & Applications // Web Application",
+    h1Id: "Jasa Pembuatan Aplikasi Web Next.js di Indonesia",
+    h1En: "Next.js Web Application Development in Indonesia",
     introId:
-      "Sigit Adi Irianto membangun web app dan MVP dengan Next.js dan TypeScript untuk UMKM dan institusi yang butuh sistem beneran, bukan sekadar halaman promosi. Keunggulannya gabungan tiga hal: web app modern, bisa diintegrasikan AI, dan dibangun dengan kesadaran keamanan sejak awal.",
+      "Sigit Adi Irianto membangun aplikasi web dengan Next.js dan TypeScript untuk UMKM dan institusi yang butuh sistem kerja, bukan sekadar halaman promosi: ada login, peran pengguna, data yang diolah, dashboard, dan laporan. Ini beda dari pembuatan website yang fokusnya tampil dan ditemukan orang; aplikasi web fokusnya menjalankan proses. Keunggulannya gabungan tiga hal: teknologi modern, bisa diintegrasikan AI, dan dibangun dengan kesadaran keamanan sejak awal.",
     introEn:
-      "Sigit Adi Irianto builds web apps and MVPs with Next.js and TypeScript for SMEs and institutions that need a real system, not just a promo page. The edge is the combination: modern web apps, AI integration when useful, and security awareness from day one.",
+      "Sigit Adi Irianto builds web applications with Next.js and TypeScript for SMEs and institutions that need a work system, not just a promo page: login, user roles, processed data, dashboards, and reports. That differs from website development, which focuses on being seen and found; a web application focuses on running a process. The edge is the combination: modern technology, AI integration when useful, and security awareness from day one.",
     topicsHeadingId: "Layanan yang Dikerjakan",
     topicsHeadingEn: "Services Offered",
     topics: [
-      { titleId: "Web App & MVP Cepat", titleEn: "Fast Web Apps & MVPs", descId: "Versi pertama yang bisa dipakai dan diuji ke pengguna nyata, dengan fondasi yang siap dikembangkan.", descEn: "A first version you can use and test with real users, on a foundation ready to grow." },
+      { titleId: "Sistem Login, Peran & Data", titleEn: "Login, Roles & Data Systems", descId: "Pengguna masuk dengan akun dan peran masing-masing; data tersimpan rapi dan hanya terlihat oleh yang berhak.", descEn: "Users sign in with their own accounts and roles; data stays tidy and visible only to those entitled." },
+      { titleId: "Paket MVP, Standar, Lengkap", titleEn: "MVP, Standard, Complete Packages", descId: "Mulai dari Paket MVP yang ramping untuk menguji ide, naik ke Standar, atau langsung Lengkap — ukuran ruang lingkupnya, bukan jenis layanan berbeda.", descEn: "Start with a lean MVP package to test the idea, step up to Standard, or go Complete — a scope size, not a different service." },
       { titleId: "Pengembangan SaaS Kustom", titleEn: "Custom SaaS Development", descId: "Sistem berlangganan dan dashboard operasional sesuai proses bisnis Anda, bukan template generik.", descEn: "Subscription systems and operational dashboards shaped to your business process, not generic templates." },
-      { titleId: "Web App + Integrasi AI", titleEn: "Web Apps + AI Integration", descId: "Fitur AI di dalam aplikasi: asisten, pencarian cerdas, dan otomasi — dengan validasi hasil.", descEn: "AI features inside the app: assistants, smart search, and automation — with output validation." },
+      { titleId: "Aplikasi Web + Integrasi AI", titleEn: "Web Applications + AI Integration", descId: "Fitur AI di dalam aplikasi: asisten, pencarian cerdas, dan otomasi — dengan validasi hasil.", descEn: "AI features inside the app: assistants, smart search, and automation — with output validation." },
       { titleId: "Perbaikan Performa, SEO & Keamanan", titleEn: "Performance, SEO & Security Fixes", descId: "Merapikan web yang sudah ada: kecepatan, keterbacaan mesin pencari, dan celah keamanan umum.", descEn: "Fixing existing websites: speed, search-engine readability, and common security holes." },
     ],
     proofHeadingId: "Rekam Jejak Terverifikasi",
@@ -293,20 +299,75 @@ export const LANDING_PAGES: LandingPage[] = [
     proofLinkEn: "See Projects",
     formatId: "Pengerjaan remote dengan pratinjau berkala yang bisa Anda coba; onsite Jakarta/Tangerang untuk diskusi bila perlu.",
     formatEn: "Remote delivery with regular previews you can try; onsite in Jakarta/Tangerang for discussions if needed.",
-    audienceId: "UMKM dan institusi yang butuh sistem kerja digital yang aman dan bisa tumbuh — bukan perang harga website termurah.",
-    audienceEn: "SMEs and institutions needing a secure digital work system that can grow — not the cheapest-website price war.",
+    audienceId: "UMKM dan institusi yang prosesnya sudah jalan dan butuh sistem kerja digital yang aman dan bisa tumbuh. Kalau kebutuhan Anda tampil dan ditemukan orang, itu layanan pembuatan website.",
+    audienceEn: "SMEs and institutions with running processes that need a secure digital work system that can grow. If you need to be seen and found, that is the website development service.",
     faq: [
-      { questionId: "Berapa lama membuat MVP?", answerId: "Tergantung ruang lingkup; MVP yang fokus biasanya lebih cepat daripada sistem lengkap. Di awal kita sepakati fitur inti yang paling penting dulu.", questionEn: "How long does an MVP take?", answerEn: "It depends on scope; a focused MVP is faster than a complete system. We agree the core features first." },
-      { questionId: "Apakah bisa dilanjutkan/dikembangkan setelah MVP?", answerId: "Bisa. Fondasinya dibuat siap dikembangkan, dan Anda menerima penjelasan struktur sistemnya saat serah terima.", questionEn: "Can it be extended after the MVP?", answerEn: "Yes. The foundation is built to grow, and you receive an explanation of the system structure at handover." },
+      { questionId: "Apa bedanya aplikasi web dengan website?", answerId: "Website buat tampil dan ditemukan orang: halaman profil, landing page, toko online. Aplikasi web buat menjalankan proses: ada login, peran pengguna, data, dashboard, dan laporan. Kalau ragu, ceritakan kebutuhan Anda, nanti diarahkan ke layanan yang tepat.", questionEn: "How is a web application different from a website?", answerEn: "A website is for being seen and found: profile pages, landing pages, online stores. A web application runs a process: login, user roles, data, dashboards, and reports. If unsure, describe your need and you will be pointed to the right service." },
+      { questionId: "Paket MVP, Standar, dan Lengkap bedanya apa?", answerId: "Itu ukuran ruang lingkup aplikasi yang sama. Paket MVP versi pertama yang ramping untuk menguji ide ke pengguna nyata; Standar menambah fitur dan peran yang lebih lengkap; Lengkap sistem utuh dengan integrasi dan laporan menyeluruh. Fondasinya sama-sama siap dikembangkan.", questionEn: "What differs between the MVP, Standard, and Complete packages?", answerEn: "They are scope sizes of the same application. The MVP package is a lean first version to test the idea with real users; Standard adds fuller features and roles; Complete is the whole system with integrations and thorough reporting. All share a foundation ready to grow." },
       costFaq("fitur inti, integrasi yang dibutuhkan, dan target waktu", "core features, integrations needed, and target timeline"),
-      contactFaq("ide web app Anda dan siapa penggunanya", "your web app idea and who will use it"),
+      contactFaq("proses yang mau dirapikan, siapa penggunanya, dan data apa yang diolah", "the process to streamline, who will use it, and what data it handles"),
     ],
-    ctaHeadingId: "Mulai Proyek Web App",
-    ctaHeadingEn: "Start a Web App Project",
-    serviceName: "Pembuatan Web App & MVP Next.js",
-    serviceType: "Pembuatan web app dan MVP Next.js/TypeScript, SaaS kustom, integrasi AI",
+    ctaHeadingId: "Mulai Proyek Aplikasi Web",
+    ctaHeadingEn: "Start a Web Application Project",
+    serviceName: "Pembuatan Aplikasi Web Next.js",
+    serviceType: "Pembuatan aplikasi web Next.js/TypeScript: login, peran pengguna, data, dashboard, laporan, SaaS kustom, integrasi AI; paket MVP, Standar, Lengkap",
     jobTitle: "AI Trainer & LLM Evaluator, SOC Analyst",
-    llmsLine: "Pembuatan web app & MVP Next.js/TypeScript untuk UMKM dan institusi, dengan integrasi AI dan keamanan sejak awal.",
+    llmsLine: "Pembuatan aplikasi web Next.js/TypeScript untuk UMKM dan institusi: login, peran, data, dashboard, laporan; paket MVP/Standar/Lengkap, integrasi AI dan keamanan sejak awal.",
+  },
+  {
+    slug: "pembuatan-website",
+    agencySlug: "pembuatan-website",
+    path: "/pembuatan-website",
+    metaTitle: "Jasa Pembuatan Website untuk UMKM & Bisnis",
+    metaDescription:
+      "Pembuatan website profil perusahaan, landing page, portofolio, dan toko online oleh Sigit Adi Irianto: halaman rapi, konten bisa dikelola sendiri lewat CMS, cepat dan aman. Jakarta, Tangerang, remote Indonesia.",
+    keywords: ["jasa pembuatan website", "pembuatan website UMKM", "website profil perusahaan", "jasa landing page", "toko online", "website portofolio"],
+    ogTitle: "Pembuatan Website untuk UMKM & Bisnis",
+    ogSubtitle: "Website profil, landing page, portofolio, dan toko online yang rapi, cepat, dan mudah dikelola sendiri.",
+    ogBadge: "SIGITOS // WEBSITE",
+    eyebrowId: "Website & Aplikasi // Pembuatan Website",
+    eyebrowEn: "Website & Applications // Website Development",
+    h1Id: "Jasa Pembuatan Website untuk UMKM & Bisnis di Indonesia",
+    h1En: "Website Development for SMEs & Businesses in Indonesia",
+    introId:
+      "Sigit Adi Irianto membuat website untuk UMKM, profesional, dan organisasi yang perlu tampil meyakinkan dan mudah ditemukan orang: profil perusahaan, landing page, portofolio, sampai toko online. Isinya halaman dan konten yang bisa Anda kelola sendiri lewat CMS, tanpa harus paham teknis. Ini beda dari aplikasi web yang menjalankan proses dengan login dan data; website fokusnya presentasi dan pemasaran, dibangun cepat, rapi di HP, dan dengan kesadaran keamanan sejak awal.",
+    introEn:
+      "Sigit Adi Irianto builds websites for SMEs, professionals, and organizations that need to look credible and be easy to find: company profiles, landing pages, portfolios, and online stores. The content is pages you can manage yourself through a CMS, no technical skill required. That differs from a web application that runs a process with login and data; a website focuses on presentation and marketing, built fast, tidy on phones, and security-aware from day one.",
+    topicsHeadingId: "Jenis Website yang Dikerjakan",
+    topicsHeadingEn: "Website Types Offered",
+    topics: [
+      { titleId: "Website Profil Perusahaan", titleEn: "Company Profile Websites", descId: "Halaman tentang, layanan, dan kontak yang membuat calon klien percaya sebelum menghubungi Anda.", descEn: "About, services, and contact pages that build trust before prospects reach out." },
+      { titleId: "Landing Page", titleEn: "Landing Pages", descId: "Satu halaman fokus untuk promosi, acara, atau penawaran, dengan ajakan bertindak yang jelas.", descEn: "One focused page for a promotion, event, or offer, with a clear call to action." },
+      { titleId: "Website Portofolio", titleEn: "Portfolio Websites", descId: "Galeri karya dan rekam jejak yang rapi untuk profesional dan kreator, mudah diperbarui sendiri.", descEn: "Tidy work galleries and track records for professionals and creators, easy to update yourself." },
+      { titleId: "Toko Online & Katalog", titleEn: "Online Stores & Catalogs", descId: "Katalog produk dengan kategori dan halaman detail, terhubung ke kanal pemesanan yang Anda pakai.", descEn: "Product catalogs with categories and detail pages, connected to the ordering channels you use." },
+      { titleId: "CMS Kelola Sendiri", titleEn: "Self-Managed CMS", descId: "Ubah teks, foto, dan halaman sendiri lewat panel admin, tanpa menunggu developer untuk hal kecil.", descEn: "Edit text, photos, and pages yourself through an admin panel, without waiting on a developer for small things." },
+    ],
+    proofHeadingId: "Rekam Jejak Terverifikasi",
+    proofHeadingEn: "Verified Track Record",
+    proof: [
+      { titleId: "sigitadi.id — Website Portofolio Sendiri", titleEn: "sigitadi.id — His Own Portfolio Website", issuer: "Next.js, React, TypeScript", detailId: "Portofolio interaktif dengan CMS/admin sendiri, dipakai dan dirawat setiap hari", detailEn: "Interactive portfolio with its own CMS/admin, used and maintained daily" },
+      { titleId: "Agency Hub Studio", titleEn: "Agency Hub Studio", issuer: "agency.sigitadi.id", detailId: "Portal proyek & permintaan klien tempat proyek website Anda dikelola transparan", detailEn: "Project and client-request portal where your website project is managed transparently" },
+      { titleId: "Glosarium AI & Proyek Web Lainnya", titleEn: "AI Glossary & Other Web Projects", issuer: "sigitadi.id/proyek", detailId: "Contoh website konten yang sudah terbit dan bisa dibuka", detailEn: "Published content websites you can open" },
+    ],
+    proofLinkHref: "/proyek",
+    proofLinkId: "Lihat Proyek",
+    proofLinkEn: "See Projects",
+    formatId: "Pengerjaan remote dengan pratinjau berkala yang bisa Anda buka di HP; onsite Jakarta/Tangerang untuk diskusi bila perlu.",
+    formatEn: "Remote delivery with regular previews you can open on your phone; onsite in Jakarta/Tangerang for discussions if needed.",
+    audienceId: "UMKM, profesional, dan organisasi yang butuh wajah digital yang meyakinkan dan mudah dikelola. Kalau butuh login, data, dan dashboard, itu layanan pembuatan aplikasi web.",
+    audienceEn: "SMEs, professionals, and organizations needing a credible, easy-to-manage digital face. If you need login, data, and dashboards, that is the web application service.",
+    faq: [
+      { questionId: "Apa bedanya website dengan aplikasi web?", answerId: "Website buat tampil dan ditemukan orang: halaman profil, landing page, portofolio, toko online. Aplikasi web buat menjalankan proses: login, peran pengguna, data, dashboard, laporan. Kalau ragu, ceritakan kebutuhan Anda, nanti diarahkan ke layanan yang tepat.", questionEn: "How is a website different from a web application?", answerEn: "A website is for being seen and found: profile pages, landing pages, portfolios, online stores. A web application runs a process: login, user roles, data, dashboards, reports. If unsure, describe your need and you will be pointed to the right service." },
+      { questionId: "Apakah saya bisa mengubah isi website sendiri?", answerId: "Bisa. Website dilengkapi CMS/panel admin untuk mengubah teks, foto, dan halaman. Saat serah terima Anda diajari cara pakainya.", questionEn: "Can I update the website content myself?", answerEn: "Yes. The website includes a CMS/admin panel for editing text, photos, and pages. You are shown how to use it at handover." },
+      costFaq("jenis website, jumlah halaman, dan materi yang sudah ada", "website type, page count, and materials you already have"),
+      contactFaq("jenis website yang dibutuhkan, halaman apa saja, dan tujuan pemasarannya", "the website type you need, which pages, and your marketing goal"),
+    ],
+    ctaHeadingId: "Mulai Proyek Website",
+    ctaHeadingEn: "Start a Website Project",
+    serviceName: "Pembuatan Website untuk UMKM & Bisnis",
+    serviceType: "Pembuatan website profil perusahaan, landing page, portofolio, toko online dan katalog dengan CMS kelola sendiri",
+    jobTitle: "AI Trainer & LLM Evaluator, SOC Analyst",
+    llmsLine: "Pembuatan website profil perusahaan, landing page, portofolio, dan toko online untuk UMKM dan bisnis, dengan CMS kelola sendiri, cepat dan aman.",
   },
   {
     slug: "konsultan-wazuh-siem",
@@ -416,6 +477,7 @@ export const LANDING_PAGES: LandingPage[] = [
   },
   {
     slug: "chatbot-whatsapp-ai",
+    agencySlug: "chatbot",
     path: "/chatbot-whatsapp-ai",
     metaTitle: "Jasa Chatbot WhatsApp AI untuk UMKM & Bisnis",
     metaDescription:
@@ -424,8 +486,8 @@ export const LANDING_PAGES: LandingPage[] = [
     ogTitle: "Chatbot WhatsApp AI untuk Bisnis",
     ogSubtitle: "Chatbot WhatsApp yang menjawab dari data bisnis Anda — dengan serah-terima ke admin manusia.",
     ogBadge: "SIGITOS // CHATBOT WA AI",
-    eyebrowId: "Artificial Intelligence // WhatsApp Bisnis",
-    eyebrowEn: "Artificial Intelligence // Business WhatsApp",
+    eyebrowId: "AI & Data // Chatbot WhatsApp",
+    eyebrowEn: "AI & Data // WhatsApp Chatbot",
     h1Id: "Jasa Chatbot WhatsApp AI untuk UMKM & Bisnis di Indonesia",
     h1En: "WhatsApp AI Chatbot Services for SMEs & Businesses in Indonesia",
     introId:
@@ -673,21 +735,36 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
       { href: "/ai-trainer", labelId: "AI Trainer & LLM Evaluator", labelEn: "AI Trainer & LLM Evaluator", descId: "Kenapa kualitas jawaban AI-nya terjaga: dievaluasi dari sisi evaluator.", descEn: "Why AI answer quality holds up: judged from the evaluator side." },
       { href: "/artikel/integrasi-ai-generatif-aman-untuk-aplikasi-bisnis", labelId: "Artikel: Integrasi AI Generatif yang Aman", labelEn: "Article: Safe Generative AI Integration", descId: "Panduan keamanan integrasi AI untuk aplikasi bisnis.", descEn: "Security guidance for AI integration in business apps." },
       { href: "/chatbot-whatsapp-ai", labelId: "Chatbot WhatsApp AI", labelEn: "WhatsApp AI Chatbot", descId: "Bentuk integrasi AI paling terasa untuk bisnis: jawaban pelanggan otomatis di WhatsApp.", descEn: "The most tangible AI integration for business: automated customer answers on WhatsApp." },
-      { href: "/pembuatan-web-app", labelId: "Pembuatan Web App & MVP", labelEn: "Web App & MVP development", descId: "Butuh aplikasinya sekalian? Web app Next.js dengan AI di dalamnya.", descEn: "Need the app too? Next.js web apps with AI inside." },
+      { href: "/pembuatan-web-app", labelId: "Pembuatan Aplikasi Web", labelEn: "Web application development", descId: "Butuh aplikasinya sekalian? Aplikasi web Next.js dengan AI di dalamnya.", descEn: "Need the app too? Next.js web applications with AI inside." },
     ],
   },
   "pembuatan-web-app": {
-    answerId: "Sigit Adi Irianto adalah developer web app Next.js dan TypeScript di Jakarta/Tangerang yang membangun MVP, SaaS kustom, dan sistem operasional untuk UMKM dan institusi di Indonesia, dengan integrasi AI dan keamanan sejak awal. Contoh karyanya yang bisa dicoba: sigitadi.id dengan CMS sendiri, Glosarium AI 1.410 entri, SmartCV, dan Sentinel SOC.",
-    answerEn: "Sigit Adi Irianto is a Next.js and TypeScript web app developer in Jakarta/Tangerang building MVPs, custom SaaS, and operational systems for SMEs and institutions in Indonesia, with AI integration and security from day one. Work you can try: sigitadi.id with its own CMS, the 1,410-entry AI Glossary, SmartCV, and Sentinel SOC.",
+    answerId: "Sigit Adi Irianto adalah developer aplikasi web Next.js dan TypeScript di Jakarta/Tangerang yang membangun sistem login, dashboard, SaaS kustom, dan sistem operasional untuk UMKM dan institusi di Indonesia, dengan pilihan paket MVP, Standar, atau Lengkap, plus integrasi AI dan keamanan sejak awal. Contoh karyanya yang bisa dicoba: sigitadi.id dengan CMS sendiri, Glosarium AI 1.410 entri, SmartCV, dan Sentinel SOC.",
+    answerEn: "Sigit Adi Irianto is a Next.js and TypeScript web application developer in Jakarta/Tangerang building login systems, dashboards, custom SaaS, and operational systems for SMEs and institutions in Indonesia, with MVP, Standard, or Complete package sizes, plus AI integration and security from day one. Work you can try: sigitadi.id with its own CMS, the 1,410-entry AI Glossary, SmartCV, and Sentinel SOC.",
     process: [
-      { titleId: "1. Sepakati fitur inti", titleEn: "1. Agree the core features", descId: "MVP difokuskan ke fitur yang paling menentukan, bukan semua keinginan sekaligus.", descEn: "The MVP focuses on the features that matter most, not every wish at once." },
+      { titleId: "1. Sepakati proses & paketnya", titleEn: "1. Agree the process & package", descId: "Pengguna, peran, dan data yang diolah dipetakan; ukuran paket MVP, Standar, atau Lengkap dipilih sesuai kebutuhan.", descEn: "Users, roles, and data are mapped; the MVP, Standard, or Complete package size is chosen to fit." },
       { titleId: "2. Bangun dengan pratinjau", titleEn: "2. Build with previews", descId: "Anda mencoba versi berjalan secara berkala dan memberi masukan sebelum jauh.", descEn: "You try running versions regularly and give feedback before it goes too far." },
       { titleId: "3. Serah terima & kembangkan", titleEn: "3. Handover & grow", descId: "Struktur sistem dijelaskan saat serah terima; fondasinya siap dikembangkan bertahap.", descEn: "The system structure is explained at handover; the foundation is ready to grow in stages." },
     ],
     related: [
-      { href: "/otomasi-workflow-ai", labelId: "Otomasi Workflow AI", labelEn: "AI Workflow Automation", descId: "Proses manual di belakang web app Anda diotomasi dengan workflow AI.", descEn: "Automate the manual processes behind your web app with AI workflows." },
+      { href: "/pembuatan-website", labelId: "Pembuatan Website", labelEn: "Website development", descId: "Kalau kebutuhan Anda tampil dan ditemukan orang, bukan menjalankan proses, ini layanannya.", descEn: "If you need to be seen and found rather than run a process, this is the service." },
+      { href: "/otomasi-workflow-ai", labelId: "Otomasi Workflow AI", labelEn: "AI Workflow Automation", descId: "Proses manual di belakang aplikasi web Anda diotomasi dengan workflow AI.", descEn: "Automate the manual processes behind your web application with AI workflows." },
       { href: "/integrasi-ai", labelId: "Integrasi AI & Bot Otomasi", labelEn: "AI Integration & Automation Bots", descId: "Tambahkan asisten AI dan otomasi ke aplikasi Anda.", descEn: "Add AI assistants and automation to your app." },
-      { href: "/audit-keamanan-website", labelId: "Audit Keamanan Website", labelEn: "Website Security Audit", descId: "Sudah punya web? Periksa keamanannya sebelum insiden.", descEn: "Already have a website? Check its security before an incident." },
+      { href: "/artikel/arsitektur-retro-os-nextjs-15", labelId: "Artikel: Arsitektur Retro OS Next.js", labelEn: "Article: Retro OS Next.js Architecture", descId: "Di balik layar membangun sigitadi.id dengan Next.js.", descEn: "Behind the scenes of building sigitadi.id with Next.js." },
+    ],
+  },
+  "pembuatan-website": {
+    answerId: "Sigit Adi Irianto menyediakan jasa pembuatan website untuk UMKM, profesional, dan organisasi di Indonesia: website profil perusahaan, landing page, portofolio, dan toko online dengan CMS yang bisa dikelola sendiri, dibangun cepat, rapi di HP, dan aman. Contoh karyanya yang bisa dibuka: sigitadi.id dengan CMS sendiri dan Glosarium AI. Untuk sistem login, data, dan dashboard, layanannya terpisah sebagai pembuatan aplikasi web.",
+    answerEn: "Sigit Adi Irianto provides website development for SMEs, professionals, and organizations in Indonesia: company profile websites, landing pages, portfolios, and online stores with a self-managed CMS, built fast, tidy on phones, and secure. Work you can open: sigitadi.id with its own CMS and the AI Glossary. For login systems, data, and dashboards, the separate service is web application development.",
+    process: [
+      { titleId: "1. Sepakati halaman & materi", titleEn: "1. Agree pages & materials", descId: "Jenis website, halaman yang dibutuhkan, dan materi yang sudah ada dipetakan; yang belum ada dibantu susun.", descEn: "Website type, needed pages, and existing materials are mapped; missing pieces get help being prepared." },
+      { titleId: "2. Desain & bangun dengan pratinjau", titleEn: "2. Design & build with previews", descId: "Anda melihat pratinjau berjalan di HP dan memberi masukan sebelum website diluncurkan.", descEn: "You see a running preview on your phone and give feedback before launch." },
+      { titleId: "3. Peluncuran & ajari CMS", titleEn: "3. Launch & CMS walkthrough", descId: "Website diterbitkan di domain Anda dan Anda diajari mengelola isinya sendiri lewat panel admin.", descEn: "The website goes live on your domain and you are shown how to manage content through the admin panel." },
+    ],
+    related: [
+      { href: "/pembuatan-web-app", labelId: "Pembuatan Aplikasi Web", labelEn: "Web application development", descId: "Butuh login, data, dan dashboard untuk menjalankan proses? Itu layanan aplikasi web.", descEn: "Need login, data, and dashboards to run a process? That is the web application service." },
+      { href: "/chatbot-whatsapp-ai", labelId: "Chatbot WhatsApp AI", labelEn: "WhatsApp AI Chatbot", descId: "Pengunjung website dilayani jawaban otomatis di WhatsApp dari data bisnis Anda.", descEn: "Website visitors get automated WhatsApp answers from your business data." },
+      { href: "/audit-keamanan-website", labelId: "Audit Keamanan Website", labelEn: "Website Security Audit", descId: "Sudah punya website? Periksa keamanannya sebelum insiden.", descEn: "Already have a website? Check its security before an incident." },
       { href: "/artikel/arsitektur-retro-os-nextjs-15", labelId: "Artikel: Arsitektur Retro OS Next.js", labelEn: "Article: Retro OS Next.js Architecture", descId: "Di balik layar membangun sigitadi.id dengan Next.js.", descEn: "Behind the scenes of building sigitadi.id with Next.js." },
     ],
   },
@@ -733,7 +810,7 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
       { href: "/otomasi-workflow-ai", labelId: "Otomasi Workflow AI", labelEn: "AI Workflow Automation", descId: "Otomasi proses bisnis lain di luar WhatsApp, terhubung ke data perusahaan.", descEn: "Automating other business processes beyond WhatsApp, connected to company data." },
       { href: "/ai-trainer", labelId: "AI Trainer & LLM Evaluator", labelEn: "AI Trainer & LLM Evaluator", descId: "Kenapa jawaban botnya terjaga: dievaluasi dari sisi evaluator LLM.", descEn: "Why bot answers hold up: judged from the LLM evaluator side." },
       { href: "/artikel/integrasi-ai-generatif-aman-untuk-aplikasi-bisnis", labelId: "Artikel: Integrasi AI Generatif yang Aman", labelEn: "Article: Safe Generative AI Integration", descId: "Prompt injection, data sensitif, dan validasi hasil AI.", descEn: "Prompt injection, sensitive data, and AI output validation." },
-      { href: "/pembuatan-web-app", labelId: "Pembuatan Web App & MVP", labelEn: "Web App & MVP development", descId: "Butuh katalog/sistem pemesanan sekalian? Web app Next.js untuk bisnis Anda.", descEn: "Need a catalog/ordering system too? A Next.js web app for your business." },
+      { href: "/pembuatan-web-app", labelId: "Pembuatan Aplikasi Web", labelEn: "Web application development", descId: "Butuh katalog/sistem pemesanan sekalian? Aplikasi web Next.js untuk bisnis Anda.", descEn: "Need a catalog/ordering system too? A Next.js web application for your business." },
     ],
   },
   "keamanan-siber-umkm": {
@@ -762,7 +839,7 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "answerId" | "answerEn" |
     related: [
       { href: "/integrasi-ai", labelId: "Integrasi AI & Bot Otomasi Bisnis", labelEn: "AI Integration & Business Automation Bots", descId: "Bot dan workflow LLM terhubung ke data perusahaan.", descEn: "Bots and LLM workflows connected to company data." },
       { href: "/chatbot-whatsapp-ai", labelId: "Chatbot WhatsApp AI", labelEn: "WhatsApp AI Chatbot", descId: "Otomasi jawaban pelanggan di kanal WhatsApp bisnis.", descEn: "Automating customer answers on your business WhatsApp channel." },
-      { href: "/pembuatan-web-app", labelId: "Pembuatan Web App & MVP", labelEn: "Web App & MVP Development", descId: "Butuh antarmuka untuk workflow-nya? Web app Next.js untuk tim Anda.", descEn: "Need an interface for the workflow? A Next.js web app for your team." },
+      { href: "/pembuatan-web-app", labelId: "Pembuatan Aplikasi Web", labelEn: "Web application development", descId: "Butuh antarmuka untuk workflow-nya? Aplikasi web Next.js untuk tim Anda.", descEn: "Need an interface for the workflow? A Next.js web application for your team." },
       { href: "/artikel/integrasi-ai-generatif-aman-untuk-aplikasi-bisnis", labelId: "Artikel: Integrasi AI Generatif yang Aman", labelEn: "Article: Safe Generative AI Integration", descId: "Validasi hasil AI dan keamanan data dalam workflow.", descEn: "AI output validation and data safety in workflows." },
     ],
   },
@@ -803,7 +880,11 @@ const LANDING_EXTRA_FAQ: Record<string, LandingFaq[]> = {
   ],
   "pembuatan-web-app": [
     { questionId: "Kenapa Next.js, bukan WordPress?", answerId: "Untuk sistem kerja dan aplikasi interaktif, Next.js memberi kecepatan, keamanan, dan ruang tumbuh yang lebih baik. Untuk sekadar halaman promosi sederhana, itu akan dikatakan terus terang di awal.", questionEn: "Why Next.js instead of WordPress?", answerEn: "For work systems and interactive apps, Next.js gives better speed, security, and room to grow. For a simple promo page, that will be said honestly upfront." },
-    { questionId: "Apakah web app-nya bisa sekalian ada fitur AI?", answerId: "Bisa — asisten, pencarian cerdas, atau otomasi di dalam aplikasi, dengan validasi hasil AI dan batasan data yang jelas.", questionEn: "Can the web app include AI features?", answerEn: "Yes — assistants, smart search, or automation inside the app, with AI output validation and clear data limits." },
+    { questionId: "Apakah aplikasi web-nya bisa sekalian ada fitur AI?", answerId: "Bisa — asisten, pencarian cerdas, atau otomasi di dalam aplikasi, dengan validasi hasil AI dan batasan data yang jelas.", questionEn: "Can the web app include AI features?", answerEn: "Yes — assistants, smart search, or automation inside the app, with AI output validation and clear data limits." },
+  ],
+  "pembuatan-website": [
+    { questionId: "Domain dan hosting bagaimana?", answerId: "Bisa memakai domain/hosting yang sudah Anda punya, atau dibantu siapkan atas nama Anda sendiri agar kepemilikannya jelas. Detailnya disepakati di awal.", questionEn: "What about domain and hosting?", answerEn: "Your existing domain/hosting can be used, or setup can be assisted in your own name so ownership stays clear. Details are agreed upfront." },
+    { questionId: "Apakah website-nya rapi dibuka di HP?", answerId: "Ya, tampilan dirancang untuk HP lebih dulu karena mayoritas pengunjung Indonesia membuka dari ponsel, lalu menyesuaikan ke layar besar.", questionEn: "Will the website look tidy on phones?", answerEn: "Yes, layouts are designed phone-first since most Indonesian visitors browse on mobile, then adapt to larger screens." },
   ],
   "konsultan-wazuh-siem": [
     { questionId: "Berapa lama implementasi Wazuh sampai jalan?", answerId: "Tergantung jumlah server dan log yang dihubungkan. Pemasangan dasar biasanya cepat; yang memakan waktu adalah tuning aturan deteksi agar alert-nya akurat, dan itu dikerjakan bertahap sambil monitoring sudah berjalan.", questionEn: "How long until Wazuh is up and running?", answerEn: "It depends on server count and logs connected. Basic deployment is usually quick; detection-rule tuning for accurate alerts takes longer and is done in stages while monitoring already runs." },
@@ -845,7 +926,8 @@ const LANDING_LIMITS: Record<string, LandingFaq> = {
   "audit-keamanan-website": { questionId: "Apa batasan audit ini?", answerId: "Audit ini pemeriksaan celah dan konfigurasi dengan laporan prioritas, bukan pentest eksploitasi mendalam ala red team dan bukan jaminan website tidak akan pernah dibobol. Bila kebutuhan Anda di luar itu, akan dikatakan terus terang dan diarahkan ke pihak yang tepat.", questionEn: "What are the limits of this audit?", answerEn: "This is a weakness and configuration audit with a prioritized report, not deep red-team exploitation testing and not a guarantee a site can never be breached. If your need goes beyond that, it will be said plainly and you will be pointed to the right party." },
   "ai-trainer": { questionId: "Apa batasan kerja sama AI Trainer ini?", answerId: "Evaluasi dan pengujian prompt dilakukan mengikuti rubrik yang disepakati; nama platform klien tidak diungkap karena pekerjaan evaluasi umumnya terikat kerahasiaan. Yang bisa ditunjukkan publik adalah rekam jejak, sertifikat narasumber, dan proyek PromptMatrix.", questionEn: "What are the limits of this AI Trainer engagement?", answerEn: "Evaluation and prompt testing follow agreed rubrics; client platform names are not disclosed because evaluation work is generally confidential. What can be shown publicly is the track record, speaker certificate, and the PromptMatrix project." },
   "integrasi-ai": { questionId: "Apa yang tidak dijanjikan integrasi AI ini?", answerId: "Tidak ada janji bot menjawab semua hal atau menggantikan admin sepenuhnya. Integrasi dirancang dengan cakupan jelas dan serah-terima manusia; di luar cakupan, bot meneruskan — bukan mengarang.", questionEn: "What does this AI integration not promise?", answerEn: "No promise that a bot answers everything or fully replaces admins. Integrations are built with clear scope and human handover; out of scope, the bot escalates — it does not make things up." },
-  "pembuatan-web-app": { questionId: "Proyek seperti apa yang tidak diambil?", answerId: "Website promosi sekali jadi yang dikejar harga termurah bukan fokusnya; untuk kebutuhan itu akan dikatakan terus terang. Fokusnya sistem kerja dan MVP yang dipakai, dirawat, dan dikembangkan.", questionEn: "What projects are not taken on?", answerEn: "One-off promo websites chasing the lowest price are not the focus; that will be said plainly. The focus is work systems and MVPs that get used, maintained, and grown." },
+  "pembuatan-web-app": { questionId: "Proyek seperti apa yang tidak diambil di layanan ini?", answerId: "Halaman promosi tanpa login dan tanpa data bukan aplikasi web; kebutuhan itu masuk layanan pembuatan website. Layanan ini fokus ke sistem kerja yang dipakai, dirawat, dan dikembangkan, bukan perang harga termurah.", questionEn: "What projects are not taken on in this service?", answerEn: "Promo pages without login or data are not web applications; that need belongs to the website development service. This service focuses on work systems that get used, maintained, and grown, not lowest-price wars." },
+  "pembuatan-website": { questionId: "Apa batasan layanan website ini?", answerId: "Fokusnya website yang meyakinkan, cepat, dan mudah dikelola, bukan janji peringkat satu Google atau penjualan pasti naik. SEO dasar disiapkan, hasil pencarian tetap bergantung pada konten dan persaingan. Sistem login dan dashboard masuk layanan aplikasi web.", questionEn: "What are the limits of this website service?", answerEn: "The focus is a credible, fast, easy-to-manage website, not promises of Google page one or guaranteed sales growth. Basic SEO is prepared; search results still depend on content and competition. Login systems and dashboards belong to the web application service." },
   "konsultan-wazuh-siem": { questionId: "Apa batasan konsultasi Wazuh ini?", answerId: "Implementasi dan tuning Wazuh, bukan layanan managed SOC 24/7 yang mengawasi alert Anda setiap jam. Setelah serah terima, yang membaca alert adalah tim Anda dengan playbook yang disiapkan; pendampingan berkala bisa disepakati terpisah.", questionEn: "What are the limits of this Wazuh consulting?", answerEn: "Wazuh implementation and tuning, not a 24/7 managed SOC watching your alerts around the clock. After handover, your team reads alerts with the prepared playbooks; periodic support can be agreed separately." },
   "pelatihan-prompt-engineering": { questionId: "Apa batasan pelatihan ini?", answerId: "Pelatihan membuat peserta mampu menyusun dan memeriksa prompt untuk pekerjaannya, bukan menjamin hasil AI selalu benar. Pemeriksaan hasil dan keamanan data tetap diajarkan sebagai kebiasaan wajib, bukan pelengkap.", questionEn: "What are the limits of this training?", answerEn: "Training makes participants able to write and verify prompts for their work; it does not guarantee AI output is always correct. Output verification and data safety are taught as mandatory habits, not extras." },
   "chatbot-whatsapp-ai": { questionId: "Apa batasan chatbot WhatsApp ini?", answerId: "Bot menjawab dari data bisnis yang Anda berikan dan meneruskan sisanya ke admin; ia tidak menggantikan admin untuk komplain, negosiasi, atau keputusan harga khusus. Kanal resmi dan kebijakan WhatsApp yang berlaku tetap harus dipatuhi bisnis Anda.", questionEn: "What are the limits of this WhatsApp chatbot?", answerEn: "The bot answers from business data you provide and escalates the rest to an admin; it does not replace admins for complaints, negotiation, or special pricing decisions. Official channels and applicable WhatsApp policies remain your business's responsibility." },
@@ -865,7 +947,8 @@ const SVC = {
   audit: { href: "/audit-keamanan-website", labelId: "Jasa Audit Keamanan Website & Hardening Server", labelEn: "Website Security Audit & Server Hardening" },
   aiTrainer: { href: "/ai-trainer", labelId: "AI Trainer & LLM Evaluator Indonesia", labelEn: "Indonesian AI Trainer & LLM Evaluator" },
   integrasi: { href: "/integrasi-ai", labelId: "Jasa Integrasi AI & Bot Otomasi untuk Bisnis", labelEn: "AI Integration & Automation Bot Services" },
-  webApp: { href: "/pembuatan-web-app", labelId: "Jasa Pembuatan Web App & MVP Next.js", labelEn: "Next.js Web App & MVP Development" },
+  website: { href: "/pembuatan-website", labelId: "Jasa Pembuatan Website untuk UMKM & Bisnis", labelEn: "Website Development for SMEs & Businesses" },
+  webApp: { href: "/pembuatan-web-app", labelId: "Jasa Pembuatan Aplikasi Web Next.js", labelEn: "Next.js Web Application Development" },
   wazuh: { href: "/konsultan-wazuh-siem", labelId: "Konsultan Wazuh SIEM & Monitoring SOC", labelEn: "Wazuh SIEM Consultant & SOC Monitoring" },
   pelatihan: { href: "/pelatihan-prompt-engineering", labelId: "Pelatihan Prompt Engineering & AI Tools", labelEn: "Prompt Engineering & AI Tools Training" },
   chatbot: { href: "/chatbot-whatsapp-ai", labelId: "Jasa Chatbot WhatsApp AI untuk UMKM & Bisnis", labelEn: "WhatsApp AI Chatbot Services for SMEs & Businesses" },

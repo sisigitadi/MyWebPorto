@@ -219,8 +219,12 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
     locationTimezoneEn: "Jakarta, Indonesia (WIB // UTC+7), Global Remote Ready",
     collaborationTypes: [
       {
-        title: "Pembuatan Web App & MVP Cepat (Next.js & TypeScript)",
-        titleEn: "Web App & Rapid MVP Development (Next.js & TypeScript)",
+        title: "Pembuatan Aplikasi Web (Next.js & TypeScript), Paket MVP s.d. Lengkap",
+        titleEn: "Web Application Development (Next.js & TypeScript), MVP to Complete Packages",
+      },
+      {
+        title: "Pembuatan Website Profil, Landing Page & Toko Online",
+        titleEn: "Company Profile, Landing Page & Online Store Websites",
       },
       {
         title: "Integrasi AI, Bot Otomasi & Sistem WhatsApp",
