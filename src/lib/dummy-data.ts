@@ -67,6 +67,8 @@ export interface ServiceData {
   description: string;
   descriptionEn?: string | null;
   published: boolean;
+  /** Halaman layanan terkait (taksonomi Website & Aplikasi dll.), bila ada. */
+  href?: string;
 }
 
 export interface ProductData {
@@ -211,17 +213,30 @@ export const DUMMY_SERVICES: ServiceData[] = [
   {
     id: "serv-1",
     order: 1,
-    title: "Pembuatan Website Profesional",
-    titleEn: "Professional Website Development",
+    title: "Pembuatan Website",
+    titleEn: "Website Development",
     description:
-      "Saya membantu Anda membuat website company profile, landing page, atau aplikasi bisnis yang modern, responsif, dan optimal dalam kecepatan akses.",
+      "Website company profile, landing page, portofolio, dan toko online yang modern, responsif, dan cepat diakses — buat tampil dan ditemukan calon pelanggan.",
     descriptionEn:
-      "I help you craft modern, responsive, and ultra-fast company profiles, high-converting landing pages, and web applications tailored to your business needs.",
+      "Modern, responsive, fast company profile websites, landing pages, portfolios, and online stores — built to be seen and found by prospective customers.",
     published: true,
+    href: "/pembuatan-website",
+  },
+  {
+    id: "serv-1b",
+    order: 2,
+    title: "Pembuatan Aplikasi Web",
+    titleEn: "Web Application Development",
+    description:
+      "Aplikasi web dan sistem SaaS kustom untuk menjalankan proses bisnis: login, peran pengguna, data, dashboard, dan laporan. Paket MVP, Standar, atau Lengkap.",
+    descriptionEn:
+      "Web applications and custom SaaS systems that run business processes: login, user roles, data, dashboards, and reports. MVP, Standard, or Complete packages.",
+    published: true,
+    href: "/pembuatan-web-app",
   },
   {
     id: "serv-2",
-    order: 2,
+    order: 3,
     title: "UI/UX Design & Prototyping",
     titleEn: "UI/UX Design & Prototyping",
     description:
@@ -232,7 +247,7 @@ export const DUMMY_SERVICES: ServiceData[] = [
   },
   {
     id: "serv-3",
-    order: 3,
+    order: 4,
     title: "Optimasi Kinerja & SEO Web",
     titleEn: "Performance Optimization & Web SEO",
     description:

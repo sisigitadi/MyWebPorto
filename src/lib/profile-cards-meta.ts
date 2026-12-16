@@ -219,12 +219,12 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
     locationTimezoneEn: "Jakarta, Indonesia (WIB // UTC+7), Global Remote Ready",
     collaborationTypes: [
       {
-        title: "Pembuatan Aplikasi Web (Next.js & TypeScript), Paket MVP s.d. Lengkap",
-        titleEn: "Web Application Development (Next.js & TypeScript), MVP to Complete Packages",
-      },
-      {
         title: "Pembuatan Website Profil, Landing Page & Toko Online",
         titleEn: "Company Profile, Landing Page & Online Store Websites",
+      },
+      {
+        title: "Pembuatan Aplikasi Web (Next.js & TypeScript), Paket MVP s.d. Lengkap",
+        titleEn: "Web Application Development (Next.js & TypeScript), MVP to Complete Packages",
       },
       {
         title: "Integrasi AI, Bot Otomasi & Sistem WhatsApp",
@@ -316,6 +316,49 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
  * Sanitizer yang memastikan input konfigurasi selalu memenuhi struktur
  * ProfileCardsConfig yang valid dan aman dari crash.
  */
+
+/**
+ * Penyelarasan taksonomi Bidang Kerja Sama (16 Des 2026): entri lama
+ * gabungan "Development Web, Apps & SaaS" di DB/admin dipecah jadi
+ * Pembuatan Website dan Pembuatan Aplikasi Web yang terpisah; judul lama
+ * lain dipetakan ke wording default yang lebih tepat. Entri kustom admin
+ * di luar pola lama dipertahankan. Idempoten.
+ */
+export function alignCollaborationTypes(
+  items: Array<{ title: string; titleEn?: string | null }>
+): Array<{ title: string; titleEn?: string | null }> {
+  const defaults = DEFAULT_PROFILE_CARDS.workPreferences.collaborationTypes;
+  const website = defaults[0];
+  const webApp = defaults[1];
+  const hasWebsite = items.some((c) => /pembuatan website/i.test(c.title));
+  const hasWebApp = items.some((c) => /pembuatan aplikasi web/i.test(c.title));
+  const out: Array<{ title: string; titleEn?: string | null }> = [];
+  for (const item of items) {
+    if (/development web|web,? apps|web apps? & saas/i.test(item.title)) {
+      if (!hasWebsite) out.push({ ...website });
+      if (!hasWebApp) out.push({ ...webApp });
+      continue;
+    }
+    if (/^audit & konsultasi keamanan siber$/i.test(item.title.trim())) {
+      out.push({ ...defaults[3] });
+      continue;
+    }
+    if (/^perbaikan performa, seo & aksesibilitas$/i.test(item.title.trim())) {
+      out.push({ ...defaults[4] });
+      continue;
+    }
+    out.push(item);
+  }
+  // Buang duplikat judul persis (mis. hasil pemetaan bertemu entri default).
+  const seen = new Set<string>();
+  return out.filter((c) => {
+    const key = c.title.trim().toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 export function sanitizeProfileCards(input: unknown): ProfileCardsConfig {
   if (!input || typeof input !== "object") {
     return { ...DEFAULT_PROFILE_CARDS };
@@ -357,12 +400,14 @@ export function sanitizeProfileCards(input: unknown): ProfileCardsConfig {
           statusBadgeEn: raw.workPreferences.statusBadgeEn ? String(raw.workPreferences.statusBadgeEn) : null,
           locationTimezone: String(raw.workPreferences.locationTimezone || DEFAULT_PROFILE_CARDS.workPreferences.locationTimezone),
           locationTimezoneEn: raw.workPreferences.locationTimezoneEn ? String(raw.workPreferences.locationTimezoneEn) : null,
-          collaborationTypes: Array.isArray(raw.workPreferences.collaborationTypes) && raw.workPreferences.collaborationTypes.length > 0
-            ? raw.workPreferences.collaborationTypes.map((c) => ({
-                title: String(c?.title || ""),
-                titleEn: c?.titleEn ? String(c.titleEn) : null,
-              })).filter((c) => Boolean(c.title))
-            : DEFAULT_PROFILE_CARDS.workPreferences.collaborationTypes,
+          collaborationTypes: alignCollaborationTypes(
+            Array.isArray(raw.workPreferences.collaborationTypes) && raw.workPreferences.collaborationTypes.length > 0
+              ? raw.workPreferences.collaborationTypes.map((c) => ({
+                  title: String(c?.title || ""),
+                  titleEn: c?.titleEn ? String(c.titleEn) : null,
+                })).filter((c) => Boolean(c.title))
+              : DEFAULT_PROFILE_CARDS.workPreferences.collaborationTypes
+          ),
           // Nilai lama dari admin/DB yang menjanjikan respon <2 jam atau kontak
           // WhatsApp diganti default baru (email, tanpa janji waktu respon);
           // teks kustom admin lain tetap dipertahankan.
