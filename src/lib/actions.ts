@@ -38,6 +38,7 @@ import {
   resolveCertificateImageUrl,
 } from "@/lib/certificates";
 import { CODE_ARTICLES } from "@/lib/code-articles";
+import { OLD_ARTICLES_FIXED } from "@/lib/old-articles-fixed";
 import { resolveArticleImageUrl } from "@/lib/article-covers";
 import { translateText, isExternalTranslateEnabled, isTranslationErrorPayload } from "@/lib/translate";
 import { getProductSlug, normalizePurchaseType, slugifyProduct } from "@/lib/product-link";
@@ -2148,13 +2149,36 @@ export async function reorderCertificates(items: { id: string; order: number }[]
 // ==========================================
 function mergeCodeArticles(list: ArticleData[]): ArticleData[] {
   const slugs = new Set(list.map((a) => a.slug));
+  const fixedBySlug = new Map(OLD_ARTICLES_FIXED.map((a) => [a.slug, a]));
   // Cover retro-OS lokal menggantikan Unsplash pada 13 artikel lama;
   // gambar media DB (termasuk 4 cover lama lain) tetap menang.
-  const withCovers = list.map((a) => ({
-    ...a,
-    imageUrl: resolveArticleImageUrl(a.slug, a.imageUrl),
-  }));
-  return [...withCovers, ...CODE_ARTICLES.filter((a) => !slugs.has(a.slug))];
+  // Isi 17 artikel lama diganti versi perbaikan di kode (16 Des 2026);
+  // id/urutan/featured/publish DB tetap dipakai. Lihat old-articles-fixed.ts.
+  const withCovers = list.map((a) => {
+    const fixed = fixedBySlug.get(a.slug);
+    return {
+      ...a,
+      ...(fixed
+        ? {
+            title: fixed.title,
+            titleEn: fixed.titleEn,
+            summary: fixed.summary,
+            summaryEn: fixed.summaryEn,
+            content: fixed.content,
+            contentEn: fixed.contentEn,
+            tags: fixed.tags,
+            updatedAt: fixed.updatedAt,
+          }
+        : {}),
+      imageUrl: resolveArticleImageUrl(a.slug, a.imageUrl),
+    };
+  });
+  const missingFixed = OLD_ARTICLES_FIXED.filter((a) => !slugs.has(a.slug));
+  return [
+    ...withCovers,
+    ...missingFixed,
+    ...CODE_ARTICLES.filter((a) => !slugs.has(a.slug) && !fixedBySlug.has(a.slug)),
+  ];
 }
 
 async function getArticlesInternal(includeScheduled: boolean, strict = false): Promise<ArticleData[]> {
