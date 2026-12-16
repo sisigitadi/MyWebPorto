@@ -70,15 +70,16 @@ describe("halaman layanan keyword", () => {
 });
 
 describe("SEO/GEO halaman layanan", () => {
-  it("jawaban langsung, proses, tautan terkait, FAQ diperluas", async () => {
+  it("intro gabungan anti-templat, proses, tautan terkait, FAQ diperluas", async () => {
     const { serviceForArticle } = await import("@/lib/landing-pages");
     for (const page of LANDING_PAGES) {
-      expect(page.answerId).toMatch(/^Saya\b/);
-      expect(page.answerEn).toMatch(/^I\b/);
-      expect(page.answerId).not.toContain("Sigit Adi Irianto");
-      expect(page.answerEn).not.toContain("Sigit Adi Irianto");
+      // Satu paragraf pembuka gabungan (anti-templat): tanpa blok jawaban dobel.
       expect(page.introId).not.toContain("Sigit Adi Irianto");
       expect(page.introEn).not.toContain("Sigit Adi Irianto");
+      expect(page.introId).not.toMatch(/Bukti (pengalaman|kemampuan|resmi) saya:/);
+      expect(page.introEn).not.toMatch(/^(I am|I provide)\b/);
+      expect(page.introId.length).toBeGreaterThan(280);
+      expect(page.introEn.length).toBeGreaterThan(280);
       expect(page.process?.length).toBe(3);
       expect(page.related?.length).toBeGreaterThanOrEqual(3);
       expect(page.faq.length).toBeGreaterThanOrEqual(6);

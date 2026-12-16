@@ -56,11 +56,6 @@ export function NarasumberContent() {
                   : "Narasumber AI & Cybersecurity di Jakarta, Indonesia"}
               </h1>
               <p className="text-sm leading-relaxed text-muted-foreground max-w-3xl">
-                {isEn
-                  ? "I speak and train on AI tools, prompt engineering, and IT security awareness for companies, campuses, and institutions — onsite in Jakarta and Tangerang, or online via Zoom. Day to day I work as an AI Trainer & LLM Evaluator (since June 2024) with SOC Analyst experience on Wazuh SIEM, so the material comes from practice, not just theory."
-                  : "Saya membawakan materi dan training AI tools, prompt engineering, dan IT security awareness untuk perusahaan, kampus, dan institusi — onsite di Jakarta dan Tangerang, atau online via Zoom. Sehari-hari saya bekerja sebagai AI Trainer & LLM Evaluator (sejak Juni 2024) dengan pengalaman SOC Analyst memakai Wazuh SIEM, jadi materi yang saya bawakan datang dari praktik, bukan cuma teori."}
-              </p>
-              <p className="text-sm leading-relaxed text-[var(--vt-ink)] max-w-3xl border-l-4 border-primary bg-muted/30 p-3">
                 {isEn ? NARASUMBER_ANSWER_EN : NARASUMBER_ANSWER_ID}
               </p>
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 pt-1">
