@@ -56,7 +56,7 @@ export default async function OrderDetailPage({ params }: PageProps) {
       <div className="min-h-[70vh] flex items-center justify-center p-4">
         <div className="max-w-md w-full vt-card p-6 text-center space-y-4 font-mono text-xs">
           <Receipt className="h-10 w-10 text-muted-foreground mx-auto" />
-          <h2 className="text-base font-bold font-pixel">PESANAN TIDAK DITEMUKAN</h2>
+          <h2 className="text-base font-bold font-heading">PESANAN TIDAK DITEMUKAN</h2>
           <p className="text-muted-foreground">
             Nomor invoice <span className="font-bold text-foreground">{invoice}</span> tidak ditemukan dalam database.
           </p>

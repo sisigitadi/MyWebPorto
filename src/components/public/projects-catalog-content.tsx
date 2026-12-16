@@ -141,7 +141,7 @@ export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-ping" />
               <span>{t.projects_page_badge}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-pixel tracking-tight text-foreground">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading tracking-tight text-foreground">
               {t.projects_page_title}
             </h1>
             <p className="text-xs sm:text-sm text-[var(--vt-ink)] font-medium font-mono max-w-2xl mobile-safe-text">

@@ -91,7 +91,7 @@ export function FormattedText({ text }: { text: string }) {
       elements.push(
         <h2
           key={key}
-          className="text-sm sm:text-base md:text-lg font-display font-bold text-foreground mt-7 mb-3 tracking-tight border-b border-border/60 pb-2 leading-snug break-words"
+          className="text-base sm:text-lg md:text-xl font-heading font-bold text-foreground mt-7 mb-3 tracking-tight border-b border-border/60 pb-2 leading-snug break-words"
         >
           {renderInline(headingLine)}
         </h2>

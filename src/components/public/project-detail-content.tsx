@@ -173,7 +173,7 @@ export function ProjectDetailContent({
                 </span>
               </div>
 
-              <h1 className="text-[22px] sm:text-3xl md:text-4xl font-bold font-pixel tracking-tight text-foreground leading-tight break-words">
+              <h1 className="text-[26px] sm:text-4xl md:text-[42px] font-bold font-heading tracking-tight text-foreground leading-[1.15] break-words">
                 {title}
               </h1>
 
@@ -373,7 +373,7 @@ export function ProjectDetailContent({
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-primary/10 border border-primary/30 text-primary text-xs font-mono">
                 <span>CONNECT_SIGIT_SYSTEM</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold font-pixel tracking-tight text-foreground">
+              <h3 className="text-xl sm:text-2xl font-bold font-heading tracking-tight text-foreground">
                 {t.detail_cta_box_title}
               </h3>
               <p className="text-xs sm:text-sm font-mono text-muted-foreground max-w-lg mx-auto">

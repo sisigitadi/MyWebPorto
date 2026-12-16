@@ -176,7 +176,7 @@ export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps
 
                         {/* Title */}
                         <Link href={`/artikel/${article.slug}`}>
-                          <h2 className="text-base font-bold font-display text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                          <h2 className="text-lg font-bold font-heading text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
                             {title}
                           </h2>
                         </Link>

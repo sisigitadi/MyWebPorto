@@ -202,7 +202,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
               <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">
                 STATUS PESANAN RESMI
               </span>
-              <h1 className="text-xl sm:text-2xl font-bold font-pixel tracking-wide text-[var(--vt-ink)]">
+              <h1 className="text-xl sm:text-2xl font-bold font-heading tracking-wide text-[var(--vt-ink)]">
                 {order.invoiceNumber}
               </h1>
               <p className="text-[11px] text-muted-foreground">{dateFormatted}</p>

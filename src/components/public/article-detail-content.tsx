@@ -195,7 +195,7 @@ export function ArticleDetailContent({
                 />
               </div>
 
-              <h1 className="text-[22px] sm:text-3xl md:text-4xl font-bold font-pixel tracking-tight text-foreground leading-tight break-words">
+              <h1 className="text-[26px] sm:text-4xl md:text-[42px] font-bold font-heading tracking-tight text-foreground leading-[1.15] break-words">
                 {title}
               </h1>
 

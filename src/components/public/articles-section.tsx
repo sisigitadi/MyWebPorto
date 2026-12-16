@@ -305,7 +305,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                           >
                             <FileText className="h-4 w-4 shrink-0 text-[var(--vt-amber)] mt-0.5" />
                             <div className="min-w-0">
-                              <span className="font-bold font-display line-clamp-2 text-xs sm:text-sm break-words">
+                              <span className="font-bold font-heading line-clamp-2 text-sm sm:text-base leading-snug break-words">
                                 {title}
                               </span>
                               <span className="text-[10px] text-[var(--vt-ink-mute)] block sm:hidden">
@@ -423,7 +423,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                           href={`/artikel/${article.slug}`}
                           className="group block min-w-0"
                         >
-                          <h3 className="font-bold text-base font-display text-[var(--vt-ink)] leading-snug group-hover:text-[var(--vt-blue)] transition-colors line-clamp-2 mb-2 mobile-safe-text">
+                          <h3 className="font-bold text-lg font-heading text-[var(--vt-ink)] leading-snug group-hover:text-[var(--vt-blue)] transition-colors line-clamp-2 mb-2 mobile-safe-text">
                             {title}
                           </h3>
                         </Link>
