@@ -39,7 +39,7 @@
   --vt-titlebar-ink: #ffffff;
   --vt-font-chrome: var(--font-silkscreen), monospace;
   --vt-font-mono: var(--font-azeret-mono), monospace;
-  --vt-font-display: var(--font-unbounded), var(--font-space-grotesk), sans-serif;
+  --vt-font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
   --background: 40 10% 95%;
   --foreground: 240 18% 9%;
   --card: 40 10% 91%;
@@ -233,7 +233,8 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-pixel: var(--font-silkscreen), monospace;
   --font-mono: var(--font-azeret-mono), monospace;
-  --font-display: var(--font-unbounded), var(--font-space-grotesk), sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --font-heading: var(--font-space-grotesk), var(--font-inter), sans-serif;
 
   /* Breakpoint xs (360px): dipakai menubar untuk menyembunyikan tanggal di
      layar sangat sempit. Tailwind v4 tidak punya xs bawaan. */

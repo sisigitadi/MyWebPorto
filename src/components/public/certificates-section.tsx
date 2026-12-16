@@ -238,7 +238,7 @@ export function CertificatesSection({
             {featuredCerts.length > 0 && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between border-b-2 border-[var(--vt-edge-lo-2)] pb-2">
-                  <h3 className="font-pixel text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--vt-ink)]">
+                  <h3 className="font-heading text-sm sm:text-base font-bold uppercase tracking-wider text-[var(--vt-ink)]">
                     {t.certs_featured_title} ({featuredCerts.length})
                   </h3>
                 </div>
@@ -392,7 +392,7 @@ export function CertificatesSection({
             {/* 2. ARSIP TERFILTER (Filtered Credentials Archive) */}
             <div className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[var(--vt-edge-lo-2)] pb-2">
-                <h3 className="font-pixel text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--vt-ink)]">
+                <h3 className="font-heading text-sm sm:text-base font-bold uppercase tracking-wider text-[var(--vt-ink)]">
                   {t.certs_archive_title}
                 </h3>
 

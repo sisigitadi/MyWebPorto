@@ -25,7 +25,7 @@ Sistem mendukung toggle tema ganda (Light / Retro 90s dan Dark):
 
 ## Typography
 Mengikuti hierarki tipografi yang sudah dikonfigurasi pada proyek:
-- **Display & Headings**: Unbounded dan Space Grotesk (`--font-unbounded`, `--font-space-grotesk`)
+- **Display & Headings**: Space Grotesk (`--font-space-grotesk`, `--font-display`, `--font-heading`) — dipilih agar judul panjang tetap mudah dibaca
 - **Body & UI**: Inter (`--font-inter`)
 - **Retro OS Chrome & Window Titles**: Silkscreen (`--font-silkscreen`)
 - **Terminal & Code Blocks**: Azeret Mono dan Fira Code (`--font-azeret-mono`, `--font-fira-code`)

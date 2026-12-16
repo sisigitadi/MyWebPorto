@@ -4,7 +4,6 @@ import {
   Silkscreen,
   Azeret_Mono,
   Space_Grotesk,
-  Unbounded,
 } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
@@ -40,11 +39,6 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-const unbounded = Unbounded({
-  subsets: ["latin"],
-  variable: "--font-unbounded",
-  display: "swap",
-});
 
 const appUrl = canonicalBaseUrl();
 // Token verifikasi BUKAN rahasia (Google/Bing mempublikasikannya via file
@@ -138,7 +132,7 @@ export default async function RootLayout({
     <html
         lang="id"
         suppressHydrationWarning
-        className={`${inter.variable} ${silkscreen.variable} ${azeretMono.variable} ${spaceGrotesk.variable} ${unbounded.variable}`}
+        className={`${inter.variable} ${silkscreen.variable} ${azeretMono.variable} ${spaceGrotesk.variable}`}
       >
         <head>
           <JsonLdSchema profile={profile} certificates={certificates} scope="site" />
