@@ -50,8 +50,8 @@ describe("konten narasumber", () => {
 describe("SEO/GEO narasumber", () => {
   it("jawaban langsung dan FAQ diperluas", async () => {
     const m = await import("@/lib/narasumber-content");
-    expect(m.NARASUMBER_ANSWER_ID).toMatch(/^Saya\b/);
-    expect(m.NARASUMBER_ANSWER_EN).toMatch(/^I\b/);
+    expect(m.NARASUMBER_ANSWER_ID).not.toMatch(/Bukti resmi saya:/);
+    expect(m.NARASUMBER_ANSWER_EN).not.toMatch(/^I am\b/);
     expect(m.NARASUMBER_ANSWER_ID).not.toContain("Sigit Adi Irianto");
     expect(m.NARASUMBER_FAQ.length).toBeGreaterThanOrEqual(7);
     expect(m.NARASUMBER_RELATED.length).toBeGreaterThanOrEqual(3);

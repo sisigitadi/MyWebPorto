@@ -18,4 +18,13 @@ describe("artikel SEO terkurasi", () => {
   it("tiap artikel menaut halaman layanan kontekstual", () => {
     for (const a of CODE_ARTICLES) expect(a.content).toMatch(/\]\((https:\/\/sigitadi\.id)?\/[a-z-]+\)/);
   });
+
+  it("pola anti-templat: FAQ bervariasi dan pembuka tidak seragam", () => {
+    const faqCounts = CODE_ARTICLES.map((a) => (a.content.match(/^### /gm) || []).length);
+    expect(new Set(faqCounts).size).toBeGreaterThan(1);
+    for (const n of faqCounts) { expect(n).toBeGreaterThanOrEqual(3); expect(n).toBeLessThanOrEqual(5); }
+    const openings = CODE_ARTICLES.map((a) => a.content.split("\n\n")[0]);
+    expect(openings.filter((o) => /^(Saya menulis|Sebagai AI Trainer)/.test(o)).length).toBe(0);
+    expect(new Set(openings.map((o) => o.split(" ").slice(0, 3).join(" "))).size).toBeGreaterThan(10);
+  });
 });

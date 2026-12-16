@@ -48,11 +48,6 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
               <p className="text-sm leading-relaxed text-muted-foreground max-w-3xl">
                 {isEn ? page.introEn : page.introId}
               </p>
-              {(page.answerId || page.answerEn) && (
-                <p className="text-sm leading-relaxed text-[var(--vt-ink)] max-w-3xl border-l-4 border-primary bg-muted/30 p-3">
-                  {isEn ? page.answerEn : page.answerId}
-                </p>
-              )}
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 pt-1">
                 <a href={mailHref} className="vt-btn vt-btn-chrome w-full sm:w-auto px-4 py-2.5 min-h-[44px] text-sm font-bold inline-flex items-center justify-center gap-1.5 break-all">
                   <Mail className="h-4 w-4" />
