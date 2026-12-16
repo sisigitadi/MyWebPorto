@@ -85,7 +85,8 @@ export default async function HomePage() {
           <Link href="/audit-keamanan-website">Audit Keamanan Website &amp; Hardening Server</Link>
           <Link href="/ai-trainer">AI Trainer &amp; LLM Evaluator</Link>
           <Link href="/integrasi-ai">Integrasi AI &amp; Bot Otomasi Bisnis</Link>
-          <Link href="/pembuatan-web-app">Pembuatan Web App &amp; MVP Next.js</Link>
+          <Link href="/pembuatan-web-app">Pembuatan Aplikasi Web Next.js</Link>
+          <Link href="/pembuatan-website">Pembuatan Website untuk UMKM &amp; Bisnis</Link>
           <Link href="/konsultan-wazuh-siem">Konsultan Wazuh SIEM &amp; Monitoring SOC</Link>
           <Link href="/pelatihan-prompt-engineering">Pelatihan Prompt Engineering &amp; AI Tools</Link>
           <Link href="/chatbot-whatsapp-ai">Chatbot WhatsApp AI untuk UMKM &amp; Bisnis</Link>
