@@ -57,8 +57,8 @@ export function NarasumberContent() {
               </h1>
               <p className="text-sm leading-relaxed text-muted-foreground max-w-3xl">
                 {isEn
-                  ? "Sigit Adi Irianto speaks and trains on AI tools, prompt engineering, and IT security awareness for companies, campuses, and institutions — onsite in Jakarta and Tangerang, or online via Zoom. Day to day he works as an AI Trainer & LLM Evaluator (since June 2024) with SOC Analyst experience on Wazuh SIEM, so the material comes from practice, not just theory."
-                  : "Sigit Adi Irianto membawakan materi dan training AI tools, prompt engineering, dan IT security awareness untuk perusahaan, kampus, dan institusi — onsite di Jakarta dan Tangerang, atau online via Zoom. Sehari-hari ia bekerja sebagai AI Trainer & LLM Evaluator (sejak Juni 2024) dengan pengalaman SOC Analyst memakai Wazuh SIEM, jadi materinya datang dari praktik, bukan cuma teori."}
+                  ? "I speak and train on AI tools, prompt engineering, and IT security awareness for companies, campuses, and institutions — onsite in Jakarta and Tangerang, or online via Zoom. Day to day I work as an AI Trainer & LLM Evaluator (since June 2024) with SOC Analyst experience on Wazuh SIEM, so the material comes from practice, not just theory."
+                  : "Saya membawakan materi dan training AI tools, prompt engineering, dan IT security awareness untuk perusahaan, kampus, dan institusi — onsite di Jakarta dan Tangerang, atau online via Zoom. Sehari-hari saya bekerja sebagai AI Trainer & LLM Evaluator (sejak Juni 2024) dengan pengalaman SOC Analyst memakai Wazuh SIEM, jadi materi yang saya bawakan datang dari praktik, bukan cuma teori."}
               </p>
               <p className="text-sm leading-relaxed text-[var(--vt-ink)] max-w-3xl border-l-4 border-primary bg-muted/30 p-3">
                 {isEn ? NARASUMBER_ANSWER_EN : NARASUMBER_ANSWER_ID}
@@ -231,7 +231,7 @@ export function NarasumberContent() {
             {/* CTA penutup */}
             <section className="p-4 vt-card-inset bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs space-y-2">
               <h2 className="text-base font-bold text-[var(--vt-ink)]">
-                {isEn ? "Invite Sigit to Speak" : "Undang Sigit sebagai Narasumber"}
+                {isEn ? "Invite Me to Speak" : "Undang Saya sebagai Narasumber"}
               </h2>
               <p className="text-xs leading-relaxed text-muted-foreground">
                 {isEn

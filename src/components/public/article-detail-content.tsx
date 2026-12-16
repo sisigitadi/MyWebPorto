@@ -280,7 +280,7 @@ export function ArticleDetailContent({
                 <div className="pt-6">
                   <div className="p-4 border border-primary/50 rounded bg-muted/30 space-y-2">
                     <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary block">
-                      {isEn ? "Related Service by Sigit Adi Irianto" : "Layanan Terkait oleh Sigit Adi Irianto"}
+                      {isEn ? "My Related Service" : "Layanan Terkait dari Saya"}
                     </span>
                     <Link href={svc.href} className="text-sm font-bold text-foreground block hover:underline">{isEn ? svc.labelEn : svc.labelId}</Link>
                     <span className="text-xs font-mono text-muted-foreground block">
