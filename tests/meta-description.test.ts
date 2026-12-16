@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { toMetaDescription } from "@/lib/meta-description";
 
@@ -28,5 +30,15 @@ describe("toMetaDescription", () => {
     const out = toMetaDescription("a".repeat(300), 160);
     expect(out.length).toBe(160);
     expect(out.endsWith("…")).toBe(true);
+  });
+});
+
+describe("streaming metadata dimatikan (gate Lighthouse SEO)", () => {
+  it("next.config.ts memasang htmlLimitedBots /.*/ agar meta description ada di <head>", () => {
+    // generateMetadata layout publik membaca DB; tanpa ini Next men-stream
+    // metadata di <body> untuk user-agent di luar daftar bot bawaan, dan
+    // audit meta-description Lighthouse gagal (SEO 92 di beranda & /toko).
+    const config = readFileSync(path.join(process.cwd(), "next.config.ts"), "utf8");
+    expect(config).toContain("htmlLimitedBots: /.*/,");
   });
 });

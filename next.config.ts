@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Matikan streaming metadata untuk semua user-agent: generateMetadata
+  // layout publik membaca DB (profil + override SEO admin), sehingga Next
+  // men-stream <title>/<meta name="description"> di dalam <body> untuk
+  // user-agent di luar daftar htmlLimitedBots bawaan. Audit SEO Lighthouse
+  // (dan crawler non-Google) hanya membaca <head>, jadi beranda & /toko
+  // kehilangan meta description di mata mereka (SEO 92, gate CI merah
+  // sejak 14 Des 2026). Metadata blocking menahan shell sampai metadata
+  // siap — halaman publik memang force-dynamic dan membaca DB yang sama,
+  // jadi tidak ada biaya render tambahan yang berarti.
+  htmlLimitedBots: /.*/,
   poweredByHeader: false,
   compress: true,
   serverExternalPackages: ["@whiskeysockets/baileys", "qrcode", "jimp"],
