@@ -120,7 +120,7 @@ export const NARASUMBER_FAQ: NarasumberFaq[] = [
       "Both are possible. Onsite in Jakarta and Tangerang, and online via Zoom for other cities — the previous AI Tools technical guidance was delivered via Zoom over two days.",
   },
   {
-    questionId: "Apa bukti pengalaman narasumbernya?",
+    questionId: "Apa bukti pengalaman saya sebagai narasumber?",
     answerId:
       "Dua sertifikat narasumber resmi: Training IT Security Awareness and Cybersecurity Protection 2026 dari PT. Sainstara Media Edukasi (Hotel Fave Blok M, Jakarta, 26 November 2026) dan Bimtek Mastering AI Tools and Prompt Engineering dari PLATINDO (Zoom, 26–27 November 2025). Keduanya tercatat di halaman sertifikat sigitadi.id/sertifikat.",
     questionEn: "What proof of speaking experience is there?",
