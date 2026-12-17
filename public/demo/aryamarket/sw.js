@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'aryamarket-admin-v3';
+const CACHE_VERSION = 'aryamarket-admin-v4';
 const STATIC_ASSETS = [
   './favicon.svg',
   './favicon.svg',
