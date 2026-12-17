@@ -104,6 +104,10 @@ describe("SEO/GEO halaman layanan", () => {
     expect(servicesForProject("ctf-judge")[0].href).toBe("/audit-keamanan-website");
     expect(servicesForProject("aryamarket")[0].href).toBe("/pembuatan-web-app");
     expect(servicesForProject("aryamarket")[1].href).toBe("/pembuatan-website");
+    // AryaMarket juga masuk halaman layanan sebagai contoh terkait.
+    for (const slug of ["pembuatan-web-app", "pembuatan-website"]) {
+      expect(getLandingPage(slug)?.related.map((r) => r.href)).toContain("/proyek/aryamarket");
+    }
     expect(servicesForProject("a-r-y-a")[0].href).toBe("/konsultan-wazuh-siem");
     expect(servicesForProject("proyek-baru")[0].href).toBe("/pembuatan-web-app");
   });
