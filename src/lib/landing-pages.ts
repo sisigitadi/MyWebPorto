@@ -990,7 +990,10 @@ export function serviceForArticle(slug: string, tags: string[] = []): ServiceLin
  */
 export function servicesForProject(slug: string): ServiceLink[] {
   const hay = slug.toLowerCase();
-  if (/(sentinel|soc|scops|arya)/.test(hay)) return [SVC.wazuh, SVC.umkm];
+  // E-commerce dicek duluan: slug "aryamarket" mengandung "arya" (proyek
+  // keamanan A.R.Y.A.) dan dulu ikut terseret ke CTA Wazuh.
+  if (/(aryamarket|e-?commerce|marketplace|toko-?online)/.test(hay)) return [SVC.webApp, SVC.website];
+  if (/(sentinel|soc|scops|(^|-)arya($|-)|a-r-y-a)/.test(hay)) return [SVC.wazuh, SVC.umkm];
   if (/(promptmatrix|prompt-matrix)/.test(hay)) return [SVC.pelatihan, SVC.evaluasi];
   if (/(glosarium|glossary)/.test(hay)) return [SVC.evaluasi, SVC.aiTrainer];
   if (/(ctf)/.test(hay)) return [SVC.audit, SVC.umkm];
