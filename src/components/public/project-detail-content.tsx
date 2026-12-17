@@ -305,13 +305,13 @@ export function ProjectDetailContent({
                       <Link
                         key={rel.id}
                         href={`/proyek/${rel.slug}`}
-                        className="group flex flex-col justify-between p-3 rounded bg-muted/30 border border-border hover:border-primary transition-all"
+                        className="group flex h-full min-w-0 flex-col justify-between p-3 rounded bg-muted/30 border border-border hover:border-primary transition-all"
                       >
                         <div>
-                          <span className="text-xs font-mono font-bold text-primary group-hover:underline block truncate">
+                          <span className="text-xs font-mono font-bold text-primary group-hover:underline block leading-snug break-words [overflow-wrap:anywhere]">
                             {relTitle}
                           </span>
-                          <p className="text-[11px] font-mono text-muted-foreground line-clamp-2 mt-1">
+                          <p className="text-[11px] font-mono text-muted-foreground leading-relaxed break-words [overflow-wrap:anywhere] mt-1">
                             {relSummary}
                           </p>
                         </div>
@@ -349,13 +349,13 @@ export function ProjectDetailContent({
                       <Link
                         key={art.id}
                         href={`/artikel/${art.slug}`}
-                        className="group block p-3 rounded bg-muted/30 border border-border hover:border-primary transition-all"
+                        className="group flex h-full min-w-0 flex-col p-3 rounded bg-muted/30 border border-border hover:border-primary transition-all"
                       >
-                        <span className="text-xs font-mono font-bold text-primary group-hover:underline block truncate">
+                        <span className="text-xs font-mono font-bold text-primary group-hover:underline block leading-snug break-words [overflow-wrap:anywhere]">
                           {artTitle}
                         </span>
                         {artSummary && (
-                          <p className="text-[11px] font-mono text-muted-foreground line-clamp-2 mt-1">
+                          <p className="text-[11px] font-mono text-muted-foreground leading-relaxed break-words [overflow-wrap:anywhere] mt-1">
                             {artSummary}
                           </p>
                         )}
