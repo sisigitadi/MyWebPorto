@@ -497,6 +497,37 @@ export function OSDesktopManager({
     root.scrollTo({ top: el.offsetTop - 4, behavior: "smooth" });
   }, [viewMode]);
 
+  // Deep-link hash di mobile: switchApp saja tidak menggeser scroller
+  // dalam, jadi /#layanan (tombol Kembali ke Semua Layanan) dan anchor
+  // lain harus scroll eksplisit ke section-nya setelah mount/hash berubah.
+  useEffect(() => {
+    if (viewMode !== "mobile") return;
+    const alias: Record<string, AppId> = {
+      layanan: "layanan", services: "layanan",
+      proyek: "proyek", projects: "proyek",
+      sertifikat: "sertifikat", certificates: "sertifikat",
+      toko: "toko", produk: "toko", store: "toko", products: "toko",
+      testimoni: "testimoni", testimonials: "testimoni",
+      artikel: "artikel", articles: "artikel", blog: "artikel",
+      kontak: "kontak", contact: "kontak",
+      terminal: "terminal", profil: "profil", profile: "profil",
+    };
+    let timer = 0;
+    const go = () => {
+      const hash = window.location.hash.replace("#", "").toLowerCase();
+      const id = alias[hash];
+      if (!id || id === "profil") return;
+      // Tunggu section ter-render (content-visibility) sebelum menggeser.
+      timer = window.setTimeout(() => scrollToSection(id), 350);
+    };
+    go();
+    window.addEventListener("hashchange", go);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", go);
+    };
+  }, [viewMode, scrollToSection]);
+
   // Membuka Terminal. Di desktop = jendela biasa (switchApp). Di mobile =
   // scroll ke section Terminal (sama seperti section lain). TIDAK boleh memaksa
   // setViewMode("desktop") — matchMedia listener hanya memantau event "change"
@@ -1513,7 +1544,7 @@ function StartMenuMobile({
   return (
     <>
       <div className="fixed inset-0 z-40" onClick={close} />
-      <div className="fixed left-1.5 bottom-10 w-[calc(100vw-0.75rem)] max-w-64 vt-window bg-[var(--vt-chrome)] text-foreground text-xs shadow-2xl z-50 flex flex-row overflow-hidden animate-in fade-in-50 zoom-in-95 duration-100">
+      <div className="fixed left-1.5 bottom-11 w-[calc(100vw-0.75rem)] max-w-64 vt-window bg-[var(--vt-chrome)] text-foreground text-xs shadow-2xl z-50 flex flex-row overflow-hidden animate-in fade-in-50 zoom-in-95 duration-100">
         <div className="w-5 bg-gradient-to-t from-[var(--vt-navy)] via-[var(--vt-blue)] to-[#7c5cff] select-none shrink-0" />
 
         <div className="flex-1 p-1 space-y-0.5 font-mono overflow-y-auto max-h-[70vh]">

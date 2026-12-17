@@ -98,3 +98,11 @@ Constraints for each level:
 - MUST flag best practices and explain trade-offs
 - MUST still execute the user's choice if they disagree with a suggestion
 <!-- END AWS Agent Toolkit rules -->
+
+## UI/UX consistency rules (binding)
+Before adding or changing any page, window, dialog, card, or navigation,
+read `docs/UI_UX_RULES.md` and follow it exactly: one `DetailBackNav`
+two-button back pattern, dialog tiers S/M/L capped at 90dvh, the fixed
+container ladder, 44px/36px touch targets, unified cards/catalogs, and
+the pre-merge checklist including regression assertions in
+`tests/landing-pages.test.ts` and live verification after deploy.

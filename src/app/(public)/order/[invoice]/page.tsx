@@ -6,6 +6,7 @@ import { getOrderByInvoice, getStoreConfig } from "@/lib/order-actions";
 import { localeAlternates, shareImage } from "@/lib/seo";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 import { OrderTrackerClient } from "./order-tracker-client";
+import { DetailBackNav } from "@/components/public/detail-back-nav";
 
 interface PageProps {
   params: Promise<{ invoice: string }>;
@@ -61,7 +62,7 @@ export default async function OrderDetailPage({ params }: PageProps) {
             Nomor invoice <span className="font-bold text-foreground">{invoice}</span> tidak ditemukan dalam database.
           </p>
           <div className="pt-2">
-            <Link href="/#produk" className="vt-btn vt-btn-chrome px-4 py-2 min-h-[44px] sm:min-h-[32px] inline-flex items-center gap-1.5 font-bold">
+            <Link href="/toko" className="vt-btn vt-btn-chrome px-4 py-2 min-h-[44px] md:min-h-[36px] inline-flex items-center gap-1.5 font-bold">
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Kembali ke Toko</span>
             </Link>
@@ -74,18 +75,15 @@ export default async function OrderDetailPage({ params }: PageProps) {
   return (
     <div className="flex-1 min-h-0 w-full overflow-y-auto vt-scrollbar py-4 sm:py-8 md:py-14 vt-crt-on">
       <div className="max-w-3xl mx-auto px-2 sm:px-6 space-y-6">
-        {/* Nav header */}
-        <div className="flex items-center justify-between gap-2 print-hidden">
-          <Link
-            href="/#produk"
-            className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-3 font-mono text-xs font-bold inline-flex items-center gap-1.5"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Kembali ke Toko</span>
-          </Link>
-          <span className="text-[11px] font-mono text-muted-foreground">
-            Status Terverifikasi Sistem
-          </span>
+        <div className="print-hidden">
+          <DetailBackNav
+            isEn={false}
+            backHref="/toko"
+            backLabel="Kembali ke Toko"
+            backLabelMedium="Toko"
+            backLabelShort="Toko"
+            trailing={<span className="hidden sm:inline text-[11px] font-mono text-muted-foreground">Status Terverifikasi Sistem</span>}
+          />
         </div>
 
         {/* Client Interactive Wrapper (Print trigger, WhatsApp, dll) */}

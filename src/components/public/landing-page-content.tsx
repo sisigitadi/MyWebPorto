@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Award, Globe, Mail, MonitorSmartphone, Users } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
 import { OSWindow } from "@/components/public/os/os-window";
-import { BackToDesktop } from "@/components/public/back-to-desktop";
+import { DetailBackNav } from "@/components/public/detail-back-nav";
 import {
   agencyUrlForService,
   inviteLabelForService,
@@ -25,7 +25,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
   return (
     <div className="py-4 sm:py-8 md:py-14 relative overflow-hidden vt-crt-on">
       <div className="max-w-6xl mx-auto px-2 sm:px-6 space-y-4 sm:space-y-6">
-        <BackToDesktop isEn={isEn} />
+        <DetailBackNav isEn={isEn} backHref="/#layanan" backLabel={isEn ? "Back to All Services" : "Kembali ke Semua Layanan"} backLabelMedium={isEn ? "All Services" : "Semua Layanan"} backLabelShort={isEn ? "Services" : "Layanan"} />
         <OSWindow
           id={page.slug}
           title={`SigitOS_Explorer :: https://sigitadi.id${page.path}`}
@@ -35,6 +35,8 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
           <div className="space-y-8">
             <nav aria-label="Breadcrumb" className="text-[11px] font-mono text-muted-foreground">
               <Link href="/" className="hover:underline font-bold inline-flex items-center min-h-[44px] sm:min-h-0">{isEn ? "Home" : "Beranda"}</Link>
+              {" / "}
+              <Link href="/#layanan" className="hover:underline font-bold inline-flex items-center min-h-[44px] sm:min-h-0">{isEn ? "Services" : "Layanan"}</Link>
               {" / "}
               <span aria-current="page">{page.serviceName}</span>
             </nav>

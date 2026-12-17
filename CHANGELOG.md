@@ -4,6 +4,17 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Audit UI/UX Total, Penyeragaman & Aturan Tegas
+
+- **Laporan audit menyeluruh** semua halaman/window/dialog/chrome/admin di `docs/audit-uiux-2026-12-17.md`; standar mengikatnya di `docs/UI_UX_RULES.md`, dirujuk dari `DESIGN.md` + `AGENTS.md` (navigasi kembali, tier dialog, tangga container, target sentuh, kartu/katalog, halaman sistem, checklist merge).
+- **Satu `DetailBackNav`** menggantikan `BackToDesktop` + semua salinan inline: layanan, narasumber, proyek, artikel, produk, order, dan dialog sertifikat kini dua tombol yang sama — "Kembali ke Desktop OS" + "Kembali ke Semua {X}" — bar sticky ber-background, label 3 tingkat, aria-label penuh, 44px/36px. Layanan akhirnya punya "Kembali ke Semua Layanan" → `/#layanan` (tanpa hub) + crumb Layanan di breadcrumb.
+- **Target & label disamakan**: artikel `/artikel`, toko/order `/toko` (bukan anchor), "Kembali ke Semua Artikel", label katalog semua "Kembali ke Desktop OS".
+- **Dialog sertifikat diperkecil** ke tier L dialog lain: `max-w-xl`, `max-h-[90dvh]`, gambar 36/40dvh (sebelumnya 672px/92dvh, terbesar di situs); close dialog 44/36px.
+- **Anchor mobile** (`/#layanan` dll.) kini benar-benar menggeser scroller ke section tujuan; Start menu mobile tidak lagi menimpa taskbar.
+- **Target sentuh & kartu**: tombol keranjang/tambah-keranjang, aksi list katalog, salin modal bagikan, dan input checkout kini 44px di HP; kartu produk katalog aspek 16/10 + gap/judul/ringkasan sejajar beranda.
+- **Halaman sistem**: `not-found.tsx` + `error.tsx` bergaya OS (sebelumnya 404 default Next.js).
+- **Pengujian**: asersi regresi diperluas di `tests/landing-pages.test.ts` (jumlah test tidak berubah).
+
 ### Changed: Konsistensi Chrome OS, Modal, Order, dan Admin
 
 - **Audit sisa menyeluruh**: chrome OS (menubar/taskbar/titlebar/Start/command palette), modal bagikan/keranjang/pelacak order, halaman order, katalog/detail, dan admin — semua yang belum tercakup audit sebelumnya.

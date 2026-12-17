@@ -220,12 +220,12 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
               type="text"
               readOnly
               value={shareUrl}
-              className="flex-1 p-2 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs text-[11px] font-mono select-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
+              className="flex-1 min-h-[44px] p-2 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs text-[11px] font-mono select-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
             />
             <button
               type="button"
               onClick={handleCopyLink}
-              className={`vt-btn px-3 py-2 text-xs font-bold flex items-center gap-1 cursor-pointer shrink-0 ${copiedLink ? "bg-emerald-600 text-white" : "vt-btn-pink text-white hover:brightness-110"
+              className={`vt-btn min-h-[44px] px-3 py-2 text-xs font-bold flex items-center gap-1 cursor-pointer shrink-0 ${copiedLink ? "bg-emerald-600 text-white" : "vt-btn-pink text-white hover:brightness-110"
                 }`}
             >
               {copiedLink ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -325,7 +325,7 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
             <button
               type="button"
               onClick={handleCopyBroadcast}
-              className="text-xs font-bold text-primary hover:underline flex items-center gap-1 cursor-pointer"
+              className="min-h-[44px] px-2 text-xs font-bold text-primary hover:underline flex items-center gap-1 cursor-pointer"
             >
               {copiedBroadcast ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
               <span>{copiedBroadcast ? (isEn ? "Copied!" : "Tersalin!") : isEn ? "Copy Text" : "Salin Teks"}</span>

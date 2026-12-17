@@ -667,7 +667,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                             value={customer.name}
                             onChange={(e) => setCustomer({ ...customer, name: e.target.value })}
                             placeholder={isEn ? "Your full name" : "Nama lengkap Anda"}
-                            className="w-full p-2 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)] focus-visible:border-[var(--vt-cyan)]"
+                            className="w-full min-h-[44px] p-2 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)] focus-visible:border-[var(--vt-cyan)]"
                           />
                         </div>
                         <div>
@@ -680,7 +680,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                             value={customer.phone}
                             onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
                             placeholder="08xxxxxxxxxx / +62..."
-                            className="w-full p-2 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)] focus-visible:border-[var(--vt-cyan)]"
+                            className="w-full min-h-[44px] p-2 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)] focus-visible:border-[var(--vt-cyan)]"
                           />
                         </div>
                       </div>
@@ -698,7 +698,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                             value={customer.email || ""}
                             onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
                             placeholder="nama@domain.com"
-                            className="w-full p-2 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)] focus-visible:border-[var(--vt-cyan)]"
+                            className="w-full min-h-[44px] p-2 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)] focus-visible:border-[var(--vt-cyan)]"
                           />
                         </div>
                         <div>
@@ -710,7 +710,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                             value={customer.notes || ""}
                             onChange={(e) => setCustomer({ ...customer, notes: e.target.value })}
                             placeholder={isEn ? "Project details or license requests" : "Catatan khusus atau spesifikasi lisensi"}
-                            className="w-full p-2 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)] focus-visible:border-[var(--vt-cyan)]"
+                            className="w-full min-h-[44px] p-2 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)] focus-visible:border-[var(--vt-cyan)]"
                           />
                         </div>
                       </div>

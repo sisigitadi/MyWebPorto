@@ -1,9 +1,10 @@
 "use client";
 
+import { DetailBackNav } from "@/components/public/detail-back-nav";
+
 import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
   Award,
   Calendar,
   ExternalLink,
@@ -11,7 +12,6 @@ import {
   Globe,
   Lock,
   Mic,
-  Monitor,
   ShieldCheck,
   BookOpen,
 } from "lucide-react";
@@ -421,35 +421,19 @@ export function CertificatesSection({
 
       {/* Lightbox Modal (Radix Dialog: Escape & Tab accessible) */}
       <Dialog open={selectedCert !== null} onOpenChange={(open) => !open && setSelectedCert(null)}>
-        <DialogContent className="vt-window flex w-[calc(100vw-1.5rem)] max-w-2xl sm:max-w-2xl max-h-[92dvh] flex-col gap-0 overflow-hidden bg-[var(--vt-paper)] text-[var(--vt-ink)] border-2 border-[var(--vt-edge-lo-2)] p-0">
+        <DialogContent className="vt-window flex w-[calc(100vw-1.5rem)] max-w-xl sm:max-w-xl max-h-[90dvh] flex-col gap-0 overflow-hidden bg-[var(--vt-paper)] text-[var(--vt-ink)] border-2 border-[var(--vt-edge-lo-2)] p-0">
           {selectedCert && (
             <>
-              {/* Nav kembali sebagai header tetap DI LUAR area scroll:
-                  tidak pernah menutupi teks di bawahnya (sticky lama
-                  melayang di atas isi saat dialog di-scroll). */}
-              <div className="shrink-0 px-3 sm:px-4 py-2 pr-12 bg-[var(--vt-paper)] border-b border-border/60 flex items-center gap-1.5 sm:gap-2">
-                <Link
-                  href="/"
-                  aria-label={t.certs_catalog_back_desktop}
-                  className="vt-btn vt-btn-chrome min-h-[44px] px-2 sm:px-3 py-2 font-mono text-xs font-bold inline-flex items-center gap-1 cursor-pointer shrink-0"
-                >
-                  <Monitor className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                  <span className="hidden md:inline">{t.certs_catalog_back_desktop}</span>
-                  <span className="hidden sm:inline md:hidden">Desktop OS</span>
-                  <span className="sm:hidden">Desktop</span>
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setSelectedCert(null)}
-                  aria-label={t.certs_detail_back_all}
-                  className="vt-btn vt-btn-chrome min-h-[44px] px-2 sm:px-3 py-2 font-mono text-xs font-bold inline-flex items-center gap-1 cursor-pointer border-primary/30 shrink-0"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="hidden md:inline">{t.certs_detail_back_all}</span>
-                  <span className="hidden sm:inline md:hidden">{isEn ? "All Certificates" : "Semua Sertifikat"}</span>
-                  <span className="sm:hidden">{isEn ? "Certificates" : "Sertifikat"}</span>
-                </button>
-              </div>
+              {/* Header dialog = pola DetailBackNav yang sama dengan detail
+                  lain, di luar area scroll agar tidak menutupi teks. */}
+              <DetailBackNav
+                variant="dialog"
+                isEn={isEn}
+                onBack={() => setSelectedCert(null)}
+                backLabel={t.certs_detail_back_all}
+                backLabelMedium={isEn ? "All Certificates" : "Semua Sertifikat"}
+                backLabelShort={isEn ? "Certificates" : "Sertifikat"}
+              />
               <div className="min-h-0 overflow-y-auto px-4 sm:px-5 py-4 space-y-3">
               <DialogHeader className="text-left space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
@@ -472,7 +456,7 @@ export function CertificatesSection({
                   <img
                     src={selectedCert.imageUrl}
                     alt={isEn && selectedCert.titleEn ? selectedCert.titleEn : selectedCert.title}
-                    className="max-h-[42dvh] sm:max-h-[48dvh] w-auto max-w-full object-contain rounded-2xs"
+                    className="max-h-[36dvh] sm:max-h-[40dvh] w-auto max-w-full object-contain rounded-2xs"
                   />
                 </div>
               )}
