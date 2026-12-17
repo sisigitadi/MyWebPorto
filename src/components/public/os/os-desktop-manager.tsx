@@ -872,7 +872,7 @@ export function OSDesktopManager({
                   <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
                 )}
               </div>
-              <span className="vt-icon-label font-mono text-[9px] xl:text-[10px] font-bold text-white tracking-normal whitespace-nowrap drop-shadow-md">
+              <span className="vt-icon-label font-mono text-[9px] xl:text-[10px] font-bold text-white tracking-normal break-words drop-shadow-md">
                 {appFilename(app.id, language)}
               </span>
             </button>
