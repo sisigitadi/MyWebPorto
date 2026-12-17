@@ -38,6 +38,7 @@ import {
   resolveCertificateImageUrl,
 } from "@/lib/certificates";
 import { CODE_ARTICLES } from "@/lib/code-articles";
+import { mergeCodeProjects } from "@/lib/code-projects";
 import { OLD_ARTICLES_FIXED } from "@/lib/old-articles-fixed";
 import { resolveArticleImageUrl } from "@/lib/article-covers";
 import { translateText, isExternalTranslateEnabled, isTranslationErrorPayload } from "@/lib/translate";
@@ -606,11 +607,16 @@ async function getProjectsInternal(includeScheduled: boolean, strict = false): P
 // Publik lewat Data Cache; admin (includeScheduled) selalu baca DB langsung
 // agar proyek terjadwal & hasil simpan langsung terlihat apa adanya.
 const getProjectsCached = cache(async (includeScheduled: boolean): Promise<ProjectData[]> => {
+  // Admin (includeScheduled) membaca database apa adanya; proyek kode
+  // (Agency Hub) hanya digabung ke daftar publik agar katalog, detail,
+  // sitemap, dan llms.txt konsisten tanpa baris database. Slug yang
+  // sudah dibuat admin menang — lihat mergeCodeProjects.
   if (includeScheduled) return getProjectsInternal(true, false);
-  return getCachedSiteData("projects", () => getProjectsInternal(false, true), {
+  const list = await getCachedSiteData("projects", () => getProjectsInternal(false, true), {
     fallback: () => getProjectsInternal(false, false),
     lastResort: DUMMY_PROJECTS,
   });
+  return mergeCodeProjects(list);
 });
 
 export async function getProjects(
