@@ -223,8 +223,8 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
         titleEn: "Company Profile, Landing Page & Online Store Websites",
       },
       {
-        title: "Pembuatan Aplikasi Web (Next.js & TypeScript), Paket MVP s.d. Lengkap",
-        titleEn: "Web Application Development (Next.js & TypeScript), MVP to Complete Packages",
+        title: "Pembuatan Aplikasi Web, Paket MVP s.d. Lengkap",
+        titleEn: "Web Application Development, MVP to Complete Packages",
       },
       {
         title: "Integrasi AI, Bot Otomasi & Sistem WhatsApp",
@@ -337,6 +337,12 @@ export function alignCollaborationTypes(
     if (/development web|web,? apps|web apps? & saas/i.test(item.title)) {
       if (!hasWebsite) out.push({ ...website });
       if (!hasWebApp) out.push({ ...webApp });
+      continue;
+    }
+    // Nama layanan tidak mengunci teknologi (koreksi Sigit 17 Des 2026):
+    // judul lama dari DB/admin yang menyebut Next.js diganti default generik.
+    if (/^pembuatan aplikasi web \(next\.js/i.test(item.title.trim())) {
+      out.push({ ...webApp });
       continue;
     }
     if (/^audit & konsultasi keamanan siber$/i.test(item.title.trim())) {

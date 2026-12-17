@@ -116,8 +116,8 @@ export function ServicesSection({ services: propServices, profile, compact = fal
               url="/layanan"
               summary={
                 language === "en"
-                  ? "Professional software engineering services including modern web apps, full-stack Next.js, AI integrations, intelligent automation, and high-performance cloud architecture."
-                  : "Layanan rekayasa software profesional meliputi pembuatan aplikasi web modern, full-stack Next.js, integrasi sistem AI, otomasi cerdas, dan arsitektur cloud berkinerja tinggi."
+                  ? "Professional software engineering services including modern full-stack web apps, AI integrations, intelligent automation, and high-performance cloud architecture."
+                  : "Layanan rekayasa software profesional meliputi pembuatan aplikasi web modern full-stack, integrasi sistem AI, otomasi cerdas, dan arsitektur cloud berkinerja tinggi."
               }
               badge={language === "en" ? "SERVICES" : "LAYANAN"}
               thumbnailUrl={`/api/og?section=layanan${language === "en" ? "&lang=en" : ""}`}
