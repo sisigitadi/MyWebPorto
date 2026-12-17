@@ -89,7 +89,8 @@ describe("alignCollaborationTypes (Bidang Kerja Sama)", () => {
     expect(titles[0]).toMatch(/^Pembuatan Website/);
     expect(titles[1]).toMatch(/^Pembuatan Aplikasi Web/);
     expect(titles.join(" ")).not.toMatch(/Development Web, Apps/);
-    // Nama layanan tidak mengunci teknologi: judul lama ber-Next.js dari
+    // Koreksi Sigit 17 Des 2026 — nama layanan tidak mengunci teknologi:
+    // judul lama ber-Next.js dari
     // DB/admin dinormalkan ke label generik.
     const legacy = alignCollaborationTypes([
       { title: "Pembuatan Aplikasi Web (Next.js & TypeScript), Paket MVP s.d. Lengkap" },
