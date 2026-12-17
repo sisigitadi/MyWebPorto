@@ -21,3 +21,10 @@
 .demo-portfolio-strip{background:#14532d;color:#fff;text-align:center;font:600 11px/1.4 system-ui,sans-serif;padding:4px 12px}
 .demo-portfolio-strip a{color:#fff;text-decoration:none}
 .demo-portfolio-strip a:hover{text-decoration:underline}
+
+/* Overlap polish 2026-12-17: hero safe zone + floating buttons */
+#hero-carousel-track .hero-slide>div.relative{padding-left:4.5rem}
+@media (min-width:640px){#hero-carousel-track .hero-slide>div.relative{padding-left:5.75rem}}
+@media (min-width:1400px){#hero-carousel-track .hero-slide>div.relative{padding-left:2rem}}
+#quick-account-fab,#floating-wa-cs-wrapper{bottom:6rem}
+@media (max-width:639px){#quick-account-fab{left:.75rem}#floating-wa-cs-wrapper{right:.75rem}}
