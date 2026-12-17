@@ -311,6 +311,17 @@ svg {
   overflow-wrap: anywhere;
 }
 
+/* Anak flex tombol (span label) harus bisa menyusut & membungkus teks,
+   kalau tidak label panjang seperti "Minta Penawaran Aplikasi Web"
+   keluar dari kotak tombol di layar sempit. Ikon tetap ukuran penuh. */
+.vt-btn > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.vt-btn > svg {
+  flex-shrink: 0;
+}
+
 @media (max-width: 640px) {
   /* Target sentuh caption jendela 24px terlalu kecil & rapat di mobile. */
   .vt-titlebar-btn {
@@ -701,7 +712,8 @@ svg {
 .vt-icon-label {
   font-family: var(--vt-font-mono), monospace;
   font-size: 10px;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   text-align: center;
   line-height: 1.2;
   padding: 1px 4px;
