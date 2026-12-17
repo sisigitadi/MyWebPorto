@@ -154,6 +154,7 @@ export const translations: Record<Language, Translations> = {
     certs_profile_title: "SOROTAN KREDENSIAL & NARASUMBER",
     certs_profile_cta: "Lihat Semua Sertifikat",
     certs_catalog_back_desktop: "Kembali ke Desktop OS",
+    certs_detail_back_all: "Kembali ke Semua Sertifikat",
 
     // Articles Section
     articles_eyebrow: "PUBLIKASI & ARSIP // CATATAN TEKNIS",
@@ -536,6 +537,7 @@ export const translations: Record<Language, Translations> = {
     certs_profile_title: "SPEAKING & CREDENTIAL HIGHLIGHTS",
     certs_profile_cta: "View All Certificates",
     certs_catalog_back_desktop: "Back to Desktop OS",
+    certs_detail_back_all: "Back to All Certificates",
 
     // Articles Section
     articles_eyebrow: "PUBLICATIONS & ARCHIVES // TECHNICAL WRITING",

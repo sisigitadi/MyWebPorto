@@ -3,6 +3,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
   Award,
   Calendar,
   ExternalLink,
@@ -10,6 +11,7 @@ import {
   Globe,
   Lock,
   Mic,
+  Monitor,
   ShieldCheck,
   BookOpen,
 } from "lucide-react";
@@ -536,6 +538,32 @@ export function CertificatesSection({
         <DialogContent className="max-w-3xl vt-window bg-[var(--vt-paper)] text-[var(--vt-ink)] border-2 border-[var(--vt-edge-lo-2)] p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
           {selectedCert && (
             <>
+              {/* Nav kembali: pola sama dengan nav bar detail proyek/artikel
+                  (Desktop OS + kembali ke daftar), sticky di dalam dialog
+                  agar tetap terlihat saat isi sertifikat di-scroll. */}
+              <div className="sticky top-0 z-20 -mx-4 sm:-mx-6 -mt-4 sm:-mt-6 px-4 sm:px-6 py-2 bg-[var(--vt-paper)]/95 backdrop-blur border-b border-border/60 flex items-center gap-1.5 sm:gap-2">
+                <Link
+                  href="/"
+                  aria-label={t.certs_catalog_back_desktop}
+                  className="vt-btn vt-btn-chrome min-h-[44px] px-2 sm:px-3 py-2 font-mono text-xs font-bold inline-flex items-center gap-1 cursor-pointer shrink-0"
+                >
+                  <Monitor className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                  <span className="hidden md:inline">{t.certs_catalog_back_desktop}</span>
+                  <span className="hidden sm:inline md:hidden">Desktop OS</span>
+                  <span className="sm:hidden">Desktop</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert(null)}
+                  aria-label={t.certs_detail_back_all}
+                  className="vt-btn vt-btn-chrome min-h-[44px] px-2 sm:px-3 py-2 font-mono text-xs font-bold inline-flex items-center gap-1 cursor-pointer border-primary/30 shrink-0"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="hidden md:inline">{t.certs_detail_back_all}</span>
+                  <span className="hidden sm:inline md:hidden">{isEn ? "All Certificates" : "Semua Sertifikat"}</span>
+                  <span className="sm:hidden">{isEn ? "Certificates" : "Sertifikat"}</span>
+                </button>
+              </div>
               <DialogHeader className="text-left space-y-2 pr-8">
                 <div className="flex flex-wrap items-center gap-2">
                   {renderCategoryBadge(selectedCert.category)}

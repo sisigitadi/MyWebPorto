@@ -160,6 +160,7 @@ export interface Translations {
   certs_profile_title: string;
   certs_profile_cta: string;
   certs_catalog_back_desktop: string;
+  certs_detail_back_all: string;
 
   // Articles Section
   articles_eyebrow: string;

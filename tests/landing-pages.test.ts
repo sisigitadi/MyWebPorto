@@ -127,6 +127,11 @@ describe("navigasi kembali halaman layanan", () => {
     // Detail proyek/artikel sudah punya nav bar Desktop OS sendiri.
     expect(read("src/components/public/project-detail-content.tsx")).toContain("Kembali ke Desktop OS");
     expect(read("src/components/public/article-detail-content.tsx")).toContain("article_detail_back_desktop");
+    // Detail sertifikat (dialog) punya nav yang sama: Desktop OS + semua sertifikat.
+    const certSection = read("src/components/public/certificates-section.tsx");
+    expect(certSection).toContain("certs_catalog_back_desktop");
+    expect(certSection).toContain("certs_detail_back_all");
+    expect(certSection).toContain("setSelectedCert(null)");
   });
 });
 

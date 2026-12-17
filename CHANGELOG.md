@@ -4,6 +4,12 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: Navigasi Kembali pada Detail Sertifikat
+
+- **Audit navigasi**: detail proyek dan artikel punya nav bar sticky "Kembali ke Desktop OS" + kembali ke daftar; halaman layanan punya tombol sticky `BackToDesktop`; katalog `/sertifikat` sudah punya tombol Desktop OS di address bar (pola katalog proyek). Celahnya hanya dialog detail sertifikat yang dibuka dari katalog/beranda: tidak ada tombol kembali, hanya tombol tutup (X).
+- **Dialog detail sertifikat** (`src/components/public/certificates-section.tsx`) kini punya nav bar sticky yang sama polanya: "Kembali ke Desktop OS" (`/`, ikon Monitor) dan "Kembali ke Semua Sertifikat" (menutup dialog, kembali ke daftar yang sedang dibuka), dwibahasa ID/EN (`certs_detail_back_all` di `src/lib/translations.ts` + tipe di `src/lib/i18n.tsx`), target sentuh minimal 44px, label ringkas di layar kecil (Desktop/Sertifikat).
+- **Pengujian**: asersi nav sertifikat ditambahkan ke test navigasi kembali yang sudah ada di `tests/landing-pages.test.ts` (jumlah test tidak berubah).
+
 ### Added: Halaman Proyek Agency Hub (/proyek/agency-hub)
 
 - **Proyek terkurasi di kode (`src/lib/code-projects.ts`)**: Agency Hub tampil di katalog, beranda, detail `/proyek/agency-hub`, sitemap, dan `llms.txt` lewat penggabungan `mergeCodeProjects` pada daftar publik `getProjects()` — pola yang sama dengan artikel kode. Baris database dengan slug yang sama tetap menang, dan daftar admin tidak ikut digabung. Konten dwibahasa POV orang pertama menjelaskan logika alur (permintaan, proposal, portal klien, daftar pekerjaan bersama, dokumen), keputusan UI/UX, dan stack (HTML/CSS/JavaScript, Google Apps Script, Sheets, Drive, WhatsApp klik-untuk-kirim) tanpa angka hasil atau klaim harga. CTA demo mengarah ke `https://agency.sigitadi.id/?demo=1`; cover lokal `public/proyek/agency-hub.svg`.
