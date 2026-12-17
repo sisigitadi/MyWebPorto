@@ -12,7 +12,7 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 - **Dialog sertifikat diperkecil** ke tier L dialog lain: `max-w-xl`, `max-h-[90dvh]`, gambar 36/40dvh (sebelumnya 672px/92dvh, terbesar di situs); close dialog 44/36px.
 - **Anchor mobile** (`/#layanan` dll.) kini benar-benar menggeser scroller ke section tujuan; Start menu mobile tidak lagi menimpa taskbar.
 - **Target sentuh & kartu**: tombol keranjang/tambah-keranjang, aksi list katalog, salin modal bagikan, dan input checkout kini 44px di HP; kartu produk katalog aspek 16/10 + gap/judul/ringkasan sejajar beranda.
-- **Halaman sistem**: `not-found.tsx` + `error.tsx` bergaya OS (sebelumnya 404 default Next.js).
+- **Halaman sistem**: `not-found.tsx` + `error.tsx` bergaya OS (sebelumnya 404 default Next.js); route IndexNow tidak lagi menelan path satu segmen non-`.txt` sebagai plain text 404.
 - **Pengujian**: asersi regresi diperluas di `tests/landing-pages.test.ts` (jumlah test tidak berubah).
 
 ### Changed: Konsistensi Chrome OS, Modal, Order, dan Admin

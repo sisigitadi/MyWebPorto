@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { notFound } from "next/navigation";
 import { getIndexNowKey } from "@/lib/indexnow";
 
 export const runtime = "nodejs";
@@ -21,6 +22,12 @@ export async function GET(
   ctx: { params: Promise<{ indexnowKey: string }> }
 ): Promise<Response> {
   const { indexnowKey } = await ctx.params;
+  // Route dinamis ini menangkap semua path satu segmen. Hanya file .txt
+  // yang urusan IndexNow; path lain adalah 404 biasa dan harus tampil
+  // sebagai halaman 404 OS (src/app/not-found.tsx), bukan plain text.
+  if (!indexnowKey.endsWith(".txt")) {
+    notFound();
+  }
   const key = await getIndexNowKey();
   if (!key || indexnowKey !== `${key}.txt`) {
     return new Response("Not Found", { status: 404 });
