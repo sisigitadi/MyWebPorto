@@ -71,7 +71,7 @@ describe("alignCollaborationTypes (Bidang Kerja Sama)", () => {
     ]);
     expect(out.map((c) => c.title)).toEqual([
       "Pembuatan Website Profil, Landing Page & Toko Online",
-      "Pembuatan Aplikasi Web (Next.js & TypeScript), Paket MVP s.d. Lengkap",
+      "Pembuatan Aplikasi Web, Paket MVP s.d. Lengkap",
       "Integrasi AI, Bot Otomasi & Sistem WhatsApp",
       "Audit Keamanan Web, Hardening & Konsultasi SIEM",
       "Perbaikan Performa, SEO & Aksesibilitas Web",
@@ -89,5 +89,13 @@ describe("alignCollaborationTypes (Bidang Kerja Sama)", () => {
     expect(titles[0]).toMatch(/^Pembuatan Website/);
     expect(titles[1]).toMatch(/^Pembuatan Aplikasi Web/);
     expect(titles.join(" ")).not.toMatch(/Development Web, Apps/);
+    // Koreksi Sigit 17 Des 2026 — nama layanan tidak mengunci teknologi:
+    // judul lama ber-Next.js dari
+    // DB/admin dinormalkan ke label generik.
+    const legacy = alignCollaborationTypes([
+      { title: "Pembuatan Aplikasi Web (Next.js & TypeScript), Paket MVP s.d. Lengkap" },
+    ]);
+    expect(legacy[0].title).toBe("Pembuatan Aplikasi Web, Paket MVP s.d. Lengkap");
+    expect(legacy[0].title).not.toMatch(/Next\.js/);
   });
 });
