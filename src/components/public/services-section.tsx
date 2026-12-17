@@ -232,7 +232,7 @@ export function ServicesSection({ services: propServices, profile, compact = fal
                         href={service.href}
                         className="vt-btn vt-btn-chrome w-full py-2 px-3 text-xs font-bold font-mono text-foreground justify-between group flex items-center"
                       >
-                        <span className="inline-flex items-center gap-1.5">
+                        <span className="inline-flex min-w-0 items-center gap-1.5">
                           <Briefcase className="h-3.5 w-3.5 text-primary" />
                           <span>{language === "en" ? "View This Service" : "Lihat Layanan Ini"}</span>
                         </span>
@@ -244,7 +244,7 @@ export function ServicesSection({ services: propServices, profile, compact = fal
                         onClick={() => prefillContact({ subject: subjectText, body: bodyText })}
                         className="vt-btn vt-btn-chrome w-full py-2 px-3 text-xs font-bold font-mono text-foreground justify-between group flex items-center"
                       >
-                        <span className="inline-flex items-center gap-1.5">
+                        <span className="inline-flex min-w-0 items-center gap-1.5">
                           <Mail className="h-3.5 w-3.5 text-primary" />
                           <span>{t.services_cta}</span>
                         </span>

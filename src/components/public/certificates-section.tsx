@@ -361,7 +361,7 @@ export function CertificatesSection({
                                   <button
                                     type="button"
                                     onClick={() => setSelectedCert(cert)}
-                                    className="vt-btn vt-btn-chrome w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[34px] text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap [overflow-wrap:normal]"
+                                    className="vt-btn vt-btn-chrome w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[34px] text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                                   >
                                     <Eye className="h-3.5 w-3.5 shrink-0" />
                                     <span>{t.certs_view_btn}</span>
@@ -371,7 +371,7 @@ export function CertificatesSection({
                                       href={cert.credentialUrl}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="vt-btn vt-btn-blue w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[34px] text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap [overflow-wrap:normal]"
+                                      className="vt-btn vt-btn-blue w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[34px] text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5"
                                     >
                                       <span>{t.certs_verify_btn}</span>
                                       <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -503,7 +503,7 @@ export function CertificatesSection({
                           <button
                             type="button"
                             onClick={() => setSelectedCert(cert)}
-                            className="vt-btn vt-btn-chrome w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center gap-1 cursor-pointer justify-center whitespace-nowrap [overflow-wrap:normal]"
+                            className="vt-btn vt-btn-chrome w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center gap-1 cursor-pointer justify-center"
                           >
                             <Eye className="h-3 w-3 shrink-0" />
                             <span>{t.certs_view_btn}</span>
@@ -513,7 +513,7 @@ export function CertificatesSection({
                               href={cert.credentialUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="vt-btn vt-btn-blue w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center justify-center gap-1 whitespace-nowrap [overflow-wrap:normal]"
+                              className="vt-btn vt-btn-blue w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center justify-center gap-1"
                               aria-label={`${t.certs_verify_btn}: ${title}`}
                             >
                               <span>{t.certs_verify_btn}</span>
