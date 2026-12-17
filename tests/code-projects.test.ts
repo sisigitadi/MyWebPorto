@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AGENCY_HUB_PROJECT, CODE_PROJECTS, mergeCodeProjects } from "../src/lib/code-projects";
+import { AGENCY_HUB_PROJECT, ARYAMARKET_PROJECT, CODE_PROJECTS, mergeCodeProjects } from "../src/lib/code-projects";
 import type { ProjectData } from "../src/lib/dummy-data";
 
 const dbProject = (slug: string, order: number): ProjectData => ({
@@ -45,7 +45,7 @@ describe("proyek terkurasi di kode (Agency Hub)", () => {
 
   it("merge menambahkan slug yang belum ada dan mengurutkan dari order", () => {
     const merged = mergeCodeProjects([dbProject("sentinel-soc", 1), dbProject("ctf-judge", 2)]);
-    expect(merged.map((p) => p.slug)).toEqual(["agency-hub", "sentinel-soc", "ctf-judge"]);
+    expect(merged.map((p) => p.slug)).toEqual(["agency-hub", "sentinel-soc", "aryamarket", "ctf-judge"]);
     expect(new Set(CODE_PROJECTS.map((p) => p.slug)).size).toBe(CODE_PROJECTS.length);
   });
 
@@ -53,6 +53,8 @@ describe("proyek terkurasi di kode (Agency Hub)", () => {
     const fromDb = dbProject("agency-hub", 5);
     const merged = mergeCodeProjects([fromDb, dbProject("sentinel-soc", 1)]);
     expect(merged.filter((p) => p.slug === "agency-hub")).toEqual([fromDb]);
-    expect(merged).toHaveLength(2);
+    expect(merged).toHaveLength(3);
   });
 });
+
+describe("AryaMarket demo", () => { it("terbit dengan demo data contoh", () => { expect(ARYAMARKET_PROJECT.slug).toBe("aryamarket"); expect(ARYAMARKET_PROJECT.demoUrl).toBe("https://sigitadi.id/demo/aryamarket/"); expect(ARYAMARKET_PROJECT.description).toContain("data contoh"); }); });
