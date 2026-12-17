@@ -28,6 +28,8 @@ describe("teks tombol tidak keluar kotak", () => {
     expect(css).toContain(".vt-btn > svg");
   });
 
+  // Regresi lanjutan 17 Des 2026: kartu terkait memotong judul/deskripsi
+  // dengan truncate/line-clamp sehingga tampil titik-titik.
   it("kartu proyek/artikel terkait tampil utuh, tidak dipotong titik-titik", () => {
     const src = read("src/components/public/project-detail-content.tsx");
     expect(src).not.toContain("truncate");
