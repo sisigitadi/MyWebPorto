@@ -176,8 +176,14 @@ export default hasClerkPublishableKey() ? clerkProxy : proxyWithoutClerk;
 
 export const config = {
   matcher: [
-    // Skip Next.js internals and all static files, unless found in search params
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    // Skip Next.js internals and all static files, unless found in search params.
+    // txt/xml wajib ikut dikecualikan: robots.txt, sitemap.xml, llms.txt dan
+    // feed.xml adalah file publik untuk crawler. Bila melewati clerkMiddleware,
+    // cold start + handshake Clerk bisa membuat live test Google Search Console
+    // melaporkan "robots.txt unreachable" secara intermiten (terjadi 16-17 Des
+    // 2026) padahal file-nya sendiri sehat. /admin tetap terproteksi karena
+    // tidak berakhiran txt/xml dan matcher API di bawah tidak berubah.
+    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|txt|xml)).*)",
     // Always run for API routes
     "/(api|trpc)(.*)",
     "/__clerk/:path*",
