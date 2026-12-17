@@ -4,6 +4,15 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Konsistensi Chrome OS, Modal, Halaman Order & Admin
+
+- **Judul halaman**: katalog `/sertifikat` kini punya `h1` saat standalone (sebelumnya `h2`), halaman layanan + narasumber memakai judul katalog `font-extrabold font-display`, detail produk sejajar detail proyek/artikel, subjudul layanan memakai `font-heading`, label address bar katalog dilokalkan `ADDRESS:/ALAMAT:` semua.
+- **Chrome OS**: menubar dan taskbar mobile naik ke 44px dengan kontrol 44px, tombol caption jendela 44px di HP, item menu Start + pencarian + command palette 44px, tombol kembali ke atas 44px, tanggal menubar `font-mono`.
+- **Modal**: shell bagikan diseragamkan (backdrop, padding `p-4 sm:p-5`, `90dvh`, judul `h2 font-heading`), tombol/input modal bagikan produk + keranjang + pelacak order 44px, urutan lapisan dialog dibetulkan (pelacak di atas taskbar, keranjang di atasnya, zoom QRIS paling atas), angka total/invoice tidak lagi memakai font pixel, tombol kecil RetroBot/code-box/godmode 44px.
+- **Order**: wrapper sejajar halaman lain, tombol kembali + toolbar 44px, keadaan tidak ditemukan punya `h1`, brand faktur tidak lagi `h1` ganda.
+- **Admin**: header tidak lagi `h1` ganda, judul semua halaman admin satu pola `text-xl sm:text-2xl font-heading`, constraint ganda sertifikat/order dihapus.
+- **Pengujian**: asersi ditambahkan ke test yang sudah ada (jumlah test tidak berubah).
+
 ### Changed: Konsistensi Sisa Bagian & Komponen Publik (Testimoni, Chrome, Modal)
 
 - **Audit lanjutan** atas semua yang belum tercakup audit sebelumnya: testimoni, hero/profil, header/OS chrome, RetroBot, modal bagikan/keranjang/pelacak, halaman offline/pemeliharaan, dan sisa detail kecil section beranda. Testimoni ternyata sudah seragam (ritme section, header, grid, kartu sama dengan layanan/proyek); yang dibetulkan hanya ukuran nama klien `text-base sm:text-lg` sejajar judul kartu lain, grid 2 kolom dipertahankan karena kutipan panjang.

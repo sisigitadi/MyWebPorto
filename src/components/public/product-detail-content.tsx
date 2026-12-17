@@ -202,11 +202,11 @@ export function ProductDetailContent({
                 {/* Price Display */}
                 <div className="absolute top-2 right-2 max-w-[55%] flex flex-wrap justify-end items-center gap-1.5">
                   {product.comparePriceLabel && (
-                    <span className="vt-btn vt-btn-chrome px-2 py-1 text-[10px] font-pixel font-normal line-through shadow-sm">
+                    <span className="vt-btn vt-btn-chrome px-2 py-1 text-[10px] font-pixel font-normal line-through shadow-sm min-h-[44px] sm:min-h-[32px]">
                       {product.comparePriceLabel}
                     </span>
                   )}
-                  <div className="vt-btn vt-btn-pink px-3 py-1 text-xs font-pixel font-bold shadow-md">
+                  <div className="vt-btn vt-btn-pink px-3 py-1 text-xs font-pixel font-bold shadow-md min-h-[44px] sm:min-h-[32px]">
                     <span>{displayPrice}</span>
                   </div>
                 </div>
@@ -257,7 +257,7 @@ export function ProductDetailContent({
                   )}
                 </div>
 
-                <h1 className="mt-2 text-xl sm:text-2xl font-bold font-display break-words text-[var(--vt-ink)] leading-tight">
+                <h1 className="mt-2 text-[26px] sm:text-3xl md:text-4xl font-bold font-heading break-words text-[var(--vt-ink)] leading-[1.15]">
                   {title}
                 </h1>
               </div>
@@ -283,7 +283,7 @@ export function ProductDetailContent({
                   <button
                     type="button"
                     onClick={() => handleCopyCoupon(product.referralCode!)}
-                    className="vt-btn vt-btn-chrome px-2.5 py-1 text-[11px] font-bold flex items-center gap-1 cursor-pointer shrink-0"
+                    className="vt-btn vt-btn-chrome px-2.5 py-1 text-[11px] font-bold flex items-center gap-1 cursor-pointer shrink-0 min-h-[44px] sm:min-h-[32px]"
                   >
                     {copiedCoupon ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
                     <span>{copiedCoupon ? (isEn ? "Copied!" : "Tersalin!") : isEn ? "Copy Code" : "Salin Kode"}</span>
@@ -343,7 +343,7 @@ export function ProductDetailContent({
                       href={buildAgencyHubBriefWhatsAppUrl(adminPhone, product, undefined, isEn ? "en" : "id")}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
-                      className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2 px-4 text-xs font-bold font-mono text-foreground hover:bg-muted cursor-pointer flex"
+                      className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2 px-4 text-xs font-bold font-mono text-foreground hover:bg-muted cursor-pointer flex min-h-[44px] sm:min-h-[32px]"
                     >
                       <MessageCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                       <span>{isEn ? "DISCUSS VIA WHATSAPP" : "KONSULTASI VIA WHATSAPP"}</span>
@@ -453,7 +453,7 @@ export function ProductDetailContent({
                         href={buildSingleProductWhatsAppUrl(adminPhone, product, isEn ? "en" : "id")}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-1.5 px-3 text-[11px] font-bold font-mono text-muted-foreground hover:text-foreground cursor-pointer flex"
+                        className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-1.5 px-3 text-[11px] font-bold font-mono text-muted-foreground hover:text-foreground cursor-pointer flex min-h-[44px] sm:min-h-[32px]"
                       >
                         <MessageCircle className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                         <span>{isEn ? "Ask Questions via WhatsApp" : "Tanya via WhatsApp"}</span>
@@ -466,7 +466,7 @@ export function ProductDetailContent({
                 <button
                   type="button"
                   onClick={() => setShareModalOpen(true)}
-                  className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2 px-3 text-xs font-bold font-mono text-muted-foreground hover:text-foreground cursor-pointer flex"
+                  className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2 px-3 text-xs font-bold font-mono text-muted-foreground hover:text-foreground cursor-pointer flex min-h-[44px] sm:min-h-[32px]"
                 >
                   <Share2 className="h-3.5 w-3.5 text-primary" />
                   <span>{isEn ? "Share Product Link & Kit" : "Bagikan Link & Promo Kit"}</span>

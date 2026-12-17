@@ -54,7 +54,7 @@ export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps
                 <span className="sm:hidden">Desktop</span>
               </Link>
               <div className="hidden lg:flex items-center gap-2 min-w-0 max-w-sm">
-                <span className="text-[var(--vt-ink)] font-bold">Address:</span>
+                <span className="text-[var(--vt-ink)] font-bold">{isEn ? "ADDRESS:" : "ALAMAT:"}</span>
                 <div
                   onClick={handleCopyAddress}
                   title={isEn ? "Click to copy address URL" : "Klik untuk menyalin alamat URL"}
@@ -208,7 +208,7 @@ export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps
                         </span>
                         <Link
                           href={`/artikel/${article.slug}`}
-                          className="vt-btn vt-btn-pink px-3 py-1.5 sm:py-1 text-[11px] font-bold inline-flex items-center gap-1 text-white shadow-sm"
+                          className="vt-btn vt-btn-pink px-3 py-1.5 sm:py-1 min-h-[44px] sm:min-h-0 text-[11px] font-bold inline-flex items-center gap-1 text-white shadow-sm"
                         >
                           <span>{t.articles_read_more}</span>
                           <ArrowRight className="h-3 w-3" />

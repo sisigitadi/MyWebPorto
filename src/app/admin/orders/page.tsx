@@ -448,12 +448,12 @@ export default function AdminOrdersPage() {
   };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-12">
+    <div className="space-y-6">
       {/* Header Title & Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-bold font-mono tracking-tight text-[var(--vt-ink)]">
+            <h1 className="text-xl sm:text-2xl font-bold font-heading tracking-tight flex items-center gap-2">
               Kelola Pesanan &amp; Pelanggan
             </h1>
             <Badge variant="outline" className="text-xs font-mono">

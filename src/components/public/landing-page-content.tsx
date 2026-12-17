@@ -34,7 +34,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
         >
           <div className="space-y-8">
             <nav aria-label="Breadcrumb" className="text-[11px] font-mono text-muted-foreground">
-              <Link href="/" className="hover:underline font-bold">{isEn ? "Home" : "Beranda"}</Link>
+              <Link href="/" className="hover:underline font-bold inline-flex items-center min-h-[44px] sm:min-h-0">{isEn ? "Home" : "Beranda"}</Link>
               {" / "}
               <span aria-current="page">{page.serviceName}</span>
             </nav>
@@ -42,7 +42,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
               <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary">
                 {isEn ? page.eyebrowEn : page.eyebrowId}
               </p>
-              <h1 className="text-[22px] sm:text-3xl md:text-4xl font-bold text-[var(--vt-ink)] leading-tight break-words">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-display tracking-tight text-[var(--vt-ink)] leading-tight break-words">
                 {isEn ? page.h1En : page.h1Id}
               </h1>
               <p className="text-sm leading-relaxed text-muted-foreground max-w-3xl">
@@ -61,7 +61,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+              <h2 className="text-lg font-bold font-heading text-[var(--vt-ink)]">
                 {isEn ? page.topicsHeadingEn : page.topicsHeadingId}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -75,7 +75,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[var(--vt-ink)] flex items-center gap-2">
+              <h2 className="text-lg font-bold font-heading text-[var(--vt-ink)] flex items-center gap-2">
                 <Award className="h-5 w-5 text-primary" />
                 {isEn ? page.proofHeadingEn : page.proofHeadingId}
               </h2>
@@ -98,7 +98,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
 
             {page.process && page.process.length > 0 && (
               <section className="space-y-3">
-                <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+                <h2 className="text-lg font-bold font-heading text-[var(--vt-ink)]">
                   {isEn ? "How It Works" : "Cara Kerjanya"}
                 </h2>
                 <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -130,7 +130,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+              <h2 className="text-lg font-bold font-heading text-[var(--vt-ink)]">
                 {isEn ? "Frequently Asked Questions" : "Pertanyaan Umum"}
               </h2>
               <div className="space-y-2">
@@ -149,7 +149,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
 
             {page.related && page.related.length > 0 && (
               <section className="space-y-3">
-                <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+                <h2 className="text-lg font-bold font-heading text-[var(--vt-ink)]">
                   {isEn ? "Proof & Further Reading" : "Bukti & Bacaan Terkait"}
                 </h2>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -166,7 +166,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
             )}
 
             <section className="space-y-2">
-              <h2 className="text-base font-bold text-[var(--vt-ink)]">
+              <h2 className="text-base font-bold font-heading text-[var(--vt-ink)]">
                 {isEn ? "Other Services" : "Layanan Lainnya"}
               </h2>
               <ul className="flex flex-wrap gap-2">
@@ -181,7 +181,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
             </section>
 
             <section className="p-4 vt-card-inset bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs space-y-2">
-              <h2 className="text-base font-bold text-[var(--vt-ink)]">
+              <h2 className="text-base font-bold font-heading text-[var(--vt-ink)]">
                 {isEn ? page.ctaHeadingEn : page.ctaHeadingId}
               </h2>
               <p className="text-xs leading-relaxed text-muted-foreground">

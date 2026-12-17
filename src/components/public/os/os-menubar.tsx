@@ -29,7 +29,7 @@ export function OSMenubar({ profile }: OSMenubarProps) {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[var(--vt-chrome)] border-b-2 border-[#5a5750] shadow-[0_2px_8px_rgba(0,0,0,0.35)] select-none">
-      <div className="max-w-7xl mx-auto px-1.5 sm:px-4 flex items-center justify-between h-10 sm:h-12 md:h-14 gap-1 sm:gap-2 md:gap-4">
+      <div className="max-w-7xl mx-auto px-1.5 sm:px-4 flex items-center justify-between h-11 sm:h-12 md:h-14 gap-1 sm:gap-2 md:gap-4">
         {/* Left Side: Retro System OS Branding & Status */}
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 min-w-0">
           <button
@@ -45,7 +45,7 @@ export function OSMenubar({ profile }: OSMenubarProps) {
               }
             }}
             aria-label="SIGIT-OS Workstation"
-            className="group flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 bg-[var(--vt-card)] vt-card-inset cursor-pointer hover:opacity-90 active:scale-95 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-blue)]"
+            className="group flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 min-h-[44px] sm:min-h-[32px] bg-[var(--vt-card)] vt-card-inset cursor-pointer hover:opacity-90 active:scale-95 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-blue)]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -88,7 +88,7 @@ export function OSMenubar({ profile }: OSMenubarProps) {
           <button
             type="button"
             onClick={() => setLanguage(language === "id" ? "en" : "id")}
-            className="group vt-btn vt-btn-chrome px-1.5 sm:px-3 py-0.5 sm:py-1 text-[11px] sm:text-[13px] font-bold text-[var(--vt-ink)] flex items-center gap-1 sm:gap-1.5 cursor-pointer hover:-translate-y-0.5 hover:text-sky-500 transition-all shadow-sm"
+            className="group vt-btn vt-btn-chrome px-1.5 sm:px-3 py-0.5 sm:py-1 min-h-[44px] min-w-[44px] sm:min-h-[32px] sm:min-w-0 justify-center text-[11px] sm:text-[13px] font-bold text-[var(--vt-ink)] flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-blue)] items-center gap-1 sm:gap-1.5 cursor-pointer hover:-translate-y-0.5 hover:text-sky-500 transition-all shadow-sm"
             title={t.os_lang_tooltip}
           >
             {/* Ikon globe disembunyikan di mobile: header kanan sempit (language
@@ -103,7 +103,7 @@ export function OSMenubar({ profile }: OSMenubarProps) {
               value={theme}
               aria-label={t.os_theme_tooltip}
               onChange={(e) => setTheme(e.target.value as OSTheme)}
-              className="vt-btn vt-btn-chrome px-1.5 sm:px-3 py-0.5 sm:py-1 text-[11px] sm:text-[13px] font-bold appearance-none cursor-pointer bg-transparent text-[var(--vt-ink)] hover:-translate-y-0.5 hover:text-indigo-500 transition-all shadow-sm whitespace-nowrap max-w-[104px] sm:max-w-none truncate"
+              className="vt-btn vt-btn-chrome px-1.5 sm:px-3 py-0.5 sm:py-1 min-h-[44px] sm:min-h-[32px] text-[11px] sm:text-[13px] font-bold appearance-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-blue)] cursor-pointer bg-transparent text-[var(--vt-ink)] hover:-translate-y-0.5 hover:text-indigo-500 transition-all shadow-sm whitespace-nowrap max-w-[104px] sm:max-w-none truncate"
               title={t.os_theme_tooltip}
             >
               <option value="retro90s" className="bg-[var(--vt-chrome)] text-foreground">90s Retro</option>
@@ -115,7 +115,7 @@ export function OSMenubar({ profile }: OSMenubarProps) {
 
           {/* Digital Date (dd/mm/yyyy) */}
           <div
-            className="group vt-card-inset px-1.5 sm:px-3 py-0.5 sm:py-1 bg-[var(--vt-paper)] font-pixel text-[11px] sm:text-[13px] tracking-wider text-[var(--vt-ink)] font-bold hidden sm:flex items-center gap-1 sm:gap-1.5 shadow-inner shrink-0 hover:bg-emerald-50 transition-colors dark:hover:bg-emerald-950/30 cursor-default"
+            className="group vt-card-inset px-1.5 sm:px-3 py-0.5 sm:py-1 bg-[var(--vt-paper)] font-mono text-[11px] sm:text-[13px] tracking-wider text-[var(--vt-ink)] font-bold hidden sm:flex items-center gap-1 sm:gap-1.5 shadow-inner shrink-0 hover:bg-emerald-50 transition-colors dark:hover:bg-emerald-950/30 cursor-default"
             title="Tanggal Hari Ini"
           >
             <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-primary group-hover:scale-110 group-hover:text-emerald-500 transition-all" />

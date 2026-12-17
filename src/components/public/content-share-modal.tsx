@@ -164,27 +164,27 @@ export function ContentShareModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
     >
       <div
-        className="relative max-w-lg w-full bg-[var(--vt-paper)] text-[var(--vt-ink)] border-2 border-[var(--vt-edge-lo-2)] rounded-sm p-4 sm:p-6 shadow-2xl space-y-4 font-mono text-xs max-h-[90vh] overflow-y-auto vt-scrollbar my-auto"
+        className="relative max-w-lg w-full bg-[var(--vt-paper)] text-[var(--vt-ink)] border-2 border-[var(--vt-edge-lo-2)] rounded-sm p-4 sm:p-5 shadow-2xl space-y-4 font-mono text-xs max-h-[90dvh] overflow-y-auto vt-scrollbar my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header - sticky so close button never scrolls out of view */}
         <div className="sticky top-0 bg-[var(--vt-paper)] z-10 flex items-center justify-between border-b border-border pb-3 -mt-1 pt-1">
           <div className="flex items-center gap-2">
             <Share2 className="h-4 w-4 text-primary" />
-            <span className="font-bold text-sm tracking-tight">
+            <h2 className="font-heading font-bold text-sm sm:text-base tracking-tight">
               {isEn ? "SHARE TO" : "BAGIKAN TAUTAN & KONTEN"}
-            </span>
+            </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="h-8 w-8 min-h-[44px] min-w-[44px] sm:min-h-[32px] sm:min-w-[32px] rounded-xs bg-muted/60 flex items-center justify-center hover:bg-muted cursor-pointer transition-colors"
+            className="h-9 w-9 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)] min-w-[44px] sm:min-h-[32px] sm:min-w-[32px] rounded-xs bg-muted/60 flex items-center justify-center hover:bg-muted cursor-pointer transition-colors"
             aria-label={isEn ? "Close" : "Tutup"}
           >
             <X className="h-4 w-4" />

@@ -156,14 +156,14 @@ function OrderTrackerModalInner({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto vt-scrollbar"
+      className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto vt-scrollbar"
       role="dialog"
       aria-modal="true"
       aria-labelledby="order-tracker-heading"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md sm:max-w-lg my-auto max-h-[90dvh] flex flex-col"
+        className="w-full max-w-lg my-auto max-h-[90dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <OSWindow
@@ -206,7 +206,7 @@ function OrderTrackerModalInner({
                           setInvoiceInput(inv);
                           void lookupInvoice(inv);
                         }}
-                        className="vt-btn vt-btn-chrome min-h-[36px] px-2.5 py-1 text-[11px] font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
+                        className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-2.5 py-1 text-[11px] font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
                       >
                         {inv}
                       </button>
@@ -275,12 +275,12 @@ function OrderTrackerModalInner({
                   <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">
                     {isEn ? "INVOICE NUMBER" : "NOMOR INVOICE"}
                   </span>
-                  <p id="order-tracker-heading" className="text-base font-bold font-pixel text-[var(--vt-ink)]">
+                  <h2 id="order-tracker-heading" className="text-base font-bold font-mono text-[var(--vt-ink)]">
                     {trackedOrder.invoiceNumber}
-                  </p>
+                  </h2>
                 </div>
                 {statusMeta && (
-                  <span className={`px-2.5 py-1 rounded-xs text-[11px] font-bold border font-pixel uppercase shrink-0 ${statusMeta.className}`}>
+                  <span className={`px-2.5 py-1 rounded-xs text-[11px] font-bold border font-mono uppercase shrink-0 ${statusMeta.className}`}>
                     {statusMeta.label}
                   </span>
                 )}
@@ -330,7 +330,7 @@ function OrderTrackerModalInner({
 
               <div className="flex justify-between items-center p-2.5 bg-muted/60 rounded-xs border border-border">
                 <span className="font-bold">{isEn ? "Total Payment:" : "Total Pembayaran:"}</span>
-                <span className="font-extrabold text-sm text-emerald-700 dark:text-emerald-400 font-pixel">
+                <span className="font-extrabold text-sm text-emerald-700 dark:text-emerald-400 font-heading">
                   {trackedOrder.currency === "USD"
                     ? formatUsd(trackedOrder.totalAmount)
                     : formatIdr(trackedOrder.totalAmount)}

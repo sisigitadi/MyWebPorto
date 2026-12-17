@@ -327,9 +327,15 @@ export function CertificatesSection({
             <Award className="h-4 w-4 shrink-0" />
             <span>{t.certs_badge}</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-display tracking-tight text-[var(--vt-ink)]">
-            {t.certs_title}
-          </h2>
+          {standalone ? (
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-display tracking-tight text-[var(--vt-ink)]">
+              {t.certs_title}
+            </h1>
+          ) : (
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-display tracking-tight text-[var(--vt-ink)]">
+              {t.certs_title}
+            </h2>
+          )}
           <p className="text-xs sm:text-sm font-mono text-[var(--vt-ink)] font-medium mt-1 max-w-2xl">
             {t.certs_subtitle}
           </p>

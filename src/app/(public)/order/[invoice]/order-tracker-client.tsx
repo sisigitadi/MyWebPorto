@@ -164,7 +164,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
               <button
                 type="button"
                 onClick={() => setViewMode("interactive")}
-                className="vt-btn vt-btn-chrome px-3 py-1.5 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                className="vt-btn vt-btn-chrome px-3 py-1.5 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer min-h-[44px] sm:min-h-[32px]"
               >
                 <Package className="h-3.5 w-3.5" />
                 <span>Mode Interaktif</span>
@@ -172,7 +172,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="vt-btn vt-btn-pink px-4 py-1.5 font-bold text-xs text-white inline-flex items-center gap-1.5 cursor-pointer shadow-md hover:brightness-110"
+                className="vt-btn vt-btn-pink px-4 py-1.5 font-bold text-xs text-white inline-flex items-center gap-1.5 cursor-pointer shadow-md hover:brightness-110 min-h-[44px] sm:min-h-[32px]"
               >
                 <Printer className="h-3.5 w-3.5" />
                 <span>Cetak / Simpan PDF</span>
@@ -313,7 +313,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
                       href={order.projectUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="vt-btn vt-btn-pink px-4 py-2 text-xs font-bold text-white flex items-center justify-center gap-1.5 shadow-sm hover:brightness-110 shrink-0 cursor-pointer"
+                      className="vt-btn vt-btn-pink px-4 py-2 text-xs font-bold text-white flex items-center justify-center gap-1.5 shadow-sm hover:brightness-110 shrink-0 cursor-pointer min-h-[44px] sm:min-h-[32px]"
                     >
                       <span>Buka Ruang Kerja Proyek</span>
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -336,7 +336,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
                     href={order.projectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="vt-btn bg-emerald-700 hover:bg-emerald-800 px-4 py-2 text-xs font-bold text-white flex items-center justify-center gap-1.5 shadow-sm hover:brightness-110 shrink-0 cursor-pointer"
+                    className="vt-btn bg-emerald-700 hover:bg-emerald-800 px-4 py-2 text-xs font-bold text-white flex items-center justify-center gap-1.5 shadow-sm hover:brightness-110 shrink-0 cursor-pointer min-h-[44px] sm:min-h-[32px]"
                   >
                     <span>Akses / Unduh Produk Digital</span>
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -437,7 +437,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
                     <button
                       type="button"
                       onClick={() => setQrisZoomOpen(true)}
-                      className="vt-btn vt-btn-chrome px-3 py-1 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                      className="vt-btn vt-btn-chrome px-3 py-1 text-[11px] font-bold flex items-center gap-1 cursor-pointer min-h-[44px] sm:min-h-[32px]"
                     >
                       <Maximize2 className="h-3 w-3" />
                       <span>Perbesar</span>
@@ -445,7 +445,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
                     <button
                       type="button"
                       onClick={handleDownloadQris}
-                      className="vt-btn vt-btn-pink px-3 py-1 text-[11px] font-bold text-white flex items-center gap-1 cursor-pointer"
+                      className="vt-btn vt-btn-pink px-3 py-1 text-[11px] font-bold text-white flex items-center gap-1 cursor-pointer min-h-[44px] sm:min-h-[32px]"
                     >
                       <Download className="h-3 w-3" />
                       <span>Unduh QRIS</span>
@@ -481,7 +481,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
                             <button
                               type="button"
                               onClick={() => handleCopyBank(acc.accountNumber, acc.bankName, acc.id)}
-                              className="vt-btn vt-btn-chrome px-2.5 py-1 text-[11px] font-bold flex items-center gap-1 cursor-pointer shrink-0"
+                              className="vt-btn vt-btn-chrome px-2.5 py-1 text-[11px] font-bold flex items-center gap-1 cursor-pointer shrink-0 min-h-[44px] sm:min-h-[32px]"
                             >
                               {copiedBankId === acc.id ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
                               <span>{copiedBankId === acc.id ? "Tersalin!" : "Salin"}</span>
@@ -534,7 +534,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
                       href={paymentProofUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="vt-btn vt-btn-chrome px-3 py-1.5 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                      className="vt-btn vt-btn-chrome px-3 py-1.5 text-xs font-bold flex items-center gap-1 cursor-pointer min-h-[44px] sm:min-h-[32px]"
                     >
                       <span>Lihat Bukti</span>
                       <ExternalLink className="h-3 w-3" />
@@ -561,7 +561,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
                         href={waProofUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="vt-btn bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-4 py-2 inline-flex items-center gap-1.5 shadow-sm hover:brightness-110 cursor-pointer"
+                        className="vt-btn bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-4 py-2 inline-flex items-center gap-1.5 shadow-sm hover:brightness-110 cursor-pointer min-h-[44px] sm:min-h-[32px]"
                       >
                         <MessageCircle className="h-3.5 w-3.5" />
                         <span>Kirim Bukti Pembayaran ke WhatsApp Admin</span>
@@ -602,7 +602,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
                       <button
                         type="submit"
                         disabled={!selectedFile || isUploadingProof}
-                        className="vt-btn vt-btn-pink py-2.5 px-4 text-xs font-bold text-white flex items-center justify-center gap-1.5 cursor-pointer shadow-sm hover:brightness-110 disabled:opacity-50 w-full sm:w-auto"
+                        className="vt-btn vt-btn-pink py-2.5 px-4 text-xs font-bold text-white flex items-center justify-center gap-1.5 cursor-pointer shadow-sm hover:brightness-110 disabled:opacity-50 w-full sm:w-auto min-h-[44px] sm:min-h-[32px]"
                       >
                         {isUploadingProof ? (
                           <>
@@ -634,7 +634,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
                 href={waChatUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="vt-btn vt-btn-pink py-2 px-4 text-xs font-bold text-white flex items-center justify-center gap-1.5 cursor-pointer shadow-md hover:brightness-110 w-full sm:w-auto"
+                className="vt-btn vt-btn-pink py-2 px-4 text-xs font-bold text-white flex items-center justify-center gap-1.5 cursor-pointer shadow-md hover:brightness-110 w-full sm:w-auto min-h-[44px] sm:min-h-[32px]"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Hubungi Admin via WhatsApp</span>
@@ -673,7 +673,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
             <button
               type="button"
               onClick={handleDownloadQris}
-              className="vt-btn vt-btn-pink px-4 py-2 text-xs font-bold text-white w-full cursor-pointer shadow-sm"
+              className="vt-btn vt-btn-pink px-4 py-2 text-xs font-bold text-white w-full cursor-pointer shadow-sm min-h-[44px] sm:min-h-[32px]"
             >
               Unduh Barcode (PNG)
             </button>

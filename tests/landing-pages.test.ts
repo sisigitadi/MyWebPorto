@@ -183,6 +183,14 @@ describe("navigasi kembali halaman layanan", () => {
     expect(read("src/components/public/certificates-section.tsx")).toContain("text-base sm:text-lg font-bold font-heading");
     expect(read("src/components/public/hero-section.tsx")).toContain("text-xl xs:text-2xl sm:text-4xl");
     expect(read("src/app/offline/page.tsx")).toContain("min-h-[44px]");
+    // Audit chrome/modal/admin: h1 katalog sertifikat, judul layanan,
+    // menubar/taskbar/modal 44px, judul dialog font-heading, admin satu h1.
+    expect(read("src/components/public/certificates-section.tsx")).toContain("standalone ? (");
+    expect(read("src/components/public/landing-page-content.tsx")).toContain("font-extrabold font-display tracking-tight");
+    expect(read("src/components/public/os/os-menubar.tsx")).toContain("h-11 sm:h-12 md:h-14");
+    expect(read("src/components/public/product-share-modal.tsx")).toContain("font-heading font-bold text-sm sm:text-base");
+    expect(read("src/components/admin/admin-header.tsx")).not.toContain("<h1");
+    expect(read("src/app/(public)/order/[invoice]/page.tsx")).toContain("py-4 sm:py-8 md:py-14");
   });
 });
 

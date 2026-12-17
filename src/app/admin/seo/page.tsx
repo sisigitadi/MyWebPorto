@@ -51,7 +51,7 @@ export default async function AdminSeoPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold flex items-center gap-2">
+        <h1 className="text-xl sm:text-2xl font-bold font-heading tracking-tight flex items-center gap-2">
           <Search className="h-5 w-5 text-primary" /> SEO &amp; SEM
         </h1>
         <p className="text-sm text-muted-foreground">
