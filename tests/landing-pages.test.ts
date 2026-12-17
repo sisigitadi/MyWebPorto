@@ -132,6 +132,16 @@ describe("navigasi kembali halaman layanan", () => {
     expect(certSection).toContain("certs_catalog_back_desktop");
     expect(certSection).toContain("certs_detail_back_all");
     expect(certSection).toContain("setSelectedCert(null)");
+    // Layout sertifikat = pola kartu proyek: media 16/10, grid 2/3 kolom,
+    // dialog ringkas dengan header nav di luar area scroll (bukan sticky
+    // melayang yang menutupi teks di bawahnya).
+    expect(certSection).toContain("aspect-[16/10]");
+    expect(certSection).toContain("grid-cols-1 sm:grid-cols-2 lg:grid-cols-3");
+    expect(certSection).toContain("max-w-2xl sm:max-w-2xl");
+    expect(certSection).toContain("min-h-0 overflow-y-auto");
+    expect(certSection).not.toContain("sticky top-0");
+    expect(certSection).not.toContain("aspect-[4/3]");
+    expect(certSection).not.toContain("max-w-3xl");
   });
 });
 

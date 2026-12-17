@@ -4,6 +4,14 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Layout Sertifikat Disamakan dengan Katalog Proyek
+
+- **Audit mendalam** membandingkan `/sertifikat` + dialog detail dengan katalog/detail proyek dan artikel: kartu sorotan sertifikat sebelumnya full-width per item (jendela OS sendiri, media 4/3, deskripsi panjang), kartu arsip media 4/3 dengan tombol bertumpuk, address bar katalog membungkus dua baris tinggi di HP, dan dialog detail `max-w-3xl` dengan nav sticky melayang yang menutupi teks saat isi di-scroll.
+- **Kartu disatukan** (`renderCertCard` di `certificates-section.tsx`) mengikuti pola kartu proyek persis: titlebar `CERT_xx.DAT` + badge Featured, media `aspect-[16/10]`, isi `p-3`, judul `text-sm md:text-base` font-heading, ringkasan clamp 2 baris, footer tombol Lihat/Verifikasi sebaris. Sorotan dan arsip sama-sama grid `1 / sm:2 / lg:3` kolom `gap-4 sm:gap-6`; berlaku juga di bagian sertifikat beranda karena komponennya sama.
+- **Address bar katalog** (`certificates-catalog-content.tsx`) jadi satu baris ringkas seperti katalog proyek: tombol Desktop OS di kiri (label ringkas di HP), alamat hanya tampil di layar lebar dan bisa diklik untuk menyalin, Bagikan di kanan; padding halaman `py-4 sm:py-8` dan `px-2` disamakan.
+- **Dialog detail** diperkecil ke `max-w-2xl`, gambar maksimal `42dvh/48dvh`, judul `text-base sm:text-lg`. Nav kembali kini header tetap di luar area scroll (`shrink-0` + isi `overflow-y-auto` terpisah) sehingga tidak pernah menutupi teks di bawahnya; tombol X tetap punya ruang (`pr-12`).
+- **Pengujian**: asersi regresi layout ditambahkan ke test navigasi yang sudah ada di `tests/landing-pages.test.ts` (jumlah test tidak berubah).
+
 ### Fixed: Navigasi Kembali pada Detail Sertifikat
 
 - **Audit navigasi**: detail proyek dan artikel punya nav bar sticky "Kembali ke Desktop OS" + kembali ke daftar; halaman layanan punya tombol sticky `BackToDesktop`; katalog `/sertifikat` sudah punya tombol Desktop OS di address bar (pola katalog proyek). Celahnya hanya dialog detail sertifikat yang dibuka dari katalog/beranda: tidak ada tombol kembali, hanya tombol tutup (X).
