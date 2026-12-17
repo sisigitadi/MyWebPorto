@@ -167,6 +167,13 @@ describe("navigasi kembali halaman layanan", () => {
     expect(read("src/components/public/product-detail-content.tsx")).not.toContain("vt-btn-chrome h-8");
     expect(read("src/components/public/project-detail-content.tsx")).toContain("py-4 sm:py-8 md:py-14");
     expect(read("src/components/public/article-detail-content.tsx")).toContain("py-4 sm:py-8 md:py-14");
+    // Header ringkas: tanpa nama+gelar (sudah ada di hero), status ONLINE
+    // teks di desktop dan ikon titik saja di HP; taskbar bawah sama.
+    const menubar = read("src/components/public/os/os-menubar.tsx");
+    expect(menubar).not.toContain("profile.name");
+    expect(menubar).toContain("hidden sm:inline");
+    expect(menubar).toContain('aria-label="Online"');
+    expect(read("src/components/public/os/os-desktop-manager.tsx")).not.toContain("hidden xs:inline");
   });
 });
 

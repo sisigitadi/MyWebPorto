@@ -4,13 +4,8 @@ import React, { useState, useEffect } from "react";
 import { Calendar, Globe } from "lucide-react";
 import { useOSTheme, OSTheme } from "./theme-context";
 import { useTranslation } from "@/lib/i18n";
-import { ProfileData } from "@/lib/dummy-data";
 
-interface OSMenubarProps {
-  profile: ProfileData;
-}
-
-export function OSMenubar({ profile }: OSMenubarProps) {
+export function OSMenubar() {
   const { theme, setTheme } = useOSTheme();
   const { t, language, setLanguage } = useTranslation();
   const [fullDate, setFullDate] = useState("");
@@ -63,13 +58,16 @@ export function OSMenubar({ profile }: OSMenubarProps) {
             </span>
           </button>
 
-          <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-[var(--vt-paper)] vt-card-inset text-xs font-mono font-bold text-[var(--vt-ink)]">
+          {/* Status ringkas: nama+gelar sudah tampil di hero, jadi header
+              cukup titik ikon di HP dan teks ONLINE mulai layar sm. */}
+          <div
+            className="flex items-center gap-2 px-2 sm:px-3 py-1.5 bg-[var(--vt-paper)] vt-card-inset text-xs font-mono font-bold text-[var(--vt-ink)]"
+            role="status"
+            aria-label="Online"
+            title="Online"
+          >
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_5px_rgba(16,185,129,0.8)]" />
-            <span className="text-[12px] text-emerald-900 dark:text-emerald-300 font-bold">ONLINE</span>
-            <span className="text-[11px] text-[var(--vt-ink)] opacity-60">|</span>
-            <span className="text-[11px] md:text-xs text-[var(--vt-ink)] font-bold truncate max-w-[150px] xl:max-w-none">
-              {profile.name}
-            </span>
+            <span className="hidden sm:inline text-[12px] text-emerald-900 dark:text-emerald-300 font-bold">ONLINE</span>
           </div>
         </div>
 
