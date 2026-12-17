@@ -57,4 +57,4 @@ describe("proyek terkurasi di kode (Agency Hub)", () => {
   });
 });
 
-describe("AryaMarket demo", () => { it("terbit dengan demo data contoh", () => { expect(ARYAMARKET_PROJECT.slug).toBe("aryamarket"); expect(ARYAMARKET_PROJECT.demoUrl).toBe("https://sigitadi.id/demo/aryamarket/"); expect(ARYAMARKET_PROJECT.description).toContain("data contoh"); }); });
+describe("AryaMarket demo", () => { it("terbit dengan demo data contoh", () => { expect(ARYAMARKET_PROJECT.slug).toBe("aryamarket"); expect(ARYAMARKET_PROJECT.demoUrl).toBe("https://aryamarket.sigitadi.id/"); expect(ARYAMARKET_PROJECT.description).toContain("data contoh"); }); });
