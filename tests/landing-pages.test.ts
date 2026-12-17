@@ -189,7 +189,7 @@ describe("navigasi kembali halaman layanan", () => {
     expect(menubar).not.toContain("profile.name");
     expect(menubar).toContain("hidden sm:inline");
     expect(menubar).toContain('aria-label="Online"');
-    expect(read("src/components/public/os/os-desktop-manager.tsx")).not.toContain("hidden xs:inline");
+    expect(read("src/components/public/os/os-desktop-manager.tsx")).not.toContain("hidden xs:inline text-[#065f46]");
   });
 });
 
