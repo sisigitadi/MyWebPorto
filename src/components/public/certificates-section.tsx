@@ -23,7 +23,6 @@ import {
   getVisibleCertificates,
 } from "@/lib/certificates";
 import { useTranslation } from "@/lib/i18n";
-import { OSWindow } from "@/components/public/os/os-window";
 import { ShareButton } from "@/components/public/share-button";
 import {
   Dialog,
@@ -166,6 +165,117 @@ export function CertificatesSection({
 
   const selectedPublicId = selectedCert ? getPublicCredentialId(selectedCert) : null;
 
+  // Kartu sertifikat memakai pola yang sama persis dengan kartu katalog proyek:
+  // titlebar ITEM, media 16/10, isi p-3, judul text-sm/md:text-base, footer
+  // sebaris. Sorotan dan arsip berbagi renderer ini agar ukurannya konsisten.
+  const renderCertCard = (cert: CertificateData, index: number) => {
+    const title = isEn && cert.titleEn ? cert.titleEn : cert.title;
+    const issuer = isEn && cert.issuerEn ? cert.issuerEn : cert.issuer;
+    const role = isEn && cert.roleEn ? cert.roleEn : cert.role;
+    const topic = isEn && cert.topicEn ? cert.topicEn : cert.topic;
+    const description = isEn && cert.descriptionEn ? cert.descriptionEn : cert.description;
+    const publicId = getPublicCredentialId(cert);
+
+    return (
+      <article
+        key={cert.id}
+        className="sigit-cert-reveal vt-window flex flex-col group overflow-hidden"
+      >
+        <div className="vt-titlebar py-1 px-2 text-xs font-bold">
+          <span className="truncate">CERT_{String(index + 1).padStart(2, "0")}.DAT</span>
+          {cert.featured && (
+            <span className="bg-amber-400 text-black text-[10px] font-bold px-1.5 py-0.5 rounded font-mono uppercase shrink-0">
+              Featured
+            </span>
+          )}
+        </div>
+
+        <div className="p-3 bg-card flex flex-col flex-1">
+          <button
+            type="button"
+            onClick={() => setSelectedCert(cert)}
+            className="group/media relative aspect-[16/10] w-full overflow-hidden rounded border border-border bg-white mb-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            aria-label={`${t.certs_view_btn}: ${title}`}
+          >
+            {cert.imageUrl ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={cert.imageUrl}
+                alt={title}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-contain bg-white transition-transform duration-300 group-hover/media:scale-105"
+              />
+            ) : (
+              <span className="flex h-full flex-col items-center justify-center gap-1.5 p-3 text-center text-[var(--vt-ink-soft)] font-mono">
+                <Award className="h-8 w-8 text-primary" />
+                <span className="text-[11px] font-bold break-words">{issuer}</span>
+              </span>
+            )}
+            <span className="absolute inset-0 bg-black/0 group-hover/media:bg-black/35 transition-colors flex items-center justify-center">
+              <span className="opacity-0 group-hover/media:opacity-100 group-focus-visible/media:opacity-100 transition-opacity px-2.5 py-1 bg-[var(--vt-paper)] text-[var(--vt-ink)] border border-[var(--vt-edge-lo-2)] rounded-xs font-mono text-[11px] font-bold flex items-center gap-1.5 shadow-md">
+                <Eye className="h-3.5 w-3.5 text-primary" />
+                <span>{t.certs_view_btn}</span>
+              </span>
+            </span>
+          </button>
+
+          <div className="space-y-2 flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {renderCategoryBadge(cert.category)}
+              {role && (
+                <span className="px-2 py-0.5 text-[10px] font-mono font-bold bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo-2)] text-[var(--vt-ink)] rounded-2xs">
+                  {role}
+                </span>
+              )}
+              <span className="ml-auto inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-[var(--vt-ink-soft)]">
+                <Calendar className="h-3 w-3 shrink-0" />
+                {cert.issuedDate}
+              </span>
+            </div>
+
+            <h4 className="text-sm md:text-base font-bold font-heading tracking-tight text-[var(--vt-ink)] leading-snug break-words">
+              {title}
+            </h4>
+            <p className="text-xs font-mono font-bold text-primary break-words">{issuer}</p>
+            {(topic || description) && (
+              <p className="text-xs text-[var(--vt-ink)] font-medium font-mono leading-relaxed line-clamp-2 break-words">
+                {topic || description}
+              </p>
+            )}
+            <p className="text-[11px] font-mono text-[var(--vt-ink-soft)] break-all">
+              {formatValidity(cert)}
+              {publicId ? ` · ${t.certs_id_label}: ${publicId}` : ""}
+            </p>
+          </div>
+
+          <div className="mt-3 pt-3 border-t border-border/60 flex gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedCert(cert)}
+              className="vt-btn vt-btn-chrome flex-1 min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center justify-center gap-1 cursor-pointer"
+            >
+              <Eye className="h-3 w-3 shrink-0" />
+              <span>{t.certs_view_btn}</span>
+            </button>
+            {cert.credentialUrl && (
+              <a
+                href={cert.credentialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="vt-btn vt-btn-blue flex-1 min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center justify-center gap-1"
+                aria-label={`${t.certs_verify_btn}: ${title}`}
+              >
+                <span>{t.certs_verify_btn}</span>
+                <ExternalLink className="h-3 w-3 shrink-0" />
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    );
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -217,7 +327,7 @@ export function CertificatesSection({
             <Award className="h-4 w-4 shrink-0" />
             <span>{t.certs_badge}</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-display tracking-tight text-[var(--vt-ink)]">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading tracking-tight text-[var(--vt-ink)]">
             {t.certs_title}
           </h2>
           <p className="text-xs sm:text-sm font-mono text-[var(--vt-ink)] font-medium mt-1 max-w-2xl">
@@ -235,164 +345,23 @@ export function CertificatesSection({
             <p className="font-bold text-sm text-[var(--vt-ink)]">{t.certs_empty}</p>
           </div>
         ) : (
-          <div className="space-y-8">
-            {/* 1. SOROTAN UTAMA (Featured Credentials - Asymmetric Split Layout) */}
+          <div className="space-y-6">
+            {/* 1. SOROTAN UTAMA: grid kartu yang sama dengan katalog proyek */}
             {featuredCerts.length > 0 && (
-              <div className="space-y-4">
+              <div className="space-y-3">
                 <div className="flex items-center justify-between border-b-2 border-[var(--vt-edge-lo-2)] pb-2">
                   <h3 className="font-heading text-sm sm:text-base font-bold uppercase tracking-wider text-[var(--vt-ink)]">
                     {t.certs_featured_title} ({featuredCerts.length})
                   </h3>
                 </div>
-
-                <div className="space-y-4">
-                  {featuredCerts.map((cert, index) => {
-                    const title = isEn && cert.titleEn ? cert.titleEn : cert.title;
-                    const issuer = isEn && cert.issuerEn ? cert.issuerEn : cert.issuer;
-                    const role = isEn && cert.roleEn ? cert.roleEn : cert.role;
-                    const topic = isEn && cert.topicEn ? cert.topicEn : cert.topic;
-                    const eventName = isEn && cert.eventNameEn ? cert.eventNameEn : cert.eventName;
-                    const description = isEn && cert.descriptionEn ? cert.descriptionEn : cert.description;
-                    const publicId = getPublicCredentialId(cert);
-
-                    return (
-                      <div key={cert.id} className="sigit-cert-reveal">
-                        <OSWindow
-                          title={`Featured_Credential_0${index + 1}.cert`}
-                          icon={getCategoryIcon(cert.category)}
-                          statusText={`${issuer} // ${cert.issuedDate}`}
-                          bodyClassName="p-3 sm:p-4"
-                        >
-                          <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-4 items-start">
-                            {/* Left: Certificate Image Preview (Keyboard & Mouse Lightbox Trigger) */}
-                            <button
-                              type="button"
-                              onClick={() => setSelectedCert(cert)}
-                              className="group relative w-full aspect-[4/3] vt-card-inset bg-[var(--vt-chrome)] rounded-xs overflow-hidden flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                              aria-label={`${t.certs_view_btn}: ${title}`}
-                            >
-                              {cert.imageUrl ? (
-                                /* eslint-disable-next-line @next/next/no-img-element */
-                                <img
-                                  src={cert.imageUrl}
-                                  alt={title}
-                                  loading="lazy"
-                                  decoding="async"
-                                  className="w-full h-full object-contain bg-white transition-transform duration-300 group-hover:scale-105"
-                                />
-                              ) : (
-                                <div className="flex flex-col items-center justify-center gap-2 p-4 text-center text-[var(--vt-ink-soft)] font-mono">
-                                  <Award className="h-10 w-10 text-primary" />
-                                  <span className="text-[11px] font-bold">{issuer}</span>
-                                  <span className="text-[10px]">{cert.issuedDate}</span>
-                                </div>
-                              )}
-                              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors flex items-center justify-center">
-                                <span className="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity px-2.5 py-1 bg-[var(--vt-paper)] text-[var(--vt-ink)] border border-[var(--vt-edge-lo-2)] rounded-xs font-mono text-[11px] font-bold flex items-center gap-1.5 shadow-md">
-                                  <Eye className="h-3.5 w-3.5 text-primary" />
-                                  <span>{t.certs_view_btn}</span>
-                                </span>
-                              </div>
-                            </button>
-
-                            {/* Right: Structured Authority Context */}
-                            <div className="flex flex-col justify-between space-y-3 min-w-0">
-                              <div className="space-y-2">
-                                <div className="flex flex-wrap items-center gap-2">
-                                  {renderCategoryBadge(cert.category)}
-                                  {role && (
-                                    <span className="px-2 py-0.5 text-[10px] font-mono font-bold bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo-2)] text-[var(--vt-ink)] rounded-2xs">
-                                      {role}
-                                    </span>
-                                  )}
-                                  <span className="text-[11px] font-mono font-semibold text-[var(--vt-ink-soft)] flex items-center gap-1 ml-auto">
-                                    <Calendar className="h-3 w-3 shrink-0" />
-                                    <span>{cert.issuedDate}</span>
-                                  </span>
-                                </div>
-
-                                <h4 className="text-base sm:text-lg font-extrabold font-display text-[var(--vt-ink)] leading-snug break-words">
-                                  {title}
-                                </h4>
-
-                                <p className="text-xs font-mono font-bold text-primary break-words">
-                                  {issuer}
-                                </p>
-
-                                {(topic || eventName) && (
-                                  <div className="p-2.5 vt-card-inset bg-[var(--vt-paper)] rounded-xs text-xs font-mono space-y-1">
-                                    {eventName && (
-                                      <p className="text-[var(--vt-ink)] break-words">
-                                        <span className="font-bold text-[var(--vt-ink-soft)]">{t.certs_event_label}:</span>{" "}
-                                        {eventName}
-                                      </p>
-                                    )}
-                                    {topic && (
-                                      <p className="text-[var(--vt-ink)] break-words">
-                                        <span className="font-bold text-[var(--vt-ink-soft)]">{t.certs_topic_label}:</span>{" "}
-                                        {topic}
-                                      </p>
-                                    )}
-                                  </div>
-                                )}
-
-                                {description && (
-                                  <p className="text-xs sm:text-sm font-sans text-[var(--vt-ink)] leading-relaxed break-words">
-                                    {description}
-                                  </p>
-                                )}
-                              </div>
-
-                              {/* Metadata Footer & Verification Action */}
-                              <div className="pt-2 border-t border-[var(--vt-edge-lo-2)] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-                                <div className="flex flex-wrap items-center gap-3 text-[var(--vt-ink-soft)]">
-                                  <span>{formatValidity(cert)}</span>
-                                  {publicId ? (
-                                    <span className="font-bold text-[var(--vt-ink)]">
-                                      {t.certs_id_label}: {publicId}
-                                    </span>
-                                  ) : cert.credentialId ? (
-                                    <span className="inline-flex items-center gap-1">
-                                      <Lock className="h-3 w-3 shrink-0" />
-                                      <span>{t.certs_id_label}: Protected</span>
-                                    </span>
-                                  ) : null}
-                                </div>
-
-                                <div className="grid w-full shrink-0 max-w-full grid-cols-1 gap-2 min-[480px]:w-auto min-[480px]:grid-cols-2">
-                                  <button
-                                    type="button"
-                                    onClick={() => setSelectedCert(cert)}
-                                    className="vt-btn vt-btn-chrome w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[34px] text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
-                                  >
-                                    <Eye className="h-3.5 w-3.5 shrink-0" />
-                                    <span>{t.certs_view_btn}</span>
-                                  </button>
-                                  {cert.credentialUrl && (
-                                    <a
-                                      href={cert.credentialUrl}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="vt-btn vt-btn-blue w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[34px] text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5"
-                                    >
-                                      <span>{t.certs_verify_btn}</span>
-                                      <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                                    </a>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </OSWindow>
-                      </div>
-                    );
-                  })}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                  {featuredCerts.map((cert, index) => renderCertCard(cert, index))}
                 </div>
               </div>
             )}
 
             {/* 2. ARSIP TERFILTER (Filtered Credentials Archive) */}
-            <div className="space-y-4">
+            <div className="space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[var(--vt-edge-lo-2)] pb-2">
                 <h3 className="font-heading text-sm sm:text-base font-bold uppercase tracking-wider text-[var(--vt-ink)]">
                   {t.certs_archive_title}
@@ -417,7 +386,7 @@ export function CertificatesSection({
                         type="button"
                         aria-pressed={isActive}
                         onClick={() => setActiveCategory(cat)}
-                        className={`px-3 py-1.5 min-h-[44px] sm:min-h-[34px] text-xs font-mono font-bold border rounded-xs cursor-pointer transition-colors ${
+                        className={`px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] sm:text-xs font-mono font-bold border rounded-xs cursor-pointer transition-colors ${
                           isActive
                             ? "bg-[var(--vt-blue)] text-white border-[var(--vt-edge-lo-2)]"
                             : "vt-btn-chrome text-[var(--vt-ink)] border-[var(--vt-edge-lo-2)] hover:bg-[var(--vt-card)]"
@@ -435,97 +404,8 @@ export function CertificatesSection({
                   {t.certs_filter_empty}
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {archiveCerts.map((cert) => {
-                    const title = isEn && cert.titleEn ? cert.titleEn : cert.title;
-                    const issuer = isEn && cert.issuerEn ? cert.issuerEn : cert.issuer;
-                    const role = isEn && cert.roleEn ? cert.roleEn : cert.role;
-                    const topic = isEn && cert.topicEn ? cert.topicEn : cert.topic;
-                    const publicId = getPublicCredentialId(cert);
-
-                    return (
-                      <article
-                        key={cert.id}
-                        className="sigit-cert-reveal vt-raised bg-[var(--vt-card)] border-2 border-[var(--vt-edge-lo-2)] rounded-xs p-3 flex flex-col justify-between gap-3"
-                      >
-                        <div className="space-y-2.5">
-                          {/* Compact Header Strip */}
-                          <div className="flex items-center justify-between gap-2">
-                            {renderCategoryBadge(cert.category)}
-                            <span className="text-[11px] font-mono font-semibold text-[var(--vt-ink-soft)]">
-                              {cert.issuedDate}
-                            </span>
-                          </div>
-
-                          {/* Thumbnail Preview if available */}
-                          {cert.imageUrl && (
-                            <button
-                              type="button"
-                              onClick={() => setSelectedCert(cert)}
-                              className="group relative w-full aspect-[4/3] vt-card-inset bg-[var(--vt-chrome)] rounded-xs overflow-hidden block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                              aria-label={`${t.certs_view_btn}: ${title}`}
-                            >
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img
-                                src={cert.imageUrl}
-                                alt={title}
-                                loading="lazy"
-                                decoding="async"
-                                className="w-full h-full object-contain bg-white transition-transform duration-300 group-hover:scale-105"
-                              />
-                            </button>
-                          )}
-
-                          <div className="space-y-1">
-                            <h4 className="font-display font-bold text-sm text-[var(--vt-ink)] leading-snug break-words">
-                              {title}
-                            </h4>
-                            <p className="text-xs font-mono font-bold text-primary break-words">
-                              {issuer}
-                            </p>
-                            {role && (
-                              <p className="text-[11px] font-mono text-[var(--vt-ink)] break-words">
-                                {role}
-                              </p>
-                            )}
-                            {topic && (
-                              <p className="text-[11px] font-sans text-[var(--vt-ink-soft)] line-clamp-2 break-words">
-                                {topic}
-                              </p>
-                            )}
-                            {publicId && (
-                              <p className="text-[10px] font-mono text-[var(--vt-ink-soft)] break-all">
-                                {t.certs_id_label}: {publicId}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="pt-2 border-t border-[var(--vt-edge-lo-2)] grid grid-cols-1 gap-2">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedCert(cert)}
-                            className="vt-btn vt-btn-chrome w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center gap-1 cursor-pointer justify-center"
-                          >
-                            <Eye className="h-3 w-3 shrink-0" />
-                            <span>{t.certs_view_btn}</span>
-                          </button>
-                          {cert.credentialUrl && (
-                            <a
-                              href={cert.credentialUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="vt-btn vt-btn-blue w-full min-w-0 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-bold inline-flex items-center justify-center gap-1"
-                              aria-label={`${t.certs_verify_btn}: ${title}`}
-                            >
-                              <span>{t.certs_verify_btn}</span>
-                              <ExternalLink className="h-3 w-3 shrink-0" />
-                            </a>
-                          )}
-                        </div>
-                      </article>
-                    );
-                  })}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                  {archiveCerts.map((cert, index) => renderCertCard(cert, index))}
                 </div>
               )}
             </div>
@@ -535,13 +415,13 @@ export function CertificatesSection({
 
       {/* Lightbox Modal (Radix Dialog: Escape & Tab accessible) */}
       <Dialog open={selectedCert !== null} onOpenChange={(open) => !open && setSelectedCert(null)}>
-        <DialogContent className="max-w-3xl vt-window bg-[var(--vt-paper)] text-[var(--vt-ink)] border-2 border-[var(--vt-edge-lo-2)] p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
+        <DialogContent className="vt-window flex w-[calc(100vw-1.5rem)] max-w-2xl sm:max-w-2xl max-h-[92dvh] flex-col gap-0 overflow-hidden bg-[var(--vt-paper)] text-[var(--vt-ink)] border-2 border-[var(--vt-edge-lo-2)] p-0">
           {selectedCert && (
             <>
-              {/* Nav kembali: pola sama dengan nav bar detail proyek/artikel
-                  (Desktop OS + kembali ke daftar), sticky di dalam dialog
-                  agar tetap terlihat saat isi sertifikat di-scroll. */}
-              <div className="sticky top-0 z-20 -mx-4 sm:-mx-6 -mt-4 sm:-mt-6 px-4 sm:px-6 py-2 bg-[var(--vt-paper)]/95 backdrop-blur border-b border-border/60 flex items-center gap-1.5 sm:gap-2">
+              {/* Nav kembali sebagai header tetap DI LUAR area scroll:
+                  tidak pernah menutupi teks di bawahnya (sticky lama
+                  melayang di atas isi saat dialog di-scroll). */}
+              <div className="shrink-0 px-3 sm:px-4 py-2 pr-12 bg-[var(--vt-paper)] border-b border-border/60 flex items-center gap-1.5 sm:gap-2">
                 <Link
                   href="/"
                   aria-label={t.certs_catalog_back_desktop}
@@ -564,14 +444,15 @@ export function CertificatesSection({
                   <span className="sm:hidden">{isEn ? "Certificates" : "Sertifikat"}</span>
                 </button>
               </div>
-              <DialogHeader className="text-left space-y-2 pr-8">
+              <div className="min-h-0 overflow-y-auto px-4 sm:px-5 py-4 space-y-3">
+              <DialogHeader className="text-left space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
                   {renderCategoryBadge(selectedCert.category)}
                   <span className="text-xs font-mono font-semibold text-[var(--vt-ink-soft)]">
                     {selectedCert.issuedDate}
                   </span>
                 </div>
-                <DialogTitle className="font-display text-lg sm:text-xl font-extrabold text-[var(--vt-ink)] leading-snug">
+                <DialogTitle className="font-heading text-base sm:text-lg font-bold text-[var(--vt-ink)] leading-snug">
                   {isEn && selectedCert.titleEn ? selectedCert.titleEn : selectedCert.title}
                 </DialogTitle>
                 <DialogDescription className="font-mono text-xs font-bold text-primary">
@@ -585,7 +466,7 @@ export function CertificatesSection({
                   <img
                     src={selectedCert.imageUrl}
                     alt={isEn && selectedCert.titleEn ? selectedCert.titleEn : selectedCert.title}
-                    className="max-h-[55vh] w-auto object-contain rounded-2xs"
+                    className="max-h-[42dvh] sm:max-h-[48dvh] w-auto max-w-full object-contain rounded-2xs"
                   />
                 </div>
               )}
@@ -646,6 +527,7 @@ export function CertificatesSection({
                   </a>
                 </div>
               )}
+              </div>
             </>
           )}
         </DialogContent>
