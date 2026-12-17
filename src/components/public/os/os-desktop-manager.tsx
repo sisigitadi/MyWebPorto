@@ -793,7 +793,7 @@ export function OSDesktopManager({
           {/* Status kanan */}
           <div className="flex items-center gap-1 text-[9px] font-mono font-bold shrink-0 pl-1">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_5px_rgba(16,185,129,0.8)]" />
-            <span className="hidden xs:inline text-[#065f46] dark:text-[#6ee7b7]">{t.os_status_online}</span>
+            <span className="hidden sm:inline text-[#065f46] dark:text-[#6ee7b7]">{t.os_status_online}</span>
           </div>
         </div>
 

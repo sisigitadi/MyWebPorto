@@ -13,6 +13,12 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 - **Judul**: nama hero naik ke `text-xl xs:text-2xl sm:text-4xl` (sebelumnya lebih kecil dari judul section di HP), halaman offline/pemeliharaan memakai `font-display` yang sama.
 - **Sengaja dipertahankan**: lebar hero/kontak yang lebih sempit (hierarki & keterbacaan formulir), chrome OS/menubar ringkas, tema terminal halaman offline/pemeliharaan, dan hierarki judul detail/landing.
 - **Pengujian**: asersi konsistensi ditambahkan ke test yang sudah ada di `tests/landing-pages.test.ts` (jumlah test tidak berubah).
+### Changed: Header Ringkas, Status Online Saja
+
+- **Nama lengkap + gelar dihapus dari header** (`os-menubar.tsx`): sebelumnya pill status di layar lebar menampilkan `ONLINE | {nama}` sehingga dobel dengan hero. Sekarang header cukup status: teks `ONLINE` mulai layar `sm` ke atas, dan di HP hanya ikon titik hijau (dengan `aria-label`/`title` "Online") supaya ringkas.
+- **Konsistensi taskbar bawah** (`os-desktop-manager.tsx`): label status yang sebelumnya tampil mulai `xs` kini `hidden sm:inline`, sama seperti header dan taskbar desktop — HP ikon saja.
+- **Header tidak lagi membaca profil dari database** (`header.tsx`): prop `profile` tidak dipakai lagi, jadi render header tidak menunggu query profil.
+- **Pengujian**: asersi header/taskbar ditambahkan ke test konsistensi yang sudah ada di `tests/landing-pages.test.ts` (jumlah test tidak berubah).
 
 ### Changed: Audit Konsistensi Layout Semua Bagian Publik
 
