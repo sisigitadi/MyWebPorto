@@ -1032,7 +1032,7 @@ export function RetroBot() {
                 disabled={isStreaming || !input.trim()}
                 aria-label={t.retrobot_send}
                 title={t.retrobot_send}
-                className="vt-btn vt-btn-pink h-8 w-8 p-0 flex items-center justify-center text-white cursor-pointer disabled:opacity-40"
+                className="vt-btn vt-btn-pink h-11 w-11 sm:h-8 sm:w-8 p-0 flex items-center justify-center text-white cursor-pointer disabled:opacity-40"
               >
                 <Send className="h-3.5 w-3.5" />
               </button>

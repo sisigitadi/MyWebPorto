@@ -251,7 +251,7 @@ export function ProfileCard({ cards, certificates = [] }: ProfileCardProps) {
                 </div>
                 <Link
                   href="/sertifikat"
-                  className="text-[10px] font-mono font-bold text-primary hover:underline inline-flex items-center gap-0.5 shrink-0 min-h-[32px]"
+                  className="text-[10px] font-mono font-bold text-primary hover:underline inline-flex items-center gap-0.5 shrink-0 min-h-[44px] sm:min-h-[32px]"
                 >
                   <span>{t.certs_profile_cta}</span>
                   <ArrowUpRight className="h-3 w-3 shrink-0" />

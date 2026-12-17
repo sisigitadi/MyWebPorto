@@ -234,7 +234,7 @@ export function CertificatesSection({
               </span>
             </div>
 
-            <h4 className="text-base font-bold font-heading tracking-tight text-[var(--vt-ink)] leading-snug break-words">
+            <h4 className="text-base sm:text-lg font-bold font-heading tracking-tight text-[var(--vt-ink)] leading-snug break-words">
               {title}
             </h4>
             <p className="text-xs font-mono font-bold text-primary break-words">{issuer}</p>
@@ -282,7 +282,7 @@ export function CertificatesSection({
       id="sertifikat"
       className={`relative scroll-mt-14 ${compact ? "py-2 sm:py-4" : standalone ? "py-2" : "py-8 md:py-14"}`}
     >
-      <div className={standalone ? "w-full space-y-6" : "max-w-7xl mx-auto px-2 sm:px-4 space-y-6"}>
+      <div className={standalone ? "w-full space-y-6" : `max-w-7xl mx-auto px-2 sm:px-4 ${compact ? "space-y-3 sm:space-y-4" : "space-y-6"}`}>
         {/* Explorer Address Bar Banner */}
         {!standalone && (
           <div className="vt-raised p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
@@ -334,13 +334,13 @@ export function CertificatesSection({
             {t.certs_subtitle}
           </p>
           <p className="text-xs sm:text-sm font-mono mt-3 flex flex-wrap gap-x-4 gap-y-2">
-            <Link href="/narasumber" className="font-bold text-primary hover:underline">{isEn ? "Invite as AI & cybersecurity speaker" : "Undang sebagai narasumber AI & cybersecurity"}</Link>
+            <Link href="/narasumber" className="font-bold text-primary hover:underline inline-flex items-center min-h-[44px] sm:min-h-0">{isEn ? "Invite as AI & cybersecurity speaker" : "Undang sebagai narasumber AI & cybersecurity"}</Link>
           </p>
         </div>
 
         {/* Empty State (Honest, no fabricated claims - Antislop R-38) */}
         {visibleCerts.length === 0 ? (
-          <div className="text-center py-12 px-4 vt-card-inset bg-[var(--vt-card)] rounded-xs border border-dashed border-border font-mono text-xs">
+          <div className="text-center py-10 px-4 vt-card-inset bg-[var(--vt-card)] rounded-xs border border-dashed border-border font-mono text-xs">
             <Award className="h-9 w-9 text-[var(--vt-ink-soft)] mx-auto mb-3" />
             <p className="font-bold text-sm text-[var(--vt-ink)]">{t.certs_empty}</p>
           </div>

@@ -186,7 +186,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
         </div>
 
         {/* Retro Filter Bar & Toolbar */}
-        <div className="mb-6 p-3 bg-[var(--vt-chrome)] border-2 border-t-[var(--vt-edge-hi-2)] border-l-[var(--vt-edge-hi-2)] border-r-[var(--vt-edge-lo)] border-b-[var(--vt-edge-lo)] shadow-[inset_1px_1px_0_var(--vt-edge-hi),inset_-1px_-1px_0_var(--vt-edge-lo)] flex flex-col md:flex-row gap-3 items-center justify-between min-w-0">
+        <div className={`${compact ? "mb-3 sm:mb-4" : "mb-6"} p-3 bg-[var(--vt-chrome)] border-2 border-t-[var(--vt-edge-hi-2)] border-l-[var(--vt-edge-hi-2)] border-r-[var(--vt-edge-lo)] border-b-[var(--vt-edge-lo)] shadow-[inset_1px_1px_0_var(--vt-edge-hi),inset_-1px_-1px_0_var(--vt-edge-lo)] flex flex-col md:flex-row gap-3 items-center justify-between min-w-0`}>
           {/* Category Filter Pills (Ringkas, Informatif & Sesuai Konteks) */}
           <div className="flex flex-wrap gap-1.5 w-full md:w-auto items-center min-w-0">
             <Tag className="h-3.5 w-3.5 text-muted-foreground mr-0.5 shrink-0" />
@@ -200,7 +200,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                     setSelectedTag(cat.id);
                     setVisibleCount(INITIAL_LIMIT);
                   }}
-                  className={`px-2 py-0.5 text-[11px] font-mono transition-all uppercase cursor-pointer ${isActive
+                  className={`px-2 py-0.5 min-h-[44px] sm:min-h-0 inline-flex items-center text-[11px] font-mono transition-all uppercase cursor-pointer ${isActive
                     ? "bg-[var(--vt-amber)] text-black font-bold border-2 border-t-[#000] border-l-[#000] border-r-[#fff] border-b-[#fff] shadow-[inset_1px_1px_0_rgba(0,0,0,0.5)]"
                     : "bg-[var(--vt-card)] text-[var(--vt-ink)] border-2 border-t-[var(--vt-edge-hi)] border-l-[var(--vt-edge-hi)] border-r-[var(--vt-edge-lo)] border-b-[var(--vt-edge-lo)] hover:bg-[var(--vt-edge-hi-2)]"
                     }`}
@@ -223,7 +223,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                   setSearchQuery(e.target.value);
                   setVisibleCount(INITIAL_LIMIT);
                 }}
-                className="w-full pl-8 pr-3 py-1 bg-[var(--vt-paper)] border-2 border-t-[var(--vt-edge-lo)] border-l-[var(--vt-edge-lo)] border-r-[var(--vt-edge-hi-2)] border-b-[var(--vt-edge-hi-2)] text-xs font-mono text-[var(--vt-ink)] placeholder:text-[var(--vt-ink-mute)] focus:outline-none focus:ring-1 focus:ring-[var(--vt-amber)] min-w-0"
+                className="w-full pl-8 pr-3 py-1 min-h-[44px] sm:min-h-0 bg-[var(--vt-paper)] border-2 border-t-[var(--vt-edge-lo)] border-l-[var(--vt-edge-lo)] border-r-[var(--vt-edge-hi-2)] border-b-[var(--vt-edge-hi-2)] text-xs font-mono text-[var(--vt-ink)] placeholder:text-[var(--vt-ink-mute)] focus:outline-none focus:ring-1 focus:ring-[var(--vt-amber)] min-w-0"
               />
             </div>
 
@@ -232,7 +232,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
-                className={`p-1.5 transition-colors cursor-pointer ${viewMode === "grid"
+                className={`p-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center transition-colors cursor-pointer ${viewMode === "grid"
                   ? "bg-[var(--vt-amber)] text-black font-bold"
                   : "text-[var(--vt-ink-mute)] hover:text-[var(--vt-ink)]"
                   }`}
@@ -244,7 +244,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
               <button
                 type="button"
                 onClick={() => setViewMode("list")}
-                className={`p-1.5 transition-colors cursor-pointer ${viewMode === "list"
+                className={`p-1.5 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center transition-colors cursor-pointer ${viewMode === "list"
                   ? "bg-[var(--vt-amber)] text-black font-bold"
                   : "text-[var(--vt-ink-mute)] hover:text-[var(--vt-ink)]"
                   }`}
@@ -338,7 +338,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                         <td className="py-2.5 px-3 text-right">
                           <Link
                             href={`/artikel/${article.slug}`}
-                            className="vt-btn vt-btn-chrome px-2.5 py-1 text-[11px] font-bold inline-flex items-center gap-1 group-hover:border-[var(--vt-blue)]"
+                            className="vt-btn vt-btn-chrome px-2.5 py-1 text-[11px] font-bold inline-flex items-center gap-1 group-hover:border-[var(--vt-blue)] min-h-[44px] sm:min-h-0"
                           >
                             <span>{language === "en" ? "READ" : "BACA"}</span>
                             <ArrowRight className="h-3 w-3" />
@@ -380,7 +380,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                     icon={<FileText className="h-3.5 w-3.5 text-[var(--vt-amber)]" />}
                     className="h-full flex flex-col"
                   >
-                    <div className="p-4 flex-1 flex flex-col justify-between bg-[var(--vt-paper)] text-[var(--vt-ink)] min-w-0">
+                    <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between bg-[var(--vt-paper)] text-[var(--vt-ink)] min-w-0">
                       <div>
                         {/* Cover Image if available */}
                         {article.imageUrl && (
@@ -429,7 +429,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                         </Link>
 
                         {/* Summary */}
-                        <p className="text-xs font-mono text-[var(--vt-ink-soft)] leading-relaxed line-clamp-3 mb-4 mobile-safe-text">
+                        <p className="text-xs sm:text-sm font-mono text-[var(--vt-ink-soft)] leading-relaxed line-clamp-3 mb-4 mobile-safe-text">
                           {summary}
                         </p>
                       </div>
@@ -452,7 +452,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                           <Link
                             href={`/artikel/${article.slug}`}
                             aria-label={`${t.articles_read_more}: ${title}`}
-                            className="w-full flex items-center justify-between px-3 py-1.5 bg-[var(--vt-card)] border-2 border-t-[var(--vt-edge-hi)] border-l-[var(--vt-edge-hi)] border-r-[var(--vt-edge-lo)] border-b-[var(--vt-edge-lo)] hover:bg-[var(--vt-edge-hi-2)] active:border-t-[var(--vt-edge-lo)] active:border-l-[var(--vt-edge-lo)] active:border-r-[var(--vt-edge-hi-2)] active:border-b-[var(--vt-edge-hi-2)] font-mono text-xs font-bold text-[var(--vt-ink)] group transition-all cursor-pointer"
+                            className="w-full flex items-center justify-between px-3 py-1.5 min-h-[44px] sm:min-h-0 bg-[var(--vt-card)] border-2 border-t-[var(--vt-edge-hi)] border-l-[var(--vt-edge-hi)] border-r-[var(--vt-edge-lo)] border-b-[var(--vt-edge-lo)] hover:bg-[var(--vt-edge-hi-2)] active:border-t-[var(--vt-edge-lo)] active:border-l-[var(--vt-edge-lo)] active:border-r-[var(--vt-edge-hi-2)] active:border-b-[var(--vt-edge-hi-2)] font-mono text-xs font-bold text-[var(--vt-ink)] group transition-all cursor-pointer"
                           >
                             <span className="flex items-center gap-1.5">
                               <FileText className="h-3.5 w-3.5 text-[var(--vt-amber)]" />
@@ -474,7 +474,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
            LOAD MORE & CATALOG EXPLORER BANNER
            ======================================================= */}
         {filteredArticles.length > 0 && (
-          <div className="mt-8 pt-4 border-t-2 border-[var(--vt-edge-hi-2)] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
+          <div className={`${compact ? "mt-4 sm:mt-6" : "mt-8"} pt-4 border-t-2 border-[var(--vt-edge-hi-2)] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs`}>
             <span className="text-[var(--vt-ink-mute)] text-[11px]">
               {language === "en"
                 ? `Showing ${displayedArticles.length} of ${filteredArticles.length} articles`
@@ -486,7 +486,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                 <button
                   type="button"
                   onClick={() => setVisibleCount((prev) => prev + 6)}
-                  className="vt-btn vt-btn-chrome px-3.5 py-1.5 text-xs font-bold text-[var(--vt-ink)] flex items-center gap-1.5 cursor-pointer hover:border-[var(--vt-amber)] shadow-xs"
+                  className="vt-btn vt-btn-chrome px-3.5 py-1.5 text-xs font-bold text-[var(--vt-ink)] flex items-center gap-1.5 cursor-pointer hover:border-[var(--vt-amber)] shadow-xs min-h-[44px] sm:min-h-0"
                 >
                   <span className="text-[var(--vt-amber)] font-extrabold">+</span>
                   <span>
@@ -499,7 +499,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
 
               <Link
                 href="/artikel"
-                className="vt-btn vt-btn-pink px-4 py-1.5 text-xs font-bold font-mono inline-flex items-center gap-1.5 shadow-sm hover:scale-[1.02] transition-transform"
+                className="vt-btn vt-btn-pink px-4 py-1.5 text-xs font-bold font-mono inline-flex items-center gap-1.5 shadow-sm hover:scale-[1.02] transition-transform min-h-[44px] sm:min-h-0"
               >
                 <span>{language === "en" ? "Explore Full Catalog" : "Buka Folder Artikel Lengkap"}</span>
                 <ArrowRight className="h-3.5 w-3.5" />

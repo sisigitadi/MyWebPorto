@@ -39,7 +39,7 @@ export function MaintenanceNotice({ profile }: MaintenanceNoticeProps) {
             <Wrench className="h-8 w-8 text-[#fbbf24]" aria-hidden />
           </div>
         </div>
-        <h1 className="text-xl sm:text-2xl font-bold text-[#e8e4f0]">
+        <h1 className="text-xl sm:text-2xl font-bold font-display text-[#e8e4f0]">
           {isEn ? "Under Maintenance" : "Sedang Pemeliharaan"}
         </h1>
         <p className="text-sm text-[#9a93b0] leading-relaxed">
