@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#1C1C1C"/>
-  <rect x="4" y="4" width="56" height="56" rx="10" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M33 15H43L47 49H39L38.12 41.5H26.19L22 49H14L33 15ZM36.1 23.8L29.54 35.5H37.41L36.1 23.8Z" fill="#FFFFFF"/>
-  <rect x="49" y="13" width="5" height="5" fill="#FFFFFF"/>
-</svg>
