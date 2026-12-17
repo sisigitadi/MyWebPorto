@@ -739,7 +739,7 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related">> =
       { href: "/pembuatan-website", labelId: "Pembuatan Website", labelEn: "Website development", descId: "Kalau kebutuhan Anda tampil dan ditemukan orang, bukan menjalankan proses, ini layanannya.", descEn: "If you need to be seen and found rather than run a process, this is the service." },
       { href: "/otomasi-workflow-ai", labelId: "Otomasi Workflow AI", labelEn: "AI Workflow Automation", descId: "Proses manual di belakang aplikasi web Anda diotomasi dengan workflow AI.", descEn: "Automate the manual processes behind your web application with AI workflows." },
       { href: "/integrasi-ai", labelId: "Integrasi AI & Bot Otomasi", labelEn: "AI Integration & Automation Bots", descId: "Tambahkan asisten AI dan otomasi ke aplikasi Anda.", descEn: "Add AI assistants and automation to your app." },
-      { href: "/artikel/arsitektur-retro-os-nextjs-15", labelId: "Artikel: Arsitektur Retro OS Next.js", labelEn: "Article: Retro OS Next.js Architecture", descId: "Di balik layar membangun sigitadi.id dengan Next.js.", descEn: "Behind the scenes of building sigitadi.id with Next.js." },
+      { href: "/proyek/aryamarket", labelId: "Proyek AryaMarket", labelEn: "AryaMarket project", descId: "Demo toko fashion dengan katalog, checkout, dan konsol admin yang bisa dicoba langsung.", descEn: "A fashion store demo with catalogue, checkout, and an admin console you can try live." },
     ],
   },
   "pembuatan-website": {
@@ -752,7 +752,7 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related">> =
       { href: "/pembuatan-web-app", labelId: "Pembuatan Aplikasi Web", labelEn: "Web application development", descId: "Butuh login, data, dan dashboard untuk menjalankan proses? Itu layanan aplikasi web.", descEn: "Need login, data, and dashboards to run a process? That is the web application service." },
       { href: "/chatbot-whatsapp-ai", labelId: "Chatbot WhatsApp AI", labelEn: "WhatsApp AI Chatbot", descId: "Pengunjung website dilayani jawaban otomatis di WhatsApp dari data bisnis Anda.", descEn: "Website visitors get automated WhatsApp answers from your business data." },
       { href: "/audit-keamanan-website", labelId: "Audit Keamanan Website", labelEn: "Website Security Audit", descId: "Sudah punya website? Periksa keamanannya sebelum insiden.", descEn: "Already have a website? Check its security before an incident." },
-      { href: "/artikel/arsitektur-retro-os-nextjs-15", labelId: "Artikel: Arsitektur Retro OS Next.js", labelEn: "Article: Retro OS Next.js Architecture", descId: "Di balik layar membangun sigitadi.id dengan Next.js.", descEn: "Behind the scenes of building sigitadi.id with Next.js." },
+      { href: "/proyek/aryamarket", labelId: "Contoh Toko Online: AryaMarket", labelEn: "Online store example: AryaMarket", descId: "Etalase toko fashion contoh — katalog dan halaman produknya bisa dibuka langsung.", descEn: "A sample fashion storefront — open its catalogue and product pages directly." },
     ],
   },
   "konsultan-wazuh-siem": {
