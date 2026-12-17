@@ -303,7 +303,7 @@ export default function AdminServicesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-6">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-xl sm:text-2xl font-bold font-heading tracking-tight flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">
               Kelola Layanan & Keahlian
             </h1>
             <Badge variant="secondary" className="font-mono text-xs">

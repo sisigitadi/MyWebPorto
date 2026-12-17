@@ -111,7 +111,7 @@ export default async function AdminDashboardPage() {
             <Sparkles className="h-3.5 w-3.5 text-primary shrink-0" />
             <span>Command Center MyWebPorto</span>
           </div>
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold font-heading tracking-tight break-words">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-foreground font-mono break-words">
             Selamat Datang, {displayName}
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed break-words">
