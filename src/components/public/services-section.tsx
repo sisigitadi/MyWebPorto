@@ -92,7 +92,7 @@ export function ServicesSection({ services: propServices, profile, compact = fal
     >
       <div className="max-w-7xl mx-auto px-2 sm:px-4">
         {/* Section Header Window Wrapper */}
-        <div className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 ${compact ? "mb-4" : "mb-8"}`}>
+        <div className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 ${compact ? "mb-3 sm:mb-4" : "mb-8"}`}>
           <div>
             <div className="flex items-center gap-2 mb-2 font-pixel text-xs text-[var(--vt-blue)]">
               <span className="h-2 w-2 rounded-full bg-[var(--vt-blue)] animate-pulse" />
@@ -230,7 +230,7 @@ export function ServicesSection({ services: propServices, profile, compact = fal
                     {service.href ? (
                       <a
                         href={service.href}
-                        className="vt-btn vt-btn-chrome w-full py-2 px-3 text-xs font-bold font-mono text-foreground justify-between group flex items-center"
+                        className="vt-btn vt-btn-chrome w-full py-2 px-3 text-xs font-bold font-mono text-foreground justify-between group flex items-center min-h-[44px] sm:min-h-0"
                       >
                         <span className="inline-flex min-w-0 items-center gap-1.5">
                           <Briefcase className="h-3.5 w-3.5 text-primary" />
@@ -242,7 +242,7 @@ export function ServicesSection({ services: propServices, profile, compact = fal
                       <a
                         href={CONTACT_SECTION_HREF}
                         onClick={() => prefillContact({ subject: subjectText, body: bodyText })}
-                        className="vt-btn vt-btn-chrome w-full py-2 px-3 text-xs font-bold font-mono text-foreground justify-between group flex items-center"
+                        className="vt-btn vt-btn-chrome w-full py-2 px-3 text-xs font-bold font-mono text-foreground justify-between group flex items-center min-h-[44px] sm:min-h-0"
                       >
                         <span className="inline-flex min-w-0 items-center gap-1.5">
                           <Mail className="h-3.5 w-3.5 text-primary" />

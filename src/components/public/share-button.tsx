@@ -45,9 +45,9 @@ export function ShareButton({
         }}
         className={`inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer select-none ${
           size === "icon"
-            ? "h-8 w-8 min-h-[36px] min-w-[36px] rounded-xs text-muted-foreground hover:text-foreground hover:bg-muted/60"
+            ? "h-8 w-8 min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] rounded-xs text-muted-foreground hover:text-foreground hover:bg-muted/60"
             : size === "sm"
-            ? "h-7 min-h-[32px] px-2.5 rounded-xs text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-muted/60 border border-border/60"
+            ? "h-7 min-h-[44px] sm:min-h-[32px] px-2.5 rounded-xs text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-muted/60 border border-border/60"
             : "h-9 min-h-[44px] px-3 rounded-xs text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-muted/60 border border-border"
         } ${className}`}
         title={isEn ? `Share ${title}` : `Bagikan ${title}`}

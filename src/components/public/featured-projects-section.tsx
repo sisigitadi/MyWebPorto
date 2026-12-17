@@ -61,14 +61,14 @@ export function FeaturedProjectsSection({
     >
       <div className="max-w-7xl mx-auto px-2 sm:px-4">
         {/* Explorer Address Bar Banner */}
-        <div className={`vt-raised p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono ${compact ? "mb-3 sm:mb-4" : "mb-8"}`}>
+        <div className={`vt-raised p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono mb-3 sm:mb-4`}>
           <div className="flex items-center gap-2 flex-1 min-w-0">
             <span className="text-xs font-bold text-[var(--vt-ink)] font-pixel shrink-0">{language === "en" ? "ADDRESS:" : "ALAMAT:"}</span>
             <div className="vt-card-inset flex-1 min-w-0 px-2.5 py-1 bg-background text-[var(--vt-ink)] font-mono text-xs font-bold truncate select-all flex items-center gap-1.5">
               <Globe className="h-3.5 w-3.5 text-primary shrink-0" />
               <span className="truncate">https://sigitadi.id/#proyek</span>
             </div>
-            <span className="hidden sm:inline-flex px-2.5 py-1 vt-btn vt-btn-chrome text-xs font-bold shrink-0">
+            <span className="hidden sm:inline-flex px-2.5 py-1 vt-btn vt-btn-chrome text-xs font-bold shrink-0 min-h-[44px] sm:min-h-0">
               [{visibleProjects.length} {language === "en" ? "ITEMS" : "ITEM"}]
             </span>
           </div>
@@ -176,7 +176,7 @@ export function FeaturedProjectsSection({
                     <Link
                       href={`/proyek/${project.slug}`}
                       aria-label={`${t.projects_detail_btn} ${title}`}
-                      className="flex-1 vt-btn vt-btn-chrome py-1.5 px-2.5 text-xs font-bold font-mono text-foreground justify-center cursor-pointer inline-flex items-center gap-1"
+                      className="flex-1 vt-btn vt-btn-chrome py-1.5 px-2.5 text-xs font-bold font-mono text-foreground justify-center cursor-pointer inline-flex items-center gap-1 min-h-[44px] sm:min-h-0"
                     >
                       <span>{t.projects_detail_btn}</span>
                       <ArrowRight className="h-3.5 w-3.5 ml-1" />
@@ -187,7 +187,7 @@ export function FeaturedProjectsSection({
                         href={project.demoUrl}
                         target="_blank"
                         rel="nofollow noopener noreferrer"
-                        className="vt-btn vt-btn-pink py-1.5 px-3 text-xs font-bold font-mono justify-center"
+                        className="vt-btn vt-btn-pink py-1.5 px-3 text-xs font-bold font-mono justify-center min-h-[44px] sm:min-h-0"
                         title={language === "en" ? "Run Live Demo" : "Jalankan Demo Langsung"}
                         aria-label={language === "en" ? `Run ${title} live demo` : `Jalankan demo langsung ${title}`}
                       >
@@ -204,7 +204,7 @@ export function FeaturedProjectsSection({
         )}
 
         {visibleProjects.length > 0 && (
-          <div className="mt-8 pt-4 border-t-2 border-[var(--vt-edge-hi-2)] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
+          <div className={`${compact ? "mt-4 sm:mt-6" : "mt-8"} pt-4 border-t-2 border-[var(--vt-edge-hi-2)] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs`}>
             <span className="text-[var(--vt-ink)] text-xs font-medium">
               {language === "en"
                 ? `Showing all ${visibleProjects.length} published projects`
@@ -213,7 +213,7 @@ export function FeaturedProjectsSection({
 
             <Link
               href="/proyek"
-              className="vt-btn vt-btn-pink px-4 py-2 text-xs font-bold font-mono inline-flex items-center gap-1.5 shadow-sm"
+              className="vt-btn vt-btn-pink px-4 py-2 text-xs font-bold font-mono inline-flex items-center gap-1.5 shadow-sm min-h-[44px] sm:min-h-0"
             >
               <span>{t.projects_view_all}</span>
               <ArrowRight className="h-3.5 w-3.5" />

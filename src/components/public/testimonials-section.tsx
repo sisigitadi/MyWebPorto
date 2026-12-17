@@ -155,7 +155,7 @@ export function TestimonialsSection({ testimonials: propTestimonials, compact = 
                         Sebelumnya memakai truncate → nama panjang (mis.
                         "Budi Santoso Pratama") terpotong di ponsel. */}
                     <div className="min-w-0 flex-1">
-                      <p className="font-mono text-sm font-bold text-[var(--vt-ink)] break-words leading-snug">
+                      <p className="font-mono text-base sm:text-lg font-bold text-[var(--vt-ink)] break-words leading-snug">
                         {testi.clientName}
                       </p>
                       <p className="font-mono text-xs font-bold text-[var(--vt-ink-soft)] break-words leading-snug">

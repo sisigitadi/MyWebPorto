@@ -80,7 +80,7 @@ export function HeroSection({ profile, profileCards, certificates = [], onOpenCo
             />
           </div>
           <div className="min-w-0 flex-1">
-            <h1 className="text-lg xs:text-xl sm:text-3xl break-words font-extrabold font-display tracking-tight text-[var(--vt-ink)]">
+            <h1 className="text-xl xs:text-2xl sm:text-4xl break-words font-extrabold font-display tracking-tight text-[var(--vt-ink)]">
               {profile.name}
             </h1>
             <p className="text-xs sm:text-sm font-mono text-primary font-bold mt-0.5">

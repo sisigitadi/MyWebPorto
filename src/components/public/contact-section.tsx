@@ -207,7 +207,7 @@ export function ContactSection({ profile, compact = false, bare = false }: Conta
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder={t.contact_name_placeholder}
                     required
-                    className="vt-card-inset bg-[var(--vt-paper)] text-[var(--vt-ink)] border border-[var(--vt-edge-lo-2)] text-xs font-mono h-9 placeholder:text-[var(--vt-ink-mute)]"
+                    className="vt-card-inset bg-[var(--vt-paper)] text-[var(--vt-ink)] border border-[var(--vt-edge-lo-2)] text-xs font-mono h-11 sm:h-9 placeholder:text-[var(--vt-ink-mute)]"
                   />
                 </div>
 
@@ -223,7 +223,7 @@ export function ContactSection({ profile, compact = false, bare = false }: Conta
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder={t.contact_email_field_placeholder}
                     required
-                    className="vt-card-inset bg-[var(--vt-paper)] text-[var(--vt-ink)] border border-[var(--vt-edge-lo-2)] text-xs font-mono h-9 placeholder:text-[var(--vt-ink-mute)]"
+                    className="vt-card-inset bg-[var(--vt-paper)] text-[var(--vt-ink)] border border-[var(--vt-edge-lo-2)] text-xs font-mono h-11 sm:h-9 placeholder:text-[var(--vt-ink-mute)]"
                   />
                 </div>
               </div>
@@ -240,7 +240,7 @@ export function ContactSection({ profile, compact = false, bare = false }: Conta
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                   placeholder={t.contact_subject_placeholder}
                   required
-                  className="vt-card-inset bg-[var(--vt-paper)] text-[var(--vt-ink)] border border-[var(--vt-edge-lo-2)] text-xs font-mono h-9 placeholder:text-[var(--vt-ink-mute)]"
+                  className="vt-card-inset bg-[var(--vt-paper)] text-[var(--vt-ink)] border border-[var(--vt-edge-lo-2)] text-xs font-mono h-11 sm:h-9 placeholder:text-[var(--vt-ink-mute)]"
                 />
               </div>
 
@@ -266,7 +266,7 @@ export function ContactSection({ profile, compact = false, bare = false }: Conta
                 <button
                   type="submit"
                   disabled={submitStatus === "loading"}
-                  className="vt-btn vt-btn-pink vt-btn-sweep w-full py-2.5 px-4 text-xs font-bold font-mono tracking-wider cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
+                  className="vt-btn vt-btn-pink vt-btn-sweep w-full py-2.5 px-4 text-xs font-bold font-mono tracking-wider cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0"
                 >
                   <Send className="h-3.5 w-3.5" />
                   <span>
@@ -289,7 +289,7 @@ export function ContactSection({ profile, compact = false, bare = false }: Conta
           rel="noopener noreferrer"
           title={link.label}
           aria-label={`${link.label} (Tautan Eksternal)`}
-          className="vt-btn vt-btn-chrome inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold text-[var(--vt-ink)] hover:-translate-y-0.5 transition-all"
+          className="vt-btn vt-btn-chrome inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold text-[var(--vt-ink)] hover:-translate-y-0.5 transition-all min-h-[44px] sm:min-h-0"
         >
           {link.icon}
           <span>{link.label}</span>
@@ -306,16 +306,16 @@ export function ContactSection({ profile, compact = false, bare = false }: Conta
     >
       <div className="max-w-4xl mx-auto px-2 sm:px-4">
         {/* Section Heading */}
-        <div className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 ${compact ? "mb-3 sm:mb-4" : "mb-6"}`}>
+        <div className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 ${compact ? "mb-3 sm:mb-4" : "mb-8"}`}>
           <div>
-            <div className="flex items-center gap-2 mb-1.5 font-pixel text-xs text-[var(--vt-blue)]">
+            <div className="flex items-center gap-2 mb-2 font-pixel text-xs text-[var(--vt-blue)]">
               <span className="h-2 w-2 rounded-full bg-[var(--vt-blue)] animate-pulse" />
               <span>{t.contact_eyebrow}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-display tracking-tight text-[var(--vt-ink)]">
               {t.contact_title}
             </h2>
-            <p className="text-xs sm:text-sm font-mono text-[var(--vt-ink)] font-bold mt-1 max-w-2xl">
+            <p className="text-xs sm:text-sm font-mono text-[var(--vt-ink)] font-medium mt-1 max-w-2xl">
               {t.contact_subtitle}
             </p>
           </div>
