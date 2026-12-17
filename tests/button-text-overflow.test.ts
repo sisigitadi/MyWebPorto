@@ -29,7 +29,8 @@ describe("teks tombol tidak keluar kotak", () => {
   });
 
   // Regresi lanjutan 17 Des 2026: kartu terkait memotong judul/deskripsi
-  // dengan truncate/line-clamp sehingga tampil titik-titik.
+  // dengan truncate/line-clamp sehingga tampil titik-titik. Judul dan
+  // deskripsi harus membungkus utuh di dalam kartu.
   it("kartu proyek/artikel terkait tampil utuh, tidak dipotong titik-titik", () => {
     const src = read("src/components/public/project-detail-content.tsx");
     expect(src).not.toContain("truncate");
