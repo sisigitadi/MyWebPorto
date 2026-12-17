@@ -4,6 +4,15 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Konsistensi Sisa Bagian & Komponen Publik (Testimoni, Chrome, Modal)
+
+- **Audit lanjutan** atas semua yang belum tercakup audit sebelumnya: testimoni, hero/profil, header/OS chrome, RetroBot, modal bagikan/keranjang/pelacak, halaman offline/pemeliharaan, dan sisa detail kecil section beranda. Testimoni ternyata sudah seragam (ritme section, header, grid, kartu sama dengan layanan/proyek); yang dibetulkan hanya ukuran nama klien `text-base sm:text-lg` sejajar judul kartu lain, grid 2 kolom dipertahankan karena kutipan panjang.
+- **Target sentuh 44px di HP** kini berlaku juga untuk tombol Bagikan di semua header section + nav detail (`share-button.tsx`, sebelumnya 32px), CTA kartu layanan/proyek/toko, chip kategori + toggle tampilan + kolom cari artikel/toko, input formulir kontak (`h-11 sm:h-9`), tombol kirim RetroBot, dan tautan halaman offline. Desktop tidak berubah (`sm:` mengembalikan ukuran ringkas).
+- **Header section diseragamkan**: layanan compact `mb-3 sm:mb-4`, kontak `mb-8` + eyebrow `mb-2` + subjudul `font-medium`, eyebrow toko `mb-2`, address bar proyek unggulan tidak lagi dobel `mb-8`, toolbar artikel dan footer section ikut mengecil di mode compact.
+- **Kartu sejajar**: isi kartu artikel `p-3 sm:p-4`, ringkasan artikel/toko `text-xs sm:text-sm`, kartu toko `space-y-4`, judul kartu sertifikat `text-base sm:text-lg`, empty state toko/sertifikat `py-10`, container sertifikat compact ikut rapat.
+- **Judul**: nama hero naik ke `text-xl xs:text-2xl sm:text-4xl` (sebelumnya lebih kecil dari judul section di HP), halaman offline/pemeliharaan memakai `font-display` yang sama.
+- **Sengaja dipertahankan**: lebar hero/kontak yang lebih sempit (hierarki & keterbacaan formulir), chrome OS/menubar ringkas, tema terminal halaman offline/pemeliharaan, dan hierarki judul detail/landing.
+- **Pengujian**: asersi konsistensi ditambahkan ke test yang sudah ada di `tests/landing-pages.test.ts` (jumlah test tidak berubah).
 ### Changed: Header Ringkas, Status Online Saja
 
 - **Nama lengkap + gelar dihapus dari header** (`os-menubar.tsx`): sebelumnya pill status di layar lebar menampilkan `ONLINE | {nama}` sehingga dobel dengan hero. Sekarang header cukup status: teks `ONLINE` mulai layar `sm` ke atas, dan di HP hanya ikon titik hijau (dengan `aria-label`/`title` "Online") supaya ringkas.

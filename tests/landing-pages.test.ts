@@ -167,6 +167,22 @@ describe("navigasi kembali halaman layanan", () => {
     expect(read("src/components/public/product-detail-content.tsx")).not.toContain("vt-btn-chrome h-8");
     expect(read("src/components/public/project-detail-content.tsx")).toContain("py-4 sm:py-8 md:py-14");
     expect(read("src/components/public/article-detail-content.tsx")).toContain("py-4 sm:py-8 md:py-14");
+    // Sisa bagian/komponen: tombol Bagikan 44px di HP (semua header section
+    // + nav detail), header kontak/layanan/testimoni seragam, kartu artikel/
+    // toko/sertifikat sejajar pola kartu lain, chip/filter/toggle 44px.
+    const share = read("src/components/public/share-button.tsx");
+    expect(share).toContain("min-h-[44px] sm:min-h-[32px]");
+    expect(share).toContain("min-h-[44px] min-w-[44px] sm:min-h-[36px]");
+    expect(read("src/components/public/services-section.tsx")).toContain('compact ? "mb-3 sm:mb-4" : "mb-8"');
+    const contact = read("src/components/public/contact-section.tsx");
+    expect(contact).toContain('compact ? "mb-3 sm:mb-4" : "mb-8"');
+    expect(contact).toContain("h-11 sm:h-9");
+    expect(read("src/components/public/testimonials-section.tsx")).toContain("text-base sm:text-lg font-bold");
+    expect(read("src/components/public/articles-section.tsx")).toContain("p-3 sm:p-4 flex-1");
+    expect(read("src/components/public/products-section.tsx")).toContain("space-y-4 p-3 sm:p-4");
+    expect(read("src/components/public/certificates-section.tsx")).toContain("text-base sm:text-lg font-bold font-heading");
+    expect(read("src/components/public/hero-section.tsx")).toContain("text-xl xs:text-2xl sm:text-4xl");
+    expect(read("src/app/offline/page.tsx")).toContain("min-h-[44px]");
     // Header ringkas: tanpa nama+gelar (sudah ada di hero), status ONLINE
     // teks di desktop dan ikon titik saja di HP; taskbar bawah sama.
     const menubar = read("src/components/public/os/os-menubar.tsx");
