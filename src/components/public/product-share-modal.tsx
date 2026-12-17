@@ -143,22 +143,22 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
     >
       <div
-        className="relative max-w-lg w-full bg-[var(--vt-paper)] text-[var(--vt-ink)] border-2 border-[var(--vt-edge-lo-2)] rounded-sm p-4 sm:p-6 shadow-2xl space-y-4 font-mono text-xs max-h-[90vh] overflow-y-auto vt-scrollbar my-auto"
+        className="relative max-w-lg w-full bg-[var(--vt-paper)] text-[var(--vt-ink)] border-2 border-[var(--vt-edge-lo-2)] rounded-sm p-4 sm:p-5 shadow-2xl space-y-4 font-mono text-xs max-h-[90dvh] overflow-y-auto vt-scrollbar my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header - sticky so close button never scrolls out of view */}
         <div className="sticky top-0 bg-[var(--vt-paper)] z-10 flex items-center justify-between border-b border-border pb-3 -mt-1 pt-1">
           <div className="flex items-center gap-2">
             <Share2 className="h-4 w-4 text-primary" />
-            <span className="font-bold text-sm font-pixel">
+            <h2 className="font-heading font-bold text-sm sm:text-base tracking-tight">
               {isEn ? "SHARE & PROMOTION KIT" : "BAGIKAN & SARANA PROMOSI"}
-            </span>
+            </h2>
           </div>
           <button
             type="button"
@@ -268,7 +268,7 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
               href={buildWhatsAppPromoShareUrl(product, shareUrl, isEn)}
               target="_blank"
               rel="noopener noreferrer"
-              className="vt-btn vt-btn-chrome p-2 text-center flex flex-col items-center justify-center gap-1 hover:text-emerald-500 cursor-pointer text-[10px] font-bold"
+              className="vt-btn vt-btn-chrome p-2 text-center flex flex-col items-center justify-center gap-1 hover:text-emerald-500 cursor-pointer text-[10px] font-bold min-h-[44px] sm:min-h-[32px]"
             >
               <MessageCircle className="h-4 w-4 text-emerald-500" />
               <span>WhatsApp</span>
@@ -277,7 +277,7 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
               href={buildTelegramShareUrl(shareUrl, broadcastText)}
               target="_blank"
               rel="noopener noreferrer"
-              className="vt-btn vt-btn-chrome p-2 text-center flex flex-col items-center justify-center gap-1 hover:text-sky-500 cursor-pointer text-[10px] font-bold"
+              className="vt-btn vt-btn-chrome p-2 text-center flex flex-col items-center justify-center gap-1 hover:text-sky-500 cursor-pointer text-[10px] font-bold min-h-[44px] sm:min-h-[32px]"
             >
               <Send className="h-4 w-4 text-sky-500" />
               <span>Telegram</span>
@@ -290,7 +290,7 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
                 navigator.clipboard.writeText(shareUrl);
                 toast.success(isEn ? "Link copied! Opening Instagram..." : "Link disalin! Membuka Instagram...");
               }}
-              className="vt-btn vt-btn-chrome p-2 text-center flex flex-col items-center justify-center gap-1 hover:text-pink-600 cursor-pointer text-[10px] font-bold"
+              className="vt-btn vt-btn-chrome p-2 text-center flex flex-col items-center justify-center gap-1 hover:text-pink-600 cursor-pointer text-[10px] font-bold min-h-[44px] sm:min-h-[32px]"
             >
               <InstagramIcon className="h-4 w-4 text-pink-600" />
               <span>Instagram</span>
@@ -299,7 +299,7 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
               href={buildLinkedInShareUrl(shareUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              className="vt-btn vt-btn-chrome p-2 text-center flex flex-col items-center justify-center gap-1 hover:text-blue-600 cursor-pointer text-[10px] font-bold"
+              className="vt-btn vt-btn-chrome p-2 text-center flex flex-col items-center justify-center gap-1 hover:text-blue-600 cursor-pointer text-[10px] font-bold min-h-[44px] sm:min-h-[32px]"
             >
               <ExternalLink className="h-4 w-4 text-blue-600" />
               <span>LinkedIn</span>
@@ -308,7 +308,7 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
               href={buildFacebookShareUrl(shareUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              className="vt-btn vt-btn-chrome p-2 text-center flex flex-col items-center justify-center gap-1 hover:text-indigo-600 cursor-pointer text-[10px] font-bold"
+              className="vt-btn vt-btn-chrome p-2 text-center flex flex-col items-center justify-center gap-1 hover:text-indigo-600 cursor-pointer text-[10px] font-bold min-h-[44px] sm:min-h-[32px]"
             >
               <Share2 className="h-4 w-4 text-indigo-600" />
               <span>Facebook</span>
@@ -342,7 +342,7 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
             <button
               type="button"
               onClick={() => setShowQr(!showQr)}
-              className="vt-btn vt-btn-chrome px-3 py-1.5 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+              className="vt-btn vt-btn-chrome px-3 py-1.5 text-xs font-bold flex items-center gap-1.5 cursor-pointer min-h-[44px] sm:min-h-[32px]"
             >
               <QrCode className="h-3.5 w-3.5 text-primary" />
               <span>{showQr ? (isEn ? "Hide QR Code" : "Sembunyikan QR Code") : isEn ? "Generate QR Code" : "Tampilkan QR Code Produk"}</span>
@@ -352,7 +352,7 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
               <button
                 type="button"
                 onClick={handleDownloadQr}
-                className="vt-btn vt-btn-pink px-3 py-1.5 text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer shadow-sm hover:brightness-110"
+                className="vt-btn vt-btn-pink px-3 py-1.5 text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer shadow-sm hover:brightness-110 min-h-[44px] sm:min-h-[32px]"
               >
                 <Download className="h-3 w-3" />
                 <span>{isEn ? "Download QR (PNG)" : "Unduh QR (PNG)"}</span>

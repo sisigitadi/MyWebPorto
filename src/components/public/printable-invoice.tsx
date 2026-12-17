@@ -135,9 +135,9 @@ export function PrintableInvoice({
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <h1 className="text-xl font-black text-slate-900 tracking-tight">
+              <p className="text-xl font-black text-slate-900 tracking-tight">
                 SIGIT ADI
-              </h1>
+              </p>
               <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
             </div>
             <p className="text-xs font-semibold text-slate-600 mt-0.5">

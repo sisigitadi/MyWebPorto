@@ -113,7 +113,7 @@ export function ArticleDetailContent({
           <Button
             asChild
             size="sm"
-            className="vt-btn vt-btn-chrome min-h-[44px] px-2 sm:px-3 py-2 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
+            className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-2 sm:px-3 py-2 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
           >
             <Link href="/">
               <Monitor className="h-3.5 w-3.5 text-primary" />
@@ -126,7 +126,7 @@ export function ArticleDetailContent({
           <Button
             asChild
             size="sm"
-            className="vt-btn vt-btn-chrome min-h-[44px] px-2 sm:px-3 py-2 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
+            className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-2 sm:px-3 py-2 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
           >
             <Link href="/#artikel">
               <ArrowLeft className="h-3.5 w-3.5" />

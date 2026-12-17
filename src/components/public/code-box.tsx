@@ -46,7 +46,7 @@ export function CodeBox({ code, language = "terminal" }: CodeBoxProps) {
           type="button"
           onClick={handleCopy}
           aria-label="Salin kode"
-          className="flex items-center space-x-1.5 px-2 py-1 rounded bg-[#21262d] hover:bg-[#30363d] text-gray-300 hover:text-white transition-colors text-[11px] font-mono border border-border/40 focus:outline-none focus:ring-1 focus:ring-primary"
+          className="flex items-center space-x-1.5 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded bg-[#21262d] hover:bg-[#30363d] text-gray-300 hover:text-white transition-colors text-[11px] font-mono border border-border/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           {copied ? (
             <>

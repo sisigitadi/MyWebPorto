@@ -293,7 +293,7 @@ export default function WhatsAppBotAdminPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-bold font-mono tracking-tight text-[var(--vt-ink)] flex items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-bold font-heading tracking-tight flex items-center gap-2">
               <MessageSquare className="h-6 w-6 text-emerald-500" />
               <span>Bot WhatsApp AI &amp; Knowledge Hub</span>
             </h1>

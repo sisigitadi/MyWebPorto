@@ -906,7 +906,7 @@ export function RetroBot() {
                   title={ttsOn ? (isEn ? "Mute Voice" : "Matikan Suara") : (isEn ? "Enable Voice" : "Aktifkan Suara")}
                   aria-label={ttsOn ? (isEn ? "Mute Voice" : "Matikan Suara") : (isEn ? "Enable Voice" : "Aktifkan Suara")}
                   aria-pressed={ttsOn}
-                  className={`vt-btn vt-btn-chrome h-9 w-9 sm:h-7 sm:w-7 p-0 flex items-center justify-center cursor-pointer ${ttsOn ? "text-emerald-400" : "text-white/60"
+                  className={`vt-btn vt-btn-chrome h-11 w-11 sm:h-8 sm:w-8 p-0 flex items-center justify-center cursor-pointer ${ttsOn ? "text-emerald-400" : "text-white/60"
                     }`}
                 >
                   {ttsOn ? <Volume2 className="h-3.5 w-3.5 sm:h-3 sm:w-3" /> : <VolumeX className="h-3.5 w-3.5 sm:h-3 sm:w-3" />}
@@ -916,7 +916,7 @@ export function RetroBot() {
                   onClick={clearChat}
                   title={t.retrobot_clear}
                   aria-label={t.retrobot_clear}
-                  className="vt-btn vt-btn-chrome h-9 w-9 sm:h-7 sm:w-7 p-0 flex items-center justify-center cursor-pointer"
+                  className="vt-btn vt-btn-chrome h-11 w-11 sm:h-8 sm:w-8 p-0 flex items-center justify-center cursor-pointer"
                 >
                   <Trash2 className="h-3.5 w-3.5 sm:h-3 sm:w-3" />
                 </button>
@@ -925,7 +925,7 @@ export function RetroBot() {
                   onClick={closePanel}
                   title={t.retrobot_close}
                   aria-label={t.retrobot_close}
-                  className="vt-btn vt-btn-chrome h-9 w-9 sm:h-7 sm:w-7 p-0 flex items-center justify-center cursor-pointer hover:text-red-500"
+                  className="vt-btn vt-btn-chrome h-11 w-11 sm:h-8 sm:w-8 p-0 flex items-center justify-center cursor-pointer hover:text-red-500"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -975,7 +975,7 @@ export function RetroBot() {
                         type="button"
                         onClick={() => m.navTo && navigateToApp(m.navTo)}
                         disabled={isStreaming}
-                        className="mt-1.5 vt-btn vt-btn-chrome px-2 py-0.5 text-[9px] font-bold flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                        className="mt-1.5 vt-btn vt-btn-chrome px-2 py-0.5 text-[9px] font-bold flex items-center gap-1 cursor-pointer disabled:opacity-40 min-h-[44px] sm:min-h-[32px]"
                       >
                         <MapPin className="h-2.5 w-2.5 shrink-0" />
                         <span>{m.navLabel}</span>
@@ -1002,7 +1002,7 @@ export function RetroBot() {
                     type="button"
                     onClick={() => handleQuickPrompt(q)}
                     disabled={isStreaming}
-                    className="vt-btn vt-btn-chrome px-2 py-0.5 text-[9px] font-bold flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                    className="vt-btn vt-btn-chrome px-2 py-0.5 text-[9px] font-bold flex items-center gap-1 cursor-pointer disabled:opacity-40 min-h-[44px] sm:min-h-[32px]"
                   >
                     <Sparkles className="h-2.5 w-2.5 shrink-0" />
                     <span>{q}</span>
@@ -1134,7 +1134,7 @@ export function RetroBot() {
               type="button"
               onClick={dismissGreeting}
               aria-label={t.retrobot_close}
-              className="absolute top-0.5 right-0.5 vt-btn vt-btn-chrome h-5 w-5 p-0 flex items-center justify-center cursor-pointer"
+              className="absolute top-0.5 right-0.5 vt-btn vt-btn-chrome h-11 w-11 sm:h-8 sm:w-8 p-0 flex items-center justify-center cursor-pointer"
             >
               <X className="h-2.5 w-2.5" />
             </button>

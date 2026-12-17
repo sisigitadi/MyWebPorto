@@ -57,9 +57,9 @@ export function AdminHeader({ onToggleSidebar, dbConnected }: AdminHeaderProps) 
           <Menu className="h-4 w-4" />
         </button>
         <div className="flex flex-col min-w-0">
-          <h1 className="text-sm sm:text-base font-bold font-mono text-[var(--vt-ink)] tracking-tight truncate">
+          <p className="text-sm sm:text-base font-bold font-mono text-[var(--vt-ink)] tracking-tight truncate">
             {title}
-          </h1>
+          </p>
           <p className="text-[11px] font-mono text-[var(--vt-ink-mute)] hidden sm:block truncate">
             Area Pengelolaan Data Portofolio &amp; Personal Branding
           </p>

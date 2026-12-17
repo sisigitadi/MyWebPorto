@@ -732,7 +732,7 @@ export function OSDesktopManager({
                   mobileScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
                 }}
                 aria-label={language === "en" ? "Back to top" : "Kembali ke atas"}
-                className="vt-btn vt-btn-chrome px-3 py-1.5 rounded-xs flex items-center gap-1.5 cursor-pointer select-none"
+                className="vt-btn vt-btn-chrome px-4 py-1.5 min-h-[44px] rounded-xs flex items-center gap-1.5 cursor-pointer select-none"
               >
                 <ArrowUp className="h-3 w-3" strokeWidth={2.5} />
                 <span>{language === "en" ? "BACK TO TOP" : "KEMBALI KE ATAS"}</span>
@@ -747,7 +747,7 @@ export function OSDesktopManager({
         </div>
 
         {/* Taskbar mobile: Start + SATU ikon section aktif (scroll-spy) */}
-        <div className="vt-taskbar h-10 px-1.5 flex items-center justify-between gap-1 border-t-2 border-border select-none z-30 shrink-0 overflow-hidden">
+        <div className="vt-taskbar h-11 px-1.5 flex items-center justify-between gap-1 border-t-2 border-border select-none z-30 shrink-0 overflow-hidden">
           <div className="flex items-center gap-1 flex-1 min-w-0 overflow-hidden">
             {/* Start button (compact, mobile) */}
             <div className="relative shrink-0">
@@ -759,7 +759,7 @@ export function OSDesktopManager({
                   setStartOpen(!startOpen);
                   setThemeMenuOpen(false);
                 }}
-                className={`vt-btn px-2.5 py-1 text-[11px] font-bold flex items-center gap-1.5 cursor-pointer select-none transition-all duration-200 group ${startOpen
+                className={`vt-btn px-2.5 py-1 min-h-[44px] min-w-[44px] justify-center text-[11px] font-bold flex items-center gap-1.5 cursor-pointer select-none transition-all duration-200 group ${startOpen
                   ? "vt-btn-inset bg-[var(--vt-card)] translate-y-0.5"
                   : "vt-btn-chrome text-foreground hover:scale-105"
                   }`}
@@ -782,7 +782,7 @@ export function OSDesktopManager({
               onClick={() => scrollToSection(activeAppItem.id)}
               title={`${appFilename(activeAppItem.id, language)}: ${language === "en" ? "tap to scroll to top of section" : "ketuk untuk kembali ke atas section"}`}
               aria-label={appFilename(activeAppItem.id, language)}
-              className={`vt-taskbar-tab group relative h-7 px-2 text-[10px] flex items-center justify-center gap-1 cursor-pointer shrink-0 transition-all duration-300 active shadow-md ring-2 font-extrabold -translate-y-0.5 ${activeAppItem.activeClass}`}
+              className={`vt-taskbar-tab group relative min-h-[44px] px-2 text-[10px] flex items-center justify-center gap-1 cursor-pointer shrink-0 transition-all duration-300 active shadow-md ring-2 font-extrabold -translate-y-0.5 ${activeAppItem.activeClass}`}
             >
               <span className="shrink-0">{activeAppItem.icon}</span>
               <span className="leading-none">{appHumanLabel(activeAppItem.id, language)}</span>
@@ -1244,7 +1244,7 @@ export function OSDesktopManager({
                   value={menuQuery}
                   onChange={(e) => setMenuQuery(e.target.value)}
                   placeholder={language === "en" ? "Search apps..." : "Cari aplikasi..."}
-                  className="w-full px-2.5 py-1.5 text-xs font-mono bg-muted/60 border border-border/60 rounded-xs outline-none placeholder:text-muted-foreground focus:border-[var(--vt-blue)]"
+                  className="w-full px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-xs font-mono bg-muted/60 border border-border/60 rounded-xs outline-none placeholder:text-muted-foreground focus:border-[var(--vt-blue)]"
                 />
               </div>
 
@@ -1264,7 +1264,7 @@ export function OSDesktopManager({
                     setStartOpen(false);
                     setMenuQuery("");
                   }}
-                  className={`w-full flex items-center gap-2 px-2.5 py-1.5 hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left cursor-pointer ${activeApp === app.id ? "bg-[var(--vt-blue)]/20 font-bold text-[var(--vt-blue)]" : ""
+                  className={`w-full flex items-center gap-2 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left cursor-pointer ${activeApp === app.id ? "bg-[var(--vt-blue)]/20 font-bold text-[var(--vt-blue)]" : ""
                     }`}
                 >
                   <span className="shrink-0">{app.icon}</span>
@@ -1281,7 +1281,7 @@ export function OSDesktopManager({
                   setLanguage(language === "id" ? "en" : "id");
                   setStartOpen(false);
                 }}
-                className="w-full flex items-center justify-between px-2.5 py-1.5 hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left font-bold cursor-pointer"
+                className="w-full flex items-center justify-between px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left font-bold cursor-pointer"
               >
                 <div className="flex items-center gap-2">
                   <Globe className="h-3.5 w-3.5 text-sky-500" />
@@ -1307,7 +1307,7 @@ export function OSDesktopManager({
                     // abaikan bila storage diblokir
                   }
                 }}
-                className="w-full flex items-center justify-between px-2.5 py-1.5 hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left font-bold cursor-pointer"
+                className="w-full flex items-center justify-between px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left font-bold cursor-pointer"
               >
                 <div className="flex items-center gap-2">
                   {soundOn ? (
@@ -1327,7 +1327,7 @@ export function OSDesktopManager({
                 <button
                   type="button"
                   onClick={() => setThemeMenuOpen(!themeMenuOpen)}
-                  className="w-full flex items-center justify-between px-2.5 py-1.5 hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left font-bold cursor-pointer"
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left font-bold cursor-pointer"
                 >
                   <div className="flex items-center gap-2">
                     <Palette className="h-3.5 w-3.5 text-indigo-500" />
@@ -1346,7 +1346,7 @@ export function OSDesktopManager({
                           setTheme(th.id);
                           setStartOpen(false);
                         }}
-                        className={`w-full flex items-center justify-between px-2 py-1 text-[11px] rounded-xs font-bold cursor-pointer ${theme === th.id
+                        className={`w-full flex items-center justify-between px-2 py-1 min-h-[44px] sm:min-h-[32px] text-[11px] rounded-xs font-bold cursor-pointer ${theme === th.id
                           ? "bg-[var(--vt-blue)] text-white"
                           : "hover:bg-muted text-foreground"
                           }`}
@@ -1365,7 +1365,7 @@ export function OSDesktopManager({
                   sessionStorage.removeItem("sigitos_booted_session");
                   window.location.reload();
                 }}
-                className="w-full flex items-center gap-2 px-2.5 py-1.5 hover:bg-amber-600 hover:text-white rounded-xs transition-colors text-left cursor-pointer font-bold"
+                className="w-full flex items-center gap-2 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] hover:bg-amber-600 hover:text-white rounded-xs transition-colors text-left cursor-pointer font-bold"
               >
                 <RotateCcw className="h-3.5 w-3.5 text-amber-500 hover:text-white" />
                 <span>{t.os_start_reboot}</span>
@@ -1389,7 +1389,7 @@ export function OSDesktopManager({
                 setStartOpen(!startOpen);
                 setThemeMenuOpen(false);
               }}
-              className={`vt-btn px-2.5 sm:px-4 py-1 sm:py-1.5 md:py-2 text-[11px] sm:text-xs md:text-sm font-bold flex items-center gap-1.5 sm:gap-2 cursor-pointer select-none transition-all duration-200 group ${startOpen
+              className={`vt-btn px-2.5 sm:px-4 py-1 sm:py-1.5 min-h-[44px] sm:min-h-[32px] md:py-2 text-[11px] sm:text-xs md:text-sm font-bold flex items-center gap-1.5 sm:gap-2 cursor-pointer select-none transition-all duration-200 group ${startOpen
                 ? "vt-btn-inset bg-[var(--vt-card)] translate-y-0.5"
                 : "vt-btn-chrome text-foreground hover:scale-105"
                 }`}
@@ -1530,7 +1530,7 @@ function StartMenuMobile({
               value={menuQuery}
               onChange={(e) => setMenuQuery(e.target.value)}
               placeholder={language === "en" ? "Search apps..." : "Cari aplikasi..."}
-              className="w-full px-2.5 py-1.5 text-xs font-mono bg-muted/60 border border-border/60 rounded-xs outline-none placeholder:text-muted-foreground focus:border-[var(--vt-blue)]"
+              className="w-full px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] text-xs font-mono bg-muted/60 border border-border/60 rounded-xs outline-none placeholder:text-muted-foreground focus:border-[var(--vt-blue)]"
             />
           </div>
 
@@ -1547,7 +1547,7 @@ function StartMenuMobile({
                   onScrollTo(app.id);
                 }
               }}
-              className={`w-full flex items-center gap-2 px-2.5 py-1.5 hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left cursor-pointer ${app.id === "terminal" ? "" : ""
+              className={`w-full flex items-center gap-2 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left cursor-pointer ${app.id === "terminal" ? "" : ""
                 }`}
             >
               <span className="shrink-0">{app.icon}</span>
@@ -1564,7 +1564,7 @@ function StartMenuMobile({
               setLanguage(language === "id" ? "en" : "id");
               close();
             }}
-            className="w-full flex items-center justify-between px-2.5 py-1.5 hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left font-bold cursor-pointer"
+            className="w-full flex items-center justify-between px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left font-bold cursor-pointer"
           >
             <div className="flex items-center gap-2">
               <Globe className="h-3.5 w-3.5 text-sky-500" />
@@ -1590,7 +1590,7 @@ function StartMenuMobile({
                 // abaikan bila storage diblokir
               }
             }}
-            className="w-full flex items-center justify-between px-2.5 py-1.5 hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left font-bold cursor-pointer"
+            className="w-full flex items-center justify-between px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left font-bold cursor-pointer"
           >
             <div className="flex items-center gap-2">
               {soundOn ? (
@@ -1610,7 +1610,7 @@ function StartMenuMobile({
             <button
               type="button"
               onClick={() => setThemeMenuOpen(!themeMenuOpen)}
-              className="w-full flex items-center justify-between px-2.5 py-1.5 hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left font-bold cursor-pointer"
+              className="w-full flex items-center justify-between px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] hover:bg-[var(--vt-blue)] hover:text-white rounded-xs transition-colors text-left font-bold cursor-pointer"
             >
               <div className="flex items-center gap-2">
                 <Palette className="h-3.5 w-3.5 text-indigo-500" />
@@ -1629,7 +1629,7 @@ function StartMenuMobile({
                       setTheme(th.id);
                       close();
                     }}
-                    className={`w-full flex items-center justify-between px-2 py-1 text-[11px] rounded-xs font-bold cursor-pointer ${theme === th.id
+                    className={`w-full flex items-center justify-between px-2 py-1 min-h-[44px] sm:min-h-[32px] text-[11px] rounded-xs font-bold cursor-pointer ${theme === th.id
                       ? "bg-[var(--vt-blue)] text-white"
                       : "hover:bg-muted text-foreground"
                       }`}
@@ -1648,7 +1648,7 @@ function StartMenuMobile({
               sessionStorage.removeItem("sigitos_booted_session");
               window.location.reload();
             }}
-            className="w-full flex items-center gap-2 px-2.5 py-1.5 hover:bg-amber-600 hover:text-white rounded-xs transition-colors text-left cursor-pointer font-bold"
+            className="w-full flex items-center gap-2 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] hover:bg-amber-600 hover:text-white rounded-xs transition-colors text-left cursor-pointer font-bold"
           >
             <RotateCcw className="h-3.5 w-3.5 text-amber-500 hover:text-white" />
             <span>{t.os_start_reboot}</span>

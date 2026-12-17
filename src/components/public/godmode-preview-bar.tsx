@@ -36,7 +36,7 @@ export function GodModePreviewBar() {
       <div className="flex items-center gap-2">
         <Link
           href="/admin"
-          className="px-2 py-1 rounded bg-amber-950/10 hover:bg-amber-950/20 dark:bg-amber-100/10 dark:hover:bg-amber-100/20 transition-colors flex items-center gap-1"
+          className="px-2 py-1 min-h-[44px] sm:min-h-[32px] inline-flex items-center rounded bg-amber-950/10 hover:bg-amber-950/20 dark:bg-amber-100/10 dark:hover:bg-amber-100/20 transition-colors flex items-center gap-1"
         >
           <span>Admin</span>
           <ExternalLink className="w-3 h-3" />
@@ -44,7 +44,7 @@ export function GodModePreviewBar() {
         <button
           onClick={handleExit}
           disabled={isPending}
-          className="px-2.5 py-1 rounded bg-amber-950 text-amber-50 hover:bg-amber-900 dark:bg-amber-100 dark:text-amber-950 dark:hover:bg-amber-200 font-semibold transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50"
+          className="px-2.5 py-1 rounded bg-amber-950 text-amber-50 hover:bg-amber-900 dark:bg-amber-100 dark:text-amber-950 dark:hover:bg-amber-200 font-semibold transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50 min-h-[44px] sm:min-h-[32px]"
         >
           {isPending ? <Loader2 className="w-3 h-3 animate-spin" /> : <LogOut className="w-3 h-3" />}
           <span>Keluar</span>

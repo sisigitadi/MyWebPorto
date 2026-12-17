@@ -56,12 +56,12 @@ export default async function OrderDetailPage({ params }: PageProps) {
       <div className="min-h-[70vh] flex items-center justify-center p-4">
         <div className="max-w-md w-full vt-card p-6 text-center space-y-4 font-mono text-xs">
           <Receipt className="h-10 w-10 text-muted-foreground mx-auto" />
-          <h2 className="text-base font-bold font-heading">PESANAN TIDAK DITEMUKAN</h2>
+          <h1 className="text-base font-bold font-heading">PESANAN TIDAK DITEMUKAN</h1>
           <p className="text-muted-foreground">
             Nomor invoice <span className="font-bold text-foreground">{invoice}</span> tidak ditemukan dalam database.
           </p>
           <div className="pt-2">
-            <Link href="/#produk" className="vt-btn vt-btn-chrome px-4 py-2 inline-flex items-center gap-1.5 font-bold">
+            <Link href="/#produk" className="vt-btn vt-btn-chrome px-4 py-2 min-h-[44px] sm:min-h-[32px] inline-flex items-center gap-1.5 font-bold">
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Kembali ke Toko</span>
             </Link>
@@ -72,13 +72,13 @@ export default async function OrderDetailPage({ params }: PageProps) {
   }
 
   return (
-    <div className="flex-1 min-h-0 w-full overflow-y-auto vt-scrollbar py-6 sm:py-10 vt-crt-on">
-      <div className="max-w-3xl mx-auto px-3 sm:px-6 space-y-6">
+    <div className="flex-1 min-h-0 w-full overflow-y-auto vt-scrollbar py-4 sm:py-8 md:py-14 vt-crt-on">
+      <div className="max-w-3xl mx-auto px-2 sm:px-6 space-y-6">
         {/* Nav header */}
         <div className="flex items-center justify-between gap-2 print-hidden">
           <Link
             href="/#produk"
-            className="vt-btn vt-btn-chrome h-8 px-3 font-mono text-xs font-bold inline-flex items-center gap-1.5"
+            className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-3 font-mono text-xs font-bold inline-flex items-center gap-1.5"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Kembali ke Toko</span>

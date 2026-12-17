@@ -4,6 +4,14 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Konsistensi Chrome OS, Modal, Order, dan Admin
+
+- **Audit sisa menyeluruh**: chrome OS (menubar/taskbar/titlebar/Start/command palette), modal bagikan/keranjang/pelacak order, halaman order, katalog/detail, dan admin — semua yang belum tercakup audit sebelumnya.
+- **Target sentuh 44px di HP** untuk menubar/taskbar/titlebar/Start menu/command palette, tombol/input/chip di modal dan pelacak order, tombol katalog (toko/artikel/proyek), breadcrumb/tautan bukti layanan, dan tombol RetroBot; desktop tetap ringkas (`sm:`).
+- **Judul sejajar**: katalog sertifikat standalone kini `h1`, judul layanan/narasumber dan detail produk mengikuti pola judul katalog, subjudul landing/narasumber `font-heading`, judul dialog modal `h2 font-heading`, label address bar katalog terlokalisasi (`ALAMAT:`/`ADDRESS:`).
+- **Satu h1 per halaman**: header admin dan brand invoice cetak diturunkan dari `h1`, semua judul halaman admin diseragamkan; z-order dialog dibetulkan (pelacak di atas taskbar, keranjang di atasnya, zoom QRIS teratas).
+- **Pengujian**: asersi konsistensi ditambahkan ke test yang sudah ada di `tests/landing-pages.test.ts` (jumlah test tidak berubah).
+
 ### Changed: Konsistensi Sisa Bagian & Komponen Publik (Testimoni, Chrome, Modal)
 
 - **Audit lanjutan** atas semua yang belum tercakup audit sebelumnya: testimoni, hero/profil, header/OS chrome, RetroBot, modal bagikan/keranjang/pelacak, halaman offline/pemeliharaan, dan sisa detail kecil section beranda. Testimoni ternyata sudah seragam (ritme section, header, grid, kartu sama dengan layanan/proyek); yang dibetulkan hanya ukuran nama klien `text-base sm:text-lg` sejajar judul kartu lain, grid 2 kolom dipertahankan karena kutipan panjang.

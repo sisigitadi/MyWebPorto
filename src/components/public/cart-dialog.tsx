@@ -332,7 +332,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
   return (
     <>
       <div
-        className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
+        className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
         role="dialog"
         aria-modal="true"
         onClick={handleClose}
@@ -383,7 +383,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                       <button
                         type="button"
                         onClick={handleClose}
-                        className="vt-btn vt-btn-chrome px-4 py-2 text-xs font-bold cursor-pointer"
+                        className="vt-btn vt-btn-chrome px-4 py-2 text-xs font-bold cursor-pointer min-h-[44px] sm:min-h-[32px]"
                       >
                         {isEn ? "Continue Browsing" : "Lanjut Belanja"}
                       </button>
@@ -407,19 +407,19 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                               }
                             }}
                             autoFocus
-                            className="px-2.5 py-1.5 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs font-mono font-bold text-xs uppercase w-44 focus:outline-none focus:border-[var(--vt-cyan)] focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
+                            className="px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs font-mono font-bold text-xs uppercase w-44 focus:outline-none focus:border-[var(--vt-cyan)] focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
                           />
                           <button
                             type="button"
                             onClick={handleTrackSubmit}
-                            className="vt-btn vt-btn-pink px-3 py-1.5 text-xs font-bold font-mono text-white cursor-pointer shadow-xs"
+                            className="vt-btn vt-btn-pink px-3 py-1.5 text-xs font-bold font-mono text-white cursor-pointer shadow-xs min-h-[44px] sm:min-h-[32px]"
                           >
                             {isEn ? "Track" : "Lacak"}
                           </button>
                           <button
                             type="button"
                             onClick={() => setShowTrackInput(false)}
-                            className="vt-btn vt-btn-chrome px-2 py-1.5 text-xs font-bold cursor-pointer"
+                            className="vt-btn vt-btn-chrome px-2 py-1.5 text-xs font-bold cursor-pointer min-h-[44px] sm:min-h-[32px]"
                           >
                             ✕
                           </button>
@@ -476,7 +476,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(product.id, quantity - 1)}
-                                className="vt-btn vt-btn-chrome min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-7 sm:w-7 p-0 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
+                                className="vt-btn vt-btn-chrome min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-8 sm:w-8 p-0 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
                                 aria-label={isEn ? "Decrease quantity" : "Kurangi jumlah"}
                               >
                                 <Minus className="h-3 w-3" />
@@ -485,7 +485,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(product.id, quantity + 1)}
-                                className="vt-btn vt-btn-chrome min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-7 sm:w-7 p-0 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
+                                className="vt-btn vt-btn-chrome min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-8 sm:w-8 p-0 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
                                 aria-label={isEn ? "Increase quantity" : "Tambah jumlah"}
                               >
                                 <Plus className="h-3 w-3" />
@@ -510,7 +510,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                     <div className="pt-3 border-t border-border space-y-3">
                       <div className="flex justify-between items-center text-xs">
                         <span className="font-bold">{isEn ? "Total Amount:" : "Total Estimasi:"}</span>
-                        <span className="font-extrabold text-sm text-emerald-800 dark:text-emerald-300 font-pixel">
+                        <span className="font-extrabold text-sm text-emerald-800 dark:text-emerald-300 font-heading">
                           {totalAmount > 0
                             ? formatIdr(totalAmount)
                             : isEn
@@ -523,14 +523,14 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                         <button
                           type="button"
                           onClick={clearCart}
-                          className="vt-btn vt-btn-chrome px-3 py-2 text-xs font-bold cursor-pointer"
+                          className="vt-btn vt-btn-chrome px-3 py-2 text-xs font-bold cursor-pointer min-h-[44px] sm:min-h-[32px]"
                         >
                           {isEn ? "Clear" : "Kosongkan"}
                         </button>
                         <button
                           type="button"
                           onClick={handleProceedCheckout}
-                          className="vt-btn vt-btn-pink flex-1 py-2.5 px-4 text-xs font-bold font-mono text-white flex items-center justify-center gap-1.5 cursor-pointer shadow-md hover:brightness-110"
+                          className="vt-btn vt-btn-pink flex-1 py-2.5 px-4 text-xs font-bold font-mono text-white flex items-center justify-center gap-1.5 cursor-pointer shadow-md hover:brightness-110 min-h-[44px] sm:min-h-[32px]"
                         >
                           <span>{isEn ? "PROCEED TO CHECKOUT" : "LANJUT KE PEMBAYARAN"}</span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -552,19 +552,19 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                                 }
                               }}
                               autoFocus
-                              className="px-2.5 py-1.5 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs font-mono font-bold text-xs uppercase w-44 focus:outline-none focus:border-[var(--vt-cyan)] focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
+                              className="px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs font-mono font-bold text-xs uppercase w-44 focus:outline-none focus:border-[var(--vt-cyan)] focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
                             />
                             <button
                               type="button"
                               onClick={handleTrackSubmit}
-                              className="vt-btn vt-btn-pink px-3 py-1.5 text-xs font-bold font-mono text-white cursor-pointer shadow-xs"
+                              className="vt-btn vt-btn-pink px-3 py-1.5 text-xs font-bold font-mono text-white cursor-pointer shadow-xs min-h-[44px] sm:min-h-[32px]"
                             >
                               {isEn ? "Track" : "Lacak"}
                             </button>
                             <button
                               type="button"
                               onClick={() => setShowTrackInput(false)}
-                              className="vt-btn vt-btn-chrome px-2 py-1.5 text-xs font-bold cursor-pointer"
+                              className="vt-btn vt-btn-chrome px-2 py-1.5 text-xs font-bold cursor-pointer min-h-[44px] sm:min-h-[32px]"
                             >
                               ✕
                             </button>
@@ -593,7 +593,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                   <span className="font-bold">
                     {isEn ? `${totalCount} item(s) in order` : `${totalCount} item dalam pesanan`}
                   </span>
-                  <span className="font-extrabold text-emerald-600 dark:text-emerald-400 font-pixel">
+                  <span className="font-extrabold text-emerald-600 dark:text-emerald-400 font-heading">
                     {totalAmount > 0
                       ? formatIdr(totalAmount)
                       : isEn
@@ -806,7 +806,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                           {currentQris ? (
                             <div className="space-y-2">
                               <div
-                                className="max-w-[190px] mx-auto p-2 bg-white rounded border border-border relative group cursor-pointer"
+                                className="max-w-[190px] mx-auto p-2 bg-white rounded border border-border relative group cursor-pointer min-h-[44px] sm:min-h-[32px]"
                                 onClick={() => setQrisZoomOpen(true)}
                                 title={isEn ? "Click to enlarge" : "Klik untuk memperbesar"}
                               >
@@ -827,7 +827,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                                 <button
                                   type="button"
                                   onClick={() => setQrisZoomOpen(true)}
-                                  className="vt-btn vt-btn-chrome px-2.5 py-1 text-[11px] font-bold flex items-center gap-1.5 cursor-pointer shrink-0"
+                                  className="vt-btn vt-btn-chrome px-2.5 py-1 text-[11px] font-bold flex items-center gap-1.5 cursor-pointer shrink-0 min-h-[44px] sm:min-h-[32px]"
                                 >
                                   <Maximize2 className="h-3 w-3" />
                                   <span>{isEn ? "Enlarge QRIS" : "Perbesar QRIS"}</span>
@@ -835,7 +835,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                                 <button
                                   type="button"
                                   onClick={handleDownloadQris}
-                                  className="vt-btn vt-btn-pink px-2.5 py-1 text-[11px] font-bold text-white flex items-center gap-1.5 cursor-pointer shadow-sm hover:brightness-110 shrink-0"
+                                  className="vt-btn vt-btn-pink px-2.5 py-1 text-[11px] font-bold text-white flex items-center gap-1.5 cursor-pointer shadow-sm hover:brightness-110 shrink-0 min-h-[44px] sm:min-h-[32px]"
                                 >
                                   <Download className="h-3 w-3" />
                                   <span>{isEn ? "Download QRIS" : "Unduh QRIS"}</span>
@@ -973,7 +973,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                               href={storeConfig.internationalPayment.paypalUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="vt-btn vt-btn-chrome px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1.5"
+                              className="vt-btn vt-btn-chrome px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[32px]"
                             >
                               <span>Open PayPal Payment Link</span>
                               <ExternalLink className="h-3 w-3" />
@@ -1011,7 +1011,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                               href={url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="vt-btn vt-btn-pink px-3 py-2 text-[11px] font-bold font-mono text-white flex items-center gap-1.5 cursor-pointer shadow-md hover:brightness-110 shrink-0"
+                              className="vt-btn vt-btn-pink px-3 py-2 text-[11px] font-bold font-mono text-white flex items-center gap-1.5 cursor-pointer shadow-md hover:brightness-110 shrink-0 min-h-[44px] sm:min-h-[32px]"
                             >
                               <span>
                                 {isEn ? "Buy on" : "Beli di"} {label ?? (isEn ? "Store" : "Toko")}
@@ -1035,7 +1035,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                     type="button"
                     onClick={() => setStep("cart")}
                     disabled={isSubmitting}
-                    className="vt-btn vt-btn-chrome px-4 py-2 text-xs font-bold cursor-pointer"
+                    className="vt-btn vt-btn-chrome px-4 py-2 text-xs font-bold cursor-pointer min-h-[44px] sm:min-h-[32px]"
                   >
                     {isEn ? "Back" : "Kembali"}
                   </button>
@@ -1043,7 +1043,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="vt-btn vt-btn-pink flex-1 py-2.5 px-4 text-xs font-bold font-mono text-white flex items-center justify-center gap-2 cursor-pointer shadow-md hover:brightness-110 disabled:opacity-50"
+                      className="vt-btn vt-btn-pink flex-1 py-2.5 px-4 text-xs font-bold font-mono text-white flex items-center justify-center gap-2 cursor-pointer shadow-md hover:brightness-110 disabled:opacity-50 min-h-[44px] sm:min-h-[32px]"
                     >
                       <Receipt className="h-4 w-4" />
                       <span>
@@ -1060,7 +1060,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                     <button
                       type="button"
                       onClick={handleClose}
-                      className="vt-btn vt-btn-chrome flex-1 py-2.5 px-4 text-xs font-bold cursor-pointer"
+                      className="vt-btn vt-btn-chrome flex-1 py-2.5 px-4 text-xs font-bold cursor-pointer min-h-[44px] sm:min-h-[32px]"
                     >
                       {isEn ? "Done" : "Selesai"}
                     </button>
@@ -1075,13 +1075,13 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
       {/* LIGHTBOX MODAL: PERBESAR QRIS FULLSCREEN */}
       {qrisZoomOpen && currentQris && (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
           role="dialog"
           aria-modal="true"
           onClick={() => setQrisZoomOpen(false)}
         >
           <div
-            className="relative max-w-sm w-full bg-white rounded-lg p-5 shadow-2xl space-y-4 animate-in zoom-in-95 text-center"
+            className="relative max-w-sm w-full bg-white rounded-sm p-4 sm:p-5 shadow-2xl space-y-4 animate-in zoom-in-95 text-center"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b pb-2">
@@ -1089,7 +1089,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
               <button
                 type="button"
                 onClick={() => setQrisZoomOpen(false)}
-                className="h-7 w-7 rounded-full bg-muted flex items-center justify-center text-black hover:bg-muted/80 cursor-pointer"
+                className="min-h-[44px] min-w-[44px] sm:min-h-[32px] sm:min-w-[32px] rounded-full bg-muted flex items-center justify-center text-black hover:bg-muted/80 cursor-pointer"
                 aria-label="Tutup"
               >
                 <X className="h-4 w-4" />
@@ -1109,7 +1109,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
               <button
                 type="button"
                 onClick={handleDownloadQris}
-                className="vt-btn vt-btn-pink px-4 py-2 text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer shadow-md hover:brightness-110"
+                className="vt-btn vt-btn-pink px-4 py-2 text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer shadow-md hover:brightness-110 min-h-[44px] sm:min-h-[32px]"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>{isEn ? "Download Barcode" : "Unduh Barcode (PNG)"}</span>
@@ -1117,7 +1117,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
               <button
                 type="button"
                 onClick={() => setQrisZoomOpen(false)}
-                className="vt-btn vt-btn-chrome px-4 py-2 text-xs font-bold cursor-pointer"
+                className="vt-btn vt-btn-chrome px-4 py-2 text-xs font-bold cursor-pointer min-h-[44px] sm:min-h-[32px]"
               >
                 {isEn ? "Close" : "Tutup"}
               </button>

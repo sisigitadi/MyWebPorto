@@ -89,7 +89,7 @@ export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps
                 <span className="sm:hidden">Desktop</span>
               </Link>
               <div className="hidden lg:flex items-center gap-2 min-w-0 max-w-sm">
-                <span className="text-[var(--vt-ink)] font-bold">Address:</span>
+                <span className="text-[var(--vt-ink)] font-bold">{isEn ? "ADDRESS:" : "ALAMAT:"}</span>
                 <div
                   onClick={handleCopyAddress}
                   title={isEn ? "Click to copy address URL" : "Klik untuk menyalin alamat URL"}
@@ -229,7 +229,7 @@ export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps
                           <Button
                             asChild
                             size="sm"
-                            className="vt-btn-pink h-8 sm:h-7 px-3 sm:px-2.5 text-[11px] font-mono uppercase font-bold"
+                            className="vt-btn-pink min-h-[44px] sm:min-h-0 sm:h-7 px-3 sm:px-2.5 text-[11px] font-mono uppercase font-bold"
                           >
                             <Link href={`/proyek/${project.slug}`}>
                               <span>{isEn ? "Open" : "Buka"}</span>

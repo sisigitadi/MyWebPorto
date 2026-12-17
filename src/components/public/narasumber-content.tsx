@@ -41,7 +41,7 @@ export function NarasumberContent() {
         >
           <div className="space-y-8">
             <nav aria-label="Breadcrumb" className="text-[11px] font-mono text-muted-foreground">
-              <Link href="/" className="hover:underline font-bold">{isEn ? "Home" : "Beranda"}</Link>
+              <Link href="/" className="hover:underline font-bold inline-flex items-center min-h-[44px] sm:min-h-0">{isEn ? "Home" : "Beranda"}</Link>
               {" / "}
               <span aria-current="page">{isEn ? "AI & Cybersecurity Speaker" : "Narasumber AI & Cybersecurity"}</span>
             </nav>
@@ -50,7 +50,7 @@ export function NarasumberContent() {
               <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary">
                 {isEn ? "Speaker // AI & Cybersecurity" : "Narasumber // AI & Cybersecurity"}
               </p>
-              <h1 className="text-[22px] sm:text-3xl md:text-4xl font-bold break-words text-[var(--vt-ink)] leading-tight">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-display tracking-tight break-words text-[var(--vt-ink)] leading-tight">
                 {isEn
                   ? "AI & Cybersecurity Speaker in Jakarta, Indonesia"
                   : "Narasumber AI & Cybersecurity di Jakarta, Indonesia"}
@@ -80,7 +80,7 @@ export function NarasumberContent() {
 
             {/* Topik */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+              <h2 className="text-lg font-bold font-heading text-[var(--vt-ink)]">
                 {isEn ? "Topics Offered" : "Topik yang Dibawakan"}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -102,7 +102,7 @@ export function NarasumberContent() {
 
             {/* Bukti */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[var(--vt-ink)] flex items-center gap-2">
+              <h2 className="text-lg font-bold font-heading text-[var(--vt-ink)] flex items-center gap-2">
                 <Award className="h-5 w-5 text-primary" />
                 {isEn ? "Verified Speaking Record" : "Rekam Jejak Narasumber Terverifikasi"}
               </h2>
@@ -123,14 +123,14 @@ export function NarasumberContent() {
               </ul>
               <p className="text-xs text-muted-foreground">
                 {isEn ? "Full credential list: " : "Daftar kredensial lengkap: "}
-                <Link href="/sertifikat" className="font-bold text-primary hover:underline">
+                <Link href="/sertifikat" className="font-bold text-primary hover:underline inline-flex items-center min-h-[44px] sm:min-h-0">
                   {isEn ? "Certificates & Credentials" : "Sertifikat & Kredensial"}
                 </Link>
               </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+              <h2 className="text-lg font-bold font-heading text-[var(--vt-ink)]">
                 {isEn ? "How Booking Works" : "Cara Mengundang"}
               </h2>
               <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -171,7 +171,7 @@ export function NarasumberContent() {
 
             {/* FAQ */}
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+              <h2 className="text-lg font-bold font-heading text-[var(--vt-ink)]">
                 {isEn ? "Frequently Asked Questions" : "Pertanyaan Umum"}
               </h2>
               <div className="space-y-2">
@@ -192,7 +192,7 @@ export function NarasumberContent() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[var(--vt-ink)]">
+              <h2 className="text-lg font-bold font-heading text-[var(--vt-ink)]">
                 {isEn ? "Proof & Further Reading" : "Bukti & Bacaan Terkait"}
               </h2>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -209,7 +209,7 @@ export function NarasumberContent() {
 
             {/* Layanan lain */}
             <section className="space-y-2">
-              <h2 className="text-base font-bold text-[var(--vt-ink)]">
+              <h2 className="text-base font-bold font-heading text-[var(--vt-ink)]">
                 {isEn ? "Other Services" : "Layanan Lainnya"}
               </h2>
               <ul className="flex flex-wrap gap-2">
@@ -225,7 +225,7 @@ export function NarasumberContent() {
 
             {/* CTA penutup */}
             <section className="p-4 vt-card-inset bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-2xs space-y-2">
-              <h2 className="text-base font-bold text-[var(--vt-ink)]">
+              <h2 className="text-base font-bold font-heading text-[var(--vt-ink)]">
                 {isEn ? "Invite Me to Speak" : "Undang Saya sebagai Narasumber"}
               </h2>
               <p className="text-xs leading-relaxed text-muted-foreground">
