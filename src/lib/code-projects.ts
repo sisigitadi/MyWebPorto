@@ -205,7 +205,89 @@ Yes. The catalogue, payments, shipping, marketplaces, and admin are adapted to y
   updatedAt: "2026-12-17T02:25:00.000Z",
 };
 
-export const CODE_PROJECTS: ProjectData[] = [AGENCY_HUB_PROJECT, ARYAMARKET_PROJECT];
+
+export const TRAINING_WBK_PROJECT: ProjectData = {
+  id: "code-training-wbk",
+  slug: "training-wbk",
+  title: "Training WBK: Portal Simulasi IT Security Awareness",
+  titleEn: "Training WBK: IT Security Awareness Simulation Portal",
+  summary:
+    "Portal pembelajaran yang saya pakai saat menjadi narasumber Training IT Security Awareness and Cybersecurity Protection 2026: 10 modul materi dan 10 lab simulasi interaktif, berjalan penuh di browser peserta.",
+  summaryEn:
+    "The learning portal I used as speaker for the IT Security Awareness and Cybersecurity Protection Training 2026: 10 material modules and 10 interactive simulation labs, running entirely in the participant's browser.",
+  description: `Materi keamanan siber gampang berubah jadi daftar larangan yang membosankan kalau hanya dibacakan dari slide. Portal ini saya bangun supaya peserta pelatihan bisa mencoba sendiri skenarionya: memeriksa email phishing, menguji kekuatan passphrase, sampai menriase insiden, tanpa menyentuh sistem sungguhan.
+
+Buka [portal Training WBK](https://trainingwbk.sigitadi.id/) untuk mencobanya langsung. Semua simulasi berjalan di browser pengunjung, tanpa backend dan tanpa data peserta yang dikirim ke server.
+
+## Isi portalnya
+
+Sepuluh modul materi membahas CIA Triad, social engineering, autentikasi MFA, enkripsi, sampai respons insiden, masing-masing dilengkapi diagram alur kerja dan analogi sehari-hari. Istilah teknis bergaris titik-titik bisa disentuh untuk memunculkan penjelasan praktisnya, jadi peserta yang belum akrab dengan jargon tidak perlu membuka kamus terpisah.
+
+Sepuluh lab simulasinya antara lain inspeksi email phishing, penguji passphrase, klasifikasi data sensitif dengan pratinjau masking, audit keamanan endpoint, deteksi Evil Twin dan URL palsu, triase insiden, serta audit hak akses cloud. Entitas perusahaan dan platform core banking di dalam skenario adalah contoh rekaan untuk keperluan belajar, bukan klien atau sistem nyata.
+
+Untuk sesi yang saya pandu, portal ini punya mode narasumber dengan mode proyektor: huruf lebih besar, navigasi keyboard, dan panduan pengajar yang tersembunyi dari layar peserta. Rundown sesi dan jam berjalan tampil di header supaya alur pelatihan tetap terbaca.
+
+## Batasannya, saya tulis apa adanya
+
+Portal ini alat bantu belajar eksploratif, bukan ujian: tidak ada skor, sertifikat, atau penilaian kelulusan di dalamnya. Progres tersimpan lokal di browser masing-masing peserta. Simulasi membantu memahami pola serangan, tetapi tidak menggantikan kebijakan keamanan, kontrol teknis, dan latihan respons insiden di organisasi masing-masing.
+
+Portal seperti ini saya pakai dalam sesi [narasumber AI & cybersecurity](/narasumber), dan materinya bisa disesuaikan dengan konteks instansi atau perusahaan. Untuk kebutuhan memeriksa keamanan situsnya sendiri, ada halaman [audit keamanan website](/audit-keamanan-website). Mulai dari email x@sigitadi.id.
+
+## Pertanyaan Umum
+
+### Apakah portal ini bisa dibuka umum?
+
+Bisa. Portalnya terbuka di trainingwbk.sigitadi.id dan semua lab bisa dicoba tanpa akun.
+
+### Apakah data peserta tersimpan di server?
+
+Tidak. Portal ini zero-backend: progres dan jawaban simulasi hanya tersimpan di browser pengunjung.
+
+### Bisakah materinya disesuaikan untuk instansi kami?
+
+Bisa. Modul, skenario, dan contoh kasusnya saya sesuaikan dengan konteks peserta lewat sesi narasumber.`,
+  descriptionEn: `Cybersecurity material easily turns into a boring list of prohibitions when it is only read from slides. I built this portal so training participants can try the scenarios themselves: inspecting a phishing email, testing passphrase strength, even triaging an incident, without touching any real system.
+
+Open the [Training WBK portal](https://trainingwbk.sigitadi.id/) to try it directly. Every simulation runs in the visitor's browser, with no backend and no participant data sent to a server.
+
+## What is inside
+
+Ten material modules cover the CIA Triad, social engineering, MFA authentication, encryption, and incident response, each with a workflow diagram and everyday analogies. Dotted technical terms can be tapped to reveal a practical explanation, so participants new to the jargon do not need a separate glossary.
+
+The ten simulation labs include phishing email inspection, a passphrase tester, sensitive-data classification with masking preview, endpoint security audit, Evil Twin and fake-URL detection, incident triage, and cloud access audit. The company and core banking platform inside the scenarios are fictional examples for learning, not a real client or system.
+
+For sessions I lead, the portal has an instructor mode with a projector view: larger type, keyboard navigation, and instructor notes hidden from the participant screen. The session rundown and a live clock sit in the header so the training flow stays visible.
+
+## Its limits, stated plainly
+
+This portal is an exploratory learning aid, not an exam: there is no score, certificate, or pass assessment inside it. Progress is stored locally in each participant's browser. Simulations help people understand attack patterns, but they do not replace security policy, technical controls, and incident-response drills in their own organisation.
+
+I use portals like this in my [AI & cybersecurity speaker](/narasumber) sessions, and the material can be adapted to an institution's or company's context. To have your own site's security checked, see the [website security audit](/audit-keamanan-website) page. Start by emailing x@sigitadi.id.
+
+## Frequently Asked Questions
+
+### Is the portal open to the public?
+
+Yes. It is open at trainingwbk.sigitadi.id and every lab can be tried without an account.
+
+### Is participant data stored on a server?
+
+No. The portal is zero-backend: progress and simulation answers stay in the visitor's browser.
+
+### Can the material be adapted for our institution?
+
+Yes. Modules, scenarios, and case examples are adapted to the audience through a speaker session.`,
+  thumbnailUrl: "/proyek/training-wbk.svg",
+  techStack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Local Storage"],
+  demoUrl: "https://trainingwbk.sigitadi.id/",
+  featured: true,
+  published: true,
+  order: 2,
+  createdAt: "2026-11-26",
+  updatedAt: "2026-12-17T09:40:00.000Z",
+};
+
+export const CODE_PROJECTS: ProjectData[] = [AGENCY_HUB_PROJECT, ARYAMARKET_PROJECT, TRAINING_WBK_PROJECT];
 
 /**
  * Gabungkan proyek kode ke daftar publik: slug yang sudah ada di
