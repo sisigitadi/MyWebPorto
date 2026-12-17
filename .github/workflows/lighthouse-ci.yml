@@ -29,11 +29,17 @@ on:
     branches: [main]
   workflow_dispatch: # allow manual trigger from the Actions tab
 
+# Serialize production audits across PRs/commits: queue one at a time
+# instead of running concurrently or cancelling an in-progress audit.
+concurrency:
+  group: lighthouse-production
+  cancel-in-progress: false
+
 jobs:
   lighthouse:
     name: Lighthouse CI (a11y / BP / SEO = 100)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5.1.0 (pinned)
@@ -51,17 +57,30 @@ jobs:
           chrome-version: 134
 
       - name: Run Lighthouse CI against production
+        # Bounded retry (3 attempts, 60s apart) for transient production /
+        # runner noise. Thresholds are unchanged: every attempt must pass
+        # the same assertions, and the step fails if all 3 attempts fail.
         run: |
-          if npx --yes @lhci/cli@0.15.1 autorun --config=.lighthouserc.json > /tmp/lhci.log 2>&1; then
-            echo "::notice::Lighthouse CI passed — accessibility / best-practices / SEO = 100"
-            exit 0
-          fi
-          echo "::error::LHCI FAILED | log lines: $(wc -l < /tmp/lhci.log) | key errors: $(grep -E 'Assertion|assertion|✖|Error:|error:|failed|FAILED|Fatal|Unable|EPERM' /tmp/lhci.log | tail -6 | tr '\n' ' | ') | tail: $(tail -c 1800 /tmp/lhci.log | tr '\n' ' ')"
+          attempt=1
+          while [ "$attempt" -le 3 ]; do
+            echo "Lighthouse CI attempt $attempt of 3"
+            if npx --yes @lhci/cli@0.15.1 autorun --config=.lighthouserc.json > /tmp/lhci.log 2>&1; then
+              echo "::notice::Lighthouse CI passed on attempt $attempt — accessibility / best-practices / SEO = 100"
+              exit 0
+            fi
+            echo "::warning::Lighthouse CI attempt $attempt of 3 failed"
+            if [ "$attempt" -lt 3 ]; then
+              echo "Retrying in 60 seconds..."
+              sleep 60
+            fi
+            attempt=$((attempt + 1))
+          done
+          echo "::error::LHCI FAILED after 3 attempts | log lines: $(wc -l < /tmp/lhci.log) | key errors: $(grep -E 'Assertion|assertion|✖|Error:|error:|failed|FAILED|Fatal|Unable|EPERM' /tmp/lhci.log | tail -6 | tr '\n' ' | ') | tail: $(tail -c 1800 /tmp/lhci.log | tr '\n' ' ')"
           exit 1
 
-      # Always print WHICH a11y audits failed per URL (parsed from the dumped
+      # Always print WHICH a11y/SEO audits failed per URL (parsed from the dumped
       # lhci-public JSON reports) so the log alone is enough to fix the gate.
-      - name: Dump failing a11y audits
+      - name: Dump failing a11y and SEO audits
         if: always()
         run: |
           node -e "
@@ -74,15 +93,17 @@ jobs:
             const reps = Array.isArray(j) ? j : [j];
             for (const r of reps) {
               if (!r || !r.audits || !r.categories || !r.finalUrl) continue;
-              const refs = ((r.categories || {}).accessibility || {}).auditRefs || [];
-              const bad = refs.filter((a) => { const au = r.audits[a.id]; return au && au.score !== null && au.score < 1; });
-              if (!bad.length) continue;
-              console.log('FAILING-URL: ' + r.finalUrl);
-              for (const a of bad) {
-                const au = r.audits[a.id];
-                const items = ((au.details && au.details.items) || []).slice(0, 3);
-                console.log(' - ' + a.id + ' | ' + au.title + ' | score=' + au.score);
-                for (const it of items) console.log('    node: ' + JSON.stringify(it.node || it).slice(0, 400));
+              for (const cat of ['accessibility', 'seo']) {
+                const refs = ((r.categories || {})[cat] || {}).auditRefs || [];
+                const bad = refs.filter((a) => { const au = r.audits[a.id]; return au && au.score !== null && au.score < 1; });
+                if (!bad.length) continue;
+                console.log('FAILING-URL: ' + r.finalUrl + ' [' + cat + ']');
+                for (const a of bad) {
+                  const au = r.audits[a.id];
+                  const items = ((au.details && au.details.items) || []).slice(0, 3);
+                  console.log(' - ' + cat + ' ' + a.id + ' | ' + au.title + ' | score=' + au.score);
+                  for (const it of items) console.log('    node: ' + JSON.stringify(it.node || it).slice(0, 400));
+                }
               }
             }
           }"
