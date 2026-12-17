@@ -139,7 +139,7 @@ export const ARYAMARKET_PROJECT: ProjectData = {
   summaryEn: "A fashion store demo I prepared for my portfolio: catalogue, cart, checkout, order tracking, and an admin console running on sample data in the visitor's browser.",
   description: `AryaMarket adalah versi demo portofolio dari pola toko fashion yang saya bangun: etalase editorial, katalog produk, keranjang, checkout, pelacakan pesanan, dan konsol admin dalam satu antarmuka. Saya mengganti nama dan seluruh datanya menjadi contoh fiktif, jadi pengunjung bisa mencoba alurnya tanpa menyentuh data bisnis atau pelanggan mana pun.
 
-Buka [demo AryaMarket](https://sigitadi.id/demo/aryamarket/) untuk mencobanya langsung. Untuk konsol admin demo, gunakan operator bebas dan PIN demo1234.
+Buka [demo AryaMarket](https://aryamarket.sigitadi.id/) untuk mencobanya langsung. Untuk konsol admin demo, gunakan operator bebas dan PIN demo1234. Kode demonya terbuka di [github.com/sisigitadi/aryamarket](https://github.com/sisigitadi/aryamarket).
 
 ## Yang bisa dicoba
 
@@ -168,7 +168,7 @@ Tidak. Checkout hanya mensimulasikan alur di browser pengunjung dan tidak mengir
 Bisa. Katalog, pembayaran, pengiriman, marketplace, dan adminnya disesuaikan dengan kebutuhan toko Anda. Mulai dari halaman [pembuatan website](/pembuatan-website) atau email x@sigitadi.id.`,
   descriptionEn: `AryaMarket is the portfolio demo version of a fashion store pattern I built: an editorial storefront, product catalogue, cart, checkout, order tracking, and an admin console in one interface. I changed the name and replaced all data with fictional samples, so visitors can try the flow without touching any business or customer data.
 
-Open the [AryaMarket demo](https://sigitadi.id/demo/aryamarket/) to try it directly. For the demo admin console, use any operator name and PIN demo1234.
+Open the [AryaMarket demo](https://aryamarket.sigitadi.id/) to try it directly. For the demo admin console, use any operator name and PIN demo1234. The demo code is public at [github.com/sisigitadi/aryamarket](https://github.com/sisigitadi/aryamarket).
 
 ## What you can try
 
@@ -197,7 +197,7 @@ No. Checkout only simulates the flow in the visitor's browser and sends no data 
 Yes. The catalogue, payments, shipping, marketplaces, and admin are adapted to your store. Start from the [website development](/pembuatan-website) page or email x@sigitadi.id.`,
   thumbnailUrl: "/proyek/aryamarket.svg",
   techStack: ["HTML", "CSS", "JavaScript", "PWA", "Local Storage"],
-  demoUrl: "https://sigitadi.id/demo/aryamarket/",
+  demoUrl: "https://aryamarket.sigitadi.id/",
   featured: true,
   published: true,
   order: 1,
