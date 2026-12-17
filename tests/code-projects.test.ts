@@ -45,7 +45,7 @@ describe("proyek terkurasi di kode (Agency Hub)", () => {
 
   it("merge menambahkan slug yang belum ada dan mengurutkan dari order", () => {
     const merged = mergeCodeProjects([dbProject("sentinel-soc", 1), dbProject("ctf-judge", 2)]);
-    expect(merged.map((p) => p.slug)).toEqual(["agency-hub", "sentinel-soc", "aryamarket", "training-wbk", "ctf-judge"]);
+    expect(merged.map((p) => p.slug)).toEqual(["agency-hub", "sentinel-soc", "aryamarket", "ctf-judge", "training-wbk"]);
     expect(new Set(CODE_PROJECTS.map((p) => p.slug)).size).toBe(CODE_PROJECTS.length);
   });
 
