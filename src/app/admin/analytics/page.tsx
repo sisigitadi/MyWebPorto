@@ -61,7 +61,7 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
       {/* Header & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold flex items-center gap-2">
+          <h1 className="text-xl sm:text-2xl font-bold font-heading tracking-tight flex items-center gap-2">
             <Activity className="h-5 w-5 text-primary" /> Visitor Analytics
             <Badge variant="outline" className="text-[10px] h-5 px-1.5 text-emerald-800 dark:text-emerald-300 border-emerald-500/40">
               Aktif // Teroptimasi
