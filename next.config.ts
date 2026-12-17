@@ -76,6 +76,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // Demo sementara AryaMarket dipensiunkan setelah HTTPS domain resmi
+        // live (17 Des 2026); link lama diarahkan permanen ke domain resmi.
+        source: "/demo/aryamarket/:path*",
+        destination: "https://aryamarket.sigitadi.id/",
+        permanent: true,
+      },
+      {
         source: "/artikel/optimasi-integrasi-google-gemini-api",
         destination: "/artikel/membuat-gambar-di-gemini-panduan-teknis-integrasi-api",
         permanent: true,

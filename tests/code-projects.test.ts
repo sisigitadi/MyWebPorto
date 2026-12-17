@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { AGENCY_HUB_PROJECT, ARYAMARKET_PROJECT, CODE_PROJECTS, mergeCodeProjects } from "../src/lib/code-projects";
 import type { ProjectData } from "../src/lib/dummy-data";
@@ -57,4 +58,4 @@ describe("proyek terkurasi di kode (Agency Hub)", () => {
   });
 });
 
-describe("AryaMarket demo", () => { it("terbit dengan demo data contoh", () => { expect(ARYAMARKET_PROJECT.slug).toBe("aryamarket"); expect(ARYAMARKET_PROJECT.demoUrl).toBe("https://aryamarket.sigitadi.id/"); expect(ARYAMARKET_PROJECT.description).toContain("data contoh"); }); });
+describe("AryaMarket demo", () => { it("terbit dengan demo data contoh", () => { expect(ARYAMARKET_PROJECT.slug).toBe("aryamarket"); expect(ARYAMARKET_PROJECT.demoUrl).toBe("https://aryamarket.sigitadi.id/"); expect(ARYAMARKET_PROJECT.description).toContain("data contoh"); });  it("demo sementara dipensiunkan: folder hilang dan redirect permanen ke domain resmi", () => { expect(existsSync("public/demo/aryamarket")).toBe(false); const config = readFileSync("next.config.ts", "utf8"); expect(config).toContain('source: "/demo/aryamarket/:path*"'); expect(config).toContain('destination: "https://aryamarket.sigitadi.id/"'); }); });
