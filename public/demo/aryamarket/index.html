@@ -13,10 +13,10 @@
   <meta name="author" content="AryaMarket Studio Atelier">
 
   <!-- Canonical URL & Hreflang SEO Tags -->
-  <link rel="canonical" href="https://aryamarket.sigitadi.id/">
-  <link rel="alternate" hreflang="id" href="https://aryamarket.sigitadi.id/?lang=id">
-  <link rel="alternate" hreflang="en" href="https://aryamarket.sigitadi.id/?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://aryamarket.sigitadi.id/">
+  <link rel="canonical" href="https://sigitadi.id/demo/aryamarket/">
+  <link rel="alternate" hreflang="id" href="https://sigitadi.id/demo/aryamarket/?lang=id">
+  <link rel="alternate" hreflang="en" href="https://sigitadi.id/demo/aryamarket/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://sigitadi.id/demo/aryamarket/">
 
   <!-- Favicon & Admin PWA Manifest -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -29,12 +29,12 @@
 
   <!-- Open Graph / Meta / WhatsApp Preview -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://aryamarket.sigitadi.id/">
+  <meta property="og:url" content="https://sigitadi.id/demo/aryamarket/">
   <meta property="og:title" content="AryaMarket : Modern Minimalist Fashion &amp; Curated Apparel">
   <meta property="og:description"
     content="AryaMarket menghadirkan koleksi busana minimalis kontemporer bergaya galeri monokrom dengan material serat alami pilihan, ukuran XS-5XL &amp; EU 39-44, serta pengiriman seluruh dunia.">
   <meta property="og:image"
-    content="https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf?auto=format&fit=crop&w=1200&h=630&q=80">
+    content="https://sigitadi.id/demo/aryamarket/logo.svg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AryaMarket Monochrome Gallery Lookbook Preview">
@@ -42,12 +42,12 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://aryamarket.sigitadi.id/">
+  <meta name="twitter:url" content="https://sigitadi.id/demo/aryamarket/">
   <meta name="twitter:title" content="AryaMarket : Modern Minimalist Fashion &amp; Curated Apparel">
   <meta name="twitter:description"
     content="AryaMarket menghadirkan koleksi busana minimalis kontemporer bergaya galeri monokrom dengan material serat alami pilihan, ukuran XS-5XL &amp; EU 39-44, serta pengiriman seluruh dunia.">
   <meta name="twitter:image"
-    content="https://aryamarket.sigitadi.id/logo.svg">
+    content="https://sigitadi.id/demo/aryamarket/logo.svg">
 
   <!-- Google Consent Mode v2 Default Denied Setup -->
   <script>
@@ -70,36 +70,8 @@
     href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    window.tailwind = window.tailwind || {};
-    window.tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            canvas: '#FFFFFF',
-            surface: '#F5F5F5',
-            ink: '#000000',
-            charcoal: '#1C1C1C',
-            muted: '#525252',
-            subtle: '#737373',
-            border: '#E5E5E5',
-            cta: {
-              DEFAULT: '#5E5D5D',
-              hover: '#404040'
-            },
-            danger: '#B91C1C'
-          },
-          fontFamily: {
-            display: ['"Archivo"', 'system-ui', 'sans-serif'],
-            serif: ['"Archivo"', 'system-ui', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS compiled locally (static, no CDN runtime) -->
+  <link rel="stylesheet" href="app.css">
 
   <!-- 2D QR Code Generator CDN (qrcode-generator) with fallback -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
@@ -123,10 +95,10 @@
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://aryamarket.sigitadi.id/#organization",
+        "@id": "https://sigitadi.id/demo/aryamarket/#organization",
         "name": "AryaMarket Studio Atelier",
-        "url": "https://aryamarket.sigitadi.id/",
-        "logo": "https://aryamarket.sigitadi.id/logo.svg",
+        "url": "https://sigitadi.id/demo/aryamarket/",
+        "logo": "https://sigitadi.id/demo/aryamarket/logo.svg",
         "description": "Brand fashion minimalis kontemporer bergaya galeri monokrom dengan kurasi busana esensial berkualitas tinggi.",
         "contactPoint": {
           "@type": "ContactPoint",
@@ -143,11 +115,11 @@
       },
       {
         "@type": "OnlineStore",
-        "@id": "https://aryamarket.sigitadi.id/#onlinestore",
+        "@id": "https://sigitadi.id/demo/aryamarket/#onlinestore",
         "name": "AryaMarket Official Storefront",
-        "url": "https://aryamarket.sigitadi.id/?view=home",
-        "image": "https://aryamarket.sigitadi.id/logo.svg",
-        "parentOrganization": { "@id": "https://aryamarket.sigitadi.id/#organization" },
+        "url": "https://sigitadi.id/demo/aryamarket/?view=home",
+        "image": "https://sigitadi.id/demo/aryamarket/logo.svg",
+        "parentOrganization": { "@id": "https://sigitadi.id/demo/aryamarket/#organization" },
         "priceRange": "Rp 180.000 - Rp 1.550.000",
         "hasMerchantReturnPolicy": {
           "@type": "MerchantReturnPolicy",
@@ -173,26 +145,26 @@
       },
       {
         "@type": "WebSite",
-        "@id": "https://aryamarket.sigitadi.id/#website",
-        "url": "https://aryamarket.sigitadi.id/",
+        "@id": "https://sigitadi.id/demo/aryamarket/#website",
+        "url": "https://sigitadi.id/demo/aryamarket/",
         "name": "AryaMarket",
-        "publisher": { "@id": "https://aryamarket.sigitadi.id/#organization" },
+        "publisher": { "@id": "https://sigitadi.id/demo/aryamarket/#organization" },
         "potentialAction": {
           "@type": "SearchAction",
-          "target": "https://aryamarket.sigitadi.id/?view=home&q={search_term_string}",
+          "target": "https://sigitadi.id/demo/aryamarket/?view=home&q={search_term_string}",
           "query-input": "required name=search_term_string"
         }
       },
       {
         "@type": "ItemList",
-        "@id": "https://aryamarket.sigitadi.id/#itemlist",
+        "@id": "https://sigitadi.id/demo/aryamarket/#itemlist",
         "name": "AryaMarket Curated Collection",
         "numberOfItems": 0,
         "itemListElement": []
       },
       {
         "@type": "Event",
-        "@id": "https://aryamarket.sigitadi.id/#event",
+        "@id": "https://sigitadi.id/demo/aryamarket/#event",
         "name": "AryaMarket Atelier Collaboration Showcase",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
@@ -201,7 +173,7 @@
           "name": "AryaMarket Studio Atelier",
           "address": "Jl. Senopati No. 42, Kebayoran Baru, Jakarta Selatan 12190, Indonesia"
         },
-        "organizer": { "@id": "https://aryamarket.sigitadi.id/#organization" }
+        "organizer": { "@id": "https://sigitadi.id/demo/aryamarket/#organization" }
       }
     ]
   }
@@ -642,9 +614,9 @@
       </div>
 
       <!-- Profile Avatar (.profile-picture: 48px desktop / 64px <= 1263px) -->
-      <img id="linktree-profile-img" src="https://aryamarket.sigitadi.id/favicon.svg" alt="AryaMarket Atelier Profile"
+      <img id="linktree-profile-img" src="https://sigitadi.id/demo/aryamarket/favicon.svg" alt="AryaMarket Atelier Profile"
         class="profile-picture linktree-profile-picture rounded-full object-cover border-2 border-[#FFFFFF]/30 bg-[#1C1C1C] shadow-md"
-        onerror="this.onerror=null; this.src='https://aryamarket.sigitadi.id/logo.svg';">
+        onerror="this.onerror=null; this.src='https://sigitadi.id/demo/aryamarket/logo.svg';">
 
       <h1 id="linktree-title"
         class="font-display text-lg sm:text-xl font-extrabold uppercase tracking-wider text-[#FFFFFF] text-center mt-3">ARYAMARKET</h1>
@@ -4324,7 +4296,7 @@
                 </div>
                 <div>
                   <label class="block font-semibold text-[#525252] mb-1">URL Basis Toko (STORE_BASE_URL)</label>
-                  <input type="url" id="cfg-store-base-url" placeholder="https://aryamarket.sigitadi.id/"
+                  <input type="url" id="cfg-store-base-url" placeholder="https://sigitadi.id/demo/aryamarket/"
                     class="w-full p-2 bg-white border border-[#E5E5E5] font-mono">
                 </div>
                 <div>
@@ -5936,11 +5908,11 @@
         "DEFAULT_CURRENCY": "IDR",
         "CURRENCY_AUTO_SYNC": "TRUE",
         "CURRENCY_RATES_JSON": "{\"IDR\":1,\"USD\":0.000063,\"EUR\":0.000058,\"SGD\":0.000085,\"MYR\":0.00028,\"JPY\":0.0098,\"GBP\":0.00005,\"AUD\":0.000096}",
-        "FREE_SHIPPING_THRESHOLD_IDR": "1500000",
-        "SHIPPING_RATES_JSON": "{\"domestic\":[{\"id\":\"JABODETABEK\",\"name\":\"Jabodetabek (Jakarta, Bogor, Depok, Tangerang, Bekasi)\",\"name_en\":\"Jabodetabek Greater Area\",\"flat\":12000,\"perKg\":8000},{\"id\":\"JAWA_BARAT\",\"name\":\"Jawa Barat & Banten\",\"name_en\":\"West Java & Banten\",\"flat\":18000,\"perKg\":10000},{\"id\":\"JAWA_TENGAH\",\"name\":\"Jawa Tengah & D.I. Yogyakarta\",\"name_en\":\"Central Java & Yogyakarta\",\"flat\":20000,\"perKg\":12000},{\"id\":\"JAWA_TIMUR\",\"name\":\"Jawa Timur & Madura\",\"name_en\":\"East Java & Madura\",\"flat\":22000,\"perKg\":12000},{\"id\":\"BALI_NT\",\"name\":\"Bali & Nusa Tenggara\",\"name_en\":\"Bali & Lesser Sunda Islands\",\"flat\":28000,\"perKg\":16000},{\"id\":\"SUMATERA\",\"name\":\"Sumatera (Seluruh Provinsi)\",\"name_en\":\"Sumatra (All Provinces)\",\"flat\":32000,\"perKg\":18000},{\"id\":\"KALIMANTAN_SULAWESI\",\"name\":\"Kalimantan & Sulawesi\",\"name_en\":\"Kalimantan & Sulawesi\",\"flat\":38000,\"perKg\":22000},{\"id\":\"MALUKU_PAPUA\",\"name\":\"Maluku & Papua\",\"name_en\":\"Maluku & Papua\",\"flat\":55000,\"perKg\":35000}],\"international\":[{\"id\":\"SEA_MY_SG\",\"name\":\"Singapura & Malaysia\",\"name_en\":\"Singapore & Malaysia\",\"flat\":120000,\"perKg\":50000},{\"id\":\"SEA_OTHER\",\"name\":\"Asia Tenggara (Thailand, Vietnam, Filipina)\",\"name_en\":\"Southeast Asia (TH, VN, PH)\",\"flat\":160000,\"perKg\":70000},{\"id\":\"EAST_ASIA\",\"name\":\"Asia Timur (Jepang, Korea, Taiwan, Hong Kong)\",\"name_en\":\"East Asia (JP, KR, TW, HK)\",\"flat\":220000,\"perKg\":95000},{\"id\":\"AU_NZ\",\"name\":\"Australia & Selandia Baru\",\"name_en\":\"Australia & New Zealand\",\"flat\":260000,\"perKg\":110000},{\"id\":\"MIDDLE_EAST\",\"name\":\"Timur Tengah (UAE, Arab Saudi, Qatar)\",\"name_en\":\"Middle East (UAE, SA, QA)\",\"flat\":290000,\"perKg\":130000},{\"id\":\"EUROPE\",\"name\":\"Eropa Barat (UK, Jerman, Prancis, Belanda)\",\"name_en\":\"Western Europe (UK, DE, FR, NL)\",\"flat\":340000,\"perKg\":150000},{\"id\":\"NORTH_AMERICA\",\"name\":\"Amerika Utara (USA & Kanada)\",\"name_en\":\"North America (USA & Canada)\",\"flat\":380000,\"perKg\":175000},{\"id\":\"REST_OF_WORLD\",\"name\":\"Seluruh Dunia Lainnya (Rest of World)\",\"name_en\":\"Rest of the World\",\"flat\":450000,\"perKg\":220000}],\"domesticCouriers\":[{\"id\":\"JNE_REG\",\"name\":\"JNE Regular\",\"etd\":\"2-3 Hari\",\"etd_en\":\"2-3 Business Days\",\"multiplier\":1},{\"id\":\"JNE_YES\",\"name\":\"JNE YES (Yakin Esok Sampai)\",\"etd\":\"1 Hari\",\"etd_en\":\"Next Day Delivery\",\"multiplier\":1.4},{\"id\":\"JNT_EXP\",\"name\":\"J&T Express\",\"etd\":\"2-3 Hari\",\"etd_en\":\"2-3 Business Days\",\"multiplier\":1},{\"id\":\"SICEPAT_REG\",\"name\":\"SiCepat Regular\",\"etd\":\"2-3 Hari\",\"etd_en\":\"2-3 Business Days\",\"multiplier\":0.95},{\"id\":\"PAXEL_SAMEDAY\",\"name\":\"Paxel Same Day (Khusus Jabodetabek)\",\"etd\":\"Hari Ini (Same Day)\",\"etd_en\":\"Same Day Delivery\",\"multiplier\":1.5,\"requiresZone\":\"JABODETABEK\"},{\"id\":\"PICKUP_STUDIO\",\"name\":\"Ambil di Studio Atelier (Jakarta Selatan)\",\"etd\":\"Hari Kerja (10.00 - 18.00)\",\"etd_en\":\"Pickup at Studio (10:00 - 18:00)\",\"flatRate\":0}],\"internationalCouriers\":[{\"id\":\"POS_EMS\",\"name\":\"Pos Indonesia Express Mail Service (EMS)\",\"etd\":\"5-8 Hari Kerja\",\"etd_en\":\"5-8 Business Days\",\"multiplier\":1},{\"id\":\"ARAMEX\",\"name\":\"Aramex Priority Express\",\"etd\":\"4-6 Hari Kerja\",\"etd_en\":\"4-6 Business Days\",\"multiplier\":1.25},{\"id\":\"FEDEX\",\"name\":\"FedEx International Priority\",\"etd\":\"3-5 Hari Kerja\",\"etd_en\":\"3-5 Business Days\",\"multiplier\":1.5},{\"id\":\"DHL\",\"name\":\"DHL Express Worldwide\",\"etd\":\"2-4 Hari Kerja\",\"etd_en\":\"2-4 Business Days\",\"multiplier\":1.75}]}",
+        "FREE_SHIPPING_THRESHOLD_IDR": "demo1234",
+        "SHIPPING_RATES_JSON": "demo1234"domestic\":[{\"id\":\"JABODETABEK\",\"name\":\"Jabodetabek (Jakarta, Bogor, Depok, Tangerang, Bekasi)\",\"name_en\":\"Jabodetabek Greater Area\",\"flat\":12000,\"perKg\":8000},{\"id\":\"JAWA_BARAT\",\"name\":\"Jawa Barat & Banten\",\"name_en\":\"West Java & Banten\",\"flat\":18000,\"perKg\":10000},{\"id\":\"JAWA_TENGAH\",\"name\":\"Jawa Tengah & D.I. Yogyakarta\",\"name_en\":\"Central Java & Yogyakarta\",\"flat\":20000,\"perKg\":12000},{\"id\":\"JAWA_TIMUR\",\"name\":\"Jawa Timur & Madura\",\"name_en\":\"East Java & Madura\",\"flat\":22000,\"perKg\":12000},{\"id\":\"BALI_NT\",\"name\":\"Bali & Nusa Tenggara\",\"name_en\":\"Bali & Lesser Sunda Islands\",\"flat\":28000,\"perKg\":16000},{\"id\":\"SUMATERA\",\"name\":\"Sumatera (Seluruh Provinsi)\",\"name_en\":\"Sumatra (All Provinces)\",\"flat\":32000,\"perKg\":18000},{\"id\":\"KALIMANTAN_SULAWESI\",\"name\":\"Kalimantan & Sulawesi\",\"name_en\":\"Kalimantan & Sulawesi\",\"flat\":38000,\"perKg\":22000},{\"id\":\"MALUKU_PAPUA\",\"name\":\"Maluku & Papua\",\"name_en\":\"Maluku & Papua\",\"flat\":55000,\"perKg\":35000}],\"international\":[{\"id\":\"SEA_MY_SG\",\"name\":\"Singapura & Malaysia\",\"name_en\":\"Singapore & Malaysia\",\"flat\":120000,\"perKg\":50000},{\"id\":\"SEA_OTHER\",\"name\":\"Asia Tenggara (Thailand, Vietnam, Filipina)\",\"name_en\":\"Southeast Asia (TH, VN, PH)\",\"flat\":160000,\"perKg\":70000},{\"id\":\"EAST_ASIA\",\"name\":\"Asia Timur (Jepang, Korea, Taiwan, Hong Kong)\",\"name_en\":\"East Asia (JP, KR, TW, HK)\",\"flat\":220000,\"perKg\":95000},{\"id\":\"AU_NZ\",\"name\":\"Australia & Selandia Baru\",\"name_en\":\"Australia & New Zealand\",\"flat\":260000,\"perKg\":110000},{\"id\":\"MIDDLE_EAST\",\"name\":\"Timur Tengah (UAE, Arab Saudi, Qatar)\",\"name_en\":\"Middle East (UAE, SA, QA)\",\"flat\":290000,\"perKg\":130000},{\"id\":\"EUROPE\",\"name\":\"Eropa Barat (UK, Jerman, Prancis, Belanda)\",\"name_en\":\"Western Europe (UK, DE, FR, NL)\",\"flat\":340000,\"perKg\":150000},{\"id\":\"NORTH_AMERICA\",\"name\":\"Amerika Utara (USA & Kanada)\",\"name_en\":\"North America (USA & Canada)\",\"flat\":380000,\"perKg\":175000},{\"id\":\"REST_OF_WORLD\",\"name\":\"Seluruh Dunia Lainnya (Rest of World)\",\"name_en\":\"Rest of the World\",\"flat\":450000,\"perKg\":220000}],\"domesticCouriers\":[{\"id\":\"JNE_REG\",\"name\":\"JNE Regular\",\"etd\":\"2-3 Hari\",\"etd_en\":\"2-3 Business Days\",\"multiplier\":1},{\"id\":\"JNE_YES\",\"name\":\"JNE YES (Yakin Esok Sampai)\",\"etd\":\"1 Hari\",\"etd_en\":\"Next Day Delivery\",\"multiplier\":1.4},{\"id\":\"JNT_EXP\",\"name\":\"J&T Express\",\"etd\":\"2-3 Hari\",\"etd_en\":\"2-3 Business Days\",\"multiplier\":1},{\"id\":\"SICEPAT_REG\",\"name\":\"SiCepat Regular\",\"etd\":\"2-3 Hari\",\"etd_en\":\"2-3 Business Days\",\"multiplier\":0.95},{\"id\":\"PAXEL_SAMEDAY\",\"name\":\"Paxel Same Day (Khusus Jabodetabek)\",\"etd\":\"Hari Ini (Same Day)\",\"etd_en\":\"Same Day Delivery\",\"multiplier\":1.5,\"requiresZone\":\"JABODETABEK\"},{\"id\":\"PICKUP_STUDIO\",\"name\":\"Ambil di Studio Atelier (Jakarta Selatan)\",\"etd\":\"Hari Kerja (10.00 - 18.00)\",\"etd_en\":\"Pickup at Studio (10:00 - 18:00)\",\"flatRate\":0}],\"internationalCouriers\":[{\"id\":\"POS_EMS\",\"name\":\"Pos Indonesia Express Mail Service (EMS)\",\"etd\":\"5-8 Hari Kerja\",\"etd_en\":\"5-8 Business Days\",\"multiplier\":1},{\"id\":\"ARAMEX\",\"name\":\"Aramex Priority Express\",\"etd\":\"4-6 Hari Kerja\",\"etd_en\":\"4-6 Business Days\",\"multiplier\":1.25},{\"id\":\"FEDEX\",\"name\":\"FedEx International Priority\",\"etd\":\"3-5 Hari Kerja\",\"etd_en\":\"3-5 Business Days\",\"multiplier\":1.5},{\"id\":\"DHL\",\"name\":\"DHL Express Worldwide\",\"etd\":\"2-4 Hari Kerja\",\"etd_en\":\"2-4 Business Days\",\"multiplier\":1.75}]}",
         "MARKETPLACE_LINKS_JSON": "{\"shopee\":\"https://example.com/aryamarket-demo\",\"tokopedia\":\"https://example.com/aryamarket-demo\",\"tiktokshop\":\"https://example.com/aryamarket-demo\",\"lazada\":\"\",\"zalora\":\"\"}",
         "SOCIAL_LINKS_JSON": "{\"instagram\":\"https://example.com/aryamarket-demo\",\"tiktok\":\"https://example.com/aryamarket-demo\",\"facebook\":\"https://example.com/aryamarket-demo\",\"youtube\":\"https://example.com/aryamarket-demo\",\"pinterest\":\"https://example.com/aryamarket-demo\",\"whatsapp\":\"https://wa.me/6200000000000\"}",
-        "STORE_BASE_URL": "https://aryamarket.sigitadi.id/",
+        "STORE_BASE_URL": "https://sigitadi.id/demo/aryamarket/",
         "SEO_TITLE": "AryaMarket : Koleksi Busana & Apparel Minimalis Kontemporer",
         "SEO_DESCRIPTION": "Brand fashion editorial minimalis kontemporer. Kurasi busana esensial berkualitas tinggi, potongan berkarakter, dan siluet abadi untuk gaya hidup modern.",
         "SEO_KEYWORDS": "fashion minimalis, apparel indonesia, aryamarket, baju pria wanita, jaket premium, outerwear, belanja baju online",
@@ -5955,12 +5927,12 @@
         "PIN_CUSTOMER_SERVICE": "demo1234",
         "DRIVE_FOLDER_NAME": "ARYAMARKET_PAYMENTS",
         "DRIVE_PRODUCTS_FOLDER_NAME": "ARYAMARKET_PRODUCTS",
-        "SHIPPING_PROVIDER": "demo",
-        "RAJAONGKIR_API_KEY": "",
+        "SHIPPING_PROVIDER": "demo1234",
+        "RAJAONGKIR_API_KEY": "demo1234",
         "RAJAONGKIR_ORIGIN_ID": "17470",
         "RAJAONGKIR_COURIERS_DOMESTIC": "jne:sicepat:jnt:pos:tiki:anteraja",
         "RAJAONGKIR_COURIERS_INTL": "pos:jne:tiki",
-        "BITESHIP_API_KEY": "",
+        "BITESHIP_API_KEY": "demo1234",
         "BITESHIP_ORIGIN_POSTAL_CODE": "12190",
         "BITESHIP_COURIERS": "jne,jnt,sicepat,paxel,anteraja,pos,dhl,tlx,rayspeed",
         "HERO_BADGE": "Koleksi Esensial 2026 : Volume I",
@@ -5997,12 +5969,12 @@
         "WA_CS_HOME_TEMPLATE_EN": "Hello AryaMarket Concierge, I would like assistance regarding apparel collections, sizing, or shipping. ({url})",
         "WA_CS_PRODUCT_TEMPLATE": "Halo Concierge AryaMarket, saya tertarik dengan artikel:\nProduk: {product_name} ({product_id})\nSKU: {sku}\nWarna / Ukuran: {color} / {size}\nHarga: {price}\nLink: {url}\nApakah stok masih tersedia?",
         "WA_CS_PRODUCT_TEMPLATE_EN": "Hello AryaMarket Concierge, I am interested in:\nProduct: {product_name} ({product_id})\nSKU: {sku}\nColor / Size: {color} / {size}\nPrice: {price}\nLink: {url}\nIs this item currently in stock?",
-        "COLLAB_EVENTS_JSON": "[{\"event_id\":\"COL-001\",\"title\":\"ARYAMARKET x SENOPATI ARCHITECTURAL GALLERY\",\"title_en\":\"ARYAMARKET x SENOPATI ARCHITECTURAL GALLERY\",\"partner\":\"Studio Ruang Senopati\",\"partner_en\":\"Ruang Senopati Architecture\",\"date_label\":\"14 - 30 November 2026\",\"date_label_en\":\"November 14 - 30, 2026\",\"location\":\"Kebayoran Baru, Jakarta Selatan\",\"location_en\":\"Kebayoran Baru, South Jakarta\",\"badge\":\"KOLABORASI UTAMA\",\"badge_en\":\"FEATURED EXHIBITION\",\"summary\":\"Instalasi kapsul busana monokrom berpotongan struktural yang dipamerkan bersama karya beton dan tekstil arsitektural di Jakarta.\",\"summary_en\":\"A monochrome structured apparel capsule presented alongside brutalist concrete and architectural textile works in South Jakarta.\",\"story\":\"Kolaborasi lintas disiplin ini merayakan presisi siluet busana melalui dialog material wol, linen murni, dan pencahayaan galeri alami. Tersedia dalam jumlah terbatas selama periode pameran.\",\"story_en\":\"This cross-disciplinary collaboration celebrates silhouette precision through a dialogue of structured wool, pure linen, and natural gallery light. Available in strictly limited quantities during the exhibition run.\",\"cover_image\":\"https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=80\",\"gallery_images\":[\"https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80\",\"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80\",\"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=80\"],\"linked_product_ids\":[\"PRD-001\",\"PRD-003\",\"PRD-006\"],\"cta_label\":\"Lihat Koleksi Terkait\",\"cta_label_en\":\"Explore Capsule Pieces\",\"is_featured\":true,\"is_active\":true},{\"event_id\":\"COL-002\",\"title\":\"KAPSUL LINEN NUSANTARA: TENUN KONTEMPORER\",\"title_en\":\"NUSANTARA LINEN CAPSULE: CONTEMPORARY WEAVE\",\"partner\":\"Kolektif Tenun Ubud\",\"partner_en\":\"Ubud Weaving Collective\",\"date_label\":\"05 - 20 Desember 2026\",\"date_label_en\":\"December 5 - 20, 2026\",\"location\":\"Kemang Pop-Up Atelier & Online\",\"location_en\":\"Kemang Pop-Up Atelier & Online\",\"badge\":\"EDISI TERBATAS\",\"badge_en\":\"LIMITED DROP\",\"summary\":\"Eksplorasi tekstur serat linen alami berpadu teknik tenun tangan modern dalam palet gading, pasir, dan hitam arang.\",\"summary_en\":\"An exploration of breathable natural linen paired with contemporary handloom finishes in ivory, sand, and charcoal.\",\"story\":\"Setiap helai kemeja dan celana kapsul ini diproses secara bertahap oleh pengrajin lokal dengan kontrol kualitas studio AryaMarket.\",\"summary_short\":\"Eksplorasi linen modern\",\"story_en\":\"Each garment in this capsule is crafted in small batches by local artisans under AryaMarket studio quality standards.\",\"cover_image\":\"https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80\",\"gallery_images\":[\"https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=80\",\"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80\"],\"linked_product_ids\":[\"PRD-002\",\"PRD-005\"],\"cta_label\":\"Jelajahi Kapsul Linen\",\"cta_label_en\":\"Shop Linen Capsule\",\"is_featured\":false,\"is_active\":true},{\"event_id\":\"COL-003\",\"title\":\"ARCHIVAL RUNWAY TRUNK SHOW 2026\",\"title_en\":\"ARCHIVAL RUNWAY TRUNK SHOW 2026\",\"partner\":\"Jakarta Fashion Collective\",\"partner_en\":\"Jakarta Fashion Collective\",\"date_label\":\"18 - 25 Januari 2027\",\"date_label_en\":\"January 18 - 25, 2027\",\"location\":\"Plaza Indonesia Private Salon\",\"location_en\":\"Plaza Indonesia Private Salon\",\"badge\":\"ARSIP & PRE-ORDER\",\"badge_en\":\"ARCHIVE & TRUNK\",\"summary\":\"Presentasi privat siluet outerwear musim dingin tropis serta layanan penyesuaian ukuran langsung di tempat.\",\"summary_en\":\"Private presentation of tropical-winter outerwear silhouettes featuring bespoke studio fitting sessions.\",\"story\":\"Pengunjung dapat melakukan pemesanan langsung dengan prioritas pengiriman domestik maupun layanan Jastip handcarry internasional.\",\"story_en\":\"Guests enjoy priority domestic fulfillment as well as scheduled international handcarry Jastip dispatch.\",\"cover_image\":\"https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1200&q=80\",\"gallery_images\":[\"https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=900&q=80\",\"https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=900&q=80\"],\"linked_product_ids\":[\"PRD-004\",\"PRD-007\",\"PRD-008\"],\"cta_label\":\"Lihat Artikel Runway\",\"cta_label_en\":\"View Runway Edit\",\"is_featured\":false,\"is_active\":true}]",
+        "COLLAB_EVENTS_JSON": "[{\"event_id\":\"COL-001\",\"title\":\"ARYAMARKET x SENOPATI ARCHITECTURAL GALLERY\",\"title_en\":\"ARYAMARKET x SENOPATI ARCHITECTURAL GALLERY\",\"partner\":\"Studio Ruang Senopati\",\"partner_en\":\"Ruang Senopati Architecture\",\"date_label\":\"14 - 30 November 2026\",\"date_label_en\":\"November 14 - 30, 2026\",\"location\":\"Kebayoran Baru, Jakarta Selatan\",\"location_en\":\"Kebayoran Baru, South Jakarta\",\"badge\":\"KOLABORASI UTAMA\",\"badge_en\":\"FEATURED EXHIBITION\",\"summary\":\"Instalasi kapsul busana monokrom berpotongan struktural yang dipamerkan bersama karya beton dan tekstil arsitektural di Jakarta.\",\"summary_en\":\"A monochrome structured apparel capsule presented alongside brutalist concrete and architectural textile works in South Jakarta.\",\"story\":\"Kolaborasi lintas disiplin ini merayakan presisi siluet busana melalui dialog material wol, linen murni, dan pencahayaan galeri alami. Tersedia dalam jumlah terbatas selama periode pameran.\",\"story_en\":\"This cross-disciplinary collaboration celebrates silhouette precision through a dialogue of structured wool, pure linen, and natural gallery light. Available in strictly limited quantities during the exhibition run.\",\"cover_image\":\"https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=80\",\"gallery_images\":[\"https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80\",\"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80\",\"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=80\"],\"linked_product_ids\":[\"PRD-001\",\"PRD-003\",\"PRD-006\"],\"cta_label\":\"Lihat Koleksi Terkait\",\"cta_label_en\":\"Explore Capsule Pieces\",\"is_featured\":true,\"is_active\":true},{\"event_id\":\"COL-002\",\"title\":\"KAPSUL LINEN NUSANTARA: TENUN KONTEMPORER\",\"title_en\":\"NUSANTARA LINEN CAPSULE: CONTEMPORARY WEAVE\",\"partner\":\"Kolektif Tenun Ubud\",\"partner_en\":\"Ubud Weaving Collective\",\"date_label\":\"05 - 20 Desember 2026\",\"date_label_en\":\"December 5 - 20, 2026\",\"location\":\"Kemang Pop-Up Atelier & Online\",\"location_en\":\"Kemang Pop-Up Atelier & Online\",\"badge\":\"EDISI TERBATAS\",\"badge_en\":\"LIMITED DROP\",\"summary\":\"Eksplorasi tekstur serat linen alami berpadu teknik tenun tangan modern dalam palet gading, pasir, dan hitam arang.\",\"summary_en\":\"An exploration of breathable natural linen paired with contemporary handloom finishes in ivory, sand, and charcoal.\",\"story\":\"Setiap helai kemeja dan celana kapsul ini diproses secara bertahap oleh pengrajin lokal dengan kontrol kualitas studio AryaMarket.\",\"summary_short\":\"Eksplorasi linen modern\",\"story_en\":\"Each garment in this capsule is crafted in small batches by local artisans under AryaMarket studio quality standards.\",\"cover_image\":\"https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80\",\"gallery_images\":[\"https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=80\",\"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80\"],\"linked_product_ids\":[\"PRD-002\",\"PRD-005\"],\"cta_label\":\"Jelajahi Kapsul Linen\",\"cta_label_en\":\"Shop Linen Capsule\",\"is_featured\":false,\"is_active\":true},{\"event_id\":\"COL-003\",\"title\":\"ARCHIVAL RUNWAY TRUNK SHOW 2026\",\"title_en\":\"ARCHIVAL RUNWAY TRUNK SHOW 2026\",\"partner\":\"Jakarta Fashion Collective\",\"partner_en\":\"Jakarta Fashion Collective\",\"date_label\":\"18 - 25 Januari 2027\",\"date_label_en\":\"January 18 - 25, 2027\",\"location\":\"Plaza Indonesia Private Salon\",\"location_en\":\"Plaza Indonesia Private Salon\",\"badge\":\"ARSIP & PRE-ORDER\",\"badge_en\":\"ARCHIVE & TRUNK\",\"summary\":\"Presentasi privat siluet outerwear musim dingin tropis serta layanan penyesuaian ukuran langsung di tempat.\",\"summary_en\":\"Private presentation of tropical-winter outerwear silhouettes featuring bespoke studio fitting sessions.\",\"story\":\"Pengunjung dapat melakukan pemesanan langsung dengan prioritas pengiriman domestik maupun layanan Jastip handcarry internasional.\",\"story_en\":\"Guests enjoy priority domestic fulfillment as well as scheduled international handcarry Jastip dispatch.\",\"cover_image\":\"https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1200&q=80\",\"gallery_images\":[\"https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=900&q=80\",\"https://images.unsplash.com/photo-1483985988635-7672837191a9?auto=format&fit=crop&w=900&q=80\"],\"linked_product_ids\":[\"PRD-004\",\"PRD-007\",\"PRD-008\"],\"cta_label\":\"Lihat Artikel Runway\",\"cta_label_en\":\"View Runway Edit\",\"is_featured\":false,\"is_active\":true}]",
         "STAFF_ACCOUNTS_JSON": "[]",
         "JASTIP_CONFIG_JSON": "{\"enabled\":true,\"domestic\":{\"enabled\":true,\"flat_fee_idr\":25000,\"percent_fee\":5,\"min_fee_idr\":15000,\"max_fee_idr\":150000,\"per_kg_idr\":12000,\"etd\":\"3-5 Hari (Trip Batch Jastip)\",\"etd_en\":\"3-5 Days (Scheduled Runner Trip)\"},\"international\":{\"enabled\":true,\"flat_fee_idr\":75000,\"percent_fee\":8,\"min_fee_idr\":50000,\"max_fee_idr\":450000,\"per_kg_idr\":95000,\"etd\":\"7-12 Hari (Handcarry Internasional)\",\"etd_en\":\"7-12 Days (International Handcarry)\"},\"payment_modes\":[\"FULL_PREPAID\",\"DP_50\",\"SPLIT_RUNNER\"]}",
         "OG_TITLE": "AryaMarket | Modern Minimalist Fashion & Curated Apparel",
         "OG_DESCRIPTION": "Kurasi busana minimalis kontemporer berpotongan presisi, bahan serat alami pilihan, harga spesial web resmi, dan pengiriman ke seluruh dunia.",
-        "OG_IMAGE_URL": "https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf?auto=format&fit=crop&w=1200&h=630&q=80",
+        "OG_IMAGE_URL": "logo.svg",
         "PRODUCT_OG_OVERRIDES_JSON": "{}"
       },
       "products": [
@@ -6086,7 +6058,7 @@
           "compare_at_price": 1590000,
           "discount_percent": 21,
           "material_specs": { "fabric": "75% Wol Merino, 25% Poliester Daur Ulang; Furing Satin Viscose", "fabric_en": "75% Merino Wool, 25% Recycled Polyester; Satin Viscose Lining", "weight_gsm": "420 GSM", "fit": "Terstruktur Reguler", "fit_en": "Structured Regular", "care": "Dry clean disarankan, jangan diperas", "care_en": "Dry clean recommended, do not wring", "sizing_range": "XS - 5XL" },
-          "hover_image_url": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-002",
@@ -6114,7 +6086,7 @@
               "color_en": "Bone White",
               "size": "S",
               "stock": 15,
-              "image_url": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80"
+              "image_url": ""
             },
             {
               "variant_id": "VAR-0007",
@@ -6124,7 +6096,7 @@
               "color_en": "Bone White",
               "size": "M",
               "stock": 22,
-              "image_url": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80"
+              "image_url": ""
             },
             {
               "variant_id": "VAR-0008",
@@ -6134,7 +6106,7 @@
               "color_en": "Pale Sky",
               "size": "L",
               "stock": 3,
-              "image_url": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80"
+              "image_url": ""
             },
             {
               "variant_id": "VAR-0009",
@@ -6144,11 +6116,11 @@
               "color_en": "Pale Sky",
               "size": "XL",
               "stock": 11,
-              "image_url": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80"
+              "image_url": ""
             },
-            { "variant_id": "VAR-0078", "product_id": "PRD-002", "sku": "LNSH-WHT-XS", "color": "Putih Tulang", "color_en": "Bone White", "size": "XS", "stock": 9, "image_url": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80" },
-            { "variant_id": "VAR-0079", "product_id": "PRD-002", "sku": "LNSH-WHT-2XL", "color": "Putih Tulang", "color_en": "Bone White", "size": "2XL", "stock": 10, "image_url": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80" },
-            { "variant_id": "VAR-0080", "product_id": "PRD-002", "sku": "LNSH-SKY-3XL", "color": "Biru Pucat", "color_en": "Pale Sky", "size": "3XL", "stock": 6, "image_url": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80" }
+            { "variant_id": "VAR-0078", "product_id": "PRD-002", "sku": "LNSH-WHT-XS", "color": "Putih Tulang", "color_en": "Bone White", "size": "XS", "stock": 9, "image_url": "" },
+            { "variant_id": "VAR-0079", "product_id": "PRD-002", "sku": "LNSH-WHT-2XL", "color": "Putih Tulang", "color_en": "Bone White", "size": "2XL", "stock": 10, "image_url": "" },
+            { "variant_id": "VAR-0080", "product_id": "PRD-002", "sku": "LNSH-SKY-3XL", "color": "Biru Pucat", "color_en": "Pale Sky", "size": "3XL", "stock": 6, "image_url": "" }
           ],
           "color_images": {
             "Putih Tulang": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80",
@@ -6157,7 +6129,7 @@
           "compare_at_price": 0,
           "discount_percent": 0,
           "material_specs": { "fabric": "100% Linen Flax Alami Eropa", "fabric_en": "100% European Pure Flax Linen", "weight_gsm": "165 GSM", "fit": "Santai (Relaxed Fit)", "fit_en": "Relaxed Fit", "care": "Cuci air dingin lembut, setrika suhu sedang", "care_en": "Gentle cold wash, medium steam iron", "sizing_range": "XS - 5XL" },
-          "hover_image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-003",
@@ -6227,7 +6199,7 @@
           "compare_at_price": 740000,
           "discount_percent": 22,
           "material_specs": { "fabric": "65% Katun Twill Halus, 35% Viscose Drape", "fabric_en": "65% Fine Cotton Twill, 35% Viscose Drape", "weight_gsm": "240 GSM", "fit": "Wide-Leg High Waist", "fit_en": "Wide-Leg High Waist", "care": "Cuci mesin dingin, gantung agar lipit terjaga", "care_en": "Cold gentle wash, hang dry to preserve pleats", "sizing_range": "XS - 5XL" },
-          "hover_image_url": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-004",
@@ -6239,7 +6211,7 @@
           "description": "Sepatu bot semata kaki dari kulit sapi asli full-grain dengan detail cap-toe klasik, lubang tali logam tahan karat, dan sol karet anti-selip.",
           "description_en": "Ankle-high service boots handcrafted from full-grain leather featuring classic cap-toe stitching, brushed metal eyelets, and a durable rubber outsole.",
           "weight_gram": 1120,
-          "image_url": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=80",
+          "image_url": "https://images.unsplash.com/photo-166200000000000-53e635b5b65f?auto=format&fit=crop&w=800&q=80",
           "created_at": "2026-11-04 09:15:00",
           "marketplace_links": {
             "shopee": "https://example.com/aryamarket-demo",
@@ -6255,7 +6227,7 @@
               "color_en": "Espresso Brown",
               "size": "40",
               "stock": 4,
-              "image_url": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=80"
+              "image_url": "https://images.unsplash.com/photo-166200000000000-53e635b5b65f?auto=format&fit=crop&w=800&q=80"
             },
             {
               "variant_id": "VAR-0015",
@@ -6265,7 +6237,7 @@
               "color_en": "Espresso Brown",
               "size": "41",
               "stock": 8,
-              "image_url": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=80"
+              "image_url": "https://images.unsplash.com/photo-166200000000000-53e635b5b65f?auto=format&fit=crop&w=800&q=80"
             },
             {
               "variant_id": "VAR-0016",
@@ -6275,7 +6247,7 @@
               "color_en": "Espresso Brown",
               "size": "42",
               "stock": 7,
-              "image_url": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=80"
+              "image_url": "https://images.unsplash.com/photo-166200000000000-53e635b5b65f?auto=format&fit=crop&w=800&q=80"
             },
             {
               "variant_id": "VAR-0017",
@@ -6285,18 +6257,18 @@
               "color_en": "Matte Black",
               "size": "43",
               "stock": 5,
-              "image_url": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=80"
+              "image_url": "https://images.unsplash.com/photo-166200000000000-53e635b5b65f?auto=format&fit=crop&w=800&q=80"
             },
-            { "variant_id": "VAR-0084", "product_id": "PRD-004", "sku": "BOOT-ESP-39", "color": "Cokelat Espresso", "color_en": "Espresso Brown", "size": "39", "stock": 4, "image_url": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=80" },
-            { "variant_id": "VAR-0085", "product_id": "PRD-004", "sku": "BOOT-BLK-44", "color": "Hitam Pekat", "color_en": "Matte Black", "size": "44", "stock": 3, "image_url": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=80" }
+            { "variant_id": "VAR-0084", "product_id": "PRD-004", "sku": "BOOT-ESP-39", "color": "Cokelat Espresso", "color_en": "Espresso Brown", "size": "39", "stock": 4, "image_url": "https://images.unsplash.com/photo-166200000000000-53e635b5b65f?auto=format&fit=crop&w=800&q=80" },
+            { "variant_id": "VAR-0085", "product_id": "PRD-004", "sku": "BOOT-BLK-44", "color": "Hitam Pekat", "color_en": "Matte Black", "size": "44", "stock": 3, "image_url": "https://images.unsplash.com/photo-166200000000000-53e635b5b65f?auto=format&fit=crop&w=800&q=80" }
           ],
           "color_images": {
-            "Cokelat Espresso": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=80"
+            "Cokelat Espresso": "https://images.unsplash.com/photo-166200000000000-53e635b5b65f?auto=format&fit=crop&w=800&q=80"
           },
           "compare_at_price": 0,
           "discount_percent": 0,
           "material_specs": { "fabric": "100% Kulit Sapi Full-Grain, Sol Karet Vulkanisir", "fabric_en": "100% Full-Grain Cowhide Leather, Lugged Rubber Sole", "weight_gsm": "1.8mm Upper", "fit": "Standard D-Width (True to EU Size)", "fit_en": "Standard D-Width (True to EU Size)", "care": "Lap kering, gunakan balm kulit berkala", "care_en": "Wipe dry, condition leather periodically", "sizing_range": "EU 39 - 44" },
-          "hover_image_url": "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-005",
@@ -6378,7 +6350,7 @@
           "compare_at_price": 320000,
           "discount_percent": 25,
           "material_specs": { "fabric": "100% Katun Combed 16s Heavyweight", "fabric_en": "100% Combed Heavyweight 16s Cotton", "weight_gsm": "240 GSM", "fit": "Boxy Oversized Drop-Shoulder", "fit_en": "Boxy Oversized Drop-Shoulder", "care": "Cuci terbalik air dingin, jemur teduh", "care_en": "Cold wash inside out, shade dry", "sizing_range": "XS - 5XL" },
-          "hover_image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-006",
@@ -6448,7 +6420,7 @@
           "compare_at_price": 1250000,
           "discount_percent": 22,
           "material_specs": { "fabric": "70% Wol Tropical, 30% Poliester; Furing Cupro", "fabric_en": "70% Tropical Wool, 30% Polyester; Cupro Lining", "weight_gsm": "260 GSM", "fit": "Tailored Slim-Regular", "fit_en": "Tailored Slim-Regular", "care": "Dry clean atau uap ringan", "care_en": "Dry clean or light garment steam", "sizing_range": "XS - 5XL" },
-          "hover_image_url": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-007",
@@ -6460,7 +6432,7 @@
           "description": "Celana denim tenun selvedge 14 oz dengan jahitan kontras kokoh dan potongan lurus klasik yang membentuk karakter warna alami seiring pemakaian.",
           "description_en": "14 oz selvedge denim crafted in a timeless straight-leg cut with durable contrast stitching designed to develop personal patina over time.",
           "weight_gram": 540,
-          "image_url": "https://images.unsplash.com/photo-1475178626620-a4d074967452?auto=format&fit=crop&w=800&q=80",
+          "image_url": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80",
           "created_at": "2026-11-07 11:00:00",
           "marketplace_links": {
             "shopee": "https://example.com/aryamarket-demo",
@@ -6476,7 +6448,7 @@
               "color_en": "Classic Indigo",
               "size": "S",
               "stock": 10,
-              "image_url": "https://images.unsplash.com/photo-1475178626620-a4d074967452?auto=format&fit=crop&w=800&q=80"
+              "image_url": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80"
             },
             {
               "variant_id": "VAR-0028",
@@ -6486,7 +6458,7 @@
               "color_en": "Classic Indigo",
               "size": "M",
               "stock": 18,
-              "image_url": "https://images.unsplash.com/photo-1475178626620-a4d074967452?auto=format&fit=crop&w=800&q=80"
+              "image_url": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80"
             },
             {
               "variant_id": "VAR-0029",
@@ -6496,20 +6468,20 @@
               "color_en": "Jet Black",
               "size": "4XL",
               "stock": 4,
-              "image_url": "https://images.unsplash.com/photo-1475178626620-a4d074967452?auto=format&fit=crop&w=800&q=80"
+              "image_url": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80"
             },
-            { "variant_id": "VAR-0093", "product_id": "PRD-007", "sku": "SLVG-IND-XS", "color": "Indigo Klasik", "color_en": "Classic Indigo", "size": "XS", "stock": 6, "image_url": "https://images.unsplash.com/photo-1475178626620-a4d074967452?auto=format&fit=crop&w=800&q=80" },
-            { "variant_id": "VAR-0094", "product_id": "PRD-007", "sku": "SLVG-IND-L", "color": "Indigo Klasik", "color_en": "Classic Indigo", "size": "L", "stock": 14, "image_url": "https://images.unsplash.com/photo-1475178626620-a4d074967452?auto=format&fit=crop&w=800&q=80" },
-            { "variant_id": "VAR-0095", "product_id": "PRD-007", "sku": "SLVG-BLK-XL", "color": "Hitam Pekat", "color_en": "Jet Black", "size": "XL", "stock": 9, "image_url": "https://images.unsplash.com/photo-1475178626620-a4d074967452?auto=format&fit=crop&w=800&q=80" },
-            { "variant_id": "VAR-0096", "product_id": "PRD-007", "sku": "SLVG-BLK-2XL", "color": "Hitam Pekat", "color_en": "Jet Black", "size": "2XL", "stock": 7, "image_url": "https://images.unsplash.com/photo-1475178626620-a4d074967452?auto=format&fit=crop&w=800&q=80" }
+            { "variant_id": "VAR-0093", "product_id": "PRD-007", "sku": "SLVG-IND-XS", "color": "Indigo Klasik", "color_en": "Classic Indigo", "size": "XS", "stock": 6, "image_url": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80" },
+            { "variant_id": "VAR-0094", "product_id": "PRD-007", "sku": "SLVG-IND-L", "color": "Indigo Klasik", "color_en": "Classic Indigo", "size": "L", "stock": 14, "image_url": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80" },
+            { "variant_id": "VAR-0095", "product_id": "PRD-007", "sku": "SLVG-BLK-XL", "color": "Hitam Pekat", "color_en": "Jet Black", "size": "XL", "stock": 9, "image_url": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80" },
+            { "variant_id": "VAR-0096", "product_id": "PRD-007", "sku": "SLVG-BLK-2XL", "color": "Hitam Pekat", "color_en": "Jet Black", "size": "2XL", "stock": 7, "image_url": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80" }
           ],
           "color_images": {
-            "Indigo Klasik": "https://images.unsplash.com/photo-1475178626620-a4d074967452?auto=format&fit=crop&w=800&q=80"
+            "Indigo Klasik": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80"
           },
           "compare_at_price": 0,
           "discount_percent": 0,
           "material_specs": { "fabric": "100% Raw Selvedge Denim Ring-Spun", "fabric_en": "100% Ring-Spun Raw Selvedge Denim", "weight_gsm": "14 oz", "fit": "Potongan Lurus (Straight Cut)", "fit_en": "Classic Straight Cut", "care": "Rendam air dingin, hindari pengering mesin", "care_en": "Cold soak wash, avoid tumble dry", "sizing_range": "XS - 5XL" },
-          "hover_image_url": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-008",
@@ -6566,7 +6538,7 @@
           "compare_at_price": 450000,
           "discount_percent": 22,
           "material_specs": { "fabric": "100% Kanvas Katun Duck Tebal, Tali Webbing", "fabric_en": "100% Heavy Cotton Duck Canvas, Woven Webbing", "weight_gsm": "16 oz", "fit": "Kapasitas Laptop 14-15 Inci", "fit_en": "Fits 14-15 Inch Laptop", "care": "Bersihkan titik noda dengan sikat halus", "care_en": "Spot clean with soft brush & mild soap", "sizing_range": "S-M / L-XL" },
-          "hover_image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-009",
@@ -6623,7 +6595,7 @@
           "compare_at_price": 0,
           "discount_percent": 0,
           "material_specs": { "fabric": "80% Wol Merino Halus, 20% Nilon Elastis", "fabric_en": "80% Fine Merino Wool, 20% Stretch Nylon", "weight_gsm": "Rib Knit 7G", "fit": "Adaptif Melingkar Nyaman", "fit_en": "Adaptive Rib-Knit Fit", "care": "Cuci tangan air dingin, keringkan mendatar", "care_en": "Hand wash cold, dry flat", "sizing_range": "One Size" },
-          "hover_image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-010",
@@ -6681,11 +6653,11 @@
               "color_en": "Charcoal Black",
               "size": "2XL",
               "stock": 5,
-              "image_url": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80"
+              "image_url": ""
             },
             { "variant_id": "VAR-0097", "product_id": "PRD-010", "sku": "BMBR-TER-XS", "color": "Terracotta", "color_en": "Terracotta", "size": "XS", "stock": 6, "image_url": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" },
-            { "variant_id": "VAR-0098", "product_id": "PRD-010", "sku": "BMBR-BLK-XL", "color": "Hitam Arang", "color_en": "Charcoal Black", "size": "XL", "stock": 8, "image_url": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80" },
-            { "variant_id": "VAR-0099", "product_id": "PRD-010", "sku": "BMBR-BLK-3XL", "color": "Hitam Arang", "color_en": "Charcoal Black", "size": "3XL", "stock": 4, "image_url": "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=80" }
+            { "variant_id": "VAR-0098", "product_id": "PRD-010", "sku": "BMBR-BLK-XL", "color": "Hitam Arang", "color_en": "Charcoal Black", "size": "XL", "stock": 8, "image_url": "" },
+            { "variant_id": "VAR-0099", "product_id": "PRD-010", "sku": "BMBR-BLK-3XL", "color": "Hitam Arang", "color_en": "Charcoal Black", "size": "3XL", "stock": 4, "image_url": "" }
           ],
           "color_images": {
             "Terracotta": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
@@ -6694,7 +6666,7 @@
           "compare_at_price": 920000,
           "discount_percent": 22,
           "material_specs": { "fabric": "100% Nilon Twill Matte Water-Repellent", "fabric_en": "100% Water-Repellent Matte Nylon Twill", "weight_gsm": "220 GSM", "fit": "Cropped Bomber Terstruktur", "fit_en": "Structured Cropped Bomber", "care": "Lap basah atau cuci tangan lembut", "care_en": "Wipe clean or gentle hand wash", "sizing_range": "XS - 5XL" },
-          "hover_image_url": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-011",
@@ -6761,7 +6733,7 @@
           "compare_at_price": 0,
           "discount_percent": 0,
           "material_specs": { "fabric": "100% Katun Denim 13.5 oz, Kerah Sherpa Fleece", "fabric_en": "100% 13.5 oz Cotton Denim, Sherpa Fleece Collar", "weight_gsm": "13.5 oz", "fit": "Boxy Trucker Reguler", "fit_en": "Regular Boxy Trucker", "care": "Cuci dingin terpisah, jangan disetrika bagian sherpa", "care_en": "Cold wash separately, do not iron sherpa", "sizing_range": "XS - 5XL" },
-          "hover_image_url": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-012",
@@ -6828,7 +6800,7 @@
           "compare_at_price": 0,
           "discount_percent": 0,
           "material_specs": { "fabric": "100% Wol Merino Extra-Fine Combed", "fabric_en": "100% Extra-Fine Combed Merino Wool", "weight_gsm": "Rib Knit 12G", "fit": "Slim Layering Fit", "fit_en": "Clean Slim Layering Fit", "care": "Cuci tangan dingin, keringkan mendatar", "care_en": "Cold hand wash, lay flat to dry", "sizing_range": "XS - 5XL" },
-          "hover_image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-013",
@@ -6895,7 +6867,7 @@
           "compare_at_price": 0,
           "discount_percent": 0,
           "material_specs": { "fabric": "100% Katun French Terry Loopback", "fabric_en": "100% Loopback Cotton French Terry", "weight_gsm": "340 GSM", "fit": "Relaxed Drop-Shoulder", "fit_en": "Relaxed Drop-Shoulder", "care": "Cuci mesin dingin, jangan pakai pemutih", "care_en": "Machine wash cold, do not bleach", "sizing_range": "XS - 5XL" },
-          "hover_image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-014",
@@ -6962,7 +6934,7 @@
           "compare_at_price": 620000,
           "discount_percent": 21,
           "material_specs": { "fabric": "98% Katun Twill Tenun Padat, 2% Elastane", "fabric_en": "98% High-Density Cotton Twill, 2% Elastane", "weight_gsm": "280 GSM", "fit": "Straight Tapered Fit", "fit_en": "Straight Tapered Fit", "care": "Cuci mesin dingin terbalik", "care_en": "Cold machine wash inside out", "sizing_range": "XS - 5XL" },
-          "hover_image_url": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-015",
@@ -7029,7 +7001,7 @@
           "compare_at_price": 0,
           "discount_percent": 0,
           "material_specs": { "fabric": "70% Katun Ripstop Ringan, 30% Linen", "fabric_en": "70% Lightweight Cotton Ripstop, 30% Linen", "weight_gsm": "210 GSM", "fit": "Relaxed Tapered Elastic", "fit_en": "Relaxed Tapered Elastic", "care": "Cuci air dingin, jemur gantung", "care_en": "Cold wash, line dry", "sizing_range": "XS - 5XL" },
-          "hover_image_url": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-016",
@@ -7098,7 +7070,7 @@
           "compare_at_price": 0,
           "discount_percent": 0,
           "material_specs": { "fabric": "100% Kulit Sapi Full-Grain, Lapisan Dalam Kulit", "fabric_en": "100% Full-Grain Calfskin, Leather Lining", "weight_gsm": "1.6mm Upper", "fit": "Classic Dress Last (True to EU Size)", "fit_en": "Classic Dress Last (True to EU Size)", "care": "Semir netral dan simpan dengan shoe tree", "care_en": "Neutral polish & store with shoe trees", "sizing_range": "EU 39 - 44" },
-          "hover_image_url": "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-017",
@@ -7167,7 +7139,7 @@
           "compare_at_price": 750000,
           "discount_percent": 21,
           "material_specs": { "fabric": "100% Kanvas Katun Tenun Rapat, Sol Karet Vulkanisir", "fabric_en": "100% Tightly Woven Cotton Canvas, Vulcanized Rubber", "weight_gsm": "14 oz Canvas", "fit": "Low-Top Reguler (True to EU Size)", "fit_en": "Regular Low-Top (True to EU Size)", "care": "Sikat lembut dengan sabun cair ringan", "care_en": "Soft brush with mild liquid soap", "sizing_range": "EU 39 - 44" },
-          "hover_image_url": "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-018",
@@ -7224,7 +7196,7 @@
           "compare_at_price": 0,
           "discount_percent": 0,
           "material_specs": { "fabric": "Bingkai Stainless Steel Tipis, Lensa UV400 Polikarbonat", "fabric_en": "Slim Stainless Steel Frame, UV400 Polycarbonate Lens", "weight_gsm": "24g Frame", "fit": "Lebar Lensa 49mm / Bridge 21mm", "fit_en": "49mm Lens / 21mm Bridge", "care": "Lap dengan kain microfiber yang tersedia", "care_en": "Wipe with included microfiber cloth", "sizing_range": "One Size" },
-          "hover_image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         },
         {
           "id": "PRD-019",
@@ -7281,7 +7253,7 @@
           "compare_at_price": 0,
           "discount_percent": 0,
           "material_specs": { "fabric": "100% Katun Twill Garment-Washed", "fabric_en": "100% Garment-Washed Cotton Twill", "weight_gsm": "260 GSM", "fit": "6-Panel Crown dengan Gesper Adjustable", "fit_en": "6-Panel Crown with Adjustable Clasp", "care": "Cuci tangan dingin, bentuk ulang saat lembap", "care_en": "Cold hand wash, reshape while damp", "sizing_range": "S-M / L-XL" },
-          "hover_image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
+          "hover_image_url": ""
         }
       ],
       "campaigns": {
@@ -7470,21 +7442,21 @@
           "subtotal": 1250000,
           "coupon_code": "WELCOME10",
           "coupon_discount": 125000,
-          "shipping_method": "JNE Regular",
+          "shipping_method": "demo1234",
           "shipping_cost": 18000,
           "grand_total": 1143000,
           "payment_proof_url": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
           "status": "Selesai",
-          "shipping_zone": "Jabodetabek",
+          "shipping_zone": "demo1234",
           "province": "DKI Jakarta",
           "address_json": "{\"country\":\"Indonesia\",\"province\":\"DKI Jakarta\",\"city\":\"Jakarta Selatan\",\"district\":\"Mampang Prapatan\",\"postal_code\":\"12730\",\"street\":\"Jl. Kemang Raya No. 18\",\"notes\":\"Titip di pos sekuriti jika tidak di tempat\"}",
           "currency_code": "IDR",
           "exchange_rate": 1,
           "utm_source": "instagram",
           "tracking_number": "JNE8821049210",
-          "shipping_status": "Terkirim",
+          "shipping_status": "demo1234",
           "shipped_at": "19:11:2026",
-          "shipping_notes": "Pesanan contoh demo"
+          "shipping_notes": "demo1234"
         },
         {
           "invoice_no": "INV-202611-002",
@@ -7507,21 +7479,21 @@
           "subtotal": 840000,
           "coupon_code": "",
           "coupon_discount": 0,
-          "shipping_method": "JNE Regular",
+          "shipping_method": "demo1234",
           "shipping_cost": 18000,
           "grand_total": 858000,
           "payment_proof_url": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
           "status": "Selesai",
-          "shipping_zone": "Jabodetabek",
+          "shipping_zone": "demo1234",
           "province": "Banten",
           "address_json": "{\"country\":\"Indonesia\",\"province\":\"Banten\",\"city\":\"Tangerang Selatan\",\"district\":\"Serpong\",\"postal_code\":\"15310\",\"street\":\"Cluster The Zora Blok B2\",\"notes\":\"Apartemen/Cluster Serpong\"}",
           "currency_code": "IDR",
           "exchange_rate": 1,
           "utm_source": "google",
           "tracking_number": "SICEPAT009281741",
-          "shipping_status": "Terkirim",
+          "shipping_status": "demo1234",
           "shipped_at": "20:11:2026",
-          "shipping_notes": "Pesanan contoh demo"
+          "shipping_notes": "demo1234"
         },
         {
           "invoice_no": "INV-202611-003",
@@ -7554,21 +7526,21 @@
           "subtotal": 1470000,
           "coupon_code": "GLOBALSHIP",
           "coupon_discount": 100000,
-          "shipping_method": "JNE Regular",
+          "shipping_method": "demo1234",
           "shipping_cost": 180000,
           "grand_total": 1550000,
           "payment_proof_url": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
           "status": "Dikirim",
-          "shipping_zone": "Jabodetabek",
+          "shipping_zone": "demo1234",
           "province": "Internasional (Singapore)",
           "address_json": "{\"country\":\"Singapore\",\"province\":\"Singapore\",\"city\":\"Central Region\",\"district\":\"Orchard\",\"postal_code\":\"238801\",\"street\":\"320 Orchard Road #08-12\",\"notes\":\"Call before delivery\"}",
           "currency_code": "SGD",
           "exchange_rate": 0.000085,
           "utm_source": "facebook",
           "tracking_number": "DHL992817264SG",
-          "shipping_status": "Terkirim",
+          "shipping_status": "demo1234",
           "shipped_at": "21:11:2026",
-          "shipping_notes": "Pesanan contoh demo"
+          "shipping_notes": "demo1234"
         },
         {
           "invoice_no": "INV-202611-004",
@@ -7591,21 +7563,21 @@
           "subtotal": 350000,
           "coupon_code": "",
           "coupon_discount": 0,
-          "shipping_method": "JNE Regular",
+          "shipping_method": "demo1234",
           "shipping_cost": 22000,
           "grand_total": 372000,
           "payment_proof_url": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
           "status": "Dikirim",
-          "shipping_zone": "Jabodetabek",
+          "shipping_zone": "demo1234",
           "province": "Jawa Barat",
           "address_json": "{\"country\":\"Indonesia\",\"province\":\"Jawa Barat\",\"city\":\"Bandung\",\"district\":\"Coblong\",\"postal_code\":\"40135\",\"street\":\"Jl. Ir. H. Juanda No. 114 (Dago)\",\"notes\":\"Rumah pagar hitam\"}",
           "currency_code": "IDR",
           "exchange_rate": 1,
           "utm_source": "tiktok",
           "tracking_number": "JP7712904412",
-          "shipping_status": "Terkirim",
+          "shipping_status": "demo1234",
           "shipped_at": "22:11:2026",
-          "shipping_notes": "Pesanan contoh demo"
+          "shipping_notes": "demo1234"
         },
         {
           "invoice_no": "INV-202611-005",
@@ -7628,21 +7600,21 @@
           "subtotal": 1080000,
           "coupon_code": "HEMAT50K",
           "coupon_discount": 50000,
-          "shipping_method": "JNE Regular",
+          "shipping_method": "demo1234",
           "shipping_cost": 25000,
           "grand_total": 1055000,
           "payment_proof_url": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
           "status": "Dikirim",
-          "shipping_zone": "Jabodetabek",
+          "shipping_zone": "demo1234",
           "province": "DKI Jakarta",
           "address_json": "{\"country\":\"Indonesia\",\"province\":\"DKI Jakarta\",\"city\":\"Jakarta Selatan\",\"district\":\"Kebayoran Baru\",\"postal_code\":\"12190\",\"street\":\"Jl. Senopati Raya No. 88\",\"notes\":\"Kantor lantai 3\"}",
           "currency_code": "IDR",
           "exchange_rate": 1,
           "utm_source": "instagram",
           "tracking_number": "SICEPAT004192883",
-          "shipping_status": "Terkirim",
+          "shipping_status": "demo1234",
           "shipped_at": "23:11:2026",
-          "shipping_notes": "Pesanan contoh demo"
+          "shipping_notes": "demo1234"
         },
         {
           "invoice_no": "INV-202611-006",
@@ -7665,21 +7637,21 @@
           "subtotal": 780000,
           "coupon_code": "",
           "coupon_discount": 0,
-          "shipping_method": "JNE Regular",
+          "shipping_method": "demo1234",
           "shipping_cost": 28000,
           "grand_total": 808000,
           "payment_proof_url": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
           "status": "Diproses",
-          "shipping_zone": "Jabodetabek",
+          "shipping_zone": "demo1234",
           "province": "Jawa Tengah",
           "address_json": "{\"country\":\"Indonesia\",\"province\":\"Jawa Tengah\",\"city\":\"Semarang\",\"district\":\"Semarang Tengah\",\"postal_code\":\"50134\",\"street\":\"Jl. Pemuda No. 45\",\"notes\":\"Packing kardus rapi\"}",
           "currency_code": "IDR",
           "exchange_rate": 1,
           "utm_source": "google",
           "tracking_number": "",
-          "shipping_status": "Terkirim",
+          "shipping_status": "demo1234",
           "shipped_at": "",
-          "shipping_notes": "Pesanan contoh demo"
+          "shipping_notes": "demo1234"
         },
         {
           "invoice_no": "INV-202611-007",
@@ -7702,21 +7674,21 @@
           "subtotal": 720000,
           "coupon_code": "WELCOME10",
           "coupon_discount": 72000,
-          "shipping_method": "JNE Regular",
+          "shipping_method": "demo1234",
           "shipping_cost": 16000,
           "grand_total": 664000,
           "payment_proof_url": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
           "status": "Verifikasi Pembayaran",
-          "shipping_zone": "Jabodetabek",
+          "shipping_zone": "demo1234",
           "province": "Bali",
           "address_json": "{\"country\":\"Indonesia\",\"province\":\"Bali\",\"city\":\"Badung\",\"district\":\"Kuta Utara\",\"postal_code\":\"80361\",\"street\":\"Jl. Pantai Berawa No. 21\",\"notes\":\"Villa Canggu\"}",
           "currency_code": "IDR",
           "exchange_rate": 1,
           "utm_source": "tiktok",
           "tracking_number": "",
-          "shipping_status": "Terkirim",
+          "shipping_status": "demo1234",
           "shipped_at": "",
-          "shipping_notes": "Pesanan contoh demo"
+          "shipping_notes": "demo1234"
         },
         {
           "invoice_no": "INV-202611-008",
@@ -7739,21 +7711,21 @@
           "subtotal": 1250000,
           "coupon_code": "",
           "coupon_discount": 0,
-          "shipping_method": "JNE Regular",
+          "shipping_method": "demo1234",
           "shipping_cost": 25000,
           "grand_total": 1275000,
           "payment_proof_url": "",
           "status": "Menunggu Pembayaran",
-          "shipping_zone": "Jabodetabek",
+          "shipping_zone": "demo1234",
           "province": "Jawa Timur",
           "address_json": "{\"country\":\"Indonesia\",\"province\":\"Jawa Timur\",\"city\":\"Surabaya\",\"district\":\"Tegalsari\",\"postal_code\":\"60262\",\"street\":\"Jl. Basuki Rahmat No. 72\",\"notes\":\"Jastip/SameDay prioritas\"}",
           "currency_code": "IDR",
           "exchange_rate": 1,
           "utm_source": "instagram",
           "tracking_number": "",
-          "shipping_status": "Terkirim",
+          "shipping_status": "demo1234",
           "shipped_at": "",
-          "shipping_notes": "Pesanan contoh demo"
+          "shipping_notes": "demo1234"
         }
       ],
       "customers": [
@@ -8435,7 +8407,7 @@
         "size_guide_col_foot": "Panjang Kaki",
         "cart_dest_dom": "Domestik (ID)",
         "cart_dest_intl": "Internasional",
-        "cart_shipping_search_placeholder": "Cari kota/kecamatan tujuan...",
+        "cart_shipping_search_placeholder": "demo1234",
         "cart_cust_name_ph": "Nama Lengkap Penerima",
         "cart_cust_wa_ph": "Nomor WhatsApp (Contoh: 6200000000000)",
         "cart_cust_addr_ph": "Alamat Pengiriman Lengkap (Jalan, No, RT/RW, Kota, Kode Pos)",
@@ -8492,33 +8464,33 @@
         "cart_title": "Tas Belanja Anda",
         "cart_empty_title": "Tas Belanja Kosong",
         "cart_empty_desc": "Anda belum memilih artikel busana. Jelajahi lookbook dan temukan potongan esensial Anda.",
-        "cart_start_shopping": "Mulai Belanja",
-        "cart_free_shipping_unlock": "Belanja lagi untuk gratis ongkir domestik",
-        "cart_free_shipping_eligible": "Anda berhak atas GRATIS ongkir domestik",
-        "cart_free_shipping_progress": "Progres gratis ongkir",
+        "cart_start_shopping": "demo1234",
+        "cart_free_shipping_unlock": "demo1234",
+        "cart_free_shipping_eligible": "demo1234",
+        "cart_free_shipping_progress": "demo1234",
         "cart_dest_title": "Tujuan Pengiriman & Kalkulator Ongkir",
         "cart_dest_domestic": "Domestik (Indonesia)",
         "cart_dest_international": "Internasional (Worldwide)",
         "cart_select_zone": "Pilih Wilayah / Provinsi Tujuan:",
         "cart_total_weight": "Total Berat Kiriman:",
         "cart_select_courier": "Pilih Layanan Ekspedisi:",
-        "cart_shipping_engine_zone": "Mesin Tarif Zona",
-        "cart_shipping_engine_rajaongkir": "RajaOngkir (Live)",
-        "cart_shipping_engine_biteship": "Biteship (Live)",
-        "cart_shipping_live_title": "Cek Ongkir Langsung",
-        "cart_shipping_live_subtitle": "Tarif contoh berdasarkan zona tujuan",
-        "cart_shipping_dest_placeholder_dom": "Ketik kota tujuan di Indonesia",
-        "cart_shipping_dest_placeholder_intl": "Ketik negara/kota tujuan",
-        "cart_shipping_btn_lookup": "Cek Tarif",
-        "cart_shipping_btn_reset_matrix": "Atur Ulang Tarif",
-        "cart_shipping_select_destination": "Pilih tujuan pengiriman",
-        "cart_shipping_live_rates_title": "Pilihan Tarif Pengiriman",
-        "cart_shipping_no_destinations": "Tujuan tidak ditemukan",
-        "cart_shipping_preview_note": "Tarif demo, bukan tarif kurir sungguhan",
-        "cart_shipping_live_applied": "Tarif pengiriman diterapkan",
-        "cart_shipping_etd_label": "Estimasi tiba",
-        "cart_shipping_live_active_badge": "Tarif aktif",
-        "admin_shipping_provider": "Penyedia Pengiriman",
+        "cart_shipping_engine_zone": "demo1234",
+        "cart_shipping_engine_rajaongkir": "demo1234",
+        "cart_shipping_engine_biteship": "demo1234",
+        "cart_shipping_live_title": "demo1234",
+        "cart_shipping_live_subtitle": "demo1234",
+        "cart_shipping_dest_placeholder_dom": "demo1234",
+        "cart_shipping_dest_placeholder_intl": "demo1234",
+        "cart_shipping_btn_lookup": "demo1234",
+        "cart_shipping_btn_reset_matrix": "demo1234",
+        "cart_shipping_select_destination": "demo1234",
+        "cart_shipping_live_rates_title": "demo1234",
+        "cart_shipping_no_destinations": "demo1234",
+        "cart_shipping_preview_note": "demo1234",
+        "cart_shipping_live_applied": "demo1234",
+        "cart_shipping_etd_label": "demo1234",
+        "cart_shipping_live_active_badge": "demo1234",
+        "admin_shipping_provider": "demo1234",
         "admin_test_connection": "Uji Koneksi",
         "admin_testing": "Menguji...",
         "admin_rates_json_label": "Editor Skema Tarif Zona & Kurir (JSON)",
@@ -8541,7 +8513,7 @@
         "cart_coupon_apply": "Gunakan",
         "cart_coupon_applied": "Kupon Berhasil Diterapkan",
         "cart_summary_subtotal": "Subtotal Produk",
-        "cart_summary_shipping": "Ongkos Kirim",
+        "cart_summary_shipping": "demo1234",
         "cart_summary_discount": "Potongan Diskon Kupon",
         "cart_summary_total": "Total Pembayaran",
         "cart_customer_title": "Informasi Penerima & Alamat",
@@ -8569,8 +8541,8 @@
         "return_submit_btn": "Kirim Permohonan Retur",
         "wishlist_title": "Daftar Keinginan (Wishlist)",
         "wishlist_empty": "Belum ada artikel busana yang Anda simpan.",
-        "prop_shipping_title": "Pengiriman Seluruh Dunia",
-        "prop_shipping_desc": "Layanan kurir domestik dan internasional dengan pelacakan pesanan.",
+        "prop_shipping_title": "demo1234",
+        "prop_shipping_desc": "demo1234",
         "prop_material_title": "Bahan Serat Alami Pilihan",
         "prop_material_desc": "Wol terstruktur, linen murni bernapas, katun combed premium, dan kulit sintetis ramah lingkungan.",
         "prop_exchange_title": "Garansi Tukar Ukuran 3 Hari",
@@ -8646,7 +8618,7 @@
         "footer_payment_title": "Metode Pembayaran",
         "policy_link_terms": "Syarat &amp; Ketentuan Layanan",
         "policy_link_privacy": "Kebijakan Privasi",
-        "policy_link_shipping": "Kebijakan Pengiriman",
+        "policy_link_shipping": "demo1234",
         "policy_link_refund": "Kebijakan Retur &amp; Pengembalian",
         "product_buy_btn": "Beli",
         "cart_move_wishlist": "Pindah ke Wishlist",
@@ -8809,7 +8781,7 @@
         "size_guide_col_foot": "Foot Length",
         "cart_dest_dom": "Domestic (ID)",
         "cart_dest_intl": "International",
-        "cart_shipping_search_placeholder": "Search destination city/district...",
+        "cart_shipping_search_placeholder": "demo1234",
         "cart_cust_name_ph": "Recipient Full Name",
         "cart_cust_wa_ph": "WhatsApp Number (e.g. 6200000000000)",
         "cart_cust_addr_ph": "Complete Shipping Address (Street, Unit, City, Postal Code, Country)",
@@ -8866,33 +8838,33 @@
         "cart_title": "Your Shopping Bag",
         "cart_empty_title": "Shopping Bag Is Empty",
         "cart_empty_desc": "You have not added any pieces yet. Explore our curated lookbook to find timeless essentials.",
-        "cart_start_shopping": "Start Shopping",
-        "cart_free_shipping_unlock": "Shop more to unlock free domestic shipping",
-        "cart_free_shipping_eligible": "You qualify for FREE domestic shipping",
-        "cart_free_shipping_progress": "Free shipping progress",
+        "cart_start_shopping": "demo1234",
+        "cart_free_shipping_unlock": "demo1234",
+        "cart_free_shipping_eligible": "demo1234",
+        "cart_free_shipping_progress": "demo1234",
         "cart_dest_title": "Shipping Destination & Calculator",
         "cart_dest_domestic": "Domestic (Indonesia)",
         "cart_dest_international": "International (Worldwide)",
         "cart_select_zone": "Select Destination Region / Country:",
         "cart_total_weight": "Total Parcel Weight:",
         "cart_select_courier": "Select Courier Service:",
-        "cart_shipping_engine_zone": "Zone Rate Engine",
-        "cart_shipping_engine_rajaongkir": "RajaOngkir (Live)",
-        "cart_shipping_engine_biteship": "Biteship (Live)",
-        "cart_shipping_live_title": "Live Shipping Rates",
-        "cart_shipping_live_subtitle": "Demo rates based on destination zone",
-        "cart_shipping_dest_placeholder_dom": "Type an Indonesian destination city",
-        "cart_shipping_dest_placeholder_intl": "Type destination country/city",
-        "cart_shipping_btn_lookup": "Check Rates",
-        "cart_shipping_btn_reset_matrix": "Reset Rates",
-        "cart_shipping_select_destination": "Select shipping destination",
-        "cart_shipping_live_rates_title": "Shipping Rate Options",
-        "cart_shipping_no_destinations": "No destinations found",
-        "cart_shipping_preview_note": "Demo rates, not real courier rates",
-        "cart_shipping_live_applied": "Shipping rate applied",
-        "cart_shipping_etd_label": "Estimated arrival",
-        "cart_shipping_live_active_badge": "Active rate",
-        "admin_shipping_provider": "Shipping Provider",
+        "cart_shipping_engine_zone": "demo1234",
+        "cart_shipping_engine_rajaongkir": "demo1234",
+        "cart_shipping_engine_biteship": "demo1234",
+        "cart_shipping_live_title": "demo1234",
+        "cart_shipping_live_subtitle": "demo1234",
+        "cart_shipping_dest_placeholder_dom": "demo1234",
+        "cart_shipping_dest_placeholder_intl": "demo1234",
+        "cart_shipping_btn_lookup": "demo1234",
+        "cart_shipping_btn_reset_matrix": "demo1234",
+        "cart_shipping_select_destination": "demo1234",
+        "cart_shipping_live_rates_title": "demo1234",
+        "cart_shipping_no_destinations": "demo1234",
+        "cart_shipping_preview_note": "demo1234",
+        "cart_shipping_live_applied": "demo1234",
+        "cart_shipping_etd_label": "demo1234",
+        "cart_shipping_live_active_badge": "demo1234",
+        "admin_shipping_provider": "demo1234",
         "admin_test_connection": "Test Connection",
         "admin_testing": "Testing...",
         "admin_rates_json_label": "Zone & Courier Rates Schema Editor (JSON)",
@@ -8915,7 +8887,7 @@
         "cart_coupon_apply": "Apply",
         "cart_coupon_applied": "Coupon Applied Successfully",
         "cart_summary_subtotal": "Items Subtotal",
-        "cart_summary_shipping": "Shipping",
+        "cart_summary_shipping": "demo1234",
         "cart_summary_discount": "Coupon Savings",
         "cart_summary_total": "Total Amount",
         "cart_customer_title": "Customer & Shipping Address",
@@ -8943,8 +8915,8 @@
         "return_submit_btn": "Submit Exchange Request",
         "wishlist_title": "Saved Pieces (Wishlist)",
         "wishlist_empty": "You have not saved any items to your wishlist yet.",
-        "prop_shipping_title": "Worldwide Shipping",
-        "prop_shipping_desc": "Domestic and international courier service with order tracking.",
+        "prop_shipping_title": "demo1234",
+        "prop_shipping_desc": "demo1234",
         "prop_material_title": "Curated Natural Fibers",
         "prop_material_desc": "Structured wool, breathable pure linen, premium combed cotton, and durable vegan leather.",
         "prop_exchange_title": "3-Day Size Exchange",
@@ -9020,7 +8992,7 @@
         "footer_payment_title": "Payment Methods",
         "policy_link_terms": "Terms of Service",
         "policy_link_privacy": "Privacy Policy",
-        "policy_link_shipping": "Shipping Policy",
+        "policy_link_shipping": "demo1234",
         "policy_link_refund": "Refund & Return Policy",
         "product_buy_btn": "Buy",
         "cart_move_wishlist": "Move to Wishlist",
@@ -9085,21 +9057,6 @@
         "wa_cs_copied_toast": "Message template copied to clipboard"
       }
     };
-
-    // Persistensi demo: perubahan admin & pesanan contoh bertahan di browser pengunjung.
-    const MOCKDB_STORAGE_KEY = 'aryamarket_mockdb_v2';
-    function persistMockDb() {
-      try { localStorage.setItem(MOCKDB_STORAGE_KEY, JSON.stringify(MockDB)); } catch (e) { console.warn('MockDB persist gagal:', e); }
-    }
-    (function restoreMockDb() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(MOCKDB_STORAGE_KEY) || 'null');
-        if (saved && typeof saved === 'object') {
-          if (saved.settings) Object.assign(MockDB.settings, saved.settings);
-          ['products','orders','coupons','campaigns'].forEach(k => { if (saved[k]) MockDB[k] = saved[k]; });
-        }
-      } catch (e) { console.warn('MockDB restore gagal:', e); }
-    })();
 
     const AppState = {
       language: localStorage.getItem('aryamarket_lang') || 'id',
@@ -9398,7 +9355,6 @@
           setTimeout(() => {
             try {
               const res = executeMockApi(methodName, ...args);
-              persistMockDb();
               resolve(res);
             } catch (err) {
               reject(err);
@@ -9728,7 +9684,7 @@
             exchange_rate: payload.exchange_rate || 1,
             utm_source: payload.utm_source || payload.channel || 'direct',
             tracking_number: '',
-            shipping_status: 'Belum Dikirim',
+            shipping_status: 'demo1234',
             shipped_at: '',
             shipping_notes: payload.shipping_notes || ''
           };
@@ -10034,8 +9990,8 @@
               return { success: false, message: 'Customer Service tidak berwenang membatalkan pesanan.' };
             }
             ord.status = newSt;
-            if (newSt === 'Selesai') ord.shipping_status = 'Terkirim';
-            if (newSt === 'Diproses' && (!ord.shipping_status || ord.shipping_status === 'Belum Dikirim')) ord.shipping_status = 'Dikemas';
+            if (newSt === 'Selesai') ord.shipping_status = 'demo1234';
+            if (newSt === 'Diproses' && (!ord.shipping_status || ord.shipping_status === 'Belum Dikirim')) ord.shipping_status = 'demo1234';
             if (newSt === 'Dibatalkan' && prevStatus !== 'Dibatalkan') {
               (ord.items || []).forEach(it => {
                 const qty = parseInt(it.quantity, 10) || 1;
@@ -10813,7 +10769,7 @@
 
     function getConfiguredStoreBaseUrl() {
       const cfg = AppState.publicConfig || (typeof MockDB !== 'undefined' ? MockDB.settings : {}) || {};
-      const raw = String(cfg.STORE_BASE_URL || 'https://aryamarket.sigitadi.id/').trim();
+      const raw = String(cfg.STORE_BASE_URL || 'https://sigitadi.id/demo/aryamarket/').trim();
       return raw.replace(/\/+$/, '') + '/';
     }
 
@@ -10941,7 +10897,7 @@
       } catch (e) { lt = {}; }
       if (!lt || typeof lt !== 'object' || Array.isArray(lt)) lt = {};
 
-      const staticBase = String(cfg.STORE_BASE_URL || 'https://aryamarket.sigitadi.id').replace(/\/+$/, '');
+      const staticBase = String(cfg.STORE_BASE_URL || 'https://sigitadi.id/demo/aryamarket').replace(/\/+$/, '');
       const whatsappNumber = String(cfg.WA_NUMBER || '').replace(/\D/g, '');
       const defaultButtons = [
         {
@@ -11069,7 +11025,7 @@
           return `
             <button type="button" onclick="openBundleFromLinktreeDock('${escapeHtml(b.campaign_id)}')" title="${escapeHtml(bTitle)}"
               class="group relative aspect-square rounded-lg overflow-hidden border border-[#E5E5E5] bg-[#F5F5F5] hover:border-[#1C1C1C] transition-all">
-              <img src="${bundleImage}" alt="${escapeHtml(bTitle)}" onerror="this.onerror=null;this.src='https://aryamarket.sigitadi.id/logo.svg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <img src="${bundleImage}" alt="${escapeHtml(bTitle)}" onerror="this.onerror=null;this.src='https://sigitadi.id/demo/aryamarket/logo.svg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
               <span class="absolute bottom-0 inset-x-0 bg-[#1C1C1C]/85 text-white text-[9px] font-mono font-bold uppercase px-1 py-0.5 truncate">${escapeHtml(b.campaign_id)}</span>
             </button>
           `;
@@ -13031,7 +12987,7 @@
           <div class="product-card reveal-on-scroll bg-[#FFFFFF] border border-[#E5E5E5] rounded-lg shadow-card p-5 flex flex-col justify-between hover:border-[#1C1C1C] transition-all group">
             <div class="flex flex-col sm:flex-row gap-4 items-start">
               <div class="relative w-full sm:w-36 aspect-[4/5] bg-[#F5F5F5] overflow-hidden rounded-lg border border-[#E5E5E5] shrink-0">
-                <img src="${bundleImage}" alt="${escapeHtml(title)}" onerror="this.onerror=null;this.src='https://aryamarket.sigitadi.id/logo.svg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
+                <img src="${bundleImage}" alt="${escapeHtml(title)}" onerror="this.onerror=null;this.src='https://sigitadi.id/demo/aryamarket/logo.svg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
                 ${savePct > 0 ? `<span class="absolute top-2 right-2 bg-[#1C1C1C] text-[#FFFFFF] text-[10px] font-mono uppercase px-2 py-0.5 rounded-none font-bold">-${savePct}%</span>` : ''}
               </div>
               <div class="flex-1 space-y-2">
@@ -13430,7 +13386,7 @@
         return `
           <article class="product-card reveal-on-scroll bg-[#FFFFFF] border border-[#E5E5E5] rounded-lg shadow-card hover:border-[#1C1C1C] transition-all flex flex-col justify-between overflow-hidden group">
             <div class="relative aspect-[4/5] bg-[#F5F5F5] overflow-hidden">
-              <img id="card-img-${p.id}" src="${primaryUrl}" alt="${escapeHtml(title)}" onerror="this.onerror=null;this.src='https://aryamarket.sigitadi.id/logo.svg'" loading="lazy" onclick="openProductDetailModal('${p.id}')" class="w-full h-full object-cover object-center cursor-pointer transition-opacity duration-300 ${isOutOfStock ? 'grayscale opacity-75' : ''}">
+              <img id="card-img-${p.id}" src="${primaryUrl}" alt="${escapeHtml(title)}" onerror="this.onerror=null;this.src='https://sigitadi.id/demo/aryamarket/logo.svg'" loading="lazy" onclick="openProductDetailModal('${p.id}')" class="w-full h-full object-cover object-center cursor-pointer transition-opacity duration-300 ${isOutOfStock ? 'grayscale opacity-75' : ''}">
               <img id="card-hover-img-${p.id}" src="${hoverUrl}" data-custom-hover="${hasCustomHover ? 'true' : 'false'}" alt="" aria-hidden="true" onerror="this.onerror=null;this.src=this.previousElementSibling.src" loading="lazy" onclick="openProductDetailModal('${p.id}')" class="hidden sm:block absolute inset-0 w-full h-full object-cover ${hasCustomHover ? 'object-center' : 'object-[50%_20%] scale-[1.42] contrast-[1.06] brightness-[1.03]'} cursor-pointer opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none ${isOutOfStock ? 'grayscale' : ''}">
               ${!hasCustomHover ? `<span class="hidden sm:inline-block absolute bottom-2 left-2 z-10 px-1.5 py-0.5 bg-[#1C1C1C]/80 text-[#FFFFFF] text-[9px] font-mono uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">${t('card_detail_hover_badge')}</span>` : ''}
               ${topBadgeHtml}
@@ -14088,7 +14044,7 @@
 
       resEl.innerHTML = qualifiesFree
         ? `<span class="font-bold text-[#1C1C1C]">${isEn ? 'FREE Domestic Shipping Unlocked' : 'GRATIS Ongkir Domestik'}</span> (${etdText})`
-        : `${isEn ? 'Est. Shipping:' : 'Estimasi Ongkir:'} <strong class="text-[#000000]">${formatMoney(estCost)}</strong> (${weightKg} kg, ETD ${etdText})`;
+        : `${isEn ? 'Est. Shipping:'demo1234'Estimasi Ongkir:'} <strong class="text-[#000000]">${formatMoney(estCost)}</strong> (${weightKg} kg, ETD ${etdText})`;
     }
 
     // You Might Also Like Carousel inside PDP
@@ -16032,7 +15988,7 @@
         tiktok: 'https://example.com/aryamarket-demo',
         facebook: 'https://example.com/aryamarket-demo',
         youtube: 'https://example.com/aryamarket-demo',
-        pinterest: 'https://example.com/aryamarket-demo',
+        pinterest: 'demo1234',
         whatsapp: 'https://wa.me/6200000000000'
       });
       if (AppState.publicConfig && AppState.publicConfig.SOCIAL_LINKS_JSON) {
@@ -16049,7 +16005,7 @@
         tiktok: '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M16.5 3a4.5 4.5 0 004.5 4.5v3a7.5 7.5 0 01-4.5-1.5v6.75a5.25 5.25 0 11-5.25-5.25c.35 0 .69.03 1.02.1v3.08a2.25 2.25 0 101.23 2.01V3h3z"/></svg>',
         facebook: '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13V9.5c0-.28.22-.5.5-.5z"/></svg>',
         youtube: '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M21.58 7.19a2.75 2.75 0 00-1.94-1.94C17.92 4.8 12 4.8 12 4.8s-5.92 0-7.64.45a2.75 2.75 0 00-1.94 1.94A28.7 28.7 0 002 12a28.7 28.7 0 00.42 4.81 2.75 2.75 0 001.94 1.94c1.72.45 7.64.45 7.64.45s5.92 0 7.64-.45a2.75 2.75 0 001.94-1.94A28.7 28.7 0 0022 12a28.7 28.7 0 00-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>',
-        pinterest: 'https://example.com/aryamarket-demo',
+        pinterest: 'demo1234',
         whatsapp: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>'
       };
 
@@ -16075,7 +16031,7 @@
     function renderWebsiteQRCode() {
       const container = document.getElementById('website-qr-container');
       if (!container) return;
-      const url = MockDB.settings.STORE_BASE_URL || 'https://aryamarket.sigitadi.id/';
+      const url = MockDB.settings.STORE_BASE_URL || 'https://sigitadi.id/demo/aryamarket/';
       container.innerHTML = generateQRCodeSVG(url, 100);
     }
 
@@ -16410,7 +16366,7 @@
         if (isGasRuntime) {
           const baseUrl = (AppState.publicConfig && AppState.publicConfig.STORE_BASE_URL
             ? AppState.publicConfig.STORE_BASE_URL
-            : 'https://aryamarket.sigitadi.id').replace(/\/+$/, '');
+            : 'https://sigitadi.id/demo/aryamarket').replace(/\/+$/, '');
           portalLink.href = baseUrl + '/#demo-admin';
         } else {
           portalLink.href = '#demo-admin';
@@ -19993,7 +19949,7 @@
           const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = (v !== undefined && v !== null) ? v : ''; };
           setV('cfg-brand-name', s.BRAND_NAME || 'AryaMarket');
           setV('cfg-wa-number', s.WA_NUMBER || '6200000000000');
-          setV('cfg-store-base-url', s.STORE_BASE_URL || 'https://aryamarket.sigitadi.id/');
+          setV('cfg-store-base-url', s.STORE_BASE_URL || 'https://sigitadi.id/demo/aryamarket/');
           setV('cfg-pin-super', s.PIN_SUPER_ADMIN || '');
           setV('cfg-pin-manager', s.PIN_STORE_MANAGER || '');
           setV('cfg-pin-cs', s.PIN_CUSTOMER_SERVICE || '');
@@ -20205,7 +20161,7 @@
       const payload = {
         BRAND_NAME: getV('cfg-brand-name'),
         WA_NUMBER: getV('cfg-wa-number'),
-        STORE_BASE_URL: getV('cfg-store-base-url') || 'https://aryamarket.sigitadi.id/',
+        STORE_BASE_URL: getV('cfg-store-base-url') || 'https://sigitadi.id/demo/aryamarket/',
         PIN_SUPER_ADMIN: superPin,
         PIN_STORE_MANAGER: getV('cfg-pin-manager'),
         PIN_CUSTOMER_SERVICE: getV('cfg-pin-cs'),
@@ -20959,3 +20915,4 @@
       initStorefrontApp();
     }
   </script>
+<a href="https://sigitadi.id/proyek/aryamarket" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#14532d;color:#fff;padding:8px 12px;border-radius:999px;font:600 12px system-ui;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25)">Demo portofolio - data contoh</a>
