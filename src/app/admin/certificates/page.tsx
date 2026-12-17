@@ -433,11 +433,11 @@ export default function AdminCertificatesPage() {
   });
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto pb-12">
+    <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--vt-edge-lo-2)] pb-4">
         <div>
-          <h1 className="text-2xl font-bold font-display text-[var(--vt-ink)] flex items-center gap-2">
+          <h1 className="text-xl sm:text-2xl font-bold font-heading tracking-tight flex items-center gap-2">
             <Award className="h-6 w-6 text-primary" />
             <span>Kelola Sertifikat &amp; Kredensial</span>
           </h1>

@@ -325,8 +325,8 @@ svg {
 @media (max-width: 640px) {
   /* Target sentuh caption jendela 24px terlalu kecil & rapat di mobile. */
   .vt-titlebar-btn {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
   }
 
   /* Cegah auto-zoom iOS saat fokus input (font <16px). */

@@ -159,14 +159,14 @@ export function OSCommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-start justify-center pt-[12vh] px-4"
+      className="fixed inset-0 z-[70] flex items-start justify-center pt-[12vh] px-4"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
     >
       <div className="fixed inset-0 bg-black/50" onClick={onClose} />
       <div className="relative w-full max-w-md vt-window bg-[var(--vt-chrome)] text-foreground shadow-2xl animate-in fade-in-50 zoom-in-95 duration-100">
-        <div className="flex items-center gap-2 px-3 py-2 border-b border-border">
+        <div className="flex items-center gap-2 px-3 py-2 min-h-[44px] sm:min-h-[32px] border-b border-border">
           <Search className="h-4 w-4 text-muted-foreground shrink-0" />
           <input
             ref={inputRef}
@@ -198,7 +198,7 @@ export function OSCommandPalette({
               type="button"
               onMouseEnter={() => setActiveIndex(i)}
               onClick={() => runAt(i)}
-              className={`w-full flex items-center gap-2 px-3 py-2 rounded-xs text-left text-xs font-mono font-bold cursor-pointer ${i === activeIndex ? "bg-[var(--vt-blue)] text-white" : "text-foreground hover:bg-muted"
+              className={`w-full flex items-center gap-2 px-3 py-2 min-h-[44px] sm:min-h-[32px] rounded-xs text-left text-xs font-mono font-bold cursor-pointer ${i === activeIndex ? "bg-[var(--vt-blue)] text-white" : "text-foreground hover:bg-muted"
                 }`}
             >
               {item.kind === "app" && item.icon ? (

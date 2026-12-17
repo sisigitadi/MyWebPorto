@@ -168,7 +168,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                 <span className="sm:hidden">Desktop</span>
               </Link>
               <div className="hidden lg:flex items-center gap-2 min-w-0 max-w-xs">
-                <span className="text-[var(--vt-ink)] font-bold">Address:</span>
+                <span className="text-[var(--vt-ink)] font-bold">{isEn ? "ADDRESS:" : "ALAMAT:"}</span>
                 <div
                   onClick={handleCopyAddress}
                   title={isEn ? "Click to copy address URL" : "Klik untuk menyalin alamat URL"}
@@ -212,7 +212,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
               <button
                 type="button"
                 onClick={() => setShowTrackerModal(true)}
-                className="vt-btn vt-btn-chrome px-2 sm:px-2.5 py-1 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer shadow-sm hover:border-[var(--vt-cyan)]"
+                className="vt-btn vt-btn-chrome px-2 sm:px-2.5 py-1 min-h-[44px] min-w-[44px] sm:min-h-[32px] sm:min-w-0 justify-center text-xs font-mono font-bold flex items-center gap-1 cursor-pointer shadow-sm hover:border-[var(--vt-cyan)]"
                 title={isEn ? "Track order status by invoice" : "Lacak status pesanan invoice"}
               >
                 <Search className="h-3.5 w-3.5 text-[var(--vt-cyan)]" />
@@ -224,7 +224,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                 <button
                   type="button"
                   onClick={() => setIsOpen(true)}
-                  className={`group vt-btn vt-btn-pink px-2 sm:px-3 py-1 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer shadow-md ${totalCount > 0 ? "animate-pulse ring-2 ring-primary" : ""
+                  className={`group vt-btn vt-btn-pink px-2 sm:px-3 py-1 min-h-[44px] sm:min-h-[32px] text-xs font-mono font-bold flex items-center gap-1 cursor-pointer shadow-md ${totalCount > 0 ? "animate-pulse ring-2 ring-primary" : ""
                     }`}
                   title={isEn ? "Open Shopping Cart" : "Buka Keranjang Belanja"}
                 >
@@ -319,7 +319,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
               <button
                 type="button"
                 onClick={() => setSelectedCategory("all")}
-                className={`px-2.5 py-2 sm:py-1 min-h-[40px] sm:min-h-0 text-[11px] font-bold rounded-xs cursor-pointer transition-colors shrink-0 ${selectedCategory === "all"
+                className={`px-2.5 py-2 sm:py-1 min-h-[44px] sm:min-h-0 text-[11px] font-bold rounded-xs cursor-pointer transition-colors shrink-0 ${selectedCategory === "all"
                   ? "bg-primary text-primary-foreground font-extrabold shadow-xs"
                   : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground border border-border/60"
                   }`}
@@ -345,7 +345,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-2.5 py-2 sm:py-1 min-h-[40px] sm:min-h-0 text-[11px] font-bold rounded-xs cursor-pointer transition-colors shrink-0 ${selectedCategory.toLowerCase() === cat.toLowerCase()
+                    className={`px-2.5 py-2 sm:py-1 min-h-[44px] sm:min-h-0 text-[11px] font-bold rounded-xs cursor-pointer transition-colors shrink-0 ${selectedCategory.toLowerCase() === cat.toLowerCase()
                       ? "bg-primary text-primary-foreground font-extrabold shadow-xs"
                       : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground border border-border/60"
                       }`}
@@ -408,7 +408,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                               <Package className="h-5 w-5 text-[#ffd400] shrink-0" />
                             )}
                             <div className="min-w-0">
-                              <span className="font-bold font-display line-clamp-2 text-xs sm:text-sm break-words">
+                              <span className="font-bold font-heading line-clamp-2 text-xs sm:text-sm break-words">
                                 {title}
                               </span>
                               <span className="text-[10px] text-muted-foreground block sm:hidden">
@@ -552,7 +552,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                             type="button"
                             onClick={() => buyNow(product)}
                             disabled={isOutOfStock}
-                            className="flex-1 min-w-0 vt-btn vt-btn-pink py-2 px-2 text-xs font-bold text-white justify-center items-center gap-1.5 cursor-pointer disabled:opacity-40"
+                            className="flex-1 min-w-0 vt-btn vt-btn-pink py-2 min-h-[44px] sm:min-h-0 px-2 text-xs font-bold text-white justify-center items-center gap-1.5 cursor-pointer disabled:opacity-40"
                           >
                             <Zap className="h-3.5 w-3.5 shrink-0" />
                             <span className="truncate">{isEn ? "BUY NOW" : "Beli Langsung"}</span>
@@ -562,7 +562,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                               type="button"
                               onClick={() => handleAddToCart(product)}
                               disabled={isOutOfStock}
-                              className="vt-btn vt-btn-chrome p-2 text-xs font-bold inline-flex items-center justify-center cursor-pointer disabled:opacity-40 shrink-0"
+                              className="vt-btn vt-btn-chrome p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 text-xs font-bold inline-flex items-center justify-center cursor-pointer disabled:opacity-40 shrink-0"
                               title={justAddedId === product.id ? (isEn ? "Added!" : "Ditambahkan!") : (isEn ? "Add to Cart" : "Tambah ke Keranjang")}
                             >
                               {justAddedId === product.id ? (
@@ -574,7 +574,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                           )}
                           <Link
                             href={productUrl}
-                            className="vt-btn vt-btn-chrome p-2 text-xs font-bold inline-flex items-center justify-center shrink-0"
+                            className="vt-btn vt-btn-chrome p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 text-xs font-bold inline-flex items-center justify-center shrink-0"
                             title={isEn ? "View Details" : "Lihat Detail"}
                           >
                             <ArrowUpRight className="h-4 w-4" />
