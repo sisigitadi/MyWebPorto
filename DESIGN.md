@@ -33,3 +33,10 @@ Mengikuti hierarki tipografi yang sudah dikonfigurasi pada proyek:
 ## Motion & Interactivity
 - **Dial Setting**: MOTION 2
 - **Behaviors**: Animasi terminal CRT (efek scanline halus dan pengetikan teks), perpindahan/fokus jendela retro, transisi buka-tutup dialog, serta feedback interaktif pada setiap kontrol.
+
+## Aturan UI/UX Mengikat
+Standar tunggal layout/format/UI/UX ada di `docs/UI_UX_RULES.md`
+(navigasi kembali `DetailBackNav`, tier dialog S/M/L, tangga container,
+target sentuh 44/36px, kartu/katalog, halaman sistem, checklist merge).
+Setiap halaman/window/dialog baru wajib mengikutinya; audit terakhir
+`docs/audit-uiux-2026-12-17.md`.

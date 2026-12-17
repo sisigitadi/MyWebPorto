@@ -3,13 +3,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
   Calendar,
   Clock,
   Tag,
   Mail,
   FileText,
-  Monitor,
   User,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -21,6 +19,7 @@ import { FormattedText } from "@/components/public/formatted-text";
 import { ArticleData, ProfileData } from "@/lib/dummy-data";
 import { prefillContact, CONTACT_SECTION_HREF } from "@/lib/contact-link";
 import { ShareButton } from "@/components/public/share-button";
+import { DetailBackNav } from "@/components/public/detail-back-nav";
 import { agencyUrlForService, inviteLabelForService, serviceForArticle } from "@/lib/landing-pages";
 export interface RelatedArticlePreview {
   id: string;
@@ -108,34 +107,13 @@ export function ArticleDetailContent({
   return (
     <div ref={containerRef} className="py-4 sm:py-8 md:py-14 w-full vt-crt-on">
       <div className="max-w-4xl mx-auto px-2 sm:px-6 space-y-6">
-        {/* Navigation Bar: Single Row Compact */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <Button
-            asChild
-            size="sm"
-            className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-2 sm:px-3 py-2 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
-          >
-            <Link href="/">
-              <Monitor className="h-3.5 w-3.5 text-primary" />
-              <span className="hidden md:inline">{t.article_detail_back_desktop}</span>
-              <span className="hidden sm:inline md:hidden">{isEn ? "Desktop OS" : "Desktop OS"}</span>
-              <span className="sm:hidden">Desktop</span>
-            </Link>
-          </Button>
-
-          <Button
-            asChild
-            size="sm"
-            className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-2 sm:px-3 py-2 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
-          >
-            <Link href="/#artikel">
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">{t.article_detail_back_articles}</span>
-              <span className="hidden sm:inline md:hidden">{isEn ? "Articles" : "Artikel"}</span>
-              <span className="sm:hidden">{isEn ? "Articles" : "Artikel"}</span>
-            </Link>
-          </Button>
-        </div>
+        <DetailBackNav
+          isEn={isEn}
+          backHref="/artikel"
+          backLabel={t.article_detail_back_articles}
+          backLabelMedium={isEn ? "All Articles" : "Semua Artikel"}
+          backLabelShort={isEn ? "Articles" : "Artikel"}
+        />
 
         {/* Main Article Document Window */}
         <OSWindow
@@ -147,7 +125,7 @@ export function ArticleDetailContent({
           <div className="article-detail-section space-y-6">
             {/* Reading progress */}
             <div
-              className="sticky top-0 z-10 -mx-1 h-1.5 rounded bg-muted/60 border border-border/60 overflow-hidden"
+              className="sticky top-[60px] z-10 -mx-1 h-1.5 rounded bg-muted/60 border border-border/60 overflow-hidden"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={100}

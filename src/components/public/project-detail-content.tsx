@@ -2,7 +2,8 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
-import { ArrowLeft, ExternalLink, Calendar, Mail, Terminal, Monitor, FileText } from "lucide-react";
+import { ExternalLink, Calendar, Mail, Terminal, FileText } from "lucide-react";
+import { DetailBackNav } from "@/components/public/detail-back-nav";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useTranslation } from "@/lib/i18n";
@@ -118,34 +119,13 @@ export function ProjectDetailContent({
   return (
     <div ref={containerRef} className="py-4 sm:py-8 md:py-14 vt-crt-on">
       <div className="max-w-5xl mx-auto px-2 sm:px-6 space-y-6">
-        {/* Navigation Bar: sticky agar selalu terlihat saat scroll fullscreen */}
-        <div className="sticky top-0 z-20 -mx-2 sm:mx-0 px-2 sm:px-0 py-2 bg-[var(--vt-paper)]/95 backdrop-blur border-b border-border/60 flex items-center gap-1.5 sm:gap-2">
-          <Button
-            asChild
-            size="sm"
-            className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-2 sm:px-3 py-2 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
-          >
-            <Link href="/">
-              <Monitor className="h-3.5 w-3.5 text-primary" />
-              <span className="hidden md:inline">{language === "en" ? "Back to Desktop OS" : "Kembali ke Desktop OS"}</span>
-              <span className="hidden sm:inline md:hidden">{language === "en" ? "Desktop OS" : "Desktop OS"}</span>
-              <span className="sm:hidden">Desktop</span>
-            </Link>
-          </Button>
-
-          <Button
-            asChild
-            size="sm"
-            className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-2 sm:px-3 py-2 font-mono text-xs font-bold gap-1 cursor-pointer border-primary/30 shrink-0"
-          >
-            <Link href="/proyek">
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">{t.detail_back_all}</span>
-              <span className="hidden sm:inline md:hidden">{language === "en" ? "All Projects" : "Semua Proyek"}</span>
-              <span className="sm:hidden">{language === "en" ? "Projects" : "Proyek"}</span>
-            </Link>
-          </Button>
-        </div>
+        <DetailBackNav
+          isEn={isEnglish}
+          backHref="/proyek"
+          backLabel={t.detail_back_all}
+          backLabelMedium={isEnglish ? "All Projects" : "Semua Proyek"}
+          backLabelShort={isEnglish ? "Projects" : "Proyek"}
+        />
 
         {/* Main Project OS Window */}
         <OSWindow

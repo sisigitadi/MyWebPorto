@@ -205,7 +205,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
               <button
                 type="button"
                 onClick={() => setIsOpen(true)}
-                className={`group vt-btn vt-btn-pink px-3.5 py-2 text-xs font-mono font-bold flex items-center gap-2 cursor-pointer shadow-md transition-all ${totalCount > 0 ? "animate-pulse ring-2 ring-primary" : ""
+                className={`group vt-btn vt-btn-pink min-h-[44px] px-3.5 py-2 text-xs font-mono font-bold flex items-center gap-2 cursor-pointer shadow-md transition-all ${totalCount > 0 ? "animate-pulse ring-2 ring-primary" : ""
                   }`}
                 title={language === "en" ? "Open Shopping Cart" : "Buka Keranjang Belanja"}
               >
@@ -625,7 +625,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                                 disabled={isOutOfStock}
                                 onClick={() => handleAddToCart(product)}
                                 aria-label={language === "en" ? `Add ${product.title} to shopping cart` : `Tambah ${product.title} ke keranjang belanja`}
-                                className={`vt-btn px-2.5 py-2 font-bold justify-center items-center gap-1 cursor-pointer transition-colors shrink-0 ${isAdded
+                                className={`vt-btn min-h-[44px] min-w-[44px] px-2.5 py-2 font-bold justify-center items-center gap-1 cursor-pointer transition-colors shrink-0 ${isAdded
                                   ? "bg-emerald-700 text-white font-extrabold"
                                   : "vt-btn-chrome text-foreground hover:bg-muted"
                                   }`}

@@ -84,7 +84,7 @@ export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps
                 className="vt-btn vt-btn-chrome px-2 sm:px-3 py-1 min-h-[44px] sm:min-h-[32px] text-xs font-bold text-foreground inline-flex items-center items-center gap-1 shrink-0"
               >
                 <Monitor className="h-3.5 w-3.5 text-primary" />
-                <span className="hidden md:inline">{isEn ? "Back to Desktop OS" : "Kembali ke Menu Desktop"}</span>
+                <span className="hidden md:inline">{isEn ? "Back to Desktop OS" : "Kembali ke Desktop OS"}</span>
                 <span className="hidden sm:inline md:hidden">{isEn ? "Desktop OS" : "Desktop OS"}</span>
                 <span className="sm:hidden">Desktop</span>
               </Link>
@@ -194,7 +194,7 @@ export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps
 
                       <div className="space-y-2 flex-1">
                         <Link href={`/proyek/${project.slug}`}>
-                          <h2 className="text-base font-bold font-heading tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-2 break-words">
+                          <h2 className="text-base sm:text-lg font-bold font-heading tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-2 break-words">
                             {title}
                           </h2>
                         </Link>

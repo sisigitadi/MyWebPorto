@@ -3,12 +3,10 @@
 import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ArrowUpRight,
   ExternalLink,
   Package,
   ShoppingCart,
-  Monitor,
   MessageCircle,
   Sparkles,
   Tag,
@@ -31,6 +29,7 @@ import { buildAgencyHubBriefWhatsAppUrl } from "@/lib/whatsapp-order";
 import { storeName, platformLabelFromUrl } from "@/lib/store";
 import { getProductSlug } from "@/lib/product-link";
 import { ProductShareModal } from "@/components/public/product-share-modal";
+import { DetailBackNav } from "@/components/public/detail-back-nav";
 import { getStoreConfig, StoreConfig } from "@/lib/order-actions";
 import { toast } from "sonner";
 import gsap from "gsap";
@@ -118,64 +117,42 @@ export function ProductDetailContent({
   return (
     <div ref={containerRef} className="min-h-full pt-4 pb-24 sm:py-8 md:py-14 vt-crt-on">
       <div className="max-w-4xl mx-auto px-2 sm:px-6 space-y-6">
-        {/* Navigation Bar with Cart & Share Access - Single Row Compact */}
-        <div className="flex items-center justify-between gap-1.5 sm:gap-2">
-          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-            <Button
-              asChild
-              size="sm"
-              className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-2 sm:px-3 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
-            >
-              <Link href="/">
-                <Monitor className="h-3.5 w-3.5 text-primary" />
-                <span className="hidden md:inline">{isEn ? "Back to Desktop OS" : "Kembali ke Desktop OS"}</span>
-                <span className="hidden sm:inline md:hidden">{isEn ? "Desktop OS" : "Desktop OS"}</span>
-                <span className="sm:hidden">Desktop</span>
-              </Link>
-            </Button>
+        <DetailBackNav
+          isEn={isEn}
+          backHref="/toko"
+          backLabel={isEn ? `Back to ${storeName(isEn)}` : `Kembali ke ${storeName(isEn)}`}
+          backLabelMedium={storeName(isEn)}
+          backLabelShort={isEn ? "Store" : "Toko"}
+          trailing={(
+            <>
+          {/* Share & Promo Kit Button */}
+          <Button
+            type="button"
+            onClick={() => setShareModalOpen(true)}
+            size="sm"
+            className="vt-btn vt-btn-chrome min-h-[44px] md:min-h-[36px] px-2 sm:px-3 font-mono text-xs font-bold gap-1 cursor-pointer"
+          >
+            <Share2 className="h-3.5 w-3.5 text-primary" />
+            <span className="hidden sm:inline">{isEn ? "Share & Promo" : "Bagikan"}</span>
+          </Button>
 
-            <Button
-              asChild
-              size="sm"
-              className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-2 sm:px-3 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
-            >
-              <Link href="/#produk">
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span className="hidden md:inline">{isEn ? `Back to ${storeName(isEn)}` : `Kembali ke ${storeName(isEn)}`}</span>
-                <span className="hidden sm:inline md:hidden">{storeName(isEn)}</span>
-                <span className="sm:hidden">{isEn ? "Store" : "Toko"}</span>
-              </Link>
-            </Button>
-          </div>
-
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Share & Promo Kit Button */}
-            <Button
+          {/* Cart Button */}
+          {enableStoreCart && !storeConfig?.whatsappOnlyMode && (
+            <button
               type="button"
-              onClick={() => setShareModalOpen(true)}
-              size="sm"
-              className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-2 sm:px-3 font-mono text-xs font-bold gap-1 cursor-pointer"
+              onClick={() => setIsOpen(true)}
+              className="vt-btn vt-btn-pink min-h-[44px] md:min-h-[36px] px-2.5 sm:px-3 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer shadow-sm"
             >
-              <Share2 className="h-3.5 w-3.5 text-primary" />
-              <span className="hidden sm:inline">{isEn ? "Share & Promo" : "Bagikan"}</span>
-            </Button>
-
-            {/* Cart Button */}
-            {enableStoreCart && !storeConfig?.whatsappOnlyMode && (
-              <button
-                type="button"
-                onClick={() => setIsOpen(true)}
-                className="vt-btn vt-btn-pink min-h-[44px] sm:min-h-8 sm:h-8 px-2.5 sm:px-3 text-xs font-mono font-bold flex items-center gap-1 cursor-pointer shadow-sm"
-              >
-                <ShoppingCart className="h-3.5 w-3.5" />
-                <span className="hidden xs:inline">{isEn ? "Cart" : "Keranjang"}</span>
-                <span className="px-1.5 py-0.2 rounded-xs bg-white text-black font-extrabold text-[10px]">
-                  {totalCount}
-                </span>
-              </button>
-            )}
-          </div>
-        </div>
+              <ShoppingCart className="h-3.5 w-3.5" />
+              <span className="hidden xs:inline">{isEn ? "Cart" : "Keranjang"}</span>
+              <span className="px-1.5 py-0.2 rounded-xs bg-white text-black font-extrabold text-[10px]">
+                {totalCount}
+              </span>
+            </button>
+          )}
+            </>
+          )}
+        />
 
         <OSWindow
           className="product-detail-panel"

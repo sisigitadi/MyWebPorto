@@ -114,22 +114,49 @@ describe("SEO/GEO halaman layanan", () => {
 });
 
 describe("navigasi kembali halaman layanan", () => {
-  it("semua halaman layanan + narasumber punya tombol Kembali ke Desktop OS", async () => {
-    const { readFileSync } = await import("node:fs");
+  it("semua detail memakai DetailBackNav dua tombol (Desktop OS + Semua X)", async () => {
+    const { readFileSync, existsSync } = await import("node:fs");
     const read = (p: string) => readFileSync(p, "utf8");
-    const button = read("src/components/public/back-to-desktop.tsx");
-    expect(button).toContain('href="/"');
-    expect(button).toContain("Kembali ke Desktop OS");
-    expect(button).toContain("Back to Desktop OS");
-    // LandingPageContent dipakai 10 halaman layanan, NarasumberContent 1 halaman.
-    expect(read("src/components/public/landing-page-content.tsx")).toContain("<BackToDesktop");
-    expect(read("src/components/public/narasumber-content.tsx")).toContain("<BackToDesktop");
-    // Detail proyek/artikel sudah punya nav bar Desktop OS sendiri.
-    expect(read("src/components/public/project-detail-content.tsx")).toContain("Kembali ke Desktop OS");
-    expect(read("src/components/public/article-detail-content.tsx")).toContain("article_detail_back_desktop");
-    // Detail sertifikat (dialog) punya nav yang sama: Desktop OS + semua sertifikat.
+    // Satu komponen navigasi kembali; salinan lama tidak boleh hidup lagi.
+    const nav = read("src/components/public/detail-back-nav.tsx");
+    expect(nav).toContain('href="/"');
+    expect(nav).toContain("Kembali ke Desktop OS");
+    expect(nav).toContain("Back to Desktop OS");
+    expect(nav).toContain("sticky top-0 z-20");
+    expect(nav).toContain("min-h-[44px] md:min-h-[36px]");
+    expect(existsSync("src/components/public/back-to-desktop.tsx")).toBe(false);
+    // Layanan + narasumber: tombol kedua ke semua layanan (anchor, tanpa hub).
+    for (const f of [
+      "src/components/public/landing-page-content.tsx",
+      "src/components/public/narasumber-content.tsx",
+    ]) {
+      const src = read(f);
+      expect(src, f).toContain("<DetailBackNav");
+      expect(src, f).toContain('backHref="/#layanan"');
+      expect(src, f).toContain("Kembali ke Semua Layanan");
+      expect(src, f).toContain("Back to All Services");
+    }
+    // Detail lain: target katalog, bukan anchor beranda.
+    expect(read("src/components/public/project-detail-content.tsx")).toContain('backHref="/proyek"');
+    expect(read("src/components/public/article-detail-content.tsx")).toContain('backHref="/artikel"');
+    expect(read("src/components/public/product-detail-content.tsx")).toContain('backHref="/toko"');
+    expect(read("src/app/(public)/order/[invoice]/page.tsx")).toContain('backHref="/toko"');
+    // Label menyimpang dilarang (docs/UI_UX_RULES.md §1).
+    const translations = read("src/lib/translations.ts");
+    expect(translations).toContain('article_detail_back_articles: "Kembali ke Semua Artikel"');
+    expect(translations).not.toContain("Daftar Artikel");
+    expect(read("src/components/public/projects-catalog-content.tsx")).not.toContain("Kembali ke Menu Desktop");
+    expect(read("src/components/public/products-catalog-content.tsx")).not.toContain('"Kembali ke Desktop"');
+    // Aturan tegas + laporan audit ada di repo dan dirujuk DESIGN/AGENTS.
+    expect(read("docs/UI_UX_RULES.md")).toContain("DetailBackNav");
+    expect(read("DESIGN.md")).toContain("docs/UI_UX_RULES.md");
+    expect(read("AGENTS.md")).toContain("docs/UI_UX_RULES.md");
+    // Halaman sistem 404/error bergaya OS dengan jalan pulang 44px.
+    expect(read("src/app/not-found.tsx")).toContain("Kembali ke Desktop OS");
+    expect(read("src/app/error.tsx")).toContain("Kembali ke Desktop OS");
+    // Detail sertifikat (dialog) memakai nav yang sama, menutup dialog.
     const certSection = read("src/components/public/certificates-section.tsx");
-    expect(certSection).toContain("certs_catalog_back_desktop");
+    expect(certSection).toContain('variant="dialog"');
     expect(certSection).toContain("certs_detail_back_all");
     expect(certSection).toContain("setSelectedCert(null)");
     // Layout sertifikat = pola kartu proyek: media 16/10, grid 2/3 kolom,
@@ -137,7 +164,10 @@ describe("navigasi kembali halaman layanan", () => {
     // melayang yang menutupi teks di bawahnya).
     expect(certSection).toContain("aspect-[16/10]");
     expect(certSection).toContain("grid-cols-1 sm:grid-cols-2 lg:grid-cols-3");
-    expect(certSection).toContain("max-w-2xl sm:max-w-2xl");
+    expect(certSection).toContain("max-w-xl sm:max-w-xl max-h-[90dvh]");
+    expect(certSection).toContain("max-h-[36dvh] sm:max-h-[40dvh]");
+    expect(certSection).not.toContain("max-w-2xl sm:max-w-2xl");
+    expect(certSection).not.toContain("92dvh");
     expect(certSection).toContain("min-h-0 overflow-y-auto");
     expect(certSection).not.toContain("sticky top-0");
     expect(certSection).not.toContain("aspect-[4/3]");
@@ -213,10 +243,10 @@ describe("CTA Agency & Profil aksesibel", () => {
       "src/components/public/narasumber-content.tsx",
       "src/components/public/project-detail-content.tsx",
       "src/components/public/article-detail-content.tsx",
-      "src/components/public/back-to-desktop.tsx",
+      "src/components/public/detail-back-nav.tsx",
     ]) {
       const src = read(f);
-      if (!f.endsWith("back-to-desktop.tsx")) expect(src, f).toContain("vt-btn-pink");
+      if (!f.endsWith("detail-back-nav.tsx")) expect(src, f).toContain("vt-btn-pink");
       expect(src, f).toContain("min-h-[44px]");
       expect(src, f).not.toMatch(/vt-btn[^"]*\bh-[89]\b/);
       expect(src, f).not.toMatch(/vt-btn[^"]*\bh-10\b/);

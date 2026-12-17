@@ -163,7 +163,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                 className="vt-btn vt-btn-chrome px-2 sm:px-3 py-1 min-h-[44px] sm:min-h-[32px] text-xs font-bold text-foreground inline-flex items-center items-center gap-1 shrink-0"
               >
                 <Monitor className="h-3.5 w-3.5 text-primary" />
-                <span className="hidden md:inline">{isEn ? "Back to Desktop" : "Kembali ke Desktop"}</span>
+                <span className="hidden md:inline">{isEn ? "Back to Desktop OS" : "Kembali ke Desktop OS"}</span>
                 <span className="hidden sm:inline md:hidden">{isEn ? "Desktop" : "Desktop"}</span>
                 <span className="sm:hidden">Desktop</span>
               </Link>
@@ -439,7 +439,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                                 type="button"
                                 onClick={() => handleAddToCart(product)}
                                 disabled={isOutOfStock}
-                                className="vt-btn vt-btn-chrome px-2 py-1 text-[11px] font-bold cursor-pointer disabled:opacity-40 inline-flex items-center"
+                                className="vt-btn vt-btn-chrome min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] px-2 py-1 text-[11px] font-bold cursor-pointer disabled:opacity-40 inline-flex items-center justify-center"
                                 title={
                                   justAddedId === product.id
                                     ? isEn
@@ -461,13 +461,13 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                               type="button"
                               onClick={() => buyNow(product)}
                               disabled={isOutOfStock}
-                              className="vt-btn vt-btn-pink px-2.5 py-1 text-[11px] font-bold cursor-pointer disabled:opacity-40"
+                              className="vt-btn vt-btn-pink min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold cursor-pointer disabled:opacity-40 inline-flex items-center"
                             >
                               <span>{isEn ? "Buy" : "Beli"}</span>
                             </button>
                             <Link
                               href={productUrl}
-                              className="vt-btn vt-btn-chrome px-2 py-1 text-[11px] font-bold inline-flex items-center"
+                              className="vt-btn vt-btn-chrome min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] px-2 py-1 text-[11px] font-bold inline-flex items-center justify-center"
                               title="Lihat Detail"
                             >
                               <ArrowUpRight className="h-3 w-3" />
@@ -484,7 +484,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
             /* =======================================================
                GRID VIEW
                ======================================================= */
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {filteredProducts.map((product, index) => {
                 const title = isEn && product.titleEn ? product.titleEn : product.title;
                 const description = isEn && product.descriptionEn ? product.descriptionEn : product.description;
@@ -502,12 +502,12 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                           : `Release: Ready // Instant Delivery`
                       }
                       className="h-full flex-1 shadow-sm hover:border-primary/50 transition-colors"
-                      bodyClassName="flex flex-col justify-between h-full space-y-3.5 p-3 sm:p-4"
+                      bodyClassName="flex flex-col justify-between h-full space-y-4 p-3 sm:p-4"
                     >
                       <div className="space-y-3">
                         {/* Thumbnail */}
                         {product.thumbnailUrl && (
-                          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xs border border-border bg-black/40">
+                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xs border border-border bg-black/40">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={product.thumbnailUrl}
@@ -524,11 +524,11 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
 
                         <div>
                           <Link href={productUrl} className="group block">
-                            <h2 className="font-bold text-base font-heading text-[var(--vt-ink)] group-hover:text-primary transition-colors line-clamp-2 mb-1">
+                            <h2 className="font-bold text-base sm:text-lg font-heading text-[var(--vt-ink)] group-hover:text-primary transition-colors line-clamp-2 mb-1">
                               {title}
                             </h2>
                           </Link>
-                          <p className="text-xs font-mono text-[var(--vt-ink-soft)] line-clamp-2 leading-relaxed">
+                          <p className="text-xs sm:text-sm font-mono text-[var(--vt-ink-soft)] line-clamp-2 leading-relaxed">
                             {description}
                           </p>
                         </div>
