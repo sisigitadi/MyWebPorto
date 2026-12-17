@@ -142,6 +142,31 @@ describe("navigasi kembali halaman layanan", () => {
     expect(certSection).not.toContain("sticky top-0");
     expect(certSection).not.toContain("aspect-[4/3]");
     expect(certSection).not.toContain("max-w-3xl");
+    // Konsistensi lintas bagian: ritme section beranda, judul katalog,
+    // target sentuh address bar/nav detail, wrapper detail seragam.
+    for (const f of [
+      "src/components/public/featured-projects-section.tsx",
+      "src/components/public/services-section.tsx",
+      "src/components/public/articles-section.tsx",
+      "src/components/public/testimonials-section.tsx",
+      "src/components/public/products-section.tsx",
+      "src/components/public/contact-section.tsx",
+      "src/components/public/certificates-section.tsx",
+    ]) {
+      expect(read(f), f).toContain('"py-8 md:py-14"');
+    }
+    for (const f of [
+      "src/components/public/projects-catalog-content.tsx",
+      "src/components/public/articles-catalog-content.tsx",
+      "src/components/public/products-catalog-content.tsx",
+    ]) {
+      const src = read(f);
+      expect(src, f).toContain("text-2xl sm:text-3xl md:text-4xl font-extrabold font-display");
+      expect(src, f).toContain("min-h-[44px] sm:min-h-[32px]");
+    }
+    expect(read("src/components/public/product-detail-content.tsx")).not.toContain("vt-btn-chrome h-8");
+    expect(read("src/components/public/project-detail-content.tsx")).toContain("py-4 sm:py-8 md:py-14");
+    expect(read("src/components/public/article-detail-content.tsx")).toContain("py-4 sm:py-8 md:py-14");
   });
 });
 

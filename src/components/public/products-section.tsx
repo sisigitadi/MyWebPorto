@@ -447,7 +447,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
             </div>
           </OSWindow>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {displayedProducts.map((product, index) => {
               const title = language === "en" && product.titleEn ? product.titleEn : product.title;
               const description =
@@ -534,7 +534,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                             {product.category}
                           </span>
                         )}
-                        <h3 className="text-base font-bold font-mono text-[var(--vt-ink)] leading-snug">
+                        <h3 className="text-base sm:text-lg font-bold font-heading text-[var(--vt-ink)] leading-snug">
                           <Link href={productUrl} className="hover:underline underline-offset-2">
                             {title}
                           </Link>

@@ -312,7 +312,7 @@ export function ContactSection({ profile, compact = false, bare = false }: Conta
               <span className="h-2 w-2 rounded-full bg-[var(--vt-blue)] animate-pulse" />
               <span>{t.contact_eyebrow}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight text-[var(--vt-ink)]">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-display tracking-tight text-[var(--vt-ink)]">
               {t.contact_title}
             </h2>
             <p className="text-xs sm:text-sm font-mono text-[var(--vt-ink)] font-bold mt-1 max-w-2xl">

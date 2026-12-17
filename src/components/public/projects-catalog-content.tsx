@@ -81,7 +81,7 @@ export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps
             <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
               <Link
                 href="/"
-                className="vt-btn vt-btn-chrome px-2 sm:px-3 py-1 text-xs font-bold text-foreground inline-flex items-center gap-1 shrink-0"
+                className="vt-btn vt-btn-chrome px-2 sm:px-3 py-1 min-h-[44px] sm:min-h-[32px] text-xs font-bold text-foreground inline-flex items-center items-center gap-1 shrink-0"
               >
                 <Monitor className="h-3.5 w-3.5 text-primary" />
                 <span className="hidden md:inline">{isEn ? "Back to Desktop OS" : "Kembali ke Menu Desktop"}</span>
@@ -126,7 +126,7 @@ export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps
                 badge={isEn ? "PROJECTS" : "PROYEK"}
                 thumbnailUrl="/proyek/opengraph-image"
                 buttonText={isEn ? "Share" : "Bagikan"}
-                className="vt-btn vt-btn-chrome text-xs font-mono font-bold px-2 sm:px-3 py-1"
+                className="vt-btn vt-btn-chrome text-xs font-mono font-bold px-2 sm:px-3 py-1 min-h-[44px] sm:min-h-[32px] inline-flex items-center"
               />
               <span className="hidden md:inline-flex items-center gap-1.5">
                 <Terminal className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
@@ -141,7 +141,7 @@ export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-ping" />
               <span>{t.projects_page_badge}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading tracking-tight text-foreground">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-display tracking-tight text-[var(--vt-ink)]">
               {t.projects_page_title}
             </h1>
             <p className="text-xs sm:text-sm text-[var(--vt-ink)] font-medium font-mono max-w-2xl mobile-safe-text">
@@ -194,7 +194,7 @@ export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps
 
                       <div className="space-y-2 flex-1">
                         <Link href={`/proyek/${project.slug}`}>
-                          <h2 className="text-sm md:text-base font-bold font-mono tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-2 break-words">
+                          <h2 className="text-base font-bold font-heading tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-2 break-words">
                             {title}
                           </h2>
                         </Link>

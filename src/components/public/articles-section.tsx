@@ -150,7 +150,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
     <section
       ref={sectionRef}
       id="artikel"
-      className={`relative scroll-mt-14 ${compact ? "py-2 sm:py-4" : "py-12 md:py-20"}`}
+      className={`relative scroll-mt-14 ${compact ? "py-2 sm:py-4" : "py-8 md:py-14"}`}
     >
       <div className="max-w-7xl mx-auto px-2 sm:px-4 mobile-safe-copy">
         {/* Section Header */}
@@ -423,7 +423,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                           href={`/artikel/${article.slug}`}
                           className="group block min-w-0"
                         >
-                          <h3 className="font-bold text-lg font-heading text-[var(--vt-ink)] leading-snug group-hover:text-[var(--vt-blue)] transition-colors line-clamp-2 mb-2 mobile-safe-text">
+                          <h3 className="font-bold text-base sm:text-lg font-heading text-[var(--vt-ink)] leading-snug group-hover:text-[var(--vt-blue)] transition-colors line-clamp-2 mb-2 mobile-safe-text">
                             {title}
                           </h3>
                         </Link>

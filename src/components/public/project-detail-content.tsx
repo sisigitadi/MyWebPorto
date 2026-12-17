@@ -116,10 +116,10 @@ export function ProjectDetailContent({
   const primaryServiceSlug = primaryService.href.replace(/^\//, "");
 
   return (
-    <div ref={containerRef} className="py-6 md:py-10 vt-crt-on">
-      <div className="max-w-5xl mx-auto px-3 sm:px-6 space-y-6">
+    <div ref={containerRef} className="py-4 sm:py-8 md:py-14 vt-crt-on">
+      <div className="max-w-5xl mx-auto px-2 sm:px-6 space-y-6">
         {/* Navigation Bar: sticky agar selalu terlihat saat scroll fullscreen */}
-        <div className="sticky top-0 z-20 -mx-3 sm:mx-0 px-3 sm:px-0 py-2 bg-[var(--vt-paper)]/95 backdrop-blur border-b border-border/60 flex items-center gap-1.5 sm:gap-2">
+        <div className="sticky top-0 z-20 -mx-2 sm:mx-0 px-2 sm:px-0 py-2 bg-[var(--vt-paper)]/95 backdrop-blur border-b border-border/60 flex items-center gap-1.5 sm:gap-2">
           <Button
             asChild
             size="sm"

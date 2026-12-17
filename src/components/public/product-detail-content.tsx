@@ -116,15 +116,15 @@ export function ProductDetailContent({
     : product.priceFormatted || "Gratis / Diskusi";
 
   return (
-    <div ref={containerRef} className="min-h-full py-6 pb-20 sm:py-10 vt-crt-on">
-      <div className="max-w-4xl mx-auto px-3 sm:px-6 space-y-5">
+    <div ref={containerRef} className="min-h-full pt-4 pb-24 sm:py-8 md:py-14 vt-crt-on">
+      <div className="max-w-4xl mx-auto px-2 sm:px-6 space-y-6">
         {/* Navigation Bar with Cart & Share Access - Single Row Compact */}
         <div className="flex items-center justify-between gap-1.5 sm:gap-2">
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
             <Button
               asChild
               size="sm"
-              className="vt-btn vt-btn-chrome h-8 px-2 sm:px-3 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
+              className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-2 sm:px-3 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
             >
               <Link href="/">
                 <Monitor className="h-3.5 w-3.5 text-primary" />
@@ -137,7 +137,7 @@ export function ProductDetailContent({
             <Button
               asChild
               size="sm"
-              className="vt-btn vt-btn-chrome h-8 px-2 sm:px-3 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
+              className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-2 sm:px-3 font-mono text-xs font-bold gap-1 cursor-pointer shrink-0"
             >
               <Link href="/#produk">
                 <ArrowLeft className="h-3.5 w-3.5" />
@@ -154,7 +154,7 @@ export function ProductDetailContent({
               type="button"
               onClick={() => setShareModalOpen(true)}
               size="sm"
-              className="vt-btn vt-btn-chrome h-8 px-2 sm:px-3 font-mono text-xs font-bold gap-1 cursor-pointer"
+              className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-2 sm:px-3 font-mono text-xs font-bold gap-1 cursor-pointer"
             >
               <Share2 className="h-3.5 w-3.5 text-primary" />
               <span className="hidden sm:inline">{isEn ? "Share & Promo" : "Bagikan"}</span>

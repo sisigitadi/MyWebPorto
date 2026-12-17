@@ -51,7 +51,7 @@ export function TestimonialsSection({ testimonials: propTestimonials, compact = 
     <section
       ref={containerRef}
       id="testimoni"
-      className={`relative scroll-mt-14 ${compact ? "py-2 sm:py-4" : "py-12 md:py-20"}`}
+      className={`relative scroll-mt-14 ${compact ? "py-2 sm:py-4" : "py-8 md:py-14"}`}
     >
       <div className="max-w-7xl mx-auto px-2 sm:px-4">
         {/* Section Heading */}

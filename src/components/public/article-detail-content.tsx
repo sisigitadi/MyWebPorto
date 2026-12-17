@@ -106,8 +106,8 @@ export function ArticleDetailContent({
     ? `Hello ${profile.name || "Sigit"},\n\nI just read your article "${title}" and would love to share thoughts/inquire about it.`
     : `Halo ${profile.name || "Sigit"},\n\nSaya baru saja membaca artikel "${title}" dan tertarik untuk berdiskusi/bertanya lebih lanjut.`;
   return (
-    <div ref={containerRef} className="py-8 md:py-14 w-full vt-crt-on">
-      <div className="max-w-4xl mx-auto px-3 sm:px-6 space-y-6">
+    <div ref={containerRef} className="py-4 sm:py-8 md:py-14 w-full vt-crt-on">
+      <div className="max-w-4xl mx-auto px-2 sm:px-6 space-y-6">
         {/* Navigation Bar: Single Row Compact */}
         <div className="flex items-center gap-1.5 sm:gap-2">
           <Button
