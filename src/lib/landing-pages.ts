@@ -998,6 +998,7 @@ export function servicesForProject(slug: string): ServiceLink[] {
   if (/(glosarium|glossary)/.test(hay)) return [SVC.evaluasi, SVC.aiTrainer];
   if (/(ctf)/.test(hay)) return [SVC.audit, SVC.umkm];
   if (/(smartcv|smartexpense|job-hunter|jobhunter)/.test(hay)) return [SVC.integrasi, SVC.webApp];
+  if (/(training-wbk|security-awareness)/.test(hay)) return [SVC.narasumber, SVC.audit];
   if (/(agency)/.test(hay)) return [SVC.webApp, SVC.otomasi];
   if (/(halaqah)/.test(hay)) return [SVC.otomasi, SVC.webApp];
   if (/(isp)/.test(hay)) return [SVC.webApp, SVC.otomasi];
