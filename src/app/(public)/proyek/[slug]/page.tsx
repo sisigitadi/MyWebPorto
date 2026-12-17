@@ -164,6 +164,8 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
   const faqItems = extractFaqFromContent(project.description);
   const faqSchema = buildFaqPageSchema(faqItems);
 
+  // Tanpa `offers`/harga: halaman proyek adalah studi kasus, bukan
+  // penawaran jual — harga karangan (mis. 0) menyesatkan mesin pencari.
   const softwareAppSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -178,11 +180,6 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
       "@type": "Person",
       name: profile.name,
       url: baseUrl,
-    },
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
     },
     featureList: project.techStack?.join(", "),
     softwareRequirements: project.techStack?.join(", "),

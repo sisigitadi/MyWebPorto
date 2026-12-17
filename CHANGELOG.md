@@ -4,6 +4,13 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added: Halaman Proyek Agency Hub (/proyek/agency-hub)
+
+- **Proyek terkurasi di kode (`src/lib/code-projects.ts`)**: Agency Hub tampil di katalog, beranda, detail `/proyek/agency-hub`, sitemap, dan `llms.txt` lewat penggabungan `mergeCodeProjects` pada daftar publik `getProjects()` — pola yang sama dengan artikel kode. Baris database dengan slug yang sama tetap menang, dan daftar admin tidak ikut digabung. Konten dwibahasa POV orang pertama menjelaskan logika alur (permintaan, proposal, portal klien, daftar pekerjaan bersama, dokumen), keputusan UI/UX, dan stack (HTML/CSS/JavaScript, Google Apps Script, Sheets, Drive, WhatsApp klik-untuk-kirim) tanpa angka hasil atau klaim harga. CTA demo mengarah ke `https://agency.sigitadi.id/?demo=1`; cover lokal `public/proyek/agency-hub.svg`.
+- **CTA layanan proyek Agency Hub** kini utama ke pembuatan aplikasi web, lalu otomasi workflow (`servicesForProject`).
+- **Skema SoftwareApplication halaman proyek** tidak lagi mengklaim `offers` harga 0 — halaman proyek adalah studi kasus, bukan penawaran jual.
+- **Pengujian**: `tests/code-projects.test.ts` baru (5 test); statistik README disinkronkan (66 file / 741 test).
+
 ### Fixed: Halaman Publik Menggantung Saat DB Macet (Data Cache + Pool Serverless)
 
 - **Akar masalah**: halaman publik `force-dynamic` membaca database di setiap request (beranda: 9 getter katalog/settings sekaligus). Query yang macet tidak pernah mencapai blok `catch` getter, sehingga halaman menggantung sampai timeout platform (terukur 14 Des 2026: `/toko` & beranda >20 detik tanpa TTFB; halaman layanan statis <1 detik). Pool `postgres.js` `max: 10` per instance serverless memperparah antrean koneksi pooler.
