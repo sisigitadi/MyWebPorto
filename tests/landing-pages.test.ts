@@ -106,7 +106,7 @@ describe("SEO/GEO halaman layanan", () => {
     expect(servicesForProject("aryamarket")[1].href).toBe("/pembuatan-website");
     // AryaMarket juga masuk halaman layanan sebagai contoh terkait.
     for (const slug of ["pembuatan-web-app", "pembuatan-website"]) {
-      expect(getLandingPage(slug)?.related.map((r) => r.href)).toContain("/proyek/aryamarket");
+      expect((getLandingPage(slug).related ?? []).map((r) => r.href)).toContain("/proyek/aryamarket");
     }
     expect(servicesForProject("a-r-y-a")[0].href).toBe("/konsultan-wazuh-siem");
     expect(servicesForProject("proyek-baru")[0].href).toBe("/pembuatan-web-app");
