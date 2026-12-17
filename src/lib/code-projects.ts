@@ -129,7 +129,83 @@ Yes, with the flow adapted: service types, work stages, and documents follow you
   updatedAt: "2026-12-17T01:30:00.000Z",
 };
 
-export const CODE_PROJECTS: ProjectData[] = [AGENCY_HUB_PROJECT];
+
+export const ARYAMARKET_PROJECT: ProjectData = {
+  id: "code-aryamarket",
+  slug: "aryamarket",
+  title: "AryaMarket: Demo E-Commerce Fashion",
+  titleEn: "AryaMarket: Fashion E-Commerce Demo",
+  summary: "Demo toko fashion yang saya siapkan untuk portofolio: katalog, keranjang, checkout, pelacakan pesanan, dan konsol admin berjalan dengan data contoh di browser pengunjung.",
+  summaryEn: "A fashion store demo I prepared for my portfolio: catalogue, cart, checkout, order tracking, and an admin console running on sample data in the visitor's browser.",
+  description: `AryaMarket adalah versi demo portofolio dari pola toko fashion yang saya bangun: etalase editorial, katalog produk, keranjang, checkout, pelacakan pesanan, dan konsol admin dalam satu antarmuka. Saya mengganti nama dan seluruh datanya menjadi contoh fiktif, jadi pengunjung bisa mencoba alurnya tanpa menyentuh data bisnis atau pelanggan mana pun.
+
+Buka [demo AryaMarket](https://sigitadi.id/demo/aryamarket/) untuk mencobanya langsung. Untuk konsol admin demo, gunakan operator bebas dan PIN demo1234.
+
+## Yang bisa dicoba
+
+Pengunjung bisa menelusuri katalog, membuka detail produk, memilih varian, memasukkan barang ke keranjang, menghitung ongkir contoh, lalu menyelesaikan checkout contoh. Pesanan yang dibuat tersimpan hanya di browser pengunjung. Di sisi admin, demo yang sama memperlihatkan pengelolaan katalog, stok, pesanan, promo, konten etalase, dan pengaturan toko dengan data contoh.
+
+Saya sengaja mempertahankan tampilan dan alur aslinya supaya calon klien bisa menilai UI/UX-nya apa adanya: hierarki katalog, tombol yang jelas di ponsel, formulir checkout yang tidak berputar-putar, dan status pesanan yang mudah dibaca. Yang berubah hanya identitas dan datanya.
+
+## Keamanan demo
+
+Demo ini tidak terhubung ke backend, database, spreadsheet, atau akun WhatsApp sungguhan. Nomor, email, tautan marketplace, dan PIN di dalamnya adalah contoh. Perubahan pengunjung tersimpan di penyimpanan browser mereka sendiri dan bisa hilang bila data browser dibersihkan.
+
+Pola toko seperti ini saya tawarkan lewat [pembuatan website](/pembuatan-website) dan [pembuatan aplikasi web](/pembuatan-web-app), disesuaikan dengan katalog, pembayaran, pengiriman, dan proses operasional masing-masing bisnis.
+
+## Pertanyaan Umum
+
+### Apakah AryaMarket toko sungguhan?
+
+Bukan. AryaMarket adalah demo portofolio dengan produk, harga, pesanan, dan kontak contoh.
+
+### Apakah checkout demo mengirim pesanan ke penjual?
+
+Tidak. Checkout hanya mensimulasikan alur di browser pengunjung dan tidak mengirim data ke server saya.
+
+### Bisakah pola ini dibuat untuk toko saya?
+
+Bisa. Katalog, pembayaran, pengiriman, marketplace, dan adminnya disesuaikan dengan kebutuhan toko Anda. Mulai dari halaman [pembuatan website](/pembuatan-website) atau email x@sigitadi.id.`,
+  descriptionEn: `AryaMarket is the portfolio demo version of a fashion store pattern I built: an editorial storefront, product catalogue, cart, checkout, order tracking, and an admin console in one interface. I changed the name and replaced all data with fictional samples, so visitors can try the flow without touching any business or customer data.
+
+Open the [AryaMarket demo](https://sigitadi.id/demo/aryamarket/) to try it directly. For the demo admin console, use any operator name and PIN demo1234.
+
+## What you can try
+
+Visitors can browse the catalogue, open product details, choose variants, add items to the cart, calculate sample shipping, and complete a sample checkout. Orders created stay only in the visitor's browser. On the admin side, the same demo shows catalogue, stock, order, promotion, storefront content, and store settings management with sample data.
+
+I deliberately kept the original look and flow so prospective clients can judge the UI/UX as it is: catalogue hierarchy, clear buttons on phones, a checkout form that does not loop around, and readable order status. Only the identity and data changed.
+
+## Demo safety
+
+This demo is not connected to any real backend, database, spreadsheet, or WhatsApp account. The numbers, email, marketplace links, and PIN inside it are samples. Visitor changes are stored in their own browser storage and may disappear when browser data is cleared.
+
+I offer this store pattern through [website development](/pembuatan-website) and [web application development](/pembuatan-web-app), adapted to each business's catalogue, payments, shipping, and operations.
+
+## Frequently Asked Questions
+
+### Is AryaMarket a real store?
+
+No. AryaMarket is a portfolio demo with sample products, prices, orders, and contacts.
+
+### Does the demo checkout send an order to a seller?
+
+No. Checkout only simulates the flow in the visitor's browser and sends no data to my server.
+
+### Can this pattern be built for my store?
+
+Yes. The catalogue, payments, shipping, marketplaces, and admin are adapted to your store. Start from the [website development](/pembuatan-website) page or email x@sigitadi.id.`,
+  thumbnailUrl: "/proyek/aryamarket.svg",
+  techStack: ["HTML", "CSS", "JavaScript", "PWA", "Local Storage"],
+  demoUrl: "https://sigitadi.id/demo/aryamarket/",
+  featured: true,
+  published: true,
+  order: 1,
+  createdAt: "2026-12-17",
+  updatedAt: "2026-12-17T02:25:00.000Z",
+};
+
+export const CODE_PROJECTS: ProjectData[] = [AGENCY_HUB_PROJECT, ARYAMARKET_PROJECT];
 
 /**
  * Gabungkan proyek kode ke daftar publik: slug yang sudah ada di
