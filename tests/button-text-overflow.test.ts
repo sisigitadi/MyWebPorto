@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 
 // Regresi 17 Des 2026: label panjang ("Minta Penawaran Aplikasi Web",
-// "Jasa Pembuatan Aplikasi Web Next.js") keluar dari kotak tombol karena
+// "Jasa Pembuatan Aplikasi Web") keluar dari kotak tombol karena
 // pola Button bersama memakai whitespace-nowrap + tinggi tetap h-10.
 describe("teks tombol tidak keluar kotak", () => {
   it("Button bersama membungkus teks dan tingginya menyesuaikan isi", () => {
