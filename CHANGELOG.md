@@ -2573,3 +2573,4 @@ mengindeksnya.
 ## [v2.6.0] - 2026-09-12
 - Final hardening v2 (CSP tanpa `unsafe-eval`, COOP/CORP, validasi max-length + slug regex, IndexNow admin-only).
 - OG preview dinamis, chip editor tag/tech-stack, Terminal AI + Sigit_Bot NLP.
+
