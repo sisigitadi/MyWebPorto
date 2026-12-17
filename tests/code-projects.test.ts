@@ -59,4 +59,4 @@ describe("proyek terkurasi di kode (Agency Hub)", () => {
 
 describe("AryaMarket demo", () => { it("terbit dengan demo data contoh", () => { expect(ARYAMARKET_PROJECT.slug).toBe("aryamarket"); expect(ARYAMARKET_PROJECT.demoUrl).toBe("https://aryamarket.sigitadi.id/"); expect(ARYAMARKET_PROJECT.description).toContain("data contoh"); }); });
 
-describe("Training WBK", () => { it("terbit dengan demo portal pelatihan", () => { expect(TRAINING_WBK_PROJECT.slug).toBe("training-wbk"); expect(TRAINING_WBK_PROJECT.demoUrl).toBe("https://trainingwbk.sigitadi.id/"); expect(TRAINING_WBK_PROJECT.description).toContain("10 lab"); expect(TRAINING_WBK_PROJECT.description).toContain("](/narasumber)"); }); });
+describe("Training WBK", () => { it("terbit dengan demo portal pelatihan", () => { expect(TRAINING_WBK_PROJECT.slug).toBe("training-wbk"); expect(TRAINING_WBK_PROJECT.demoUrl).toBe("https://trainingwbk.sigitadi.id/"); expect(TRAINING_WBK_PROJECT.description).toContain("Sepuluh lab"); expect(TRAINING_WBK_PROJECT.description).toContain("](/narasumber)"); }); });
