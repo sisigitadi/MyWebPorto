@@ -28,6 +28,16 @@ describe("teks tombol tidak keluar kotak", () => {
     expect(css).toContain(".vt-btn > svg");
   });
 
+  // Regresi lanjutan 17 Des 2026: kartu terkait memotong judul/deskripsi
+  // dengan truncate/line-clamp sehingga tampil titik-titik. Judul dan
+  // deskripsi harus membungkus utuh di dalam kartu.
+  it("kartu proyek/artikel terkait tampil utuh, tidak dipotong titik-titik", () => {
+    const src = read("src/components/public/project-detail-content.tsx");
+    expect(src).not.toContain("truncate");
+    expect(src).not.toContain("line-clamp");
+    expect(src).toContain("[overflow-wrap:anywhere]");
+  });
+
   it("tombol sertifikat dan label ikon desktop tidak nowrap", () => {
     expect(read("src/components/public/certificates-section.tsx")).not.toContain(
       "whitespace-nowrap"
