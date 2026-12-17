@@ -219,7 +219,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
               <button
                 type="button"
                 onClick={() => setViewMode("sheet")}
-                className="vt-btn vt-btn-chrome h-8 px-2.5 font-mono text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[32px] px-2.5 font-mono text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
                 title="Buka pratinjau lembar faktur formal A4"
               >
                 <FileText className="h-3.5 w-3.5" />
@@ -229,7 +229,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="vt-btn vt-btn-pink h-8 px-3 font-mono text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer text-white shadow-xs hover:brightness-110"
+                className="vt-btn vt-btn-pink min-h-[44px] sm:min-h-[32px] px-3 font-mono text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer text-white shadow-xs hover:brightness-110"
                 title="Cetak faktur resmi asli standar A4 / PDF"
               >
                 <Printer className="h-3.5 w-3.5" />

@@ -46,7 +46,7 @@ export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps
             <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
               <Link
                 href="/"
-                className="vt-btn vt-btn-chrome px-2 sm:px-3 py-1 text-xs font-bold text-foreground inline-flex items-center gap-1 shrink-0"
+                className="vt-btn vt-btn-chrome px-2 sm:px-3 py-1 min-h-[44px] sm:min-h-[32px] text-xs font-bold text-foreground inline-flex items-center items-center gap-1 shrink-0"
               >
                 <Monitor className="h-3.5 w-3.5 text-primary" />
                 <span className="hidden md:inline">{t.articles_back}</span>
@@ -92,7 +92,7 @@ export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps
                 badge={isEn ? "ARTICLES" : "ARTIKEL"}
                 thumbnailUrl="/artikel/opengraph-image"
                 buttonText={isEn ? "Share" : "Bagikan"}
-                className="vt-btn vt-btn-chrome text-xs font-mono font-bold px-2 sm:px-3 py-1"
+                className="vt-btn vt-btn-chrome text-xs font-mono font-bold px-2 sm:px-3 py-1 min-h-[44px] sm:min-h-[32px] inline-flex items-center"
               />
               <span className="text-[11px] text-muted-foreground font-bold hidden sm:inline">
                 FORMAT: ARTICLE_INDEX_V2.5
@@ -176,7 +176,7 @@ export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps
 
                         {/* Title */}
                         <Link href={`/artikel/${article.slug}`}>
-                          <h2 className="text-lg font-bold font-heading text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                          <h2 className="text-base font-bold font-heading text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
                             {title}
                           </h2>
                         </Link>

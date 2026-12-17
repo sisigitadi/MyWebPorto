@@ -234,7 +234,7 @@ export function CertificatesSection({
               </span>
             </div>
 
-            <h4 className="text-sm md:text-base font-bold font-heading tracking-tight text-[var(--vt-ink)] leading-snug break-words">
+            <h4 className="text-base font-bold font-heading tracking-tight text-[var(--vt-ink)] leading-snug break-words">
               {title}
             </h4>
             <p className="text-xs font-mono font-bold text-primary break-words">{issuer}</p>
@@ -280,7 +280,7 @@ export function CertificatesSection({
     <section
       ref={sectionRef}
       id="sertifikat"
-      className={`relative scroll-mt-14 ${compact ? "py-2 sm:py-4" : standalone ? "py-2" : "py-6 md:py-10"}`}
+      className={`relative scroll-mt-14 ${compact ? "py-2 sm:py-4" : standalone ? "py-2" : "py-8 md:py-14"}`}
     >
       <div className={standalone ? "w-full space-y-6" : "max-w-7xl mx-auto px-2 sm:px-4 space-y-6"}>
         {/* Explorer Address Bar Banner */}
@@ -327,7 +327,7 @@ export function CertificatesSection({
             <Award className="h-4 w-4 shrink-0" />
             <span>{t.certs_badge}</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading tracking-tight text-[var(--vt-ink)]">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-display tracking-tight text-[var(--vt-ink)]">
             {t.certs_title}
           </h2>
           <p className="text-xs sm:text-sm font-mono text-[var(--vt-ink)] font-medium mt-1 max-w-2xl">

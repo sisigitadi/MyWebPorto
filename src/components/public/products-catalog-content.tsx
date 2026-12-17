@@ -160,7 +160,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
             <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
               <Link
                 href="/"
-                className="vt-btn vt-btn-chrome px-2 sm:px-3 py-1 text-xs font-bold text-foreground inline-flex items-center gap-1 shrink-0"
+                className="vt-btn vt-btn-chrome px-2 sm:px-3 py-1 min-h-[44px] sm:min-h-[32px] text-xs font-bold text-foreground inline-flex items-center items-center gap-1 shrink-0"
               >
                 <Monitor className="h-3.5 w-3.5 text-primary" />
                 <span className="hidden md:inline">{isEn ? "Back to Desktop" : "Kembali ke Desktop"}</span>
@@ -206,7 +206,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                 badge={isEn ? "STORE" : "TOKO"}
                 thumbnailUrl="/toko/opengraph-image"
                 buttonText={isEn ? "Share" : "Bagikan"}
-                className="vt-btn vt-btn-chrome text-xs font-mono font-bold px-2 sm:px-3 py-1"
+                className="vt-btn vt-btn-chrome text-xs font-mono font-bold px-2 sm:px-3 py-1 min-h-[44px] sm:min-h-[32px] inline-flex items-center"
               />
 
               <button
@@ -524,7 +524,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
 
                         <div>
                           <Link href={productUrl} className="group block">
-                            <h2 className="font-bold text-base font-display text-[var(--vt-ink)] group-hover:text-primary transition-colors line-clamp-1 mb-1">
+                            <h2 className="font-bold text-base font-heading text-[var(--vt-ink)] group-hover:text-primary transition-colors line-clamp-2 mb-1">
                               {title}
                             </h2>
                           </Link>

@@ -88,7 +88,7 @@ export function ServicesSection({ services: propServices, profile, compact = fal
     <section
       ref={sectionRef}
       id="layanan"
-      className={`relative scroll-mt-14 ${compact ? "py-2 sm:py-4" : "py-12 md:py-20"}`}
+      className={`relative scroll-mt-14 ${compact ? "py-2 sm:py-4" : "py-8 md:py-14"}`}
     >
       <div className="max-w-7xl mx-auto px-2 sm:px-4">
         {/* Section Header Window Wrapper */}
@@ -180,7 +180,7 @@ export function ServicesSection({ services: propServices, profile, compact = fal
                     <ServiceSchematic service={service} index={index} />
 
                     {/* Title */}
-                    <h3 className="text-base sm:text-lg font-bold font-mono text-[var(--vt-ink)] leading-snug">
+                    <h3 className="text-base sm:text-lg font-bold font-heading text-[var(--vt-ink)] leading-snug">
                       {service.href ? (
                         <a href={service.href} className="hover:underline underline-offset-4">
                           {title}

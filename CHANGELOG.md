@@ -4,6 +4,16 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Audit Konsistensi Layout Semua Bagian Publik
+
+- **Ruang lingkup audit**: beranda/profil (hero, proyek unggulan, layanan, artikel, toko, testimoni, kontak, sertifikat), katalog proyek/artikel/toko/sertifikat, detail proyek/artikel/produk, halaman layanan + narasumber, dan pelacak order.
+- **Ritme section beranda diseragamkan** ke `py-8 md:py-14` (sebelumnya proyek unggulan/sertifikat `py-6 md:py-10`, layanan/artikel/testimoni `py-12 md:py-20`); judul kontak dilengkapi `md:text-4xl` seperti section lain.
+- **Judul katalog** proyek/artikel/toko/sertifikat kini sama: `text-2xl sm:text-3xl md:text-4xl font-extrabold font-display`; judul kartu katalog `text-base font-heading` (sebelumnya campuran mono/display dan `text-sm`–`text-lg`), judul kartu beranda `text-base sm:text-lg font-heading`, gap grid toko beranda `gap-4 sm:gap-6`.
+- **Target sentuh**: tombol address bar katalog proyek/artikel/toko dan nav detail produk + pelacak order kini minimal 44px di HP (`sm:min-h-[32px]`), menyamai katalog sertifikat dan detail proyek/artikel.
+- **Wrapper detail** proyek/artikel/produk diseragamkan `py-4 sm:py-8 md:py-14` + `px-2 sm:px-6` (produk tetap menyisakan ruang bawah untuk bar beli tetap di HP); lebar baca detail dipertahankan (proyek `max-w-5xl`, artikel/produk `max-w-4xl`) karena fungsi bacanya berbeda.
+- **Sudah konsisten, tidak diubah**: hero/profil (judul extrabold display, CTA 44px), halaman layanan/narasumber (wrapper + CTA 44px), grid katalog `1/sm:2/lg:3`, media kartu 16/10 (artikel 16/9 dipertahankan sebagai cover editorial).
+- **Pengujian**: asersi konsistensi ditambahkan ke test yang sudah ada di `tests/landing-pages.test.ts` (jumlah test tidak berubah).
+
 ### Changed: Layout Sertifikat Disamakan dengan Katalog Proyek
 
 - **Audit mendalam** membandingkan `/sertifikat` + dialog detail dengan katalog/detail proyek dan artikel: kartu sorotan sertifikat sebelumnya full-width per item (jendela OS sendiri, media 4/3, deskripsi panjang), kartu arsip media 4/3 dengan tombol bertumpuk, address bar katalog membungkus dua baris tinggi di HP, dan dialog detail `max-w-3xl` dengan nav sticky melayang yang menutupi teks saat isi di-scroll.
