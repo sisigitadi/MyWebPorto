@@ -135,9 +135,9 @@ export function buildLlmsTxt(input: {
       ? [
           "## Toko",
           "",
-          ...products
-            .slice(0, 20)
-            .map((p) => {
+          // Semua produk tayang dimuat (tanpa batas 20) agar produk afiliasi
+          // berikutnya tidak hilang dari llms.txt saat katalog membesar.
+          ...products.map((p) => {
               const sum = cleanSummary(p.summary);
               return `- [${p.title}](${baseUrl}/toko/${p.slug})${sum ? `: ${sum}` : ""}`;
             }),
