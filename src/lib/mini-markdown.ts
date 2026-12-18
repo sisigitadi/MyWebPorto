@@ -10,6 +10,8 @@
  * streaming) ditampilkan apa adanya sebagai teks literal, bukan diformat.
  */
 
+import { isSafeLinkHref } from "@/lib/url-safety";
+
 export type MdInline =
   | { type: "text"; text: string }
   | { type: "bold"; children: MdInline[] }
@@ -76,7 +78,11 @@ export function parseInline(input: string): MdInline[] {
     const link = LINK_RE.exec(rest);
     if (link) {
       flush();
-      nodes.push({ type: "link", text: link[1], url: link[2] });
+      if (isSafeLinkHref(link[2])) {
+        nodes.push({ type: "link", text: link[1], url: link[2] });
+      } else {
+        nodes.push({ type: "text", text: link[1] });
+      }
       i += link[0].length;
       continue;
     }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { isSafePaymentProofUrl, isSafeProjectUrl } from "@/lib/url-safety";
 import {
   ArrowUpRight,
   Briefcase,
@@ -186,7 +187,7 @@ export function OrderDetailDialog({
                 </Table>
               </div>
 
-              {selectedOrder.paymentProofUrl && (
+              {selectedOrder.paymentProofUrl && isSafePaymentProofUrl(selectedOrder.paymentProofUrl) && (
                 <div className="p-3 bg-[var(--vt-edge-lo-1)] border border-[var(--vt-edge-lo-2)] rounded-xs space-y-2">
                   <div className="flex items-center justify-between text-xs font-bold">
                     <div className="flex items-center gap-2">
@@ -260,7 +261,7 @@ export function OrderDetailDialog({
                     <Briefcase className="h-3.5 w-3.5" />
                     <span>Tautan Pengiriman / Akses Unduhan / Workspace</span>
                   </div>
-                  {editProjectUrl && (
+                  {editProjectUrl && isSafeProjectUrl(editProjectUrl) && (
                     <a
                       href={editProjectUrl}
                       target="_blank"
@@ -352,7 +353,7 @@ export function OrderDetailDialog({
               <span>Pratinjau Bukti Transfer</span>
             </DialogTitle>
           </DialogHeader>
-          {proofZoomUrl && (
+          {proofZoomUrl && isSafePaymentProofUrl(proofZoomUrl) && (
             <div className="space-y-3">
               <div className="max-h-[70vh] overflow-auto rounded border border-border bg-black/20 flex items-center justify-center p-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

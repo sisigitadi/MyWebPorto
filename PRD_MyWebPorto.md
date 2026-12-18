@@ -8,7 +8,7 @@ MyWebPorto / KaryaProfilKu
 
 ### Deskripsi Singkat
 
-MyWebPorto adalah website portofolio pribadi berbasis Next.js 15 yang menggabungkan personal branding, katalog proyek, layanan profesional, produk, testimoni, artikel teknis, dan panel admin CMS. Area publik memakai pengalaman retro desktop "SigitOS" agar identitas visual terasa kuat, sementara konten tetap dibuat crawlable melalui SSR fallback, metadata SEO, dan structured data.
+MyWebPorto adalah website portofolio pribadi berbasis Next.js 16 yang menggabungkan personal branding, katalog proyek, layanan profesional, produk, testimoni, artikel teknis, dan panel admin CMS. Area publik memakai pengalaman retro desktop "SigitOS" agar identitas visual terasa kuat, sementara konten tetap dibuat crawlable melalui SSR fallback, metadata SEO, dan structured data.
 
 ### Tujuan Produk
 
@@ -39,7 +39,7 @@ MyWebPorto adalah website portofolio pribadi berbasis Next.js 15 yang menggabung
 - Detail artikel `/artikel/[slug]`.
 - Panel admin `/admin`.
 - CRUD profil, proyek, layanan, produk, testimoni, dan artikel.
-- Sistem Order WhatsApp terpadu: keranjang belanja, checkout modal, transfer bank multi-rekening/QRIS, unggah bukti bayar, format invoice `INV-DDMMYYYY-XXXX`, dan pelacakan pesanan publik `/order`.
+- Sistem Order WhatsApp terpadu: keranjang belanja, checkout modal, transfer bank multi-rekening/QRIS, unggah bukti bayar, format invoice `INV-DDMMYYYY-XXXXXX` (kompatibel sufiks 4-8 alfanumerik), dan pelacakan pesanan publik `/order`.
 - Universal Bot Engine & TTS Audio Sanitizer: penyatuan knowledge base antara WhatsApp Bot, RetroBot, dan Terminal CRT dengan pembersihan ucapan audio dari simbol/emoji.
 - Konten bilingual untuk beberapa field Indonesia/Inggris.
 - Terjemahan ID -> EN opt-in per field melalui tombol di form admin (bukan otomatis saat menyimpan).

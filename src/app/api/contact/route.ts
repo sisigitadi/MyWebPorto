@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { contactPayloadSchema, sendContactViaBrevo } from "@/lib/contact-brevo";
 import { cleanupRateLimits, rateLimit } from "@/lib/rate-limit";
+import { extractClientIp } from "@/lib/client-ip";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -8,12 +9,6 @@ export const dynamic = "force-dynamic";
 const POST_LIMIT = 5;
 const POST_WINDOW_MS = 10 * 60_000;
 const MAX_BODY_BYTES = 16_000;
-
-function clientIp(req: NextRequest): string {
-  const fwd = req.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim();
-  return req.headers.get("x-real-ip") || "unknown";
-}
 
 /** Menolak metode GET secara eksplisit agar kontrak endpoint jelas. */
 export async function GET() {
@@ -25,7 +20,7 @@ export async function GET() {
 
 /** Menerima pengiriman form kontak publik dan meneruskannya ke Brevo API v3. */
 export async function POST(req: NextRequest) {
-  const ip = clientIp(req);
+  const ip = extractClientIp(req.headers, "unknown");
   const rl = rateLimit(`contact:${ip}`, POST_LIMIT, POST_WINDOW_MS);
   cleanupRateLimits();
 

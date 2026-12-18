@@ -163,7 +163,7 @@ export default function AdminTestimonialsPage() {
 
   const fetchTestimonials = async () => {
     try {
-      const data = await getTestimonials();
+      const data = await getTestimonials({ includeUnpublished: true });
       if (data) {
         setTestimonials(data);
       }

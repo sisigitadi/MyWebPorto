@@ -9,6 +9,7 @@ import { resolveCloudAIConfig, isCloudAIConfigEnabled, getAnswerStyleBudget } fr
 import { getApiStyle } from "@/lib/ai-providers";
 import { resolveFeatures } from "@/lib/features-config";
 import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
+import { extractClientIp } from "@/lib/client-ip";
 import { isPublished, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
 import {
   buildWhatsAppBotKnowledge,
@@ -27,12 +28,6 @@ const MAX_HISTORY = 4; // pasang user+assistant terakhir
 // Streaming butuh Node runtime (ReadableStream fetch), bukan Edge.
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-function clientIp(req: NextRequest): string {
-  const fwd = req.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim();
-  return req.headers.get("x-real-ip") || "unknown";
-}
 
 interface ChatTurn {
   role: "user" | "assistant";
@@ -84,7 +79,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const ip = clientIp(req);
+  const ip = extractClientIp(req.headers, "unknown");
   const rl = rateLimit(`retrobot:${ip}`, POST_LIMIT, POST_WINDOW_MS);
   cleanupRateLimits();
 

@@ -3,6 +3,13 @@ import { normalizeStringArray, sanitizeNarrativeMarkdown } from "@/lib/text-norm
 import { ValidationError, sanitizeError } from "@/lib/error-utils";
 import { catalogUrl } from "@/lib/indexnow";
 import robots from "@/app/robots";
+import { extractClientIp } from "@/lib/client-ip";
+import {
+  isSafeLinkHref,
+  isSafeMediaPath,
+  isSafePaymentProofUrl,
+  isSafeProjectUrl,
+} from "@/lib/url-safety";
 
 describe("normalizeStringArray", () => {
   it("handles native arrays and trims/filters empty values", () => {
@@ -116,5 +123,37 @@ describe("robots.ts & catalogUrl('toko')", () => {
 
   it("supports 'toko' in catalogUrl", () => {
     expect(catalogUrl("toko").endsWith("/toko")).toBe(true);
+  });
+});
+
+describe("Security hardening helpers (client-ip & url-safety)", () => {
+  it("extractClientIp ignores cf-connecting-ip unless TRUST_CLOUDFLARE_PROXY=true", () => {
+    const prev = process.env.TRUST_CLOUDFLARE_PROXY;
+    try {
+      delete process.env.TRUST_CLOUDFLARE_PROXY;
+      const headers = new Headers({
+        "cf-connecting-ip": "203.0.113.99",
+        "x-real-ip": "198.51.100.10",
+        "x-forwarded-for": "198.51.100.20, 10.0.0.1",
+      });
+      expect(extractClientIp(headers)).toBe("198.51.100.10");
+
+      process.env.TRUST_CLOUDFLARE_PROXY = "true";
+      expect(extractClientIp(headers)).toBe("203.0.113.99");
+    } finally {
+      if (prev === undefined) delete process.env.TRUST_CLOUDFLARE_PROXY;
+      else process.env.TRUST_CLOUDFLARE_PROXY = prev;
+    }
+  });
+
+  it("validates URL safety across media paths, payment proofs, project URLs, and markdown links", () => {
+    expect(isSafeMediaPath("/api/media/550e8400-e29b-41d4-a716-446655440000")).toBe(true);
+    expect(isSafeMediaPath("https://evil.com/x.png")).toBe(false);
+    expect(isSafePaymentProofUrl("https://cdn.example.com/proof.png")).toBe(true);
+    expect(isSafePaymentProofUrl("javascript:alert(1)")).toBe(false);
+    expect(isSafeProjectUrl("https://agency.sigitadi.id/job/1")).toBe(true);
+    expect(isSafeProjectUrl("data:text/html,1")).toBe(false);
+    expect(isSafeLinkHref("mailto:x@sigitadi.id")).toBe(true);
+    expect(isSafeLinkHref("//evil.com")).toBe(false);
   });
 });

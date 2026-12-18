@@ -188,7 +188,7 @@ export async function getSystemStatus(): Promise<SystemStatus> {
       ]);
       latencyMs = Date.now() - start;
       reachable = true;
-      dbDetail = `Terhubung (${latencyMs} ms). Migrasi: drizzle/0000–0010 (termasuk 0003_product_slugs, 0004_audit_logs, 0005_publish_at, 0006_shop, 0007_purchase_fields, 0008_settings, 0009_availability_badge, 0010_media_library).`;
+      dbDetail = `Terhubung (${latencyMs} ms). Migrasi: drizzle/0000–0014 (termasuk 0003_product_slugs, 0004_audit_logs, 0005_publish_at, 0006_shop, 0007_purchase_fields, 0008_settings, 0009_availability_badge, 0010_media_library, 0011_visitor_analytics, 0012_orders_customers, 0013_enable_rls, 0014_certificates).`;
     } catch (err) {
       latencyMs = Date.now() - start;
       dbDetail = `Gagal dijangkau: ${err instanceof Error ? err.message.slice(0, 160) : "unknown"}. Cek sslmode=require + npm run db:push.`;
@@ -305,7 +305,7 @@ export async function getSystemStatus(): Promise<SystemStatus> {
     mediaAudit,
     observability: {
       tracing: {
-        header: "x-request-id (UUID per request, diset di src/middleware.ts:31).",
+        header: "x-request-id (UUID per request, diset di src/proxy.ts).",
         middleware: "Non-admin /admin/* dicatat console.warn dengan route + userId (tanpa PII berlebih).",
         limitation: "Belum dikirim ke Sentry/Log Drains — korelasi manual via log server/Vercel Logs.",
       },
@@ -316,7 +316,7 @@ export async function getSystemStatus(): Promise<SystemStatus> {
           "src/lib/error-utils.ts — sanitizeError() mask + slice(0,500)",
           "src/lib/storage.ts — putMedia/listMediaItems/getMedia gagal query media table",
           "src/lib/translate.ts — Google/MyMemory fallback gagal",
-          "src/middleware.ts:24 — non-admin access denied",
+          "src/proxy.ts — proteksi rute /admin & /api/admin (non-admin 404 fail-closed)",
         ],
         sanitization: "Allowlist pesan aman, stack/env tidak pernah ke klien.",
         persistence: "Mutasi admin persisten di tabel audit_logs (fallback local-store, retensi 500). Error teknis: console server + sanitizeError(). Langkah lanjut: Sentry/Log Drains.",

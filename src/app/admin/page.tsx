@@ -62,8 +62,8 @@ export default async function AdminDashboardPage() {
       8_000,
       "admin:projects"
     ).catch(() => []),
-    withTimeout(getServices(), 8_000, "admin:services").catch(() => []),
-    withTimeout(getProducts(), 8_000, "admin:products").catch(() => []),
+    withTimeout(getServices({ includeUnpublished: true }), 8_000, "admin:services").catch(() => []),
+    withTimeout(getProducts({ includeUnpublished: true }), 8_000, "admin:products").catch(() => []),
     withTimeout(getOrders(), 8_000, "admin:orders").catch(() => ({
       success: false,
       orders: [],

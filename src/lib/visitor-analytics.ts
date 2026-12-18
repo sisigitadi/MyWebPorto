@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { sql, desc, eq, and, gte } from "drizzle-orm";
 import { db, isDbConnected } from "@/db";
 import { visitorHits } from "@/db/schema";
+import { extractClientIp, getVisitorSalt } from "@/lib/client-ip";
 
 function toRows<T>(result: unknown): T[] {
   if (Array.isArray(result)) return result as T[];
@@ -93,7 +94,7 @@ export function parseUserAgent(ua: string | null | undefined): ParsedUA {
  * Hash IP dengan salt SHA-256 (UU PDP & privasi ramah).
  * Raw IP tidak pernah masuk ke database atau log.
  */
-export function hashIp(ip: string, salt: string = process.env.VISITOR_SALT || "mywebporto-vtr-salt-2026"): string {
+export function hashIp(ip: string, salt: string = getVisitorSalt()): string {
   return crypto.createHash("sha256").update(`${salt}:${ip.trim()}`).digest("hex");
 }
 
@@ -256,15 +257,8 @@ export async function recordVisitorHit(
     const rawPath = typeof payload?.path === "string" ? payload.path.trim() : "/";
     const path = rawPath.startsWith("/") ? rawPath.slice(0, 500) : `/${rawPath.slice(0, 499)}`;
 
-    // Ambil IP klien dari header reverse proxy
-    const cfIp = headers?.get("cf-connecting-ip");
-    const realIp = headers?.get("x-real-ip");
-    const forwarded = headers?.get("x-forwarded-for");
-    const ip =
-      (cfIp && cfIp.trim()) ||
-      (realIp && realIp.trim()) ||
-      (forwarded ? forwarded.split(",")[0].trim() : "") ||
-      "127.0.0.1";
+    // Ambil IP klien terpusat (cf-connecting-ip hanya bila TRUST_CLOUDFLARE_PROXY=true)
+    const ip = extractClientIp(headers, "127.0.0.1");
 
     const ipHash = hashIp(ip);
 

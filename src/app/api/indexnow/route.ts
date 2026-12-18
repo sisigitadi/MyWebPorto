@@ -4,8 +4,10 @@ import { isAdminOwnerConfigured } from "@/lib/admin-auth";
 import { isPlaceholderKey, isProduction } from "@/lib/env";
 import { getProjects, getArticles, getProducts } from "@/lib/actions";
 import { getProductSlug } from "@/lib/product-link";
+import { LANDING_PAGES } from "@/lib/landing-pages";
 import { isPublished } from "@/lib/public-catalog";
 import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
+import { extractClientIp } from "@/lib/client-ip";
 import {
   filterOwnUrls,
   getIndexNowBaseUrl,
@@ -17,12 +19,6 @@ import {
 const POST_LIMIT = 5;
 const POST_WINDOW_MS = 60_000;
 const MAX_URLS_PER_REQUEST = 100;
-
-function clientIp(req: NextRequest): string {
-  const fwd = req.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim();
-  return req.headers.get("x-real-ip") || "unknown";
-}
 
 /**
  * Submits URL list to IndexNow (Bing, Yandex, Seznam, Naver)
@@ -55,7 +51,7 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const ip = clientIp(req);
+  const ip = extractClientIp(req.headers, "unknown");
   const rl = rateLimit(`indexnow:post:${ip}`, POST_LIMIT, POST_WINDOW_MS);
   cleanupRateLimits();
 
@@ -101,9 +97,12 @@ export async function POST(req: NextRequest) {
         `${host}/`,
         `${host}/proyek`,
         `${host}/artikel`,
+        `${host}/toko`,
+        `${host}/sertifikat`,
+        `${host}/narasumber`,
+        ...LANDING_PAGES.map((lp) => `${host}${lp.path}`),
         ...projects.filter(isPublished).map((p) => `${host}/proyek/${p.slug}`),
         ...articles.filter(isPublished).map((a) => `${host}/artikel/${a.slug}`),
-        // Tidak ada katalog /toko — hanya detail per produk (slug bisa jatuh ke id).
         ...products.filter(isPublished).map((p) => `${host}/toko/${getProductSlug(p)}`),
       ];
     }

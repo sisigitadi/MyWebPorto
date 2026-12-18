@@ -178,4 +178,18 @@ describe("parseMarkdown", () => {
     if (blocks[0].type === "list") expect(blocks[0].ordered).toBe(false);
     if (blocks[1].type === "list") expect(blocks[1].ordered).toBe(true);
   });
+
+  it("menolak tautan berbahaya (javascript:, data:, vbscript:, //) menjadi teks biasa", () => {
+    expect(parseInline("[klik](javascript:alert)")).toEqual([{ type: "text", text: "klik" }]);
+    const withParens = parseInline("[klik](javascript:alert(1))");
+    expect(withParens.every((node) => node.type === "text")).toBe(true);
+    expect(parseInline("[klik](data:text/html;base64,PHNjcmlwdD4=)")).toEqual([{ type: "text", text: "klik" }]);
+    expect(parseInline("[klik](vbscript:msgbox)")).toEqual([{ type: "text", text: "klik" }]);
+    expect(parseInline("[klik](//evil.example/phish)")).toEqual([{ type: "text", text: "klik" }]);
+    expect(parseInline("[aman](/proyek)")).toEqual([{ type: "link", text: "aman", url: "/proyek" }]);
+    expect(parseInline("[mail](mailto:x@sigitadi.id)")).toEqual([
+      { type: "link", text: "mail", url: "mailto:x@sigitadi.id" },
+    ]);
+    expect(parseInline("[bagian](#kontak)")).toEqual([{ type: "link", text: "bagian", url: "#kontak" }]);
+  });
 });

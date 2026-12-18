@@ -20,6 +20,7 @@ import {
   getArticles,
   getTestimonials,
   getProducts,
+  getCertificates,
 } from "@/lib/actions";
 
 const writableEnv = process.env as Record<string, string | undefined>;
@@ -140,7 +141,7 @@ describe("Content Reordering Server Actions", () => {
   });
 
   it("reorders products and reflects updated order", async () => {
-    const list = await getProducts();
+    const list = await getProducts({ includeUnpublished: true });
     expect(list.length).toBeGreaterThan(1);
 
     const first = list[0];
@@ -155,8 +156,32 @@ describe("Content Reordering Server Actions", () => {
     const res = await reorderProducts(reorderedPayload);
     expect(res.success).toBe(true);
 
-    const updated = await getProducts();
+    const updated = await getProducts({ includeUnpublished: true });
     expect(updated[0].id).toBe(second.id);
     expect(updated[1].id).toBe(first.id);
+  });
+
+  it("excludes unpublished items by default and requires verifyAdmin for includeUnpublished", async () => {
+    const [services, products, testimonials, certificates] = await Promise.all([
+      getServices(),
+      getProducts(),
+      getTestimonials(),
+      getCertificates(),
+    ]);
+    expect(services.every((s) => s.published !== false)).toBe(true);
+    expect(products.every((p) => p.published !== false)).toBe(true);
+    expect(testimonials.every((t) => t.published !== false)).toBe(true);
+    expect(certificates.every((c) => c.published !== false)).toBe(true);
+
+    const prevNodeEnv = writableEnv.NODE_ENV;
+    writableEnv.NODE_ENV = "production";
+    try {
+      await expect(getServices({ includeUnpublished: true })).rejects.toThrow();
+      await expect(getProducts({ includeUnpublished: true })).rejects.toThrow();
+      await expect(getTestimonials({ includeUnpublished: true })).rejects.toThrow();
+      await expect(getCertificates({ includeUnpublished: true })).rejects.toThrow();
+    } finally {
+      writableEnv.NODE_ENV = prevNodeEnv;
+    }
   });
 });

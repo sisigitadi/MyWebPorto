@@ -11,6 +11,7 @@ import { getWABotConfig } from "./wa-storage";
 import type { WABotConfig, WAKnowledgeFAQ } from "./wa-types";
 import type { ProductData, ServiceData, ProjectData, ArticleData } from "@/lib/dummy-data";
 import { isPublished } from "@/lib/public-catalog";
+import { INVOICE_NUMBER_RE } from "@/lib/whatsapp-order";
 
 export interface CompiledKnowledgeContext {
   systemPrompt: string;
@@ -172,7 +173,7 @@ ${faqsText}
 export async function detectAndLookupInvoice(
   text: string
 ): Promise<string | null> {
-  const match = text.match(/\bINV-\d{8}-\d{4}\b/i) || text.match(/\bINV-[A-Z0-9-]{6,16}\b/i);
+  const match = text.match(INVOICE_NUMBER_RE) || text.match(/\bINV-[A-Z0-9-]{6,16}\b/i);
   if (!match) return null;
 
   const invoiceNumber = match[0].toUpperCase();

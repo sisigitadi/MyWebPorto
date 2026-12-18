@@ -22,6 +22,7 @@ import { type StoreConfig, uploadPaymentProof } from "@/lib/order-actions";
 import { formatIdr, formatUsd } from "@/lib/whatsapp-order";
 import { OSWindow } from "@/components/public/os/os-window";
 import { PrintableInvoice } from "@/components/public/printable-invoice";
+import { isSafePaymentProofUrl, isSafeProjectUrl } from "@/lib/url-safety";
 import { toast } from "sonner";
 
 interface OrderTrackerClientProps {
@@ -36,6 +37,8 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
   const [paymentProofUrl, setPaymentProofUrl] = useState<string | null>(order.paymentProofUrl || null);
   const [isUploadingProof, setIsUploadingProof] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const safePaymentProofUrl =
+    paymentProofUrl && isSafePaymentProofUrl(paymentProofUrl) ? paymentProofUrl : null;
 
   useEffect(() => {
     if (!qrisZoomOpen) return;
@@ -293,7 +296,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
           </div>
 
           {/* Project Link if Jasa / Agency Hub vs Digital Download */}
-          {order.projectUrl && (
+          {order.projectUrl && isSafeProjectUrl(order.projectUrl) && (
             (() => {
               // "freelanceops" tetap dikenali untuk projectUrl lama di database.
               const isAgencyWorkspace = order.projectUrl.includes("agency.sigitadi.id") || order.projectUrl.includes("freelanceops") || (order.items || []).some((it) => it.title.toLowerCase().includes("jasa") || it.title.toLowerCase().includes("proyek"));
@@ -504,22 +507,22 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
                   <FileText className="h-4 w-4 text-primary" />
                   <span className="font-bold text-xs font-mono">KONFIRMASI BUKTI PEMBAYARAN</span>
                 </div>
-                {paymentProofUrl && (
+                {safePaymentProofUrl && (
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 font-bold">
                     ✓ Bukti Terunggah
                   </span>
                 )}
               </div>
 
-              {paymentProofUrl ? (
+              {safePaymentProofUrl ? (
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 bg-muted/40 rounded-xs border border-border">
                   <div className="flex items-center gap-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={paymentProofUrl}
+                      src={safePaymentProofUrl}
                       alt="Bukti Transfer"
                       className="h-16 w-16 object-cover rounded border border-border cursor-pointer hover:opacity-80"
-                      onClick={() => window.open(paymentProofUrl, "_blank")}
+                      onClick={() => window.open(safePaymentProofUrl, "_blank", "noopener,noreferrer")}
                     />
                     <div>
                       <p className="text-xs font-bold text-foreground">Bukti transfer tersimpan di sistem</p>
@@ -531,7 +534,7 @@ export function OrderTrackerClient({ order, storeConfig }: OrderTrackerClientPro
 
                   <div className="flex items-center gap-2">
                     <a
-                      href={paymentProofUrl}
+                      href={safePaymentProofUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="vt-btn vt-btn-chrome px-3 py-1.5 text-xs font-bold flex items-center gap-1 cursor-pointer min-h-[44px] sm:min-h-[32px]"

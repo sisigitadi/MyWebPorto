@@ -432,10 +432,10 @@ const INTENTS: IntentDef[] = [
     build: (_ctx, lang) =>
       lang === "en"
         ? [
-            "To track your order status, please provide your invoice number (e.g. INV-13102026-0001 or INV-20261013-0001). You can also click 'Track Order' in the Toko.zip store section or visit /order/INV-XXXXXXXX-XXXX directly.",
+            "To track your order status, please provide your invoice number (e.g. INV-13102026-4F9K2A or INV-13102026-0001). You can also click 'Track Order' in the Toko.zip store section or visit /order/INV-XXXXXXXX-XXXXXX directly.",
           ]
         : [
-            "Untuk melacak status pesanan Anda, cukup ketikkan nomor invoice Anda di sini (contoh: INV-13102026-0001 atau INV-20261013-0001). Anda juga bisa menggunakan tombol 'Lacak Pesanan' pada jendela Toko.zip atau mengakses langsung tautan /order/INV-XXXXXXXX-XXXX.",
+            "Untuk melacak status pesanan Anda, cukup ketikkan nomor invoice Anda di sini (contoh: INV-13102026-4F9K2A atau INV-13102026-0001). Anda juga bisa menggunakan tombol 'Lacak Pesanan' pada jendela Toko.zip atau mengakses langsung tautan /order/INV-XXXXXXXX-XXXXXX.",
           ],
   },
 ];

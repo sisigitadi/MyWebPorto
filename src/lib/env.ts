@@ -23,6 +23,8 @@ const EnvSchema = z.object({
   NEXT_PUBLIC_GOOGLE_VERIFICATION: z.string().optional().or(z.literal("")),
   NEXT_PUBLIC_BING_VERIFICATION: z.string().optional().or(z.literal("")),
   ENABLE_EXTERNAL_TRANSLATE: z.string().optional().or(z.literal("")),
+  VISITOR_SALT: z.string().optional().or(z.literal("")),
+  TRUST_CLOUDFLARE_PROXY: z.string().optional().or(z.literal("")),
   // Cloud AI Sigit_Bot: off (default) | gemini | openai | anthropic | deepseek |
   // groq | openrouter | together | mistral | xai (lihat registry ai-providers.ts)
   AI_PROVIDER: z.string().optional().or(z.literal("")),
@@ -109,6 +111,8 @@ export function getEnv(): AppEnv {
     NEXT_PUBLIC_GOOGLE_VERIFICATION: "",
     NEXT_PUBLIC_BING_VERIFICATION: "",
     ENABLE_EXTERNAL_TRANSLATE: "",
+    VISITOR_SALT: "",
+    TRUST_CLOUDFLARE_PROXY: "",
     AI_PROVIDER: "",
     GEMINI_API_KEY: "",
     AI_MODEL: "",
@@ -212,6 +216,13 @@ export function getEnvIssues(env: AppEnv = getEnv()): EnvIssue[] {
       key: "ENABLE_EXTERNAL_TRANSLATE",
       severity: "info",
       message: "Egress translate dimatikan — kolom EN wajib diisi manual.",
+    });
+  }
+  if (!env.VISITOR_SALT) {
+    issues.push({
+      key: "VISITOR_SALT",
+      severity: "info",
+      message: "VISITOR_SALT belum diset — analitik visitor memakai salt fallback.",
     });
   }
   return issues;

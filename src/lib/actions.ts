@@ -49,6 +49,7 @@ import { logAudit } from "@/lib/audit";
 import { verifyAdmin } from "./admin-auth";
 import { catalogUrl, detailUrl, getIndexNowBaseUrl, submitUrlsToIndexNow } from "@/lib/indexnow";
 import { isLivePublished, normalizePublishAt } from "@/lib/publish";
+import { extractClientIp } from "@/lib/client-ip";
 import { isPlaceholderKey } from "@/lib/env";
 import { queryAIEngine, detectLanguage, type EngineContext } from "@/lib/ai-engine";
 import {
@@ -716,17 +717,6 @@ export async function saveProject(data: unknown) {
   }
   updateLocalStore("projects", currentList);
 
-  const existingDummyIdx = DUMMY_PROJECTS.findIndex((p) => p.id === id || p.id === targetId || (p.slug && p.slug === dummyItem.slug));
-  if (existingDummyIdx >= 0) {
-    DUMMY_PROJECTS[existingDummyIdx] = {
-      ...DUMMY_PROJECTS[existingDummyIdx],
-      ...dummyItem,
-      id: DUMMY_PROJECTS[existingDummyIdx].id,
-    };
-  } else {
-    DUMMY_PROJECTS.unshift(dummyItem);
-  }
-
   const publishAtDate = publishAtISO ? new Date(publishAtISO) : null;
   if (isDbConnected) {
     try {
@@ -813,11 +803,6 @@ export async function deleteProject(id: string) {
     updateLocalStore("projects", updated);
   }
 
-  const dummyIdx = DUMMY_PROJECTS.findIndex((p) => p.id === id || (p.slug && p.slug === id));
-  if (dummyIdx >= 0) {
-    DUMMY_PROJECTS.splice(dummyIdx, 1);
-  }
-
   void logAudit({ action: "delete", entity: "projects", entityId: id });
   void submitUrlsToIndexNow([catalogUrl("proyek")]);
   revalidatePath("/");
@@ -871,16 +856,6 @@ export async function reorderProjects(items: { id: string; order: number }[]) {
   updatedList.sort((a, b) => a.order - b.order);
   updateLocalStore("projects", updatedList);
 
-  for (let idx = 0; idx < DUMMY_PROJECTS.length; idx++) {
-    const p = DUMMY_PROJECTS[idx];
-    if (orderMap.has(p.id)) {
-      p.order = orderMap.get(p.id)!;
-    } else if (p.order === undefined) {
-      p.order = idx + 1;
-    }
-  }
-  DUMMY_PROJECTS.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-
   void logAudit({
     action: "save",
     entity: "projects",
@@ -899,14 +874,15 @@ export async function reorderProjects(items: { id: string; order: number }[]) {
 // ==========================================
 // LAYANAN SERVER ACTIONS
 // ==========================================
-async function getServicesInternal(strict = false): Promise<ServiceData[]> {
+async function getServicesInternal(includeUnpublished = false, strict = false): Promise<ServiceData[]> {
   const store = getLocalStore();
   const baseServices = (store?.services as ServiceData[]) || DUMMY_SERVICES;
+  const visible = (rows: ServiceData[]) => (includeUnpublished ? rows : rows.filter(isPublished));
 
   const sortedBase = [...baseServices].sort((a, b) => a.order - b.order);
   if (!isDbConnected) {
     if (strict) throw new Error("getServices strict: database tidak terhubung");
-    return alignHomepageServices(sortedBase);
+    return visible(alignHomepageServices(sortedBase));
   }
   try {
     const list = await db.query.services.findMany({
@@ -931,39 +907,53 @@ async function getServicesInternal(strict = false): Promise<ServiceData[]> {
       } catch (seedErr) {
         console.warn("Auto-seed services dilewati:", seedErr);
       }
-      return alignHomepageServices(sortedBase);
+      return visible(alignHomepageServices(sortedBase));
     }
-    return alignHomepageServices(list.map((s) => ({
-      id: s.id,
-      order: s.order,
-      title: s.title,
-      titleEn: s.titleEn && !isTranslationErrorPayload(s.titleEn) ? s.titleEn : null,
-      description: s.description,
-      descriptionEn: s.descriptionEn && !isTranslationErrorPayload(s.descriptionEn) ? s.descriptionEn : null,
-      published: s.published ?? true,
-    })));
+    return visible(
+      alignHomepageServices(
+        list.map((s) => ({
+          id: s.id,
+          order: s.order,
+          title: s.title,
+          titleEn: s.titleEn && !isTranslationErrorPayload(s.titleEn) ? s.titleEn : null,
+          description: s.description,
+          descriptionEn: s.descriptionEn && !isTranslationErrorPayload(s.descriptionEn) ? s.descriptionEn : null,
+          published: s.published ?? true,
+        }))
+      )
+    );
   } catch (error) {
     if (strict) throw error;
     console.warn("Database query getServices gagal, menggunakan data lokal:", error);
     const sorted = [...baseServices].sort((a, b) => a.order - b.order);
-    return alignHomepageServices(sorted.map((s, idx) => ({
-      ...s,
-      order: s.order ?? idx + 1,
-      titleEn: s.titleEn && !isTranslationErrorPayload(s.titleEn) ? s.titleEn : null,
-      descriptionEn: s.descriptionEn && !isTranslationErrorPayload(s.descriptionEn) ? s.descriptionEn : null,
-    })));
+    return visible(
+      alignHomepageServices(
+        sorted.map((s, idx) => ({
+          ...s,
+          order: s.order ?? idx + 1,
+          titleEn: s.titleEn && !isTranslationErrorPayload(s.titleEn) ? s.titleEn : null,
+          descriptionEn: s.descriptionEn && !isTranslationErrorPayload(s.descriptionEn) ? s.descriptionEn : null,
+        }))
+      )
+    );
   }
 }
 
-const getServicesCached = cache(async (): Promise<ServiceData[]> =>
-  getCachedSiteData("services", () => getServicesInternal(true), {
-    fallback: () => getServicesInternal(false),
-    lastResort: DUMMY_SERVICES,
-  })
-);
+const getServicesCached = cache(async (includeUnpublished: boolean): Promise<ServiceData[]> => {
+  if (includeUnpublished) return getServicesInternal(true, false);
+  return getCachedSiteData("services", () => getServicesInternal(false, true), {
+    fallback: () => getServicesInternal(false, false),
+    lastResort: DUMMY_SERVICES.filter(isPublished),
+  });
+});
 
-export async function getServices(): Promise<ServiceData[]> {
-  return getServicesCached();
+export async function getServices(
+  opts: { includeUnpublished?: boolean } = {}
+): Promise<ServiceData[]> {
+  if (opts.includeUnpublished) {
+    await verifyAdmin();
+  }
+  return getServicesCached(Boolean(opts.includeUnpublished));
 }
 
 export async function saveService(data: unknown) {
@@ -1020,17 +1010,6 @@ export async function saveService(data: unknown) {
     currentList.push(dummyItem);
   }
   updateLocalStore("services", currentList);
-
-  const existingDummyIdx = DUMMY_SERVICES.findIndex((s) => s.id === id || s.id === targetId);
-  if (existingDummyIdx >= 0) {
-    DUMMY_SERVICES[existingDummyIdx] = {
-      ...DUMMY_SERVICES[existingDummyIdx],
-      ...dummyItem,
-      id: DUMMY_SERVICES[existingDummyIdx].id,
-    };
-  } else {
-    DUMMY_SERVICES.push(dummyItem);
-  }
 
   if (isDbConnected) {
     try {
@@ -1102,11 +1081,6 @@ export async function deleteService(id: string) {
     updateLocalStore("services", updated);
   }
 
-  const dummyIdx = DUMMY_SERVICES.findIndex((s) => s.id === id);
-  if (dummyIdx >= 0) {
-    DUMMY_SERVICES.splice(dummyIdx, 1);
-  }
-
   void logAudit({ action: "delete", entity: "services", entityId: id });
   revalidatePath("/");
   revalidatePath("/(public)", "layout");
@@ -1158,13 +1132,6 @@ export async function reorderServices(items: { id: string; order: number }[]) {
   updatedList.sort((a, b) => a.order - b.order);
   updateLocalStore("services", updatedList);
 
-  for (const s of DUMMY_SERVICES) {
-    if (orderMap.has(s.id)) {
-      s.order = orderMap.get(s.id)!;
-    }
-  }
-  DUMMY_SERVICES.sort((a, b) => a.order - b.order);
-
   void logAudit({
     action: "save",
     entity: "services",
@@ -1182,9 +1149,10 @@ export async function reorderServices(items: { id: string; order: number }[]) {
 // ==========================================
 // PRODUK SERVER ACTIONS
 // ==========================================
-async function getProductsInternal(strict = false): Promise<ProductData[]> {
+async function getProductsInternal(includeUnpublished = false, strict = false): Promise<ProductData[]> {
   const store = getLocalStore();
   const baseProducts = (store?.products as ProductData[]) || DUMMY_PRODUCTS;
+  const visible = (rows: ProductData[]) => (includeUnpublished ? rows : rows.filter(isPublished));
 
   const sanitizeProduct = (p: ProductData): ProductData => ({
     ...p,
@@ -1198,7 +1166,7 @@ async function getProductsInternal(strict = false): Promise<ProductData[]> {
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   if (!isDbConnected) {
     if (strict) throw new Error("getProducts strict: database tidak terhubung");
-    return mergeCodeProducts(sortedBase.map(sanitizeProduct));
+    return visible(mergeCodeProducts(sortedBase.map(sanitizeProduct)));
   }
   try {
     const list = await db.query.products.findMany({
@@ -1232,54 +1200,66 @@ async function getProductsInternal(strict = false): Promise<ProductData[]> {
       } catch (seedErr) {
         console.warn("Auto-seed products dilewati:", seedErr);
       }
-      return mergeCodeProducts(sortedBase.map(sanitizeProduct));
+      return visible(mergeCodeProducts(sortedBase.map(sanitizeProduct)));
     }
-    return mergeCodeProducts(list.map((p) => ({
-      id: p.id,
-      slug: p.slug || null,
-      title: p.title,
-      titleEn: p.titleEn && !isTranslationErrorPayload(p.titleEn) ? p.titleEn : null,
-      description: p.description,
-      descriptionEn: p.descriptionEn && !isTranslationErrorPayload(p.descriptionEn) ? p.descriptionEn : null,
-      priceFormatted: p.priceLabel || "Gratis / Diskusi",
-      priceLabelEn: p.priceLabelEn || null,
-      comparePriceLabel: p.comparePriceLabel || null,
-      priceAmount: typeof p.priceAmount === "number" ? p.priceAmount : null,
-      badge: p.badge || null,
-      category: p.category || null,
-      stock: typeof p.stock === "number" ? p.stock : null,
-      gallery: normalizeStringArray(p.gallery),
-      thumbnailUrl: p.imageUrl?.trim() || "https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=600&auto=format&fit=crop",
-      ctaUrl: p.ctaUrl || "#kontak",
-      purchaseType: normalizePurchaseType(p.purchaseType),
-      customWhatsapp: p.customWhatsapp?.trim() || null,
-      customButtonLabel: p.customButtonLabel?.trim() || null,
-      referralCode: p.referralCode?.trim() || null,
-      published: p.published ?? true,
-      order: p.order ?? 0,
-      updatedAt: p.updatedAt ? p.updatedAt.toISOString() : undefined,
-      createdAt: p.createdAt ? p.createdAt.toISOString() : undefined,
-    })));
+    return visible(
+      mergeCodeProducts(
+        list.map((p) => ({
+          id: p.id,
+          slug: p.slug || null,
+          title: p.title,
+          titleEn: p.titleEn && !isTranslationErrorPayload(p.titleEn) ? p.titleEn : null,
+          description: p.description,
+          descriptionEn: p.descriptionEn && !isTranslationErrorPayload(p.descriptionEn) ? p.descriptionEn : null,
+          priceFormatted: p.priceLabel || "Gratis / Diskusi",
+          priceLabelEn: p.priceLabelEn || null,
+          comparePriceLabel: p.comparePriceLabel || null,
+          priceAmount: typeof p.priceAmount === "number" ? p.priceAmount : null,
+          badge: p.badge || null,
+          category: p.category || null,
+          stock: typeof p.stock === "number" ? p.stock : null,
+          gallery: normalizeStringArray(p.gallery),
+          thumbnailUrl: p.imageUrl?.trim() || "https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=600&auto=format&fit=crop",
+          ctaUrl: p.ctaUrl || "#kontak",
+          purchaseType: normalizePurchaseType(p.purchaseType),
+          customWhatsapp: p.customWhatsapp?.trim() || null,
+          customButtonLabel: p.customButtonLabel?.trim() || null,
+          referralCode: p.referralCode?.trim() || null,
+          published: p.published ?? true,
+          order: p.order ?? 0,
+          updatedAt: p.updatedAt ? p.updatedAt.toISOString() : undefined,
+          createdAt: p.createdAt ? p.createdAt.toISOString() : undefined,
+        }))
+      )
+    );
   } catch (error) {
     if (strict) throw error;
     console.warn("Database query getProducts gagal, menggunakan data lokal:", error);
-    return mergeCodeProducts(sortedBase.map(sanitizeProduct));
+    return visible(mergeCodeProducts(sortedBase.map(sanitizeProduct)));
   }
 }
 
-const getProductsCached = cache(async (): Promise<ProductData[]> =>
-  getCachedSiteData("products", () => getProductsInternal(true), {
-    fallback: () => getProductsInternal(false),
-    lastResort: DUMMY_PRODUCTS,
-  })
-);
+const getProductsCached = cache(async (includeUnpublished: boolean): Promise<ProductData[]> => {
+  if (includeUnpublished) return getProductsInternal(true, false);
+  return getCachedSiteData("products", () => getProductsInternal(false, true), {
+    fallback: () => getProductsInternal(false, false),
+    lastResort: mergeCodeProducts(DUMMY_PRODUCTS).filter(isPublished),
+  });
+});
 
-export async function getProducts(): Promise<ProductData[]> {
-  // Produk kode (afiliasi) digabung DI LUAR Data Cache: daftar DB hasil cache
-  // deployment lama tidak memuat produk kode yang baru dirilis, sehingga
-  // sitemap.xml/llms.txt bisa kosong sampai cache 300 detik kedaluwarsa.
-  // mergeCodeProducts idempoten (slug DB menang), jadi aman untuk semua jalur.
-  return mergeCodeProducts(await getProductsCached());
+export async function getProducts(
+  opts: { includeUnpublished?: boolean } = {}
+): Promise<ProductData[]> {
+  if (opts.includeUnpublished) {
+    await verifyAdmin();
+  }
+  // Produk kode (afiliasi) digabung DI LUAR Data Cache agar produk kode baru
+  // tetap terbaca di sitemap/llms.txt saat cache lama aktif, sambil menjaga
+  // isolasi item unpublished untuk pemanggil non-admin.
+  const merged = mergeCodeProducts(
+    await getProductsCached(Boolean(opts.includeUnpublished))
+  );
+  return opts.includeUnpublished ? merged : merged.filter(isPublished);
 }
 
 export async function saveProduct(data: unknown) {
@@ -1368,17 +1348,6 @@ export async function saveProduct(data: unknown) {
   }
   updateLocalStore("products", currentList);
 
-  const existingDummyIdx = DUMMY_PRODUCTS.findIndex((p) => p.id === id || p.id === targetId || (p.slug && p.slug === effectiveProductSlug));
-  if (existingDummyIdx >= 0) {
-    DUMMY_PRODUCTS[existingDummyIdx] = {
-      ...DUMMY_PRODUCTS[existingDummyIdx],
-      ...dummyItem,
-      id: DUMMY_PRODUCTS[existingDummyIdx].id,
-    };
-  } else {
-    DUMMY_PRODUCTS.push(dummyItem);
-  }
-
   if (isDbConnected) {
     try {
       const dbProductData = {
@@ -1464,17 +1433,16 @@ export async function deleteProduct(id: string) {
     updateLocalStore("products", updated);
   }
 
-  const dummyIdx = DUMMY_PRODUCTS.findIndex((p) => p.id === id || (p.slug && p.slug === id));
-  if (dummyIdx >= 0) {
-    DUMMY_PRODUCTS.splice(dummyIdx, 1);
-  }
-
   void logAudit({ action: "delete", entity: "products", entityId: id, detail: deletedProduct?.title });
-  // Tidak ada halaman katalog /toko (hanya /toko/[slug]) — ping URL detail
-  // yang dihapus agar engine me-recrawl lalu menjatuhkannya, plus homepage
-  // yang menampilkan produk di section-nya.
+  // Ping halaman katalog /toko dan URL detail produk yang dihapus agar mesin pencari me-recrawl pembaruannya.
   if (deletedProduct) {
-    void submitUrlsToIndexNow([detailUrl("toko", getProductSlug(deletedProduct)), `${getIndexNowBaseUrl()}/`]);
+    void submitUrlsToIndexNow([
+      detailUrl("toko", getProductSlug(deletedProduct)),
+      catalogUrl("toko"),
+      `${getIndexNowBaseUrl()}/`,
+    ]);
+  } else {
+    void submitUrlsToIndexNow([catalogUrl("toko"), `${getIndexNowBaseUrl()}/`]);
   }
   revalidatePath("/");
   revalidatePath("/(public)", "layout");
@@ -1529,16 +1497,6 @@ export async function reorderProducts(items: { id: string; order: number }[]) {
   updatedList.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   updateLocalStore("products", updatedList);
 
-  for (let idx = 0; idx < DUMMY_PRODUCTS.length; idx++) {
-    const p = DUMMY_PRODUCTS[idx];
-    if (orderMap.has(p.id)) {
-      p.order = orderMap.get(p.id)!;
-    } else if (p.order === undefined) {
-      p.order = idx + 1;
-    }
-  }
-  DUMMY_PRODUCTS.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-
   void logAudit({
     action: "save",
     entity: "products",
@@ -1557,16 +1515,17 @@ export async function reorderProducts(items: { id: string; order: number }[]) {
 // ==========================================
 // TESTIMONI SERVER ACTIONS
 // ==========================================
-async function getTestimonialsInternal(strict = false): Promise<TestimonialData[]> {
+async function getTestimonialsInternal(includeUnpublished = false, strict = false): Promise<TestimonialData[]> {
   const store = getLocalStore();
   const baseTestimonials = (store?.testimonials as TestimonialData[]) || DUMMY_TESTIMONIALS;
+  const visible = (rows: TestimonialData[]) => (includeUnpublished ? rows : rows.filter(isPublished));
 
   const sortedBase = [...baseTestimonials]
     .map((t, idx) => ({ ...t, order: t.order ?? idx + 1 }))
     .sort((a, b) => a.order - b.order);
   if (!isDbConnected) {
     if (strict) throw new Error("getTestimonials strict: database tidak terhubung");
-    return sortedBase;
+    return visible(sortedBase);
   }
   try {
     const list = await db.query.testimonials.findMany({
@@ -1595,42 +1554,52 @@ async function getTestimonialsInternal(strict = false): Promise<TestimonialData[
       } catch (seedErr) {
         console.warn("Auto-seed testimonials dilewati:", seedErr);
       }
-      return sortedBase;
+      return visible(sortedBase);
     }
-    return list.map((t) => ({
-      id: t.id,
-      clientName: t.clientName,
-      clientRole: t.clientRole || "Klien",
-      clientRoleEn: t.clientRoleEn && !isTranslationErrorPayload(t.clientRoleEn) ? t.clientRoleEn : null,
-      content: t.content,
-      contentEn: t.contentEn && !isTranslationErrorPayload(t.contentEn) ? t.contentEn : null,
-      avatarUrl: t.avatarUrl?.trim() || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=300&auto=format&fit=crop",
-      rating: t.rating ?? 5,
-      published: t.published ?? true,
-      order: t.order ?? 0,
-    }));
+    return visible(
+      list.map((t) => ({
+        id: t.id,
+        clientName: t.clientName,
+        clientRole: t.clientRole || "Klien",
+        clientRoleEn: t.clientRoleEn && !isTranslationErrorPayload(t.clientRoleEn) ? t.clientRoleEn : null,
+        content: t.content,
+        contentEn: t.contentEn && !isTranslationErrorPayload(t.contentEn) ? t.contentEn : null,
+        avatarUrl: t.avatarUrl?.trim() || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=300&auto=format&fit=crop",
+        rating: t.rating ?? 5,
+        published: t.published ?? true,
+        order: t.order ?? 0,
+      }))
+    );
   } catch (error) {
     if (strict) throw error;
     console.warn("Database query getTestimonials gagal, menggunakan data lokal:", error);
     const sorted = [...baseTestimonials].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-    return sorted.map((t, idx) => ({
-      ...t,
-      order: t.order ?? idx + 1,
-      clientRoleEn: t.clientRoleEn && !isTranslationErrorPayload(t.clientRoleEn) ? t.clientRoleEn : null,
-      contentEn: t.contentEn && !isTranslationErrorPayload(t.contentEn) ? t.contentEn : null,
-    }));
+    return visible(
+      sorted.map((t, idx) => ({
+        ...t,
+        order: t.order ?? idx + 1,
+        clientRoleEn: t.clientRoleEn && !isTranslationErrorPayload(t.clientRoleEn) ? t.clientRoleEn : null,
+        contentEn: t.contentEn && !isTranslationErrorPayload(t.contentEn) ? t.contentEn : null,
+      }))
+    );
   }
 }
 
-const getTestimonialsCached = cache(async (): Promise<TestimonialData[]> =>
-  getCachedSiteData("testimonials", () => getTestimonialsInternal(true), {
-    fallback: () => getTestimonialsInternal(false),
-    lastResort: DUMMY_TESTIMONIALS,
-  })
-);
+const getTestimonialsCached = cache(async (includeUnpublished: boolean): Promise<TestimonialData[]> => {
+  if (includeUnpublished) return getTestimonialsInternal(true, false);
+  return getCachedSiteData("testimonials", () => getTestimonialsInternal(false, true), {
+    fallback: () => getTestimonialsInternal(false, false),
+    lastResort: DUMMY_TESTIMONIALS.filter(isPublished),
+  });
+});
 
-export async function getTestimonials(): Promise<TestimonialData[]> {
-  return getTestimonialsCached();
+export async function getTestimonials(
+  opts: { includeUnpublished?: boolean } = {}
+): Promise<TestimonialData[]> {
+  if (opts.includeUnpublished) {
+    await verifyAdmin();
+  }
+  return getTestimonialsCached(Boolean(opts.includeUnpublished));
 }
 
 export async function saveTestimonial(data: unknown) {
@@ -1691,17 +1660,6 @@ export async function saveTestimonial(data: unknown) {
     currentList.push(dummyItem);
   }
   updateLocalStore("testimonials", currentList);
-
-  const existingDummyIdx = DUMMY_TESTIMONIALS.findIndex((t) => t.id === id || t.id === targetId);
-  if (existingDummyIdx >= 0) {
-    DUMMY_TESTIMONIALS[existingDummyIdx] = {
-      ...DUMMY_TESTIMONIALS[existingDummyIdx],
-      ...dummyItem,
-      id: DUMMY_TESTIMONIALS[existingDummyIdx].id,
-    };
-  } else {
-    DUMMY_TESTIMONIALS.push(dummyItem);
-  }
 
   if (isDbConnected) {
     try {
@@ -1773,11 +1731,6 @@ export async function deleteTestimonial(id: string) {
     updateLocalStore("testimonials", updated);
   }
 
-  const dummyIdx = DUMMY_TESTIMONIALS.findIndex((p) => p.id === id);
-  if (dummyIdx >= 0) {
-    DUMMY_TESTIMONIALS.splice(dummyIdx, 1);
-  }
-
   void logAudit({ action: "delete", entity: "testimonials", entityId: id });
   revalidatePath("/");
   revalidatePath("/(public)", "layout");
@@ -1829,16 +1782,6 @@ export async function reorderTestimonials(items: { id: string; order: number }[]
   updatedList.sort((a, b) => a.order - b.order);
   updateLocalStore("testimonials", updatedList);
 
-  for (let idx = 0; idx < DUMMY_TESTIMONIALS.length; idx++) {
-    const t = DUMMY_TESTIMONIALS[idx];
-    if (orderMap.has(t.id)) {
-      t.order = orderMap.get(t.id)!;
-    } else if (t.order === undefined) {
-      t.order = idx + 1;
-    }
-  }
-  DUMMY_TESTIMONIALS.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-
   void logAudit({
     action: "save",
     entity: "testimonials",
@@ -1856,9 +1799,10 @@ export async function reorderTestimonials(items: { id: string; order: number }[]
 // ==========================================
 // SERTIFIKAT & KREDENSIAL SERVER ACTIONS
 // ==========================================
-async function getCertificatesInternal(strict = false): Promise<CertificateData[]> {
+async function getCertificatesInternal(includeUnpublished = false, strict = false): Promise<CertificateData[]> {
   const store = getLocalStore();
   const baseCerts = (store?.certificates as CertificateData[]) || DUMMY_CERTIFICATES;
+  const visible = (rows: CertificateData[]) => (includeUnpublished ? rows : rows.filter(isPublished));
   const sortCerts = (list: CertificateData[]) =>
     [...list]
       .map((c, idx) => ({
@@ -1879,7 +1823,7 @@ async function getCertificatesInternal(strict = false): Promise<CertificateData[
 
   if (!isDbConnected) {
     if (strict) throw new Error("getCertificates strict: database tidak terhubung");
-    return sortCerts(baseCerts);
+    return visible(sortCerts(baseCerts));
   }
   try {
     const list = await db.query.certificates.findMany({
@@ -1888,50 +1832,58 @@ async function getCertificatesInternal(strict = false): Promise<CertificateData[
     if (!list || list.length === 0) {
       return [];
     }
-    return list.map((c) => ({
-      id: c.id,
-      slug: c.slug,
-      title: c.title,
-      titleEn: c.titleEn && !isTranslationErrorPayload(c.titleEn) ? c.titleEn : null,
-      category: normalizeCertificateCategory(c.category),
-      role: c.role || null,
-      roleEn: c.roleEn && !isTranslationErrorPayload(c.roleEn) ? c.roleEn : null,
-      issuer: c.issuer,
-      issuerEn: c.issuerEn && !isTranslationErrorPayload(c.issuerEn) ? c.issuerEn : null,
-      eventName: c.eventName || null,
-      eventNameEn: c.eventNameEn && !isTranslationErrorPayload(c.eventNameEn) ? c.eventNameEn : null,
-      topic: c.topic || null,
-      topicEn: c.topicEn && !isTranslationErrorPayload(c.topicEn) ? c.topicEn : null,
-      issuedDate: c.issuedDate,
-      expiryDate: c.expiryDate || null,
-      credentialId: c.credentialId || null,
-      showCredentialId: Boolean(c.showCredentialId),
-      credentialUrl: resolveCertificateCredentialUrl(c),
-      imageUrl: resolveCertificateImageUrl(c),
-      description: c.description || null,
-      descriptionEn: c.descriptionEn && !isTranslationErrorPayload(c.descriptionEn) ? c.descriptionEn : null,
-      featured: Boolean(c.featured),
-      published: c.published ?? true,
-      order: c.order ?? 0,
-      createdAt: c.createdAt?.toISOString(),
-      updatedAt: c.updatedAt?.toISOString(),
-    }));
+    return visible(
+      list.map((c) => ({
+        id: c.id,
+        slug: c.slug,
+        title: c.title,
+        titleEn: c.titleEn && !isTranslationErrorPayload(c.titleEn) ? c.titleEn : null,
+        category: normalizeCertificateCategory(c.category),
+        role: c.role || null,
+        roleEn: c.roleEn && !isTranslationErrorPayload(c.roleEn) ? c.roleEn : null,
+        issuer: c.issuer,
+        issuerEn: c.issuerEn && !isTranslationErrorPayload(c.issuerEn) ? c.issuerEn : null,
+        eventName: c.eventName || null,
+        eventNameEn: c.eventNameEn && !isTranslationErrorPayload(c.eventNameEn) ? c.eventNameEn : null,
+        topic: c.topic || null,
+        topicEn: c.topicEn && !isTranslationErrorPayload(c.topicEn) ? c.topicEn : null,
+        issuedDate: c.issuedDate,
+        expiryDate: c.expiryDate || null,
+        credentialId: c.credentialId || null,
+        showCredentialId: Boolean(c.showCredentialId),
+        credentialUrl: resolveCertificateCredentialUrl(c),
+        imageUrl: resolveCertificateImageUrl(c),
+        description: c.description || null,
+        descriptionEn: c.descriptionEn && !isTranslationErrorPayload(c.descriptionEn) ? c.descriptionEn : null,
+        featured: Boolean(c.featured),
+        published: c.published ?? true,
+        order: c.order ?? 0,
+        createdAt: c.createdAt?.toISOString(),
+        updatedAt: c.updatedAt?.toISOString(),
+      }))
+    );
   } catch (error) {
     if (strict) throw error;
     console.warn("Database query getCertificates gagal, menggunakan data lokal:", error);
-    return sortCerts(baseCerts);
+    return visible(sortCerts(baseCerts));
   }
 }
 
-const getCertificatesCached = cache(async (): Promise<CertificateData[]> =>
-  getCachedSiteData("certificates", () => getCertificatesInternal(true), {
-    fallback: () => getCertificatesInternal(false),
-    lastResort: DUMMY_CERTIFICATES,
-  })
-);
+const getCertificatesCached = cache(async (includeUnpublished: boolean): Promise<CertificateData[]> => {
+  if (includeUnpublished) return getCertificatesInternal(true, false);
+  return getCachedSiteData("certificates", () => getCertificatesInternal(false, true), {
+    fallback: () => getCertificatesInternal(false, false),
+    lastResort: DUMMY_CERTIFICATES.filter(isPublished),
+  });
+});
 
-export async function getCertificates(): Promise<CertificateData[]> {
-  return getCertificatesCached();
+export async function getCertificates(
+  opts: { includeUnpublished?: boolean } = {}
+): Promise<CertificateData[]> {
+  if (opts.includeUnpublished) {
+    await verifyAdmin();
+  }
+  return getCertificatesCached(Boolean(opts.includeUnpublished));
 }
 
 export async function saveCertificate(data: unknown) {
@@ -2171,15 +2123,15 @@ function mergeCodeArticles(list: ArticleData[]): ArticleData[] {
       ...a,
       ...(fixed
         ? {
-            title: fixed.title,
-            titleEn: fixed.titleEn,
-            summary: fixed.summary,
-            summaryEn: fixed.summaryEn,
-            content: fixed.content,
-            contentEn: fixed.contentEn,
-            tags: fixed.tags,
-            updatedAt: fixed.updatedAt,
-          }
+          title: fixed.title,
+          titleEn: fixed.titleEn,
+          summary: fixed.summary,
+          summaryEn: fixed.summaryEn,
+          content: fixed.content,
+          contentEn: fixed.contentEn,
+          tags: fixed.tags,
+          updatedAt: fixed.updatedAt,
+        }
         : {}),
       imageUrl: resolveArticleImageUrl(a.slug, a.imageUrl),
     };
@@ -2502,11 +2454,6 @@ export async function deleteArticle(id: string) {
     updateLocalStore("articles", updated);
   }
 
-  const dummyIdx = DUMMY_ARTICLES.findIndex((a) => a.id === id);
-  if (dummyIdx >= 0) {
-    DUMMY_ARTICLES.splice(dummyIdx, 1);
-  }
-
   void logAudit({ action: "delete", entity: "articles", entityId: id });
   void submitUrlsToIndexNow([catalogUrl("artikel")]);
   revalidatePath("/");
@@ -2561,16 +2508,6 @@ export async function reorderArticles(items: { id: string; order: number }[]) {
   updatedList.sort((a, b) => a.order - b.order);
   updateLocalStore("articles", updatedList);
 
-  for (let idx = 0; idx < DUMMY_ARTICLES.length; idx++) {
-    const a = DUMMY_ARTICLES[idx];
-    if (orderMap.has(a.id)) {
-      a.order = orderMap.get(a.id)!;
-    } else if (a.order === undefined) {
-      a.order = idx + 1;
-    }
-  }
-  DUMMY_ARTICLES.sort((a, b) => a.order - b.order);
-
   void logAudit({
     action: "save",
     entity: "articles",
@@ -2598,9 +2535,7 @@ const AIBOT_WINDOW_MS = 5 * 60_000;
 async function aibotIp(): Promise<string> {
   try {
     const h = await headers();
-    const fwd = h.get("x-forwarded-for");
-    if (fwd) return fwd.split(",")[0].trim();
-    return h.get("x-real-ip") || "unknown";
+    return extractClientIp(h, "unknown");
   } catch {
     return "unknown";
   }
