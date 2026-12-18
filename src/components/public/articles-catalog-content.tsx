@@ -8,6 +8,7 @@ import { ArticleData } from "@/lib/dummy-data";
 import { OSWindow } from "@/components/public/os/os-window";
 import { ShareButton } from "@/components/public/share-button";
 import { toast } from "sonner";
+import { formatHashtag } from "@/lib/hashtag";
 
 interface ArticlesCatalogContentProps {
   articles: ArticleData[];
@@ -194,7 +195,7 @@ export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps
                                 key={tag}
                                 className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-muted text-[var(--vt-ink)] border border-border"
                               >
-                                #{tag}
+                                {formatHashtag(tag)}
                               </span>
                             ))}
                           </div>
