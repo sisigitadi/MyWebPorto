@@ -71,6 +71,18 @@ export interface ServiceData {
   href?: string;
 }
 
+export interface ProductSeoContent {
+  headline: string; headlineEn: string;
+  metaTitle: string; metaDescription: string;
+  imageAlt: string; imageAltEn: string;
+  intro: string[]; introEn: string[];
+  useCases: string[]; useCasesEn: string[];
+  features: string[]; featuresEn: string[];
+  limitations: string[]; limitationsEn: string[];
+  faqs: { q: string; a: string }[]; faqsEn: { q: string; a: string }[];
+  internalLinks: { href: string; label: string; labelEn: string }[];
+}
+
 export interface ProductData {
   id: string;
   slug?: string | null;
@@ -96,6 +108,7 @@ export interface ProductData {
   customWhatsapp?: string | null;
   customButtonLabel?: string | null;
   referralCode?: string | null;
+  seoContent?: ProductSeoContent;
   published: boolean;
   order?: number;
   updatedAt?: string;

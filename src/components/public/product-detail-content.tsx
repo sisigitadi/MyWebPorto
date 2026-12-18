@@ -56,6 +56,9 @@ export function ProductDetailContent({
   const isEn = language === "en";
   const title = isEn && product.titleEn ? product.titleEn : product.title;
   const description = isEn && product.descriptionEn ? product.descriptionEn : product.description;
+  const seo = product.seoContent;
+  const headline = seo ? (isEn ? seo.headlineEn : seo.headline) : title;
+  const imageAlt = seo ? (isEn ? seo.imageAltEn : seo.imageAlt) : `${title} — ${product.category || "produk digital"}`;
 
   // Multi-image gallery state
   const allImages = [product.thumbnailUrl, ...(product.gallery || [])].filter(Boolean);
@@ -166,7 +169,7 @@ export function ProductDetailContent({
             <div className="space-y-2.5">
               <div className="relative overflow-hidden rounded-xs vt-card-inset bg-muted aspect-[16/10] border border-border">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={activeImage} alt={`${title} — ${product.category || "produk digital"}`} className="h-full w-full object-cover" />
+                <img src={activeImage} alt={imageAlt} className="h-full w-full object-cover" />
 
                 {/* Badge if present */}
                 {product.badge && (
@@ -235,7 +238,7 @@ export function ProductDetailContent({
                 </div>
 
                 <h1 className="mt-2 text-[26px] sm:text-3xl md:text-4xl font-bold font-heading break-words text-[var(--vt-ink)] leading-[1.15]">
-                  {title}
+                  {headline}
                 </h1>
               </div>
 
@@ -245,16 +248,6 @@ export function ProductDetailContent({
                   {description}
                 </p>
               </div>
-
-              {product.purchaseType === "affiliate" && (
-                <p className="text-xs leading-relaxed text-muted-foreground">
-                  {isEn ? "Need help building the workflow around tools like this? " : "Butuh dibantu menyusun workflow AI untuk bisnis? "}
-                  <Link href="/otomasi-workflow-ai" className="font-bold underline underline-offset-2">
-                    {isEn ? "See AI workflow automation services" : "Lihat layanan otomasi workflow AI"}
-                  </Link>
-                  .
-                </p>
-              )}
 
               {/* Referral Coupon Voucher Code (Jika ada) */}
               {product.referralCode && (
@@ -479,6 +472,42 @@ export function ProductDetailContent({
             </div>
           </div>
         </OSWindow>
+
+        {seo && (
+          <article className="space-y-6 rounded-xs border border-border bg-[var(--vt-card)] p-4 sm:p-6">
+            <section className="space-y-3">
+              <h2 className="font-heading text-xl font-bold">{isEn ? `What ${title} helps with` : `Untuk apa ${title} dipakai`}</h2>
+              {(isEn ? seo.introEn : seo.intro).map((para) => <p key={para} className="text-sm leading-relaxed">{para}</p>)}
+            </section>
+            <section className="space-y-3">
+              <h2 className="font-heading text-xl font-bold">{isEn ? "Good fit if you are" : "Cocok untuk"}</h2>
+              <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed">{(isEn ? seo.useCasesEn : seo.useCases).map((x) => <li key={x}>{x}</li>)}</ul>
+            </section>
+            <section className="space-y-3">
+              <h2 className="font-heading text-xl font-bold">{isEn ? "What you can prepare" : "Yang bisa disiapkan"}</h2>
+              <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed">{(isEn ? seo.featuresEn : seo.features).map((x) => <li key={x}>{x}</li>)}</ul>
+            </section>
+            <section className="space-y-3">
+              <h2 className="font-heading text-xl font-bold">{isEn ? "Honest limitations" : "Batasan yang perlu tahu"}</h2>
+              <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed">{(isEn ? seo.limitationsEn : seo.limitations).map((x) => <li key={x}>{x}</li>)}</ul>
+            </section>
+            <section className="space-y-3">
+              <h2 className="font-heading text-xl font-bold">{isEn ? "Frequently asked questions" : "Pertanyaan yang sering muncul"}</h2>
+              {(isEn ? seo.faqsEn : seo.faqs).map((f) => (
+                <div key={f.q} className="space-y-1">
+                  <h3 className="text-sm font-bold">{f.q}</h3>
+                  <p className="text-sm leading-relaxed">{f.a}</p>
+                </div>
+              ))}
+            </section>
+            <p className="text-sm leading-relaxed">
+              {isEn ? "Related reading and services: " : "Bacaan dan layanan terkait: "}
+              {seo.internalLinks.map((l, i) => (
+                <span key={l.href}>{i > 0 ? " · " : ""}<Link href={l.href} className="font-bold underline underline-offset-2">{isEn ? l.labelEn : l.label}</Link></span>
+              ))}
+            </p>
+          </article>
+        )}
 
         {/* Related Products from Store (Internal Linking) */}
         {relatedProducts.length > 0 && (

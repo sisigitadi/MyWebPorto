@@ -64,7 +64,7 @@ export function buildProductSchema({
     "@type": "Product",
     name: product.title,
     // Disclosure afiliasi tampil di halaman, bukan di ringkasan schema.
-    description: isAffiliate ? product.description.split("\n\n")[0] : product.description,
+    description: product.seoContent?.metaDescription || (isAffiliate ? product.description.split("\n\n")[0] : product.description),
     url: pageUrl,
     // Gallery boleh kosong: schema tetap sah dengan satu gambar (thumbnail).
     image: images.length ? images : undefined,
