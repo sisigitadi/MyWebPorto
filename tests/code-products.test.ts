@@ -7,7 +7,10 @@ describe("code products affiliate", () => {
     expect(CODE_PRODUCTS.map((p) => p.slug)).toEqual(["infory", "visualads-ai"]);
     for (const p of CODE_PRODUCTS) {
       expect(p.purchaseType).toBe("affiliate");
-      expect(p.description).toContain("belum saya uji sendiri");
+      expect(p.description).toContain("Link afiliasi — belum saya uji sendiri; saya bisa menerima komisi tanpa biaya tambahan untuk Anda.");
+      expect(p.description).not.toContain("Harga dicek");
+      expect(p.description).not.toContain("akses seumur hidup");
+      expect(p.description.length).toBeGreaterThan(450);
       expect(p.ctaUrl).toContain("member.affiliateaja.com/aff/70741/");
       expect(p.badge).toContain("belum saya uji sendiri");
       const schema = buildProductSchema({ product: p, baseUrl: "https://sigitadi.id", pageUrl: `https://sigitadi.id/toko/${p.slug}`, brandName: "Sigit" });
