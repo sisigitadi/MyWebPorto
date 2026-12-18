@@ -58,6 +58,7 @@ import { ContentEditor } from "@/components/admin/content-editor";
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
 import { isScheduled, localInputToUtcIso, utcIsoToLocalInput } from "@/lib/publish";
 import { toast } from "sonner";
+import { formatHashtag } from "@/lib/hashtag";
 import { isTranslationErrorPayload, slugifySeo } from "@/lib/content-edit";
 import {
   getArticles,
@@ -914,7 +915,7 @@ export default function AdminArticlesPage() {
                   <div className="flex flex-wrap gap-1.5 pt-2">
                     {formTags.map((tag) => (
                       <Badge key={tag} variant="secondary" className="text-xs pl-2.5 pr-1.5 py-1 gap-1.5">
-                        <span>#{tag}</span>
+                        <span>{formatHashtag(tag)}</span>
                         <button
                           type="button"
                           onClick={() => handleRemoveTag(tag)}
