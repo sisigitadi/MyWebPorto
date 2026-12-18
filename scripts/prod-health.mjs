@@ -16,13 +16,25 @@
 const BASE = (process.env.PROD_HEALTH_BASE_URL || "https://sigitadi.id").replace(/\/+$/, "");
 
 /** Ambil respons + body sebagai teks. Tidak melempar error HTTP apa pun. */
-async function grab(path, { redirect = "manual" } = {}) {
+async function grab(
+  path,
+  { redirect = "manual", userAgent = "MyWebPorto-ProdHealth/1.0 (+https://sigitadi.id)" } = {},
+) {
+  const started = Date.now();
   const res = await fetch(`${BASE}${path}`, {
     redirect,
-    headers: { "user-agent": "MyWebPorto-ProdHealth/1.0 (+https://sigitadi.id)" },
+    headers: { "user-agent": userAgent },
   });
   const body = await res.text();
-  return { status: res.status, type: res.headers.get("content-type") || "", body };
+  return {
+    status: res.status,
+    type: res.headers.get("content-type") || "",
+    location: res.headers.get("location") || "",
+    clerkAuthStatus: res.headers.get("x-clerk-auth-status") || "",
+    cacheControl: res.headers.get("cache-control") || "",
+    ms: Date.now() - started,
+    body,
+  };
 }
 
 /**
@@ -55,6 +67,43 @@ for (const [path, mustType] of [
     check(`200 ${path}`, r.status === 200 && typeOk, `${r.status} ${r.type || "(tanpa content-type)"}`);
   } catch (err) {
     check(`200 ${path}`, false, String(err.message).slice(0, 80));
+  }
+}
+
+// --- 1b. Fetch ala Googlebot: tanpa redirect/handshake Clerk --------------
+// Regresi 16-17 Des 2026: GSC melaporkan "robots.txt unreachable" karena
+// file crawler melewati clerkMiddleware. Pemeriksaan UA biasa tidak cukup:
+// yang harus dibuktikan adalah Googlebot menerima 200 langsung, tanpa
+// Location (redirect handshake) dan tanpa header auth Clerk, cukup cepat,
+// dengan isi yang benar. Redirect sengaja manual agar 3xx terlihat.
+const GOOGLEBOT_UAS = [
+  "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+  "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.7151.119 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+];
+for (const [path, marker] of [
+  ["/robots.txt", "Sitemap:"],
+  ["/sitemap.xml", "<urlset"],
+  ["/llms.txt", "# "],
+  ["/feed.xml", "<rss"],
+]) {
+  for (const [index, userAgent] of GOOGLEBOT_UAS.entries()) {
+    const label = index === 0 ? "Googlebot" : "Googlebot-mobile";
+    try {
+      const r = await grab(path, { userAgent });
+      const ok =
+        r.status === 200 &&
+        !r.location &&
+        !r.clerkAuthStatus &&
+        r.body.includes(marker) &&
+        r.ms < 10000;
+      check(
+        `${label} ${path} 200 langsung tanpa Clerk`,
+        ok,
+        `${r.status} ${r.ms}ms loc=${r.location || "-"} clerk=${r.clerkAuthStatus || "-"} cache=${r.cacheControl || "-"}`,
+      );
+    } catch (err) {
+      check(`${label} ${path} 200 langsung tanpa Clerk`, false, String(err.message).slice(0, 80));
+    }
   }
 }
 

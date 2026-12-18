@@ -296,6 +296,33 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // File crawler wajib murah dan tahan cold start. Matcher proxy sudah
+      // mengecualikan .txt/.xml dari Clerk; header ini menambah lapisan kedua:
+      // CDN menyajikan salinan segar/stale tanpa memukul function + DB pada
+      // setiap fetch Googlebot. Tanpa ini metadata route Next menjawab
+      // max-age=0, must-revalidate sehingga live test GSC bisa melihat
+      // "robots.txt unreachable" saat function/DB sedang lambat, padahal
+      // isi file sehat. Sitemap cukup 5 menit di edge (selaras data cache
+      // katalog) dan stale-while-revalidate menjaga salinan terakhir tetap
+      // tersedia bila origin melambat; robots berubah sangat jarang.
+      {
+        source: "/robots.txt",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
+        source: "/sitemap.xml",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, s-maxage=300, stale-while-revalidate=86400",
+          },
+        ],
+      },
     ];
   },
 };
