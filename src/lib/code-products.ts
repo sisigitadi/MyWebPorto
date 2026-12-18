@@ -1,7 +1,7 @@
 import type { ProductData } from "@/lib/dummy-data";
 
 const DISCLOSURE =
-  "\n\nRekomendasi afiliasi — belum saya uji sendiri. Link afiliasi: jika Anda membeli melalui link ini, saya menerima komisi dari AffiliateAja.com tanpa biaya tambahan untuk Anda. Produk ini dibuat dan didukung oleh penjual partner, bukan oleh saya. Harga dicek 19 Desember 2026. Harga, fitur, akses, dan refund mengikuti halaman penjualan resmi mereka dan dapat berubah. Saya tidak menjanjikan penghasilan, hasil bisnis, atau akses seumur hidup.";
+  "\n\nLink afiliasi — belum saya uji sendiri; saya bisa menerima komisi tanpa biaya tambahan untuk Anda.";
 
 export const CODE_PRODUCTS: ProductData[] = [
   {
@@ -10,10 +10,10 @@ export const CODE_PRODUCTS: ProductData[] = [
     title: "Infory",
     titleEn: "Infory",
     description:
-      "Ubah topik, link, atau screenshot jadi struktur infografis, poster, quote, dan visual story lengkap dengan caption dan prompt visual yang siap dieksekusi. Cocok untuk UMKM, kreator, dan pendidik yang ingin konten visual lebih rapi tanpa mulai dari nol. Hasil AI tetap perlu ditinjau sebelum posting." +
+      "Punya ide konten tapi bingung menyusun tampilannya? Infory membantu mengubah topik menjadi infografis, poster, quote, dan visual story yang siap diposting. Struktur isi, pilihan template dan gaya visual, sampai caption untuk berbagai platform disiapkan dalam satu alur, jadi Anda tidak mulai dari halaman kosong.\n\nMode hybrid-nya menggabungkan gambar AI dengan teks overlay agar tulisan pada visual lebih rapi dan minim typo. Hasilnya bisa diunduh sebagai PNG untuk media sosial, blog, presentasi, atau materi edukasi. Cocok untuk UMKM, kreator, dan pendidik yang rutin membuat konten visual; hasil AI tetap perlu ditinjau sebelum dipublikasikan." +
       DISCLOSURE,
     descriptionEn:
-      "Turn a topic, link, or screenshot into infographics, posters, quotes, and visual stories with captions and ready-to-run visual prompts. AI output still needs human review before posting. Affiliate recommendation — I have not tested this product myself; I may earn a commission at no extra cost to you.",
+      "Turn a content idea into an infographic, poster, quote, or visual story without starting from a blank page. Infory prepares the content structure, templates, visual styles, and platform-ready captions in one flow. Its hybrid mode combines AI imagery with text overlays for cleaner, typo-resistant visuals, then exports a PNG for social media, blogs, presentations, or education. AI output still needs human review before posting. Affiliate link — I have not tested this myself and may earn a commission at no extra cost to you.",
     priceFormatted: "Rp97.000 sekali bayar",
     priceAmount: 97000,
     badge: "Rekomendasi afiliasi — belum saya uji sendiri",
@@ -34,10 +34,10 @@ export const CODE_PRODUCTS: ProductData[] = [
     title: "VisualAds AI",
     titleEn: "VisualAds AI",
     description:
-      "Susun hook, copy iklan, konsep banner, storyboard, dan prompt video promosi dari info atau foto produk. Cocok untuk UMKM dan seller yang sering bikin materi iklan. Gambar dan video final tetap dibuat dengan tools pilihan Anda." +
+      "Materi iklan sering mentok bukan di produknya, tapi di hook, copy, dan konsep visualnya. VisualAds AI membantu menyusun semuanya dari informasi atau foto produk: angle promosi, hook, copy iklan, konsep banner, script video pendek, storyboard, sampai prompt gambar dan video yang siap dieksekusi.\n\nEnam modulnya bisa dipakai dari HP maupun laptop, termasuk studio iklan untuk menyiapkan adegan dan model visual. Cocok untuk UMKM, seller, dan affiliate yang sering membuat materi promosi tetapi tidak punya tim kreatif khusus. Gambar dan video final tetap dibuat dengan tools pilihan Anda, dan hasilnya perlu dicek sebelum iklan tayang." +
       DISCLOSURE,
     descriptionEn:
-      "Build hooks, ad copy, banner concepts, storyboards, and promo-video prompts from product info or photos. Final images and videos are still made with your chosen tools. Affiliate recommendation — I have not tested this product myself; I may earn a commission at no extra cost to you.",
+      "Build the creative side of a promo from product information or photos: angles, hooks, ad copy, banner concepts, short-video scripts, storyboards, and ready-to-run image and video prompts. Its six modules work on phone or laptop, including an ad studio for planning scenes and visual models. Final images and videos are still made with your chosen tools, and every result should be checked before an ad goes live. Affiliate link — I have not tested this myself and may earn a commission at no extra cost to you.",
     priceFormatted: "Rp97.000 sekali bayar",
     priceAmount: 97000,
     badge: "Rekomendasi afiliasi — belum saya uji sendiri",
