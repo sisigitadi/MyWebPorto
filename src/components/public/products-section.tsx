@@ -384,7 +384,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                               // eslint-disable-next-line @next/next/no-img-element
                               <img
                                 src={product.thumbnailUrl ? (product.thumbnailUrl.includes("images.unsplash.com") ? `${product.thumbnailUrl.split("?")[0]}?w=100&q=75&auto=format&fit=crop` : product.thumbnailUrl) : ""}
-                                alt={title}
+                                alt={`${title} — ${product.category || "produk digital"}`}
                                 loading="lazy"
                                 decoding="async"
                                 width={32}
@@ -479,7 +479,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={product.thumbnailUrl ? (product.thumbnailUrl.includes("images.unsplash.com") ? `${product.thumbnailUrl.split("?")[0]}?w=600&q=75&auto=format&fit=crop` : product.thumbnailUrl) : ""}
-                          alt={title}
+                          alt={`${title} — ${product.category || "produk digital"}`}
                           loading="lazy"
                           decoding="async"
                           width={480}
@@ -556,7 +556,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                               <a
                                 href={product.ctaUrl}
                                 target="_blank"
-                                rel="noopener noreferrer nofollow"
+                                rel="noopener noreferrer nofollow sponsored"
                                 className="vt-btn vt-btn-pink flex-1 min-w-0 py-2 px-2.5 font-bold justify-center items-center gap-1.5 cursor-pointer text-white shadow-xs hover:brightness-110 min-h-[44px] sm:min-h-0"
                               >
                                 <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -574,7 +574,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                           <a
                             href={product.ctaUrl || 'https://agency.sigitadi.id/'}
                             target="_blank"
-                            rel="noopener noreferrer nofollow"
+                            rel="noopener noreferrer"
                             className="vt-btn vt-btn-pink flex-1 min-w-0 py-2 px-2.5 font-bold justify-center items-center gap-1.5 cursor-pointer text-white shadow-xs hover:brightness-110 min-h-[44px] sm:min-h-0"
                           >
                             <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -585,7 +585,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                           <a
                             href={buildSingleProductWhatsAppUrl(product.customWhatsapp || profile?.phone || '', product, language === "en" ? "en" : "id")}
                             target="_blank"
-                            rel="noopener noreferrer nofollow"
+                            rel="noopener noreferrer"
                             aria-label={language === "en" ? `Inquire about ${product.title} on WhatsApp` : `Konsultasi ${product.title} via WhatsApp`}
                             className="vt-btn vt-btn-pink flex-1 min-w-0 py-2 px-2.5 font-bold justify-center items-center gap-1.5 cursor-pointer text-white shadow-xs hover:brightness-110 min-h-[44px] sm:min-h-0"
                           >
@@ -597,7 +597,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                           <a
                             href={buildSingleProductWhatsAppUrl(product.customWhatsapp || profile?.phone || '', product, language === "en" ? "en" : "id")}
                             target="_blank"
-                            rel="noopener noreferrer nofollow"
+                            rel="noopener noreferrer"
                             className="vt-btn vt-btn-pink flex-1 min-w-0 py-2 px-2.5 font-bold justify-center items-center gap-1.5 cursor-pointer text-white shadow-xs hover:brightness-110 min-h-[44px] sm:min-h-0"
                           >
                             <MessageCircle className="h-3.5 w-3.5 shrink-0" />
@@ -644,7 +644,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                               <a
                                 href={buildSingleProductWhatsAppUrl(product.customWhatsapp || profile?.phone || '', product, language === "en" ? "en" : "id")}
                                 target="_blank"
-                                rel="noopener noreferrer nofollow"
+                                rel="noopener noreferrer"
                                 aria-label={language === "en" ? `Ask about ${product.title} on WhatsApp` : `Tanya tentang ${product.title} via WhatsApp`}
                                 className="vt-btn vt-btn-chrome px-2.5 py-2 text-xs font-bold text-foreground justify-center items-center gap-1 group cursor-pointer shrink-0 min-h-[44px] sm:min-h-0"
                                 title={language === "en" ? "Ask questions on WhatsApp" : "Tanya via WhatsApp"}

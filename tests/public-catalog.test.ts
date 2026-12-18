@@ -40,7 +40,8 @@ describe("getVisibleProjects", () => {
     expect(isRetiredProductSlug("gemini-pro-18-bulan")).toBe(true);
     expect(isPublished({ published: true, slug: "gemini-pro-18-bulan" })).toBe(false);
     expect(isPublished({ slug: "gemini-pro-18-bulan" })).toBe(false);
-    expect(isPublished({ published: true, slug: "e-book-belajar-freelance" })).toBe(true);
+    expect(isPublished({ published: true, slug: "e-book-belajar-freelance" })).toBe(false);
+    expect(isPublished({ published: true, slug: "template-portfolio-notion" })).toBe(false);
     expect(isRetiredProductSlug(null)).toBe(false);
     expect(isRetiredProductSlug(undefined)).toBe(false);
   });
