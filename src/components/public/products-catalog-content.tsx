@@ -422,7 +422,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                             {product.category || "General"}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 whitespace-nowrap font-pixel font-bold text-xs text-primary">
+                        <td className="py-2.5 px-3 whitespace-nowrap font-heading font-bold text-sm text-primary">
                           {formatIdr(product.priceAmount || 0)}
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap text-[10px] hidden md:table-cell">
@@ -515,7 +515,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                               className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                             />
                             {product.badge && (
-                              <span className="absolute top-2 left-2 max-w-[55%] truncate bg-[#ffd400] text-black text-[9px] font-pixel font-bold px-1.5 py-0.5 border border-black shadow">
+                              <span className="absolute bottom-2 left-2 right-2 sm:right-auto sm:max-w-[85%] bg-[#ffd400] text-black text-[11px] leading-snug font-heading font-semibold px-2 py-1 border border-black shadow">
                                 {product.badge}
                               </span>
                             )}
@@ -536,7 +536,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
 
                       <div className="space-y-3 pt-2 border-t border-border/80">
                         <div className="flex items-center justify-between">
-                          <span className="text-base font-bold font-pixel text-primary">
+                          <span className="text-base font-bold font-heading text-primary">
                             {formatIdr(product.priceAmount || 0)}
                           </span>
                           <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-2xs border ${isOutOfStock
