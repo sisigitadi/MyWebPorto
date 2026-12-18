@@ -58,11 +58,13 @@ export function buildProductSchema({
     ...(product.gallery || []).map((src) => absoluteImageUrl(src, baseUrl)),
   ];
 
+  const isAffiliate = product.purchaseType === "affiliate";
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
-    description: product.description,
+    // Disclosure afiliasi tampil di halaman, bukan di ringkasan schema.
+    description: isAffiliate ? product.description.split("\n\n")[0] : product.description,
     url: pageUrl,
     // Gallery boleh kosong: schema tetap sah dengan satu gambar (thumbnail).
     image: images.length ? images : undefined,
@@ -70,7 +72,7 @@ export function buildProductSchema({
     category: product.category || undefined,
     brand: {
       "@type": "Brand",
-      name: brandName,
+      name: isAffiliate ? product.title : brandName,
     },
   };
 
@@ -78,18 +80,18 @@ export function buildProductSchema({
   if (price) {
     schema.offers = {
       "@type": "Offer",
-      url: pageUrl,
+      url: isAffiliate && product.ctaUrl ? product.ctaUrl : pageUrl,
       priceCurrency: "IDR",
       price: String(price),
       // stock null atau 0 berarti "hubungi saya" atau habis: jangan klaim
       // produk bisa dibeli.
       availability:
-        (product.stock ?? 0) > 0
+        isAffiliate || (product.stock ?? 0) > 0
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
       seller: {
         "@type": "Organization",
-        name: brandName,
+        name: isAffiliate ? "AffiliateAja.com" : brandName,
       },
     };
   }

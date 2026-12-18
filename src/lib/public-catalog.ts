@@ -22,6 +22,8 @@ export interface Publishable {
  */
 export const RETIRED_PRODUCT_SLUGS: ReadonlySet<string> = new Set([
   "gemini-pro-18-bulan",
+  "template-portfolio-notion",
+  "e-book-belajar-freelance",
 ]);
 
 export function isRetiredProductSlug(slug: string | null | undefined): boolean {

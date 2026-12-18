@@ -39,6 +39,7 @@ import {
 } from "@/lib/certificates";
 import { CODE_ARTICLES } from "@/lib/code-articles";
 import { mergeCodeProjects } from "@/lib/code-projects";
+import { mergeCodeProducts } from "@/lib/code-products";
 import { OLD_ARTICLES_FIXED } from "@/lib/old-articles-fixed";
 import { resolveArticleImageUrl } from "@/lib/article-covers";
 import { translateText, isExternalTranslateEnabled, isTranslationErrorPayload } from "@/lib/translate";
@@ -1197,7 +1198,7 @@ async function getProductsInternal(strict = false): Promise<ProductData[]> {
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   if (!isDbConnected) {
     if (strict) throw new Error("getProducts strict: database tidak terhubung");
-    return sortedBase.map(sanitizeProduct);
+    return mergeCodeProducts(sortedBase.map(sanitizeProduct));
   }
   try {
     const list = await db.query.products.findMany({
@@ -1231,9 +1232,9 @@ async function getProductsInternal(strict = false): Promise<ProductData[]> {
       } catch (seedErr) {
         console.warn("Auto-seed products dilewati:", seedErr);
       }
-      return sortedBase.map(sanitizeProduct);
+      return mergeCodeProducts(sortedBase.map(sanitizeProduct));
     }
-    return list.map((p) => ({
+    return mergeCodeProducts(list.map((p) => ({
       id: p.id,
       slug: p.slug || null,
       title: p.title,
@@ -1258,11 +1259,11 @@ async function getProductsInternal(strict = false): Promise<ProductData[]> {
       order: p.order ?? 0,
       updatedAt: p.updatedAt ? p.updatedAt.toISOString() : undefined,
       createdAt: p.createdAt ? p.createdAt.toISOString() : undefined,
-    }));
+    })));
   } catch (error) {
     if (strict) throw error;
     console.warn("Database query getProducts gagal, menggunakan data lokal:", error);
-    return sortedBase.map(sanitizeProduct);
+    return mergeCodeProducts(sortedBase.map(sanitizeProduct));
   }
 }
 

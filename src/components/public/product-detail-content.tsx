@@ -166,7 +166,7 @@ export function ProductDetailContent({
             <div className="space-y-2.5">
               <div className="relative overflow-hidden rounded-xs vt-card-inset bg-muted aspect-[16/10] border border-border">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={activeImage} alt={title} className="h-full w-full object-cover" />
+                <img src={activeImage} alt={`${title} — ${product.category || "produk digital"}`} className="h-full w-full object-cover" />
 
                 {/* Badge if present */}
                 {product.badge && (
@@ -201,7 +201,7 @@ export function ProductDetailContent({
                         }`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={img} alt={`Thumb ${idx + 1}`} className="h-full w-full object-cover" />
+                      <img src={img} alt={`${title} gambar ${idx + 1}`} className="h-full w-full object-cover" />
                     </button>
                   ))}
                 </div>
@@ -246,6 +246,16 @@ export function ProductDetailContent({
                 </p>
               </div>
 
+              {product.purchaseType === "affiliate" && (
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  {isEn ? "Need help building the workflow around tools like this? " : "Butuh dibantu menyusun workflow AI untuk bisnis? "}
+                  <Link href="/otomasi-workflow-ai" className="font-bold underline underline-offset-2">
+                    {isEn ? "See AI workflow automation services" : "Lihat layanan otomasi workflow AI"}
+                  </Link>
+                  .
+                </p>
+              )}
+
               {/* Referral Coupon Voucher Code (Jika ada) */}
               {product.referralCode && (
                 <div className="p-2.5 bg-amber-500/10 border border-amber-500/30 rounded-xs flex items-center justify-between gap-2">
@@ -277,7 +287,7 @@ export function ProductDetailContent({
                       <a
                         href={product.ctaUrl}
                         target="_blank"
-                        rel="noopener noreferrer nofollow"
+                        rel="noopener noreferrer nofollow sponsored"
                         className="vt-btn vt-btn-pink w-full justify-center items-center gap-2 py-3 px-4 text-xs font-bold font-mono text-white hover:brightness-110 cursor-pointer shadow-md flex"
                       >
                         <ExternalLink className="h-4 w-4" />
@@ -305,7 +315,7 @@ export function ProductDetailContent({
                     <a
                       href={product.ctaUrl || "https://agency.sigitadi.id/"}
                       target="_blank"
-                      rel="noopener noreferrer nofollow"
+                      rel="noopener noreferrer"
                       className="vt-btn vt-btn-pink w-full justify-center items-center gap-2 py-3 px-4 text-xs font-bold font-mono text-white hover:brightness-110 cursor-pointer shadow-md flex"
                     >
                       <Briefcase className="h-4 w-4" />
@@ -319,7 +329,7 @@ export function ProductDetailContent({
                     <a
                       href={buildAgencyHubBriefWhatsAppUrl(adminPhone, product, undefined, isEn ? "en" : "id")}
                       target="_blank"
-                      rel="noopener noreferrer nofollow"
+                      rel="noopener noreferrer"
                       className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2 px-4 text-xs font-bold font-mono text-foreground hover:bg-muted cursor-pointer flex min-h-[44px] sm:min-h-[32px]"
                     >
                       <MessageCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
@@ -334,7 +344,7 @@ export function ProductDetailContent({
                       <a
                         href={buildSingleProductWhatsAppUrl(adminPhone, product, isEn ? "en" : "id")}
                         target="_blank"
-                        rel="noopener noreferrer nofollow"
+                        rel="noopener noreferrer"
                         className="vt-btn vt-btn-pink w-full justify-center items-center gap-2 py-3 px-4 text-xs font-bold font-mono text-white hover:brightness-110 cursor-pointer shadow-md flex"
                       >
                         <MessageCircle className="h-4 w-4" />
@@ -350,7 +360,7 @@ export function ProductDetailContent({
                       <a
                         href={buildSingleProductWhatsAppUrl(adminPhone, product, isEn ? "en" : "id")}
                         target="_blank"
-                        rel="noopener noreferrer nofollow"
+                        rel="noopener noreferrer"
                         className="vt-btn vt-btn-pink w-full justify-center items-center gap-2 py-3 px-4 text-xs font-bold font-mono text-white hover:brightness-110 cursor-pointer shadow-md flex"
                       >
                         <MessageCircle className="h-4 w-4" />
@@ -473,10 +483,10 @@ export function ProductDetailContent({
         {/* Related Products from Store (Internal Linking) */}
         {relatedProducts.length > 0 && (
           <div className="pt-2 space-y-3">
-            <h3 className="text-sm font-mono font-bold text-foreground flex items-center gap-2 border-b border-border/60 pb-2">
+            <h2 className="text-sm font-mono font-bold text-foreground flex items-center gap-2 border-b border-border/60 pb-2">
               <Package className="h-4 w-4 text-primary" />
               <span>{isEn ? "Other Digital Products" : "Produk Digital Lainnya"}</span>
-            </h3>
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {relatedProducts.slice(0, 3).map((rel) => {
                 const relTitle = isEn && rel.titleEn ? rel.titleEn : rel.title;
@@ -527,7 +537,7 @@ export function ProductDetailContent({
             <a
               href={product.ctaUrl}
               target="_blank"
-              rel="noopener noreferrer nofollow"
+              rel="noopener noreferrer nofollow sponsored"
               className="vt-btn vt-btn-pink min-h-[44px] px-3.5 text-xs font-bold font-mono text-white flex items-center gap-1.5 cursor-pointer shadow-md"
             >
               <span>
@@ -550,7 +560,7 @@ export function ProductDetailContent({
             <a
               href={product.ctaUrl || "https://agency.sigitadi.id/"}
               target="_blank"
-              rel="noopener noreferrer nofollow"
+              rel="noopener noreferrer"
               className="vt-btn vt-btn-pink min-h-[44px] px-3.5 text-xs font-bold font-mono text-white flex items-center gap-1.5 cursor-pointer shadow-md"
             >
               <Briefcase className="h-3.5 w-3.5" />
@@ -561,7 +571,7 @@ export function ProductDetailContent({
               <a
                 href={buildSingleProductWhatsAppUrl(adminPhone, product, isEn ? "en" : "id")}
                 target="_blank"
-                rel="noopener noreferrer nofollow"
+                rel="noopener noreferrer"
                 className="vt-btn vt-btn-pink min-h-[44px] px-3.5 text-xs font-bold font-mono text-white flex items-center gap-1.5 cursor-pointer shadow-md"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
