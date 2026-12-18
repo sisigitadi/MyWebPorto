@@ -476,7 +476,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
 
                             <div className="flex-1 min-w-0">
                               <p className="font-bold text-xs truncate text-[var(--vt-ink)]">{title}</p>
-                              <p className="text-[11px] text-muted-foreground font-mono">
+                              <p className="text-xs text-muted-foreground font-heading font-semibold">
                                 {priceText}
                               </p>
                             </div>

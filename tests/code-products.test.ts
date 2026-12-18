@@ -34,7 +34,7 @@ describe("code products affiliate", () => {
       expect(p.description.toLowerCase()).not.toContain("akses seumur hidup");
       expect(p.description.toLowerCase()).not.toContain("passive income");
       expect(p.badge).toBe("Rekomendasi afiliasi — belum saya uji sendiri");
-      expect(p.customButtonLabel).toBe("Beli di toko online partner");
+      expect(p.customButtonLabel).toBe("Beli Langsung");
       expect(p.ctaUrl).toMatch(
         /^https:\/\/member\.(affiliateaja\.com\/aff\/70741|onenesia\.com\/aff\/2321)\//,
       );

@@ -398,7 +398,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                               <span className="font-bold font-display line-clamp-2 text-xs sm:text-sm break-words">
                                 {title}
                               </span>
-                              <span className="text-[10px] text-muted-foreground block sm:hidden">
+                              <span className="text-xs font-medium text-[var(--vt-ink)] block sm:hidden">
                                 {product.category || "General"}
                               </span>
                             </div>
@@ -421,21 +421,21 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                         </td>
                         <td className="py-2.5 px-3 text-right whitespace-nowrap">
                           <div className="inline-flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => buyNow(product)}
-                              disabled={isOutOfStock}
-                              className="vt-btn vt-btn-pink px-2.5 py-1 text-[11px] font-bold cursor-pointer disabled:opacity-40 min-h-[44px] sm:min-h-0"
-                            >
-                              <span>{language === "en" ? "Buy" : "Beli"}</span>
-                            </button>
+                            {product.ctaUrl && (product.purchaseType === "affiliate" || product.purchaseType === "external" || product.purchaseType === "referral") ? (
+                              <a href={product.ctaUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" className="vt-btn vt-btn-pink px-2.5 py-1 text-[11px] font-bold cursor-pointer min-h-[44px] sm:min-h-0 inline-flex items-center text-white">
+                                <span>{language === "en" ? "Buy Now" : "Beli Langsung"}</span>
+                              </a>
+                            ) : (
+                              <button type="button" onClick={() => buyNow(product)} disabled={isOutOfStock} className="vt-btn vt-btn-pink px-2.5 py-1 text-[11px] font-bold cursor-pointer disabled:opacity-40 min-h-[44px] sm:min-h-0">
+                                <span>{language === "en" ? "Buy" : "Beli"}</span>
+                              </button>
+                            )}
                             <Link
                               href={productUrl}
                               aria-label={`${language === "en" ? "View details for" : "Lihat detail"} ${title}`}
-                              className="vt-btn vt-btn-chrome px-2 py-1 text-[11px] font-bold inline-flex items-center min-h-[44px] sm:min-h-0"
-                              title="Lihat Detail"
+                              className="vt-btn vt-btn-chrome px-2.5 py-1 text-[11px] font-bold inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-[var(--vt-ink)]"
                             >
-                              <ArrowUpRight className="h-3 w-3" />
+                              <span>{language === "en" ? "Details" : "Lihat Detail"}</span><ArrowUpRight className="h-3 w-3" />
                             </Link>
                           </div>
                         </td>
@@ -529,7 +529,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                       {/* Product Title */}
                       <div className="space-y-1">
                         {product.category && (
-                          <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider flex items-center gap-1">
+                          <span className="text-xs font-mono font-semibold text-[var(--vt-ink)] uppercase tracking-wider flex items-center gap-1">
                             <Tag className="h-2.5 w-2.5" />
                             {product.category}
                           </span>
@@ -541,7 +541,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                         </h3>
                       </div>
 
-                      <p className="text-xs sm:text-sm font-mono text-[var(--vt-ink)] font-medium leading-relaxed line-clamp-3">
+                      <p className="text-sm font-mono text-[var(--vt-ink)] font-medium leading-relaxed line-clamp-3">
                         {description}
                       </p>
                     </div>
@@ -563,7 +563,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                                 <span className="truncate max-w-[170px]">
                                   {product.customButtonLabel ||
                                     (product.purchaseType === 'referral' ? (language === "en" ? "OPEN REFERRAL" : "KODE REFERRAL") :
-                                      product.purchaseType === 'affiliate' ? (language === "en" ? "BUY VIA AFFILIATE" : "LINK AFFILIATE") :
+                                      product.purchaseType === 'affiliate' ? (language === "en" ? "BUY NOW" : "BELI LANGSUNG") :
                                         (language === "en" ? "BUY AT PARTNER" : "BELI DI TOKO RESMI"))}
                                 </span>
                               </a>
@@ -661,7 +661,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                         <Link
                           href={productUrl}
                           aria-label={`${language === "en" ? "View full details for" : "Lihat spesifikasi & detail"} ${title}`}
-                          className="w-full vt-btn vt-btn-chrome py-1.5 px-3 text-[11px] font-bold text-muted-foreground hover:text-foreground justify-between items-center group flex min-h-[44px] sm:min-h-0"
+                          className="w-full vt-btn vt-btn-chrome py-1.5 px-3 text-xs font-bold text-[var(--vt-ink)] justify-between items-center group flex min-h-[44px] sm:min-h-0"
                         >
                           <span>{language === "en" ? "View Full Details" : "Lihat Spesifikasi & Detail"}</span>
                           <ArrowUpRight className="h-3 w-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -678,7 +678,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
         {/* Load More & Catalog Navigation */}
         {filteredProducts.length > 0 && (
           <div className={`${compact ? "mt-4 sm:mt-6" : "mt-8"} pt-4 border-t-2 border-[var(--vt-edge-hi-2)] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs`}>
-            <span className="text-muted-foreground text-[11px]">
+            <span className="text-[var(--vt-ink)] font-medium text-xs">
               {language === "en"
                 ? `Showing ${displayedProducts.length} of ${filteredProducts.length} products`
                 : `Menampilkan ${displayedProducts.length} dari ${filteredProducts.length} produk`}

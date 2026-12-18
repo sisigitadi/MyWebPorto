@@ -187,12 +187,12 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
             />
           </div>
           <div className="p-3 space-y-1">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-wide truncate">
                 {product.category || (isEn ? "DIGITAL PRODUCT" : "PRODUK DIGITAL")}
               </p>
               {product.badge && (
-                <span className="text-[9px] uppercase tracking-wide bg-primary/10 text-primary px-1.5 py-0.5 rounded-xs font-bold shrink-0">
+                <span className="text-[11px] leading-snug bg-primary/10 text-primary px-2 py-1 rounded-xs font-heading font-semibold min-w-0">
                   {product.badge}
                 </span>
               )}
@@ -200,7 +200,7 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
             <p className="font-bold text-xs sm:text-sm text-[var(--vt-ink)] line-clamp-2 leading-snug">
               {isEn && product.titleEn ? product.titleEn : product.title}
             </p>
-            <p className="text-[11px] text-muted-foreground font-mono font-semibold">
+            <p className="text-xs text-muted-foreground font-heading font-bold">
               {isEn ? product.priceLabelEn || product.priceFormatted : product.priceFormatted}
             </p>
           </div>
