@@ -1270,7 +1270,7 @@ async function getProductsInternal(strict = false): Promise<ProductData[]> {
 const getProductsCached = cache(async (): Promise<ProductData[]> =>
   getCachedSiteData("products", () => getProductsInternal(true), {
     fallback: () => getProductsInternal(false),
-    lastResort: DUMMY_PRODUCTS,
+    lastResort: mergeCodeProducts(DUMMY_PRODUCTS),
   })
 );
 
