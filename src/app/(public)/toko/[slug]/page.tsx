@@ -37,14 +37,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
   const url = `${baseUrl}/toko/${slug}`;
-  const description = toMetaDescription(product.description);
+  const description = product.seoContent?.metaDescription || toMetaDescription(product.description);
   const image = shareImage(product.thumbnailUrl, baseUrl, product.title);
   return {
-    title: product.purchaseType === "affiliate" && product.category ? `${product.title} — ${product.category} | ${STORE_NAME}` : `${product.title} : ${STORE_NAME}`,
+    title: product.seoContent ? `${product.seoContent.metaTitle} | ${STORE_NAME}` : product.purchaseType === "affiliate" && product.category ? `${product.title} — ${product.category} | ${STORE_NAME}` : `${product.title} : ${STORE_NAME}`,
     description,
     alternates: localeAlternates(url),
     openGraph: {
-      title: product.title,
+      title: product.seoContent?.headline || product.title,
       description,
       url,
       type: "website",
@@ -103,12 +103,28 @@ export default async function ProductDetailPage({ params }: PageProps) {
     brandName: SITE_BRAND,
   });
 
+  const faqSchema = product.seoContent ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: product.seoContent.faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  } : null;
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(productSchema) }}

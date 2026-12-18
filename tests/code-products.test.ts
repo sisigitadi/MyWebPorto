@@ -18,6 +18,14 @@ describe("code products affiliate", () => {
       expect(JSON.stringify(schema)).toContain("AffiliateAja.com");
       expect(JSON.stringify(schema)).toContain("InStock");
       expect(String(schema.description)).not.toContain("Link afiliasi");
+      expect(p.seoContent?.headline).toContain(p.title);
+      expect(p.seoContent?.intro.join(" ").length).toBeGreaterThan(350);
+      expect(p.seoContent?.useCases.length).toBeGreaterThanOrEqual(4);
+      expect(p.seoContent?.features.length).toBeGreaterThanOrEqual(5);
+      expect(p.seoContent?.limitations.join(" ")).toContain("belum menguji");
+      expect(p.seoContent?.faqs.length).toBeGreaterThanOrEqual(3);
+      expect(p.seoContent?.internalLinks.length).toBe(2);
+      expect(p.seoContent?.imageAlt).toContain(p.title);
     }
   });
   it("baris DB slug sama menang", () => {
