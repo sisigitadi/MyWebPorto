@@ -35,7 +35,11 @@ describe("code products affiliate", () => {
       expect(p.description.toLowerCase()).not.toContain("passive income");
       expect(p.badge).toBe("Rekomendasi afiliasi — belum saya uji sendiri");
       expect(p.customButtonLabel).toBe("Beli di toko online partner");
-      expect(p.ctaUrl).toContain("member.affiliateaja.com/aff/70741/");
+      expect(p.ctaUrl).toMatch(
+        /^https:\/\/member\.(affiliateaja\.com\/aff\/70741|onenesia\.com\/aff\/2321)\//,
+      );
+      expect(JSON.stringify(p).toLowerCase()).not.toContain("lifetime");
+      expect(JSON.stringify(p).toLowerCase()).not.toContain("seumur hidup");
 
       // Konten SEO/GEO/AI-search wajib lengkap ID + EN.
       const seo = p.seoContent;
@@ -83,7 +87,9 @@ describe("code products affiliate", () => {
         brandName: "Sigit",
       });
       expect(schema.aggregateRating).toBeUndefined();
-      expect(JSON.stringify(schema)).toContain("AffiliateAja.com");
+      expect(JSON.stringify(schema)).toContain(
+        p.ctaUrl.includes("onenesia.com") ? "Onenesia" : "AffiliateAja.com",
+      );
       expect(JSON.stringify(schema)).toContain("InStock");
       expect(schema.description).toBe(seo!.metaDescription);
       expect(String(schema.description)).not.toContain("Link afiliasi");

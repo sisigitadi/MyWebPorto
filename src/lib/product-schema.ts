@@ -91,7 +91,11 @@ export function buildProductSchema({
           : "https://schema.org/OutOfStock",
       seller: {
         "@type": "Organization",
-        name: isAffiliate ? "AffiliateAja.com" : brandName,
+        name: isAffiliate
+          ? product.ctaUrl?.includes("onenesia.com")
+            ? "Onenesia"
+            : "AffiliateAja.com"
+          : brandName,
       },
     };
   }
