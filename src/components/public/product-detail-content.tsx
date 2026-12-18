@@ -535,7 +535,7 @@ export function ProductDetailContent({
                         {relDesc}
                       </p>
                     </div>
-                    <div className="pt-2 mt-2 border-t border-border/40 flex items-center justify-between text-[11px] font-mono font-bold">
+                    <div className="pt-2 mt-2 border-t border-border/40 flex items-center justify-between text-xs font-heading font-bold">
                       <span className="text-foreground">{relPrice}</span>
                       <span className="text-primary group-hover:translate-x-0.5 transition-transform">→</span>
                     </div>
