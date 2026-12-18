@@ -1275,7 +1275,11 @@ const getProductsCached = cache(async (): Promise<ProductData[]> =>
 );
 
 export async function getProducts(): Promise<ProductData[]> {
-  return getProductsCached();
+  // Produk kode (afiliasi) digabung DI LUAR Data Cache: daftar DB hasil cache
+  // deployment lama tidak memuat produk kode yang baru dirilis, sehingga
+  // sitemap.xml/llms.txt bisa kosong sampai cache 300 detik kedaluwarsa.
+  // mergeCodeProducts idempoten (slug DB menang), jadi aman untuk semua jalur.
+  return mergeCodeProducts(await getProductsCached());
 }
 
 export async function saveProduct(data: unknown) {

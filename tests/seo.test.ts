@@ -49,6 +49,24 @@ describe("buildLlmsTxt", () => {
     expect(out).toContain("[Jasa Audit Web](https://sigitadi.id/toko/audit-web)");
   });
 
+  it("memuat semua produk toko di llms.txt tanpa batas 20", () => {
+    const products = Array.from({ length: 25 }, (_, i) => ({
+      title: `Produk ${i}`,
+      slug: `produk-${i}`,
+      summary: "Ringkasan.",
+    }));
+    const out = buildLlmsTxt({
+      baseUrl: "https://sigitadi.id",
+      profile: { name: "Sigit Adi", headline: "AI Engineer", bio: "Membangun web.", skills: [] },
+      services: [],
+      projects: [],
+      articles: [],
+      products,
+    });
+    expect(out.match(/\/toko\/produk-\d+/g)?.length).toBe(25);
+    expect(out).toContain("[Produk 24](https://sigitadi.id/toko/produk-24)");
+  });
+
   it("tidak menampilkan section toko bila tidak ada produk", () => {
     const out = buildLlmsTxt({
       baseUrl: "https://sigitadi.id",
