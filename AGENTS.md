@@ -106,3 +106,11 @@ two-button back pattern, dialog tiers S/M/L capped at 90dvh, the fixed
 container ladder, 44px/36px touch targets, unified cards/catalogs, and
 the pre-merge checklist including regression assertions in
 `tests/landing-pages.test.ts` and live verification after deploy.
+
+## Toko affiliate product template (binding)
+Every new AffiliateAja product in `/toko` must follow
+`docs/TOKO_AFFILIATE_TEMPLATE.md` exactly (descriptive slug/title/H1/meta/alt,
+rich original ID+EN description, use cases, features, honest limitations, FAQ
++ FAQPage schema, exactly 2 contextual internal links, concise affiliate
+disclosure, `sponsored nofollow` partner CTA). Thin product pages must not
+ship; `tests/code-products.test.ts` locks this template.
