@@ -1,7 +1,7 @@
 # Template Produk Toko Affiliate (mengikat)
 
-Setiap produk AffiliateAja baru di `/toko` wajib mengikuti pola Infory dan
-VisualAds AI. Produk tipis (judul + harga + satu paragraf) tidak boleh tayang.
+Setiap produk afiliasi baru di `/toko` (AffiliateAja, Onenesia, atau partner
+lain) wajib mengikuti pola Infory dan VisualAds AI. Produk tipis (judul + harga + satu paragraf) tidak boleh tayang.
 Aturan ini dikunci oleh `tests/code-products.test.ts`; jadwal publish wajib
 menyebut dokumen ini dan menjalankan tes tersebut sebelum merge.
 
@@ -26,7 +26,9 @@ menyebut dokumen ini dan menjalankan tes tersebut sebelum merge.
 - Tombol: `Beli di toko online partner`, link partner wajib
   `rel="noopener noreferrer nofollow sponsored"`.
 - Tanpa janji penghasilan/passive income, resell right, WA blast/spam, atau
-  akses seumur hidup sebagai janji Sigit.
+  akses seumur hidup sebagai janji Sigit. Kata "lifetime"/"seumur hidup"
+  tidak dipakai di copy toko; garansi dan ketentuan akses dijelaskan halaman
+  partner dan CS partner.
 
 ## `seoContent` wajib lengkap
 
@@ -42,7 +44,7 @@ menyebut dokumen ini dan menjalankan tes tersebut sebelum merge.
 - `limitations`/`limitationsEn`: minimal 4 (“Batasan yang perlu tahu”),
   wajib jujur belum diuji sendiri + harga/fitur/refund mengikuti penjual.
 - `faqs`/`faqsEn`: minimal 3 tanya-jawab nyata; otomatis menjadi schema
-  `FAQPage`. Schema `Product` memakai meta description, seller AffiliateAja,
+  `FAQPage`. Schema `Product` memakai meta description, seller mengikuti partner produk (mis. AffiliateAja.com atau Onenesia),
   tanpa `aggregateRating`/review karangan.
 - `internalLinks`: tepat 2 link internal kontekstual (layanan terkait +
   artikel terkait), anchor bervariasi, URL terverifikasi hidup.

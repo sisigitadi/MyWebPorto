@@ -126,6 +126,68 @@ export const CODE_PRODUCTS: ProductData[] = [
     published: true,
     order: 102,
   },
+  {
+    id: "affiliate-onenesia-vps-nextgen-4gb",
+    slug: "vps-nextgen-4gb-singapura-onenesia",
+    title: "VPS NextGen 4 GB Singapura",
+    titleEn: "VPS NextGen 4 GB Singapura",
+    description:
+      "Butuh server sendiri untuk website, API, bot, atau automation, tetapi shared hosting sudah terasa sempit? VPS NextGen 4 GB Singapura via Onenesia memberi ruang kerja terpisah dengan RAM DDR4 4 GB, prosesor AMD EPYC Milan berbasis Zen 3, dan storage NVMe. Lokasi Singapura membuatnya relevan untuk pengguna Indonesia yang membutuhkan latensi regional rendah tanpa mengelola server fisik sendiri.\n\nAkses root memberi kendali untuk memilih sistem operasi, memasang panel, menjalankan Docker, database, worker, atau layanan latar sesuai kebutuhan. Partner juga menyebut snapshot, backup otomatis, dual-stack IPv4/IPv6, dan perlindungan DDoS regional. Fitur, harga akhir, garansi, refund, dan ketentuan layanan mengikuti halaman partner; tanyakan detail yang belum tertulis kepada CS Onenesia sebelum membeli." +
+      DISCLOSURE,
+    descriptionEn:
+      "Need your own server for a website, API, bot, or automation when shared hosting feels too small? The VPS NextGen 4 GB Singapura via Onenesia provides 4 GB of DDR4 RAM, an AMD EPYC Milan Zen 3 processor, and NVMe storage in Singapore, a useful regional location for Indonesian users. Root access lets you choose the operating system and run a panel, Docker, databases, workers, or background services. The partner also lists snapshots, automatic backups, dual-stack IPv4/IPv6, and regional DDoS protection. Features, final price, warranty, refunds, and service terms follow the partner page; ask Onenesia support about anything not stated there before buying. Affiliate link — I have not tested this myself and may earn a commission at no extra cost to you.",
+    priceFormatted: "Rp6.000.000 sekali bayar",
+    priceAmount: 6000000,
+    badge: "Rekomendasi afiliasi — belum saya uji sendiri",
+    category: "VPS dan Infrastruktur Server",
+    stock: null,
+    gallery: [],
+    thumbnailUrl:
+      "https://onenesiacom.swipepages.media/2026/6/6778e9f3a370740012f7906f/vps-next-gen-hero-v2.webp",
+    ctaUrl: "https://member.onenesia.com/aff/2321/4921/",
+    purchaseType: "affiliate",
+    customButtonLabel: "Beli di toko online partner",
+    seoContent: {
+      headline: "VPS NextGen 4 GB Singapura: Server AMD EPYC Milan untuk Web App dan Automation",
+      headlineEn: "VPS NextGen 4 GB Singapura: AMD EPYC Milan Server for Web Apps and Automation",
+      metaTitle: "VPS NextGen 4 GB Singapura via Onenesia — AMD EPYC Milan, NVMe, Root Access",
+      metaDescription: "VPS 4 GB di Singapura dengan AMD EPYC Milan, storage NVMe, dan root access untuk website, web app, API, bot, dan automation. Detail garansi di halaman partner.",
+      imageAlt: "Tampilan VPS NextGen 4 GB Singapura via Onenesia, server AMD EPYC Milan dengan storage NVMe",
+      imageAltEn: "VPS NextGen 4 GB Singapura via Onenesia, AMD EPYC Milan server with NVMe storage",
+      intro: [
+        "VPS sering dipilih bukan karena website sudah besar, melainkan karena kebutuhan teknisnya mulai spesifik: aplikasi membutuhkan proses background, webhook harus selalu siap menerima data, atau automation perlu berjalan terjadwal tanpa bergantung pada komputer pribadi. Di titik itu, kendali atas lingkungan server menjadi lebih penting daripada panel hosting yang serba dibatasi.",
+        "Dengan RAM DDR4 4 GB, prosesor AMD EPYC Milan Zen 3, dan storage NVMe di Singapura, paket ini memberi ruang untuk menyusun stack mengikuti kebutuhan proyek: web server, database, runtime aplikasi, reverse proxy, dan monitoring dapat dipisahkan dengan lebih rapi. Fleksibilitas root access membantu pengujian dan deployment, tetapi keamanan, update sistem, backup, dan pemantauan resource tetap menjadi tanggung jawab pengelola server."
+      ],
+      introEn: [
+        "A VPS becomes useful when a project needs specific server configuration, background processes, webhooks, or scheduled automation that must keep running without depending on a personal computer. At that point, control over the server environment matters more than a restricted shared-hosting panel.",
+        "With 4 GB of DDR4 RAM, an AMD EPYC Milan Zen 3 processor, and NVMe storage in Singapore, this package lets you arrange the web server, database, runtime, reverse proxy, and monitoring stack around the project. Root access helps deployment and testing, while updates, security hardening, backups, and resource monitoring remain the server administrator's responsibility."
+      ],
+      useCases: ["Web app, API, dan dashboard yang membutuhkan konfigurasi server sendiri", "Bot, worker, scheduler, dan automation yang berjalan terus", "Website bisnis yang mulai membutuhkan resource lebih stabil daripada shared hosting", "Developer atau agency yang mengelola beberapa layanan kecil dalam satu server"],
+      useCasesEn: ["Web applications, APIs, and dashboards that need custom server configuration", "Bots, workers, schedulers, and automation that run continuously", "Business websites that need more stable resources than shared hosting", "Developers or agencies managing several small services on one server"],
+      features: ["RAM DDR4 4 GB untuk aplikasi, database, dan proses latar", "AMD EPYC Milan Zen 3 untuk beban komputasi dan query database", "Storage NVMe untuk akses file dan database yang responsif", "Root access untuk instalasi OS, panel, Docker, dan stack pilihan", "Lokasi Singapura untuk akses regional ke pengguna Indonesia", "Snapshot, backup, IPv4/IPv6, dan perlindungan DDoS sesuai keterangan partner"],
+      featuresEn: ["4 GB of DDR4 RAM for applications, databases, and background processes", "AMD EPYC Milan Zen 3 for compute and database workloads", "NVMe storage for responsive file and database access", "Root access to install an OS, panel, Docker, and your chosen stack", "Singapore location for regional access from Indonesia", "Snapshots, backups, IPv4/IPv6, and DDoS protection as stated by the partner"],
+      limitations: ["Saya belum menguji VPS ini sendiri; halaman ini rekomendasi afiliasi, bukan review hasil pemakaian", "Root access berarti pembeli bertanggung jawab atas keamanan, update, backup aplikasi, dan konfigurasi server", "Kapasitas 4 GB tetap perlu dihitung terhadap aplikasi, database, cache, dan trafik yang akan dijalankan", "Harga, fitur, garansi, refund, dan ketentuan lain mengikuti halaman partner; tanyakan kepada CS Onenesia bila ada bagian yang belum jelas"],
+      limitationsEn: ["I have not tested this VPS myself; this is an affiliate recommendation, not a hands-on review", "Root access means the buyer is responsible for security, updates, application backups, and server configuration", "The 4 GB capacity still needs sizing against the application, database, cache, and traffic you plan to run", "Price, features, warranty, refunds, and other terms follow the partner page; ask Onenesia support about anything unclear"],
+      faqs: [
+        { q: "VPS ini cocok untuk apa?", a: "Website, web app, API, bot, worker, dan automation yang membutuhkan kendali server lebih besar daripada shared hosting." },
+        { q: "Apakah panel hosting sudah termasuk?", a: "Jangan berasumsi. Root access memungkinkan instalasi panel pilihan, tetapi isi paket dan lisensi panel harus dicek di halaman partner atau ditanyakan ke CS Onenesia." },
+        { q: "Siapa yang menjelaskan garansi dan ketentuan layanan?", a: "Onenesia sebagai partner penjual. Baca keterangan garansi di halaman partner dan tanyakan ke CS mereka sebelum checkout bila masih ada yang belum jelas." },
+        { q: "Apakah ini produk Sigit?", a: "Bukan. VPS ini disediakan dan didukung oleh Onenesia; tombol beli membuka toko online partner melalui link afiliasi." }
+      ],
+      faqsEn: [
+        { q: "What is this VPS suitable for?", a: "Websites, web applications, APIs, bots, workers, and automation that need more server control than shared hosting." },
+        { q: "Is a hosting panel included?", a: "Do not assume so. Root access lets you install a panel of your choice, but package contents and panel licensing must be checked on the partner page or with Onenesia support." },
+        { q: "Who explains the warranty and service terms?", a: "Onenesia, as the selling partner. Read the warranty details on the partner page and ask their support team before checkout if anything remains unclear." },
+        { q: "Is this Sigit's product?", a: "No. This VPS is provided and supported by Onenesia, and the buy button opens the partner store through an affiliate link." }
+      ],
+      internalLinks: [
+        { href: "/pembuatan-web-app", label: "pembuatan aplikasi web yang siap di-deploy ke server", labelEn: "web application development ready to deploy" },
+        { href: "/audit-keamanan-website", label: "audit keamanan website dan server sebelum go-live", labelEn: "website and server security audit before go-live" }
+      ],
+    },
+    published: true,
+    order: 103,
+  },
 ];
 
 /** Produk kode melengkapi katalog DB; baris DB dengan slug sama selalu menang. */

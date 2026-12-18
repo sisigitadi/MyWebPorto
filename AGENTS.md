@@ -108,7 +108,8 @@ the pre-merge checklist including regression assertions in
 `tests/landing-pages.test.ts` and live verification after deploy.
 
 ## Toko affiliate product template (binding)
-Every new AffiliateAja product in `/toko` must follow
+Every new affiliate product in `/toko` (AffiliateAja, Onenesia, or another
+partner) must follow
 `docs/TOKO_AFFILIATE_TEMPLATE.md` exactly (descriptive slug/title/H1/meta/alt,
 rich original ID+EN description, use cases, features, honest limitations, FAQ
 + FAQPage schema, exactly 2 contextual internal links, concise affiliate
