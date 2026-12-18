@@ -59,7 +59,8 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
     };
   }, []);
 
-  const enableStoreCart = useFeature("enable_store_cart");
+  const enableStoreCartFlag = useFeature("enable_store_cart");
+  const enableStoreCart = enableStoreCartFlag && (propProducts || []).some((p) => p.purchaseType !== "affiliate" && p.purchaseType !== "external" && p.purchaseType !== "referral");
   const isEn = language === "en";
   const containerRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);

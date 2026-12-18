@@ -494,7 +494,13 @@ export function OSDesktopManager({
     if (!el || !root) return;
     playOS("nav");
     setActiveApp(id);
-    root.scrollTo({ top: el.offsetTop - 4, behavior: "smooth" });
+    const top = root.scrollTop + el.getBoundingClientRect().top - root.getBoundingClientRect().top - 4;
+    root.scrollTo({ top, behavior: "smooth" });
+    // Koreksi setelah content-visibility mengukur ulang tinggi section.
+    window.setTimeout(() => {
+      const corrected = root.scrollTop + el.getBoundingClientRect().top - root.getBoundingClientRect().top - 4;
+      if (Math.abs(corrected - root.scrollTop) > 8) root.scrollTo({ top: corrected, behavior: "auto" });
+    }, 450);
   }, [viewMode]);
 
   // Deep-link hash di mobile: switchApp saja tidak menggeser scroller
@@ -844,7 +850,11 @@ export function OSDesktopManager({
             }}
             onScrollTo={(id) => {
               setStartOpen(false);
-              scrollToSection(id);
+              if (id === "toko") {
+                router.push("/toko");
+              } else {
+                scrollToSection(id);
+              }
             }}
             language={language}
             setLanguage={setLanguage}

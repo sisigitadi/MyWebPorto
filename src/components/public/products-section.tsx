@@ -67,7 +67,8 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
   // Gate feature flag (settings.features): saat OFF, tombol keranjang dan
   // tombol "Tambah ke Keranjang" per produk disembunyikan; addItem dan
   // setIsOpen(true) tak pernah dipanggil.
-  const enableStoreCart = useFeature("enable_store_cart");
+  const enableStoreCartFlag = useFeature("enable_store_cart");
+  const enableStoreCart = enableStoreCartFlag && (propProducts || []).some((p) => p.purchaseType !== "affiliate" && p.purchaseType !== "external" && p.purchaseType !== "referral");
 
   const containerRef = useRef<HTMLElement>(null);
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
