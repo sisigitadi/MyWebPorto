@@ -4,21 +4,20 @@ import { getProductSlug } from "@/lib/product-link";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 import { isPublished } from "@/lib/public-catalog";
 
-// Wajib dynamic: saat `next build`, isDbConnected sengaja false sehingga build-time
-// fallback ke DUMMY_* (proyek baru dari DB tidak ikut). Runtime dynamic memastikan
-// sitemap selalu memuat seluruh konten terbit dari database.
-export const dynamic = "force-dynamic";
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+// Entri sitemap dibangun saat runtime oleh route handler
+// src/app/sitemap.xml/route.ts. Bukan metadata route src/app/sitemap.ts:
+// metadata route Next menimpa Cache-Control menjadi max-age=0,
+// must-revalidate, sehingga setiap fetch Googlebot memukul function + DB
+// dan cold start bisa terbaca "unreachable" di GSC. Route handler biasa
+// mengendalikan header cache CDN sendiri (s-maxage + stale-while-revalidate)
+// sambil tetap membaca konten terbit terbaru dari database.
+export async function buildSitemapEntries(): Promise<MetadataRoute.Sitemap> {
   // PENTING: harus sama dengan domain di Vercel env & GSC property (tanpa trailing slash)
   const baseUrl = canonicalBaseUrl();
-  // image:loc wajib URL absolut (skema + host) — kolom DB menyimpan path relatif /api/media/<id>
-  // Catatan XML: '&' query-string (mis. ?q=80&w=800) wajib di-escape jadi '&amp;'
-  // karena serializer sitemap Next.js tidak meng-escape otomatis.
-  const toAbsoluteImageUrl = (url: string): string => {
-    const absolute = /^https?:\/\//i.test(url) ? url : `${baseUrl}${url.startsWith("/") ? "" : "/"}${url}`;
-    return absolute.replace(/&/g, "&amp;");
-  };
+  // image:loc wajib URL absolut (skema + host) — kolom DB menyimpan path relatif /api/media/<id>.
+  // Escape XML dilakukan serializer di bawah, jadi URL di sini tetap mentah.
+  const toAbsoluteImageUrl = (url: string): string =>
+    /^https?:\/\//i.test(url) ? url : `${baseUrl}${url.startsWith("/") ? "" : "/"}${url}`;
   const [projects, articles, products, certificates] = await Promise.all([
     getProjects(),
     getArticles(),
@@ -143,4 +142,49 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
   return [...staticRoutes, ...projectRoutes, ...articleRoutes, ...productRoutes];
+}
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+/** Serialisasi entri menjadi XML sitemap (termasuk ekstensi image). */
+export function serializeSitemap(entries: MetadataRoute.Sitemap): string {
+  const urls = entries.map((entry) => {
+    const lines = [`    <loc>${escapeXml(entry.url)}</loc>`];
+    for (const image of entry.images ?? []) {
+      lines.push(
+        "    <image:image>",
+        `      <image:loc>${escapeXml(image)}</image:loc>`,
+        "    </image:image>",
+      );
+    }
+    if (entry.lastModified) {
+      const date =
+        entry.lastModified instanceof Date ? entry.lastModified : new Date(entry.lastModified);
+      if (!Number.isNaN(date.getTime())) {
+        lines.push(`    <lastmod>${date.toISOString()}</lastmod>`);
+      }
+    }
+    if (entry.changeFrequency) {
+      lines.push(`    <changefreq>${entry.changeFrequency}</changefreq>`);
+    }
+    if (entry.priority !== undefined) {
+      lines.push(`    <priority>${entry.priority}</priority>`);
+    }
+    return ["  <url>", ...lines, "  </url>"].join("\n");
+  });
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ...urls,
+    "</urlset>",
+    "",
+  ].join("\n");
 }
