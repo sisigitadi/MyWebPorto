@@ -244,7 +244,7 @@ export function ProductDetailContent({
 
               {/* Description Body */}
               <div className="p-3 bg-[var(--vt-card)] vt-card-inset rounded-xs border border-[var(--vt-edge-lo-2)]">
-                <p className="text-xs sm:text-sm font-mono font-medium leading-relaxed text-[var(--vt-ink)] whitespace-pre-line break-words [overflow-wrap:anywhere]">
+                <p className="text-sm sm:text-base font-mono font-medium leading-relaxed text-[var(--vt-ink)] whitespace-pre-line break-words [overflow-wrap:anywhere]">
                   {description}
                 </p>
               </div>
@@ -446,14 +446,14 @@ export function ProductDetailContent({
                 <button
                   type="button"
                   onClick={() => setShareModalOpen(true)}
-                  className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2 px-3 text-xs font-bold font-mono text-muted-foreground hover:text-foreground cursor-pointer flex min-h-[44px] sm:min-h-[32px]"
+                  className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2 px-3 text-xs font-bold font-mono text-[var(--vt-ink)] cursor-pointer flex min-h-[44px] sm:min-h-[32px]"
                 >
                   <Share2 className="h-3.5 w-3.5 text-primary" />
                   <span>{isEn ? "Share Product Link & Kit" : "Bagikan Link & Promo Kit"}</span>
                 </button>
               </div>
 
-              <div className="border-t border-border/80 pt-3 flex items-center gap-2 text-[11px] text-muted-foreground">
+              <div className="border-t border-border/80 pt-3 flex items-center gap-2 text-xs font-medium leading-relaxed text-[var(--vt-ink)]">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
                 <span>
                   {isEn
@@ -474,7 +474,7 @@ export function ProductDetailContent({
         </OSWindow>
 
         {seo && (
-          <article className="space-y-6 rounded-xs border border-border bg-[var(--vt-card)] p-4 sm:p-6">
+          <article className="space-y-6 rounded-xs border border-border bg-[var(--vt-card)] p-4 sm:p-6 text-[var(--vt-ink)]">
             <section className="space-y-3">
               <h2 className="font-heading text-xl font-bold">{isEn ? `What ${title} helps with` : `Untuk apa ${title} dipakai`}</h2>
               {(isEn ? seo.introEn : seo.intro).map((para) => <p key={para} className="text-sm leading-relaxed">{para}</p>)}
@@ -503,7 +503,7 @@ export function ProductDetailContent({
             <p className="text-sm leading-relaxed">
               {isEn ? "Related reading and services: " : "Bacaan dan layanan terkait: "}
               {seo.internalLinks.map((l, i) => (
-                <span key={l.href}>{i > 0 ? " · " : ""}<Link href={l.href} className="font-bold underline underline-offset-2">{isEn ? l.labelEn : l.label}</Link></span>
+                <span key={l.href}>{i > 0 ? " · " : ""}<Link href={l.href} className="font-bold text-[var(--vt-blue)] underline decoration-2 underline-offset-4 hover:brightness-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]">{isEn ? l.labelEn : l.label}</Link></span>
               ))}
             </p>
           </article>
@@ -531,7 +531,7 @@ export function ProductDetailContent({
                       <span className="text-xs font-mono font-bold text-primary group-hover:underline block truncate">
                         {relTitle}
                       </span>
-                      <p className="text-[11px] font-mono text-muted-foreground line-clamp-2 mt-1">
+                      <p className="text-xs font-mono font-medium text-[var(--vt-ink)] line-clamp-3 mt-1 leading-relaxed">
                         {relDesc}
                       </p>
                     </div>

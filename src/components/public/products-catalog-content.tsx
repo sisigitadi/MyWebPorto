@@ -411,7 +411,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                               <span className="font-bold font-heading line-clamp-2 text-xs sm:text-sm break-words">
                                 {title}
                               </span>
-                              <span className="text-[10px] text-muted-foreground block sm:hidden">
+                              <span className="text-xs font-medium text-[var(--vt-ink)] block sm:hidden">
                                 {product.category || "General"}
                               </span>
                             </div>
@@ -528,7 +528,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                               {title}
                             </h2>
                           </Link>
-                          <p className="text-xs sm:text-sm font-mono text-[var(--vt-ink-soft)] line-clamp-2 leading-relaxed">
+                          <p className="text-sm font-mono font-medium text-[var(--vt-ink)] line-clamp-3 leading-relaxed">
                             {description}
                           </p>
                         </div>
