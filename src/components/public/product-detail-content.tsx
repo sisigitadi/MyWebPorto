@@ -292,13 +292,9 @@ export function ProductDetailContent({
                               ? isEn
                                 ? "USE REFERRAL LINK"
                                 : "GUNAKAN KODE REFERRAL"
-                              : product.purchaseType === "affiliate"
-                                ? isEn
-                                  ? "BUY VIA AFFILIATE"
-                                  : "BELI VIA AFFILIATE"
-                                : isEn
+                              : isEn
                                   ? "BUY ON " + (platformLabelFromUrl(product.ctaUrl) || "PARTNER STORE")
-                                  : "BELI DI " + (platformLabelFromUrl(product.ctaUrl) || "TOKO ONLINE")))}
+                                  : "BELI DI " + (platformLabelFromUrl(product.ctaUrl) || "TOKO ONLINE"))}
                         </span>
                         <ArrowUpRight className="h-4 w-4" />
                       </a>
@@ -582,11 +578,7 @@ export function ProductDetailContent({
                     ? isEn
                       ? "USE REFERRAL"
                       : "PAKAI REFERRAL"
-                    : product.purchaseType === "affiliate"
-                      ? isEn
-                        ? "BUY AFFILIATE"
-                        : "BELI AFFILIATE"
-                      : isEn
+                    : isEn
                         ? "BUY NOW"
                         : "BELI")}
               </span>

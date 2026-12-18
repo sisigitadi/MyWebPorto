@@ -220,7 +220,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                 <span className="hidden sm:inline md:hidden">{isEn ? "Track" : "Lacak"}</span>
               </button>
 
-              {enableStoreCart && !storeConfig?.whatsappOnlyMode && product.purchaseType !== "affiliate" && product.purchaseType !== "external" && product.purchaseType !== "referral" && (
+              {enableStoreCart && !storeConfig?.whatsappOnlyMode && (
                 <button
                   type="button"
                   onClick={() => setIsOpen(true)}
