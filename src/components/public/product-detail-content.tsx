@@ -173,20 +173,20 @@ export function ProductDetailContent({
 
                 {/* Badge if present */}
                 {product.badge && (
-                  <div className="absolute top-2 left-2 max-w-[45%] truncate px-2.5 py-1 bg-amber-500 text-black text-[11px] font-pixel font-bold shadow-md flex items-center gap-1 rounded-xs">
+                  <div className="absolute bottom-2 left-2 right-2 sm:right-auto sm:max-w-[85%] px-2.5 py-1 bg-amber-500 text-black text-xs leading-snug font-heading font-semibold shadow-md flex items-start gap-1 rounded-xs">
                     <Sparkles className="h-3 w-3 shrink-0" />
-                    <span className="truncate min-w-0">{product.badge}</span>
+                    <span className="min-w-0">{product.badge}</span>
                   </div>
                 )}
 
                 {/* Price Display */}
                 <div className="absolute top-2 right-2 max-w-[55%] flex flex-wrap justify-end items-center gap-1.5">
                   {product.comparePriceLabel && (
-                    <span className="vt-btn vt-btn-chrome px-2 py-1 text-[10px] font-pixel font-normal line-through shadow-sm min-h-[44px] sm:min-h-[32px]">
+                    <span className="vt-btn vt-btn-chrome px-2 py-1 text-[11px] font-heading font-semibold line-through shadow-sm min-h-[44px] sm:min-h-[32px]">
                       {product.comparePriceLabel}
                     </span>
                   )}
-                  <div className="vt-btn vt-btn-pink px-3 py-1 text-xs font-pixel font-bold shadow-md min-h-[44px] sm:min-h-[32px]">
+                  <div className="vt-btn vt-btn-pink px-3 py-1 text-sm font-heading font-bold shadow-md min-h-[44px] sm:min-h-[32px]">
                     <span>{displayPrice}</span>
                   </div>
                 </div>
@@ -553,7 +553,7 @@ export function ProductDetailContent({
           <span className="text-[10px] font-mono font-bold text-muted-foreground uppercase truncate">
             {title}
           </span>
-          <span className="text-xs font-mono font-extrabold text-primary truncate">
+          <span className="text-sm font-heading font-bold text-primary truncate">
             {displayPrice}
           </span>
         </div>

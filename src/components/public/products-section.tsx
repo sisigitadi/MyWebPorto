@@ -409,7 +409,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                             {product.category || "General"}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 whitespace-nowrap font-pixel font-bold text-xs text-primary">
+                        <td className="py-2.5 px-3 whitespace-nowrap font-heading font-bold text-sm text-primary">
                           {formatIdr(product.priceAmount || 0)}
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap text-[10px] hidden md:table-cell">
@@ -489,9 +489,9 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
 
                         {/* Top Left Promo / Status Badge */}
                         {product.badge && (
-                          <div className="absolute top-2 left-2 px-2 py-0.5 bg-amber-500 text-black text-[10px] font-pixel font-bold shadow-md flex items-center gap-1 rounded-xs max-w-[38%] sm:max-w-[50%] min-w-0">
+                          <div className="absolute bottom-2 left-2 right-2 sm:right-auto sm:max-w-[85%] px-2 py-1 bg-amber-500 text-black text-[11px] leading-snug font-heading font-semibold shadow-md flex items-start gap-1 rounded-xs min-w-0">
                             <Sparkles className="h-2.5 w-2.5 shrink-0" />
-                            <span className="truncate">{product.badge}</span>
+                            <span className="min-w-0">{product.badge}</span>
                           </div>
                         )}
 
@@ -503,18 +503,18 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                             audit). Diberi badge chrome sendiri agar kontras. */}
                         <div className="absolute top-2 right-2 flex items-center gap-1.5 max-w-[58%] min-w-0">
                           {product.comparePriceLabel && (
-                            <span className="vt-btn vt-btn-chrome hidden min-[430px]:inline-flex px-2 py-1 text-[10px] font-pixel font-normal line-through shadow-sm truncate min-h-[44px] sm:min-h-0">
+                            <span className="vt-btn vt-btn-chrome hidden min-[430px]:inline-flex px-2 py-1 text-[11px] font-heading font-semibold line-through shadow-sm truncate min-h-[44px] sm:min-h-0">
                               {product.comparePriceLabel}
                             </span>
                           )}
-                          <div className="vt-btn vt-btn-pink px-2.5 py-1 text-xs font-pixel font-bold shadow-md min-w-0">
+                          <div className="vt-btn vt-btn-pink px-2.5 py-1 text-sm font-heading font-bold shadow-md min-w-0">
                             <span className="truncate">{product.priceFormatted}</span>
                           </div>
                         </div>
 
                         {/* Stock Warning Overlay */}
                         {product.stock !== null && product.stock !== undefined && (
-                          <div className="absolute bottom-2 left-2 px-2 py-0.5 bg-black/80 text-[10px] font-mono font-bold text-white rounded-xs">
+                          <div className="absolute bottom-2 right-2 px-2 py-0.5 bg-black/80 text-[10px] font-mono font-bold text-white rounded-xs">
                             {isOutOfStock ? (
                               <span className="text-red-400 font-bold">{language === "en" ? "SOLD OUT" : "HABIS"}</span>
                             ) : product.stock <= 5 ? (
