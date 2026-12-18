@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description = toMetaDescription(product.description);
   const image = shareImage(product.thumbnailUrl, baseUrl, product.title);
   return {
-    title: `${product.title} : ${STORE_NAME}`,
+    title: product.purchaseType === "affiliate" && product.category ? `${product.title} — ${product.category} | ${STORE_NAME}` : `${product.title} : ${STORE_NAME}`,
     description,
     alternates: localeAlternates(url),
     openGraph: {

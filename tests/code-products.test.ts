@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CODE_PRODUCTS, mergeCodeProducts } from "@/lib/code-products";
+import { buildProductSchema } from "@/lib/product-schema";
 
 describe("code products affiliate", () => {
   it("memuat Infory dan VisualAds dengan disclosure", () => {
@@ -8,6 +9,12 @@ describe("code products affiliate", () => {
       expect(p.purchaseType).toBe("affiliate");
       expect(p.description).toContain("belum saya uji sendiri");
       expect(p.ctaUrl).toContain("member.affiliateaja.com/aff/70741/");
+      expect(p.badge).toContain("belum saya uji sendiri");
+      const schema = buildProductSchema({ product: p, baseUrl: "https://sigitadi.id", pageUrl: `https://sigitadi.id/toko/${p.slug}`, brandName: "Sigit" });
+      expect(schema.aggregateRating).toBeUndefined();
+      expect(JSON.stringify(schema)).toContain("AffiliateAja.com");
+      expect(JSON.stringify(schema)).toContain("InStock");
+      expect(String(schema.description)).not.toContain("Link afiliasi");
     }
   });
   it("baris DB slug sama menang", () => {
