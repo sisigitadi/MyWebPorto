@@ -575,7 +575,9 @@ export function ProductDetailContent({
               className="vt-btn vt-btn-pink min-h-[44px] px-3.5 text-xs font-bold font-mono text-white flex items-center gap-1.5 cursor-pointer shadow-md"
             >
               <span>
-                {product.customButtonLabel ||
+                {product.purchaseType === "affiliate"
+                  ? isEn ? "BUY NOW" : "BELI LANGSUNG"
+                  : product.customButtonLabel ||
                   (product.purchaseType === "referral"
                     ? isEn
                       ? "USE REFERRAL"

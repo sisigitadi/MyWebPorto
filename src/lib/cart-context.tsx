@@ -71,7 +71,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                 // qty>=1: payload hasil bug qty-0 (produk habis) tidak boleh
                 // dihidupkan kembali dari localStorage — baris zombie.
                 typeof it.quantity === "number" &&
-                it.quantity >= 1
+                it.quantity >= 1 &&
+                // Produk afiliasi/eksternal tidak pernah masuk keranjang/checkout
+                // lokal — pembelian selalu langsung di partner.
+                it.product.purchaseType !== "affiliate" &&
+                it.product.purchaseType !== "external" &&
+                it.product.purchaseType !== "referral"
             )
           );
         }
@@ -92,6 +97,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [items, mounted]);
 
   const addItem = useCallback((product: ProductData, qty = 1) => {
+    if (product.purchaseType === "affiliate" || product.purchaseType === "external" || product.purchaseType === "referral") return false;
     // Produk habis ditolak di sini (bukan hanya di tombol UI) — pertahanan
     // bila produk di-disable lewat rute lain atau stok berubah setelah render.
     if (isOutOfStock(product)) return false;
@@ -115,6 +121,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const buyNow = useCallback((product: ProductData) => {
+    if (product.purchaseType === "affiliate" || product.purchaseType === "external" || product.purchaseType === "referral") return false;
     if (isOutOfStock(product)) return false;
     const maxStock = maxStockFor(product);
     if (maxStock <= 0) return false;
