@@ -17,6 +17,7 @@ import {
 import { ArticleData } from "@/lib/dummy-data";
 import { useTranslation } from "@/lib/i18n";
 import { OSWindow } from "@/components/public/os/os-window";
+import { formatHashtag } from "@/lib/hashtag";
 import { ShareButton } from "@/components/public/share-button";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -318,7 +319,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                           <div className="flex flex-wrap gap-1">
                             {article.tags.slice(0, 2).map((tg, i) => (
                               <span key={i} className="text-[9px] px-1 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-2xs">
-                                #{tg}
+                                {formatHashtag(tg)}
                               </span>
                             ))}
                             {article.tags.length > 2 && (
@@ -442,7 +443,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                               key={i}
                               className="text-[9px] font-mono px-1.5 py-0.2 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] text-[var(--vt-ink)]"
                             >
-                              #{tg}
+                              {formatHashtag(tg)}
                             </span>
                           ))}
                         </div>
