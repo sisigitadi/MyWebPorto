@@ -21,6 +21,7 @@ import { prefillContact, CONTACT_SECTION_HREF } from "@/lib/contact-link";
 import { ShareButton } from "@/components/public/share-button";
 import { DetailBackNav } from "@/components/public/detail-back-nav";
 import { agencyUrlForService, inviteLabelForService, serviceForArticle } from "@/lib/landing-pages";
+import { formatHashtag } from "@/lib/hashtag";
 export interface RelatedArticlePreview {
   id: string;
   slug: string;
@@ -190,7 +191,7 @@ export function ArticleDetailContent({
                       key={tag}
                       className="text-[11px] font-mono px-2 py-0.5 rounded bg-muted/60 border border-border text-foreground font-semibold"
                     >
-                      #{tag}
+                      {formatHashtag(tag)}
                     </span>
                   ))}
                 </div>
