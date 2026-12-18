@@ -285,7 +285,9 @@ export function ProductDetailContent({
                       >
                         <ExternalLink className="h-4 w-4" />
                         <span>
-                          {product.customButtonLabel ||
+                          {product.purchaseType === "affiliate"
+                            ? isEn ? "BUY NOW" : "BELI LANGSUNG"
+                            : product.customButtonLabel ||
                             (product.purchaseType === "referral"
                               ? isEn
                                 ? "USE REFERRAL LINK"
@@ -296,11 +298,14 @@ export function ProductDetailContent({
                                   : "BELI VIA AFFILIATE"
                                 : isEn
                                   ? "BUY ON " + (platformLabelFromUrl(product.ctaUrl) || "PARTNER STORE")
-                                  : "BELI DI " + (platformLabelFromUrl(product.ctaUrl) || "TOKO ONLINE"))}
+                                  : "BELI DI " + (platformLabelFromUrl(product.ctaUrl) || "TOKO ONLINE")))}
                         </span>
                         <ArrowUpRight className="h-4 w-4" />
                       </a>
                     )}
+                    <a href="#deskripsi-produk" className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2.5 px-4 text-xs font-bold font-mono text-[var(--vt-ink)] cursor-pointer flex min-h-[44px] sm:min-h-[36px]">
+                      <span>{isEn ? "View Description & Details" : "Lihat Deskripsi & Detail"}</span>
+                    </a>
                   </>
                 ) : product.purchaseType === "freelanceops" ? (
                   /* 2. Tipe Agency Hub (Jasa Proyek; purchaseType legacy: "freelanceops") */
@@ -474,7 +479,7 @@ export function ProductDetailContent({
         </OSWindow>
 
         {seo && (
-          <article className="space-y-6 rounded-xs border border-border bg-[var(--vt-card)] p-4 sm:p-6 text-[var(--vt-ink)]">
+          <article id="deskripsi-produk" className="space-y-6 rounded-xs border border-border bg-[var(--vt-card)] p-4 sm:p-6 text-[var(--vt-ink)] scroll-mt-24">
             <section className="space-y-3">
               <h2 className="font-heading text-xl font-bold">{isEn ? `What ${title} helps with` : `Untuk apa ${title} dipakai`}</h2>
               {(isEn ? seo.introEn : seo.intro).map((para) => <p key={para} className="text-sm leading-relaxed">{para}</p>)}

@@ -220,7 +220,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                 <span className="hidden sm:inline md:hidden">{isEn ? "Track" : "Lacak"}</span>
               </button>
 
-              {enableStoreCart && !storeConfig?.whatsappOnlyMode && (
+              {enableStoreCart && !storeConfig?.whatsappOnlyMode && product.purchaseType !== "affiliate" && product.purchaseType !== "external" && product.purchaseType !== "referral" && (
                 <button
                   type="button"
                   onClick={() => setIsOpen(true)}
@@ -434,7 +434,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                         </td>
                         <td className="py-2.5 px-3 text-right whitespace-nowrap">
                           <div className="inline-flex items-center gap-1.5">
-                            {enableStoreCart && !storeConfig?.whatsappOnlyMode && (
+                            {enableStoreCart && !storeConfig?.whatsappOnlyMode && product.purchaseType !== "affiliate" && product.purchaseType !== "external" && product.purchaseType !== "referral" && (
                               <button
                                 type="button"
                                 onClick={() => handleAddToCart(product)}
@@ -457,20 +457,17 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                                 )}
                               </button>
                             )}
-                            <button
-                              type="button"
-                              onClick={() => buyNow(product)}
-                              disabled={isOutOfStock}
-                              className="vt-btn vt-btn-pink min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold cursor-pointer disabled:opacity-40 inline-flex items-center"
-                            >
-                              <span>{isEn ? "Buy" : "Beli"}</span>
-                            </button>
-                            <Link
-                              href={productUrl}
-                              className="vt-btn vt-btn-chrome min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] px-2 py-1 text-[11px] font-bold inline-flex items-center justify-center"
-                              title="Lihat Detail"
-                            >
-                              <ArrowUpRight className="h-3 w-3" />
+                            {product.ctaUrl && (product.purchaseType === "affiliate" || product.purchaseType === "external" || product.purchaseType === "referral") ? (
+                              <a href={product.ctaUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" className="vt-btn vt-btn-pink min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold cursor-pointer inline-flex items-center text-white">
+                                <span>{isEn ? "Buy Now" : "Beli Langsung"}</span>
+                              </a>
+                            ) : (
+                              <button type="button" onClick={() => buyNow(product)} disabled={isOutOfStock} className="vt-btn vt-btn-pink min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold cursor-pointer disabled:opacity-40 inline-flex items-center">
+                                <span>{isEn ? "Buy" : "Beli"}</span>
+                              </button>
+                            )}
+                            <Link href={productUrl} className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold inline-flex items-center justify-center gap-1 text-[var(--vt-ink)]">
+                              <span>{isEn ? "Details" : "Lihat Detail"}</span><ArrowUpRight className="h-3 w-3" />
                             </Link>
                           </div>
                         </td>
@@ -548,16 +545,18 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                         </div>
 
                         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                          <button
-                            type="button"
-                            onClick={() => buyNow(product)}
-                            disabled={isOutOfStock}
-                            className="flex-1 min-w-0 vt-btn vt-btn-pink py-2 min-h-[44px] sm:min-h-0 px-2 text-xs font-bold text-white justify-center items-center gap-1.5 cursor-pointer disabled:opacity-40"
-                          >
-                            <Zap className="h-3.5 w-3.5 shrink-0" />
-                            <span className="truncate">{isEn ? "BUY NOW" : "Beli Langsung"}</span>
-                          </button>
-                          {enableStoreCart && (
+                          {product.ctaUrl && (product.purchaseType === "affiliate" || product.purchaseType === "external" || product.purchaseType === "referral") ? (
+                            <a href={product.ctaUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" className="flex-1 min-w-0 vt-btn vt-btn-pink py-2 min-h-[44px] sm:min-h-0 px-2 text-xs font-bold text-white justify-center items-center gap-1.5 cursor-pointer inline-flex">
+                              <Zap className="h-3.5 w-3.5 shrink-0" />
+                              <span>{isEn ? "Buy Now" : "Beli Langsung"}</span>
+                            </a>
+                          ) : (
+                            <button type="button" onClick={() => buyNow(product)} disabled={isOutOfStock} className="flex-1 min-w-0 vt-btn vt-btn-pink py-2 min-h-[44px] sm:min-h-0 px-2 text-xs font-bold text-white justify-center items-center gap-1.5 cursor-pointer disabled:opacity-40">
+                              <Zap className="h-3.5 w-3.5 shrink-0" />
+                              <span>{isEn ? "Buy Now" : "Beli Langsung"}</span>
+                            </button>
+                          )}
+                          {enableStoreCart && product.purchaseType !== "affiliate" && product.purchaseType !== "external" && product.purchaseType !== "referral" && (
                             <button
                               type="button"
                               onClick={() => handleAddToCart(product)}
@@ -572,12 +571,8 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                               )}
                             </button>
                           )}
-                          <Link
-                            href={productUrl}
-                            className="vt-btn vt-btn-chrome p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 text-xs font-bold inline-flex items-center justify-center shrink-0"
-                            title={isEn ? "View Details" : "Lihat Detail"}
-                          >
-                            <ArrowUpRight className="h-4 w-4" />
+                          <Link href={productUrl} className="vt-btn vt-btn-chrome px-3 py-2 min-h-[44px] sm:min-h-0 text-xs font-bold inline-flex items-center justify-center gap-1 shrink-0 text-[var(--vt-ink)]">
+                            <span>{isEn ? "Details" : "Lihat Detail"}</span><ArrowUpRight className="h-4 w-4" />
                           </Link>
                         </div>
                       </div>
