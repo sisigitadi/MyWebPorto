@@ -475,4 +475,17 @@ export function parseLegacyBankInfo(text: string | null | undefined): BankAccoun
   return items.filter((acc) => acc.accountNumber && acc.accountNumber.length >= 3);
 }
 
+/** Pola pencocokan nomor invoice dalam teks (mendukung sufiks 4-8 karakter alfanumerik). */
+export const INVOICE_NUMBER_RE = /\bINV-\d{8}-[A-Z0-9]{4,8}\b/i;
+
+/** Pola validasi persis untuk nomor invoice ternormalisasi (uppercase). */
+export const INVOICE_NUMBER_EXACT_RE = /^INV-\d{8}-[A-Z0-9]{4,8}$/;
+
+/** Ekstrak nomor invoice pertama dari input bebas, atau null jika format tidak cocok. */
+export function extractInvoiceNumber(input: string): string | null {
+  if (!input) return null;
+  const match = input.trim().toUpperCase().match(INVOICE_NUMBER_RE);
+  return match ? match[0] : null;
+}
+
 

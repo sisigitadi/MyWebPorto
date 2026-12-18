@@ -9,7 +9,9 @@ import { resolveHostRedirectUrl } from "@/lib/canonical-host";
 // hanya nama file yang berubah — lihat docs Next 16 + clerkMiddleware Clerk).
 // createRouteMatcher() deprecated di Clerk (log runtime warning); untuk logika
 // non-auth pakai matching native sesuai anjuran Clerk.
-const isAdminRoute = (req: NextRequest): boolean => req.nextUrl.pathname.startsWith("/admin");
+const isAdminRoute = (req: NextRequest): boolean =>
+  req.nextUrl.pathname.startsWith("/admin") ||
+  req.nextUrl.pathname.startsWith("/api/admin");
 
 /**
  * Konsolidasi varian URL pre-fill form kontak ke URL kanonik.

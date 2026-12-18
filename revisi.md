@@ -1,7 +1,17 @@
 # DRAF REVISI & RENCANA KERJA TEKNIS
 
 **Status:** Selesai & Terverifikasi — Siap Dideploy ke Produksi  
-**Terakhir Diperbarui:** 2026-12-09 (Iterasi 13: Audit Komprehensif Keamanan, God Mode Kartu Profil, Aksesibilitas WCAG AA, & Refaktorisasi Arsitektur)
+**Terakhir Diperbarui:** 2026-12-19 (Iterasi 15: Audit Keamanan & QA Menyeluruh — Remediasi `ACT-01`–`ACT-10`, Regression Tests, & Dokumentasi QA)
+
+---
+
+## Riwayat Eksekusi Iterasi 15 (Audit Keamanan OWASP & QA 16 Domain — Remediasi `ACT-01`–`ACT-10`)
+- **Pekerjaan:**
+  1. **Perbaikan Checkout & Pelacakan Invoice 4–8 Karakter (`ACT-01`, `ACT-02`):** Menambahkan `INVOICE_NUMBER_RE`, `INVOICE_NUMBER_EXACT_RE`, dan `extractInvoiceNumber()` di `src/lib/whatsapp-order.ts` lalu menerapkannya di `order-tracker-modal.tsx`, `cart-dialog.tsx`, `wa-knowledge.ts`, dan `ai-engine.ts`; menambahkan guard `!orderRes.success || !orderRes.invoiceNumber` pada `CartDialog` agar keranjang tidak dikosongkan bila order gagal.
+  2. **Validasi URL & Proteksi XSS Markdown/Order (`ACT-03`, `ACT-05`):** Membuat `src/lib/url-safety.ts`, memperketat `CreateOrderInputSchema.paymentProofUrl` ke `/api/media/<id>`, memvalidasi `projectUrl` di `updateOrderStatus`, menyaring render bukti bayar/tautan di `order-detail-dialog.tsx` & `order-tracker-client.tsx`, serta menonaktifkan skema berbahaya pada `MiniMarkdown` dan `FormattedText`.
+  3. **Isolasi Draft Katalog, Masking Nama, Proxy `/api/admin`, & Guard Upload Atomik (`ACT-06`):** Menambahkan `{ includeUnpublished?: boolean }` + `verifyAdmin()` + filter `isPublished` pada `getServices`, `getProducts`, `getTestimonials`, dan `getCertificates` serta meneruskannya dari halaman `/admin/*`; menambahkan `maskName()` di `maskPublicOrderPii`, guard `WHERE` atomik di `uploadPaymentProof`, dan proteksi `/api/admin` di `src/proxy.ts`.
+  4. **Sentralisasi Ekstraksi IP, `VISITOR_SALT`, & Patch Dependensi Prod (`ACT-04`, `ACT-07`):** Membuat `src/lib/client-ip.ts` (`TRUST_CLOUDFLARE_PROXY` opt-in & `VISITOR_SALT`), memperbarui `.env.example` & `src/lib/env.ts`, serta menerapkan overrides `ws >=8.23.0` dan `zod >=4.6.6` (`pnpm audit --prod` 0 kerentanan).
+  5. **IndexNow, Cache `Vary: User-Agent`, Resiliensi DB, & Sinkronisasi Docs (`ACT-08`, `ACT-09`, `ACT-10`):** Melengkapi daftar URL `/api/indexnow` + `deleteProduct`, menambah `Vary: User-Agent` di `/api/media/[id]`, memvalidasi URL Postgres di `src/db/index.ts`, menghapus mutasi in-place `DUMMY_*`, menerbitkan laporan `docs/qa/*`, serta menyinkronkan `SECURITY.md`, `PRD_MyWebPorto.md`, `system-status.ts`, dan `README.md`.
 
 ---
 

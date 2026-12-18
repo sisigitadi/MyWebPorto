@@ -1,18 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordVisitorHit, VISITOR_ANALYTICS_ENABLED } from "@/lib/visitor-analytics";
 import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
+import { extractClientIp } from "@/lib/client-ip";
 
 export const runtime = "nodejs";
-
-function extractClientIp(headers: Headers): string {
-  const cfIp = headers.get("cf-connecting-ip");
-  if (cfIp && cfIp.trim()) return cfIp.trim();
-  const realIp = headers.get("x-real-ip");
-  if (realIp && realIp.trim()) return realIp.trim();
-  const forwarded = headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim() || "127.0.0.1";
-  return "127.0.0.1";
-}
 
 export async function POST(req: NextRequest) {
   if (!VISITOR_ANALYTICS_ENABLED) {

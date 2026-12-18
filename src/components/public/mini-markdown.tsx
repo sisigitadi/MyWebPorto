@@ -10,6 +10,7 @@
 
 import React, { useMemo } from "react";
 import { parseMarkdown, parseInline, type MdBlock, type MdInline } from "@/lib/mini-markdown";
+import { isSafeLinkHref } from "@/lib/url-safety";
 
 function renderInline(nodes: MdInline[], keyPrefix: string): React.ReactNode[] {
   return nodes.map((node, i) => {
@@ -37,6 +38,9 @@ function renderInline(nodes: MdInline[], keyPrefix: string): React.ReactNode[] {
           </code>
         );
       case "link":
+        if (!isSafeLinkHref(node.url)) {
+          return <span key={key}>{node.text}</span>;
+        }
         return (
           <a
             key={key}

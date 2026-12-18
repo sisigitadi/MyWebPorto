@@ -145,7 +145,7 @@ export default function AdminProductsPage() {
   const fetchProducts = async () => {
     setIsLoading(true);
     try {
-      const data = await getProducts();
+      const data = await getProducts({ includeUnpublished: true });
       if (data) {
         setProducts(data);
       }

@@ -1,16 +1,11 @@
 import { NextResponse } from "next/server";
 import { getMedia, isMediaId } from "@/lib/storage";
 import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
+import { extractClientIp } from "@/lib/client-ip";
 import sharp from "sharp";
 
 const MEDIA_TRANSFORM_LIMIT = 60;
 const MEDIA_TRANSFORM_WINDOW_MS = 60_000;
-
-function mediaClientIp(req: Request): string {
-  const fwd = req.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim();
-  return req.headers.get("x-real-ip") || "unknown";
-}
 
 /**
  * Sajikan gambar dari tabel media (bytea Postgres) dengan optimasi WebP dinamis & on-the-fly resizing.
@@ -67,11 +62,12 @@ export async function GET(
         "Content-Type": row.mime,
         "Cache-Control": "public, max-age=31536000, immutable",
         "X-Content-Type-Options": "nosniff",
+        "Vary": "User-Agent",
       },
     });
   }
 
-  const ip = mediaClientIp(req);
+  const ip = extractClientIp(req.headers, "unknown");
   const rl = rateLimit(`media-transform:${ip}`, MEDIA_TRANSFORM_LIMIT, MEDIA_TRANSFORM_WINDOW_MS);
   cleanupRateLimits();
   if (!rl.allowed) {
@@ -114,6 +110,7 @@ export async function GET(
         "Content-Type": targetMime,
         "Cache-Control": "public, max-age=31536000, immutable",
         "X-Content-Type-Options": "nosniff",
+        "Vary": "User-Agent",
       },
     });
   } catch {
@@ -124,6 +121,7 @@ export async function GET(
         "Content-Type": row.mime,
         "Cache-Control": "public, max-age=31536000, immutable",
         "X-Content-Type-Options": "nosniff",
+        "Vary": "User-Agent",
       },
     });
   }

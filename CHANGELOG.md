@@ -4,6 +4,20 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Security & Fixed: Audit Keamanan & QA Menyeluruh (`ACT-01`–`ACT-10`)
+
+- **Hardening Keamanan & Validasi URL (`src/lib/url-safety.ts`, `src/lib/validations.ts`, `src/lib/order-actions.ts`, `src/lib/mini-markdown.ts`, `src/components/public/`, `src/components/admin/orders/`)**:
+  - Memperketat `CreateOrderInputSchema.paymentProofUrl` agar hanya mengizinkan path internal `/api/media/<id>` atau kosong, memvalidasi `projectUrl` di server (`updateOrderStatus`), serta menjaga render tautan/pratinjau bukti bayar dan tautan proyek lewat `isSafePaymentProofUrl()` / `isSafeProjectUrl()` (termasuk `noopener,noreferrer` pada `window.open`).
+  - Menambahkan `isSafeLinkHref()` pada `parseInline` (`src/lib/mini-markdown.ts`), `MiniMarkdown`, dan `FormattedText` agar skema berbahaya (`javascript:`, `data:`, `vbscript:`, `//`) diturunkan menjadi teks biasa.
+  - Memperluas `isAdminRoute` di `src/proxy.ts` agar mencakup `/api/admin/*`, membatasi getter katalog publik (`getServices`, `getProducts`, `getTestimonials`, `getCertificates` di `src/lib/actions.ts`) ke item berstatus tayang (`isPublished`) kecuali dipanggil admin dengan `{ includeUnpublished: true }` tervalidasi `verifyAdmin()`, menambahkan `maskName()` pada `maskPublicOrderPii`, dan mengunci `uploadPaymentProof` secara atomik dengan `WHERE status = 'pending' AND (payment_proof_url IS NULL OR payment_proof_url = '')`.
+- **Ekstraksi IP Terpusat, `VISITOR_SALT`, & Dependensi Produksi (`src/lib/client-ip.ts`, `src/lib/env.ts`, `.env.example`, `pnpm-workspace.yaml`, `package.json`, `package-lock.json`)**:
+  - Menyatukan ekstraksi IP klien via `extractClientIp()` (mengabaikan `cf-connecting-ip` kecuali `TRUST_CLOUDFLARE_PROXY=true`) dan menambahkan `VISITOR_SALT` + `TRUST_CLOUDFLARE_PROXY` ke `.env.example` serta `src/lib/env.ts`.
+  - Menambahkan overrides `ws >=8.23.0` dan `zod >=4.6.6` sehingga `pnpm audit --prod` bebas kerentanan high/critical (`0 vulnerabilities found`).
+- **Pelacakan Invoice 4–8 Karakter, IndexNow, Media Vary, & Dokumentasi QA (`src/lib/whatsapp-order.ts`, `src/components/public/cart-dialog.tsx`, `order-tracker-modal.tsx`, `src/app/api/indexnow/route.ts`, `src/app/api/media/[id]/route.ts`, `src/db/index.ts`, `docs/qa/`)**:
+  - Menyeragamkan validasi & ekstraksi invoice (`INVOICE_NUMBER_RE` `{4,8}`) agar mendukung sufiks lama 4 karakter dan sufiks acak baru 6 karakter tanpa terpotong, serta memastikan `CartDialog` menampilkan error dan mempertahankan keranjang bila `createOrder()` gagal.
+  - Melengkapi URL default `POST /api/indexnow` (`/toko`, `/sertifikat`, `/narasumber`, halaman layanan SEO) dan `deleteProduct`, menambahkan header `Vary: User-Agent` di `/api/media/[id]`, mengamankan init URL `src/db/index.ts` lewat `isValidPostgresUrl()`, dan menghapus mutasi in-place `DUMMY_*` di `src/lib/actions.ts`.
+  - Menerbitkan laporan audit & remediasi [SECURITY-OVERVIEW.md](docs/qa/SECURITY-OVERVIEW.md), [QA-REPORT.md](docs/qa/QA-REPORT.md), dan [QA-RECOMMENDATIONS.md](docs/qa/QA-RECOMMENDATIONS.md), serta menyinkronkan `SECURITY.md`, `PRD_MyWebPorto.md`, `src/lib/system-status.ts`, dan `README.md`.
+
 ### Changed: Audit UI/UX Total, Penyeragaman & Aturan Tegas
 
 - **Laporan audit menyeluruh** semua halaman/window/dialog/chrome/admin di `docs/audit-uiux-2026-12-17.md`; standar mengikatnya di `docs/UI_UX_RULES.md`, dirujuk dari `DESIGN.md` + `AGENTS.md` (navigasi kembali, tier dialog, tangga container, target sentuh, kartu/katalog, halaman sistem, checklist merge).

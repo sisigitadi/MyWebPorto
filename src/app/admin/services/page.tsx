@@ -76,7 +76,7 @@ export default function AdminServicesPage() {
 
   const fetchServices = async () => {
     try {
-      const data = await getServices();
+      const data = await getServices({ includeUnpublished: true });
       if (data) {
         setServices(data);
       }

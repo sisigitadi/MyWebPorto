@@ -52,11 +52,19 @@ vi.mock("@/db", () => ({
   },
 }));
 
-import { getOrderByInvoice, uploadPaymentProof } from "@/lib/order-actions";
+import {
+  getOrderByInvoice,
+  updateOrderStatus,
+  uploadPaymentProof,
+} from "@/lib/order-actions";
+import { CreateOrderInputSchema } from "@/lib/validations";
+import { extractInvoiceNumber, INVOICE_NUMBER_EXACT_RE } from "@/lib/whatsapp-order";
 
 describe("order-actions security guards", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockFindOrder.mockReset();
+    mockFindSetting.mockReset();
     mockHeadersMap.clear();
     mockFindSetting.mockResolvedValue(null);
   });
@@ -109,5 +117,96 @@ describe("order-actions security guards", () => {
     const throttled = await getOrderByInvoice("INV-20261209-XYZ999");
     expect(throttled).toBeNull();
     expect(mockFindOrder).toHaveBeenCalledTimes(30);
+  });
+
+  it("masks customerName along with phone, email, address, and adminNotes in public lookup", async () => {
+    mockHeadersMap.set("x-real-ip", "198.51.100.55");
+    mockFindOrder.mockResolvedValueOnce({
+      id: "ord-mask-1",
+      invoiceNumber: "INV-20261219-ABC123",
+      customerName: "Budi Santoso",
+      customerPhone: "081234567890",
+      customerEmail: "budi.santoso@example.com",
+      customerAddress: "Jl. Merdeka No. 123 Jakarta",
+      customerNotes: "Catatan pembeli",
+      adminNotes: "Catatan internal admin sensitif",
+      items: [],
+      totalAmount: 100000,
+      currency: "IDR",
+      paymentMethod: "qris",
+      paymentProofUrl: null,
+      projectUrl: null,
+      referralCode: null,
+      status: "pending",
+      createdAt: new Date("2026-12-19T00:00:00Z"),
+      updatedAt: new Date("2026-12-19T00:00:00Z"),
+    });
+
+    const res = await getOrderByInvoice("INV-20261219-ABC123");
+    expect(res).not.toBeNull();
+    expect(res?.customerName).not.toBe("Budi Santoso");
+    expect(res?.customerName).toBe("Bu** Sa****");
+    expect(res?.customerPhone).toContain("****");
+    expect(res?.customerEmail).toBe("bu***@example.com");
+    expect(res?.customerAddress).toBe("Jl. Me...");
+    expect(res?.adminNotes).toBeNull();
+  });
+
+  it("rejects dangerous or external paymentProofUrl values in CreateOrderInputSchema", () => {
+    const base = {
+      customerName: "Budi",
+      customerPhone: "08123456789",
+      items: [{ productId: "p1", title: "Produk", price: 10000, quantity: 1, subtotal: 10000 }],
+      totalAmount: 10000,
+      paymentMethod: "qris" as const,
+    };
+
+    expect(
+      CreateOrderInputSchema.safeParse({ ...base, paymentProofUrl: "" }).success
+    ).toBe(true);
+    expect(
+      CreateOrderInputSchema.safeParse({
+        ...base,
+        paymentProofUrl: "/api/media/550e8400-e29b-41d4-a716-446655440000",
+      }).success
+    ).toBe(true);
+    expect(
+      CreateOrderInputSchema.safeParse({ ...base, paymentProofUrl: "javascript:alert(1)" }).success
+    ).toBe(false);
+    expect(
+      CreateOrderInputSchema.safeParse({ ...base, paymentProofUrl: "data:text/html,xss" }).success
+    ).toBe(false);
+    expect(
+      CreateOrderInputSchema.safeParse({
+        ...base,
+        paymentProofUrl: "https://evil.example/proof.png",
+      }).success
+    ).toBe(false);
+  });
+
+  it("rejects unsafe projectUrl schemes in updateOrderStatus", async () => {
+    mockFindOrder.mockResolvedValue({
+      id: "ord-proj-1",
+      invoiceNumber: "INV-20261219-ABC123",
+      customerPhone: "08123456789",
+      items: [],
+      totalAmount: 10000,
+      status: "pending",
+      adminNotes: null,
+      projectUrl: null,
+    });
+
+    const jsRes = await updateOrderStatus("ord-proj-1", "processing", undefined, "javascript:alert(1)");
+    expect(jsRes.success).toBe(false);
+
+    const protoRelRes = await updateOrderStatus("ord-proj-1", "processing", undefined, "//evil.com/x");
+    expect(protoRelRes.success).toBe(false);
+  });
+
+  it("accepts 6-char and legacy 4-char invoice formats via centralized regex", () => {
+    expect(INVOICE_NUMBER_EXACT_RE.test("INV-13102026-4F9K2A")).toBe(true);
+    expect(INVOICE_NUMBER_EXACT_RE.test("INV-13102026-0001")).toBe(true);
+    expect(extractInvoiceNumber("  inv-13102026-4f9k2a  ")).toBe("INV-13102026-4F9K2A");
+    expect(extractInvoiceNumber("INV-BAD")).toBeNull();
   });
 });

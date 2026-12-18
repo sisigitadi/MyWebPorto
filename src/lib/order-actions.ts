@@ -10,9 +10,11 @@ import { logAudit } from "@/lib/audit";
 import { getProfile } from "@/lib/actions";
 import { parseLegacyBankInfo, normalizeBankAccounts, type BankAccountItem } from "@/lib/whatsapp-order";
 import { CreateOrderInputSchema, type CreateOrderInput } from "@/lib/validations";
+import { isSafeProjectUrl } from "@/lib/url-safety";
 import { matchesImageSignature, putMedia } from "@/lib/storage";
 import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
 import { isRetiredProductSlug } from "@/lib/public-catalog";
+import { extractClientIp } from "@/lib/client-ip";
 
 export type { BankAccountItem, CreateOrderInput };
 
@@ -224,9 +226,7 @@ const INVOICE_ALPHANUM = "0123456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 async function orderClientIp(): Promise<string> {
   try {
     const h = await headers();
-    const fwd = h.get("x-forwarded-for");
-    if (fwd) return fwd.split(",")[0].trim();
-    return h.get("x-real-ip") || "unknown";
+    return extractClientIp(h, "unknown");
   } catch {
     return "unknown";
   }
@@ -258,9 +258,22 @@ function maskAddress(address: string | null | undefined): string | null {
   return `${trimmed.slice(0, 6)}...`;
 }
 
+function maskName(name: string | null | undefined): string {
+  if (!name) return "***";
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "***";
+  return words
+    .map((w) => {
+      if (w.length <= 2) return `${w[0] ?? "*"}*`;
+      return `${w.slice(0, 2)}${"*".repeat(Math.min(4, w.length - 2))}`;
+    })
+    .join(" ");
+}
+
 function maskPublicOrderPii(order: schema.Order): schema.Order {
   return {
     ...order,
+    customerName: maskName(order.customerName),
     customerPhone: maskPhone(order.customerPhone),
     customerEmail: maskEmail(order.customerEmail),
     customerAddress: maskAddress(order.customerAddress),
@@ -572,6 +585,15 @@ export async function updateOrderStatus(
       return { success: false, error: "Pesanan tidak ditemukan" };
     }
 
+    const normalizedProjectUrl =
+      projectUrl === undefined ? undefined : projectUrl.trim();
+    if (normalizedProjectUrl && !isSafeProjectUrl(normalizedProjectUrl)) {
+      return {
+        success: false,
+        error: "Tautan proyek/unduhan harus diawali http://, https://, atau path internal / yang aman.",
+      };
+    }
+
     const wasPaid =
       existing.status === "paid" ||
       existing.status === "processing" ||
@@ -638,7 +660,7 @@ export async function updateOrderStatus(
         .set({
           status,
           adminNotes: adminNotes !== undefined ? adminNotes.trim() : existing.adminNotes,
-          projectUrl: projectUrl !== undefined ? projectUrl.trim() : existing.projectUrl,
+          projectUrl: normalizedProjectUrl !== undefined ? normalizedProjectUrl : existing.projectUrl,
           updatedAt: now,
         })
         .where(eq(schema.orders.id, orderId));
@@ -763,6 +785,7 @@ export async function deleteOrder(orderId: string) {
 
     const now = new Date();
     const orderItems = Array.isArray(existing.items) ? existing.items : [];
+
     const wasPaid =
       existing.status === "paid" ||
       existing.status === "processing" ||
@@ -992,13 +1015,27 @@ export async function uploadPaymentProof(invoiceNumber: string, formData: FormDa
     const paymentProofUrl = `/api/media/${res.id}`;
     const now = new Date();
 
-    await db
+    const updated = await db
       .update(schema.orders)
       .set({
         paymentProofUrl,
         updatedAt: now,
       })
-      .where(eq(schema.orders.id, order.id));
+      .where(
+        and(
+          eq(schema.orders.id, order.id),
+          eq(schema.orders.status, "pending"),
+          or(isNull(schema.orders.paymentProofUrl), eq(schema.orders.paymentProofUrl, ""))
+        )
+      )
+      .returning({ id: schema.orders.id });
+
+    if (updated.length === 0) {
+      return {
+        success: false,
+        error: "Bukti pembayaran sudah pernah diunggah untuk pesanan ini atau status pesanan telah berubah.",
+      };
+    }
 
     await logAudit({
       action: "UPDATE",

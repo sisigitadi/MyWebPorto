@@ -6,24 +6,35 @@ const isBuild =
   process.env.npm_lifecycle_event === "build" ||
   process.env.NEXT_PHASE === "phase-production-build";
 
-export const isDbConnected = Boolean(
-  process.env.DATABASE_URL && process.env.DATABASE_URL.length > 5 && !isBuild
-);
+function isValidPostgresUrl(url: string): boolean {
+  if (url.length <= 5) return false;
+  if (!/^postgres(?:ql)?:\/\//i.test(url)) return false;
+  try {
+    new URL(url);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const rawDbUrl = process.env.DATABASE_URL?.trim() || "";
+const hasValidDbUrl = isValidPostgresUrl(rawDbUrl);
+
+export const isDbConnected = Boolean(hasValidDbUrl && !isBuild);
 
 declare global {
   var __db_client__: ReturnType<typeof postgres> | undefined;
 }
 
-const connectionString = process.env.DATABASE_URL || "postgres://dummy:dummy@localhost/dummy";
+const connectionString = hasValidDbUrl ? rawDbUrl : "postgres://dummy:dummy@localhost/dummy";
 
 // Serverless: tiap instance hangat memegang pool-nya sendiri, jadi `max`
 // besar per instance cepat menghabiskan jatah koneksi pooler (Supabase)
 // saat banyak instance hidup bersamaan — query lalu antre/macet dan
 // halaman force-dynamic ikut menggantung. Data publik kini di-cache
-// (src/lib/data-cache.ts), jadi 2 koneksi per instance cukup; timeout
-// pendek membuat koneksi macet cepat dilepas. idle 30 detik (bukan 5)
-// agar kunjungan admin tidak selalu membayar koneksi dingin ke pooler
-// yang terukur >2,5 detik dan memicu badge Offline palsu.
+// (src/lib/data-cache.ts), jadi 4 koneksi (`max: 4`) per instance cukup; timeout
+// pendek membuat koneksi macet cepat dilepas, dan `idle_timeout: 20` detik
+// menjaga kunjungan admin tidak sering membayar koneksi dingin ke pooler.
 const client =
   globalThis.__db_client__ ??
   postgres(connectionString, {

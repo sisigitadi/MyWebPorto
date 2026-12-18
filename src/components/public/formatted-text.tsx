@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { CodeBox } from "@/components/public/code-box";
+import { isSafeLinkHref } from "@/lib/url-safety";
 
 function renderInline(str: string): React.ReactNode {
   const tokenRegex = /(\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*)/g;
@@ -17,29 +18,33 @@ function renderInline(str: string): React.ReactNode {
     if (match[2] && match[3]) {
       const label = match[2];
       const href = match[3];
-      const isInternal = href.startsWith("/");
-      if (isInternal) {
-        parts.push(
-          <Link
-            key={match.index}
-            href={href}
-            className="text-primary underline font-bold hover:text-primary/80 underline-offset-2 break-words [overflow-wrap:anywhere]"
-          >
-            {label}
-          </Link>
-        );
+      if (!isSafeLinkHref(href)) {
+        parts.push(label);
       } else {
-        parts.push(
-          <a
-            key={match.index}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            className="text-primary underline font-bold hover:text-primary/80 underline-offset-2 break-words [overflow-wrap:anywhere]"
-          >
-            {label}
-          </a>
-        );
+        const isInternal = href.startsWith("/") && !href.startsWith("//");
+        if (isInternal) {
+          parts.push(
+            <Link
+              key={match.index}
+              href={href}
+              className="text-primary underline font-bold hover:text-primary/80 underline-offset-2 break-words [overflow-wrap:anywhere]"
+            >
+              {label}
+            </Link>
+          );
+        } else {
+          parts.push(
+            <a
+              key={match.index}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="text-primary underline font-bold hover:text-primary/80 underline-offset-2 break-words [overflow-wrap:anywhere]"
+            >
+              {label}
+            </a>
+          );
+        }
       }
     } else if (match[4]) {
       parts.push(

@@ -116,7 +116,7 @@ export default function AdminCertificatesPage() {
   const fetchCertificates = async () => {
     setLoadError("");
     try {
-      const data = await getCertificates();
+      const data = await getCertificates({ includeUnpublished: true });
       setCertificates(data || []);
     } catch {
       setLoadError("Gagal memuat daftar sertifikat.");
@@ -127,7 +127,7 @@ export default function AdminCertificatesPage() {
 
   useEffect(() => {
     let active = true;
-    getCertificates()
+    getCertificates({ includeUnpublished: true })
       .then((data) => {
         if (active) {
           setCertificates(data || []);

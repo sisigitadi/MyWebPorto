@@ -1,14 +1,11 @@
 import { z } from "zod";
+import { isSafeLinkHref, isSafeMediaPath, isSafeProjectUrl } from "@/lib/url-safety";
 
 // Helper validator for URL or local relative paths (e.g., /api/media/<id>)
 const imageOrUrlSchema = z
   .string()
   .refine(
-    (val) =>
-      val === "" ||
-      val.startsWith("/") ||
-      val.startsWith("http://") ||
-      val.startsWith("https://"),
+    (val) => val === "" || isSafeProjectUrl(val),
     {
       message: "URL Gambar/Avatar tidak valid (harus URL valid atau path /api/media/...)",
     }
@@ -17,15 +14,9 @@ const imageOrUrlSchema = z
 const safeUrlSchema = z
   .string()
   .refine(
-    (val) =>
-      val === "" ||
-      val.startsWith("/") ||
-      val.startsWith("#") ||
-      val.startsWith("http://") ||
-      val.startsWith("https://") ||
-      val.startsWith("mailto:"),
+    (val) => val === "" || isSafeLinkHref(val),
     {
-      message: "Format URL tidak valid (harus diawali http://, https://, /, #, atau mailto:)",
+      message: "Format URL tidak valid (harus diawali http://, https://, /, #, mailto:, atau tel:)",
     }
   );
 
@@ -263,7 +254,16 @@ export const CreateOrderInputSchema = z.object({
   totalAmount: z.number().int().min(0),
   currency: z.enum(["IDR", "USD"]).default("IDR"),
   paymentMethod: z.enum(["qris", "bank", "wa_direct", "paypal", "wise", "freelanceops"]).default("qris"),
-  paymentProofUrl: z.string().optional().or(z.literal("")),
+  paymentProofUrl: z
+    .string()
+    .trim()
+    .max(120, "Path bukti pembayaran terlalu panjang")
+    .refine(
+      (val) => val === "" || isSafeMediaPath(val),
+      "URL bukti pembayaran harus berasal dari media terunggah (/api/media/...)."
+    )
+    .optional()
+    .or(z.literal("")),
   referralCode: z.string().max(50).optional().or(z.literal("")),
 });
 

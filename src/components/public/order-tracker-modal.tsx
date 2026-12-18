@@ -5,7 +5,12 @@ import { ArrowRight, Clock, PackageCheck, Search, Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { OSWindow } from "@/components/public/os/os-window";
 import { getOrderByInvoice } from "@/lib/order-actions";
-import { formatIdr, formatUsd } from "@/lib/whatsapp-order";
+import {
+  extractInvoiceNumber,
+  formatIdr,
+  formatUsd,
+  INVOICE_NUMBER_EXACT_RE,
+} from "@/lib/whatsapp-order";
 import type { Order } from "@/db/schema";
 
 const RECENT_INVOICES_KEY = "sigitos_recent_invoices";
@@ -14,7 +19,7 @@ export function recordRecentInvoice(invoiceNumber: string): void {
   if (typeof window === "undefined" || !invoiceNumber) return;
   try {
     const clean = invoiceNumber.trim().toUpperCase();
-    if (!/^INV-\d{8}-[A-Z0-9]{4}$/.test(clean)) return;
+    if (!INVOICE_NUMBER_EXACT_RE.test(clean)) return;
     const raw = localStorage.getItem(RECENT_INVOICES_KEY);
     const list = raw ? (JSON.parse(raw) as string[]) : [];
     const next = [clean, ...(Array.isArray(list) ? list : []).filter((item) => item !== clean)].slice(0, 5);
@@ -30,7 +35,7 @@ function loadRecentInvoices(): string[] {
     const raw = localStorage.getItem(RECENT_INVOICES_KEY);
     const list = raw ? (JSON.parse(raw) as unknown) : [];
     return Array.isArray(list)
-      ? list.filter((x): x is string => typeof x === "string" && /^INV-\d{8}-[A-Z0-9]{4}$/.test(x))
+      ? list.filter((x): x is string => typeof x === "string" && INVOICE_NUMBER_EXACT_RE.test(x))
       : [];
   } catch {
     return [];
@@ -107,12 +112,12 @@ function OrderTrackerModalInner({
       setErrorMsg(isEn ? "Please enter an invoice number." : "Masukkan nomor invoice.");
       return;
     }
-    const match = raw.match(/INV-\d{8}-[A-Z0-9]{4}/);
-    if (!match) {
+    const inv = extractInvoiceNumber(raw);
+    if (!inv) {
       setErrorMsg(
         isEn
-          ? "Invoice format must be INV-DDMMYYYY-XXXX (e.g. INV-13102026-0001)."
-          : "Format invoice harus berupa INV-DDMMYYYY-XXXX (contoh: INV-13102026-0001)."
+          ? "Invoice format must be INV-DDMMYYYY-XXXXXX (e.g. INV-13102026-4F9K2A)."
+          : "Format invoice harus berupa INV-DDMMYYYY-XXXXXX (contoh: INV-13102026-4F9K2A)."
       );
       return;
     }
@@ -120,7 +125,7 @@ function OrderTrackerModalInner({
     setErrorMsg("");
     setIsSearching(true);
     try {
-      const order = await getOrderByInvoice(match[0]);
+      const order = await getOrderByInvoice(inv);
       if (order) {
         recordRecentInvoice(order.invoiceNumber);
         setRecentInvoices(loadRecentInvoices());
@@ -128,8 +133,8 @@ function OrderTrackerModalInner({
       } else {
         setErrorMsg(
           isEn
-            ? `Order ${match[0]} was not found. Check your invoice number or try again.`
-            : `Pesanan ${match[0]} tidak ditemukan. Periksa kembali nomor invoice Anda.`
+            ? `Order ${inv} was not found. Check your invoice number or try again.`
+            : `Pesanan ${inv} tidak ditemukan. Periksa kembali nomor invoice Anda.`
         );
       }
     } catch {
@@ -139,7 +144,7 @@ function OrderTrackerModalInner({
           : "Gagal terhubung ke layanan pelacakan. Membuka halaman faktur..."
       );
       onClose();
-      router.push(`/order/${match[0]}`);
+      router.push(`/order/${inv}`);
     } finally {
       setIsSearching(false);
     }
@@ -186,8 +191,8 @@ function OrderTrackerModalInner({
                 </h2>
                 <p className="text-[11px] text-muted-foreground">
                   {isEn
-                    ? "Enter your invoice number received after checkout (e.g. INV-13102026-4821)."
-                    : "Masukkan nomor invoice yang Anda peroleh saat checkout (contoh: INV-13102026-4821)."}
+                    ? "Enter your invoice number received after checkout (e.g. INV-13102026-4F9K2A)."
+                    : "Masukkan nomor invoice yang Anda peroleh saat checkout (contoh: INV-13102026-4F9K2A)."}
                 </p>
               </div>
 
@@ -228,7 +233,7 @@ function OrderTrackerModalInner({
                       setInvoiceInput(e.target.value);
                       if (errorMsg) setErrorMsg("");
                     }}
-                    placeholder="INV-DDMMYYYY-XXXX"
+                    placeholder="INV-DDMMYYYY-XXXXXX"
                     autoFocus
                     disabled={isSearching}
                     className="w-full min-h-[44px] sm:min-h-0 px-3 py-2 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] rounded-xs font-mono font-bold text-xs uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)] focus-visible:border-[var(--vt-cyan)] placeholder:text-muted-foreground/60 disabled:opacity-60"

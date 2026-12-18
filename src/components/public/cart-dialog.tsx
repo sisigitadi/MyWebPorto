@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { useCart, formatIdr, CustomerOrderInfo } from "@/lib/cart-context";
 import {
+  extractInvoiceNumber,
   parseLegacyBankInfo,
   normalizeBankAccounts,
 } from "@/lib/whatsapp-order";
@@ -72,16 +73,15 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
 
   const handleTrackSubmit = () => {
     if (!trackInvoiceInput.trim()) return;
-    const trimmed = trackInvoiceInput.trim().toUpperCase();
-    const match = trimmed.match(/INV-\d{8}-[A-Za-z0-9]{4}/);
-    if (match) {
+    const inv = extractInvoiceNumber(trackInvoiceInput);
+    if (inv) {
       handleClose();
-      router.push(`/order/${match[0]}`);
+      router.push(`/order/${inv}`);
     } else {
       toast.error(
         isEn
-          ? "Invalid format! Example: INV-13102026-0001"
-          : "Format salah! Contoh: INV-13102026-0001"
+          ? "Invalid format! Example: INV-13102026-4F9K2A"
+          : "Format salah! Contoh: INV-13102026-4F9K2A"
       );
     }
   };
@@ -309,7 +309,17 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
         referralCode,
       });
 
-      const inv = orderRes.invoiceNumber || `INV-${Date.now().toString().slice(-6)}`;
+      if (!orderRes.success || !orderRes.invoiceNumber) {
+        toast.error(
+          orderRes.error ||
+            (isEn
+              ? "Order could not be saved. Please review your details and try again."
+              : "Pesanan gagal disimpan. Periksa data pesanan lalu coba lagi.")
+        );
+        return;
+      }
+
+      const inv = orderRes.invoiceNumber;
       recordRecentInvoice(inv);
 
       playOS("success");
@@ -397,7 +407,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                         <div className="flex items-center justify-center gap-1.5 pt-1">
                           <input
                             type="text"
-                            placeholder="INV-DDMMYYYY-XXXX"
+                            placeholder="INV-DDMMYYYY-XXXXXX"
                             value={trackInvoiceInput}
                             onChange={(e) => setTrackInvoiceInput(e.target.value)}
                             onKeyDown={(e) => {
@@ -542,7 +552,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                           <div className="flex items-center justify-center gap-1.5 pt-1">
                             <input
                               type="text"
-                              placeholder="INV-DDMMYYYY-XXXX"
+                              placeholder="INV-DDMMYYYY-XXXXXX"
                               value={trackInvoiceInput}
                               onChange={(e) => setTrackInvoiceInput(e.target.value)}
                               onKeyDown={(e) => {
