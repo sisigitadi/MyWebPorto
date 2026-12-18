@@ -1,36 +1,114 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CODE_PRODUCTS, mergeCodeProducts } from "@/lib/code-products";
 import { buildProductSchema } from "@/lib/product-schema";
 
+const DISCLOSURE =
+  "Link afiliasi — belum saya uji sendiri; saya bisa menerima komisi tanpa biaya tambahan untuk Anda.";
+
 describe("code products affiliate", () => {
-  it("memuat Infory dan VisualAds dengan disclosure", () => {
-    expect(CODE_PRODUCTS.map((p) => p.slug)).toEqual(["infory", "visualads-ai"]);
+  it("semua produk affiliate mengikuti template toko yang sama", () => {
+    expect(CODE_PRODUCTS.length).toBeGreaterThanOrEqual(2);
+    expect(new Set(CODE_PRODUCTS.map((p) => p.slug)).size).toBe(CODE_PRODUCTS.length);
+    expect(new Set(CODE_PRODUCTS.map((p) => p.id)).size).toBe(CODE_PRODUCTS.length);
+
     for (const p of CODE_PRODUCTS) {
+      // Identitas + slug deskriptif (brand, atau brand-deskriptor untuk produk baru).
       expect(p.purchaseType).toBe("affiliate");
-      expect(p.description).toContain("Link afiliasi — belum saya uji sendiri; saya bisa menerima komisi tanpa biaya tambahan untuk Anda.");
-      expect(p.description).not.toContain("Harga dicek");
-      expect(p.description).not.toContain("akses seumur hidup");
+      expect(p.published).toBe(true);
+      expect(p.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+      expect(p.slug!.length).toBeGreaterThanOrEqual(3);
+      expect(p.title.trim().length).toBeGreaterThanOrEqual(3);
+      expect(p.titleEn?.trim().length).toBeGreaterThanOrEqual(3);
+      expect(p.category?.trim().length).toBeGreaterThanOrEqual(8);
+      expect(p.thumbnailUrl).toMatch(/^https:\/\//);
+      expect(p.priceAmount).toBeGreaterThan(0);
+      expect(p.priceFormatted).toMatch(/^Rp[\d.]+/);
+
+      // Deskripsi kaya orisinal, disclosure ringkas, tanpa klaim terlarang.
+      expect(p.description).toContain(DISCLOSURE);
+      expect(p.description.split("\n\n").length).toBeGreaterThanOrEqual(3);
       expect(p.description.length).toBeGreaterThan(450);
+      expect(p.descriptionEn?.length).toBeGreaterThan(300);
+      expect(p.description).not.toContain("Harga dicek");
+      expect(p.description.toLowerCase()).not.toContain("akses seumur hidup");
+      expect(p.description.toLowerCase()).not.toContain("passive income");
+      expect(p.badge).toBe("Rekomendasi afiliasi — belum saya uji sendiri");
+      expect(p.customButtonLabel).toBe("Beli di toko online partner");
       expect(p.ctaUrl).toContain("member.affiliateaja.com/aff/70741/");
-      expect(p.badge).toContain("belum saya uji sendiri");
-      const schema = buildProductSchema({ product: p, baseUrl: "https://sigitadi.id", pageUrl: `https://sigitadi.id/toko/${p.slug}`, brandName: "Sigit" });
+
+      // Konten SEO/GEO/AI-search wajib lengkap ID + EN.
+      const seo = p.seoContent;
+      expect(seo, `${p.slug} wajib punya seoContent`).toBeDefined();
+      expect(seo!.headline).toContain(p.title);
+      expect(seo!.headline.length).toBeGreaterThan(p.title.length + 15);
+      expect(seo!.headlineEn).toContain(p.titleEn!);
+      expect(seo!.metaTitle).toContain(p.title);
+      expect(seo!.metaTitle.length).toBeGreaterThanOrEqual(25);
+      expect(seo!.metaDescription.length).toBeGreaterThanOrEqual(90);
+      expect(seo!.metaDescription.length).toBeLessThanOrEqual(180);
+      expect(seo!.imageAlt).toContain(p.title);
+      expect(seo!.imageAlt.length).toBeGreaterThanOrEqual(35);
+      expect(seo!.imageAltEn).toContain(p.titleEn!);
+      expect(seo!.intro.length).toBeGreaterThanOrEqual(2);
+      expect(seo!.intro.join(" ").length).toBeGreaterThan(350);
+      expect(seo!.introEn.length).toBeGreaterThanOrEqual(2);
+      expect(seo!.introEn.join(" ").length).toBeGreaterThan(250);
+      expect(seo!.useCases.length).toBeGreaterThanOrEqual(4);
+      expect(seo!.useCasesEn.length).toBeGreaterThanOrEqual(4);
+      expect(seo!.features.length).toBeGreaterThanOrEqual(5);
+      expect(seo!.featuresEn.length).toBeGreaterThanOrEqual(5);
+      expect(seo!.limitations.length).toBeGreaterThanOrEqual(4);
+      expect(seo!.limitationsEn.length).toBeGreaterThanOrEqual(4);
+      expect(seo!.limitations.join(" ")).toContain("belum menguji");
+      expect(seo!.faqs.length).toBeGreaterThanOrEqual(3);
+      expect(seo!.faqsEn.length).toBeGreaterThanOrEqual(3);
+      for (const faq of [...seo!.faqs, ...seo!.faqsEn]) {
+        expect(faq.q.trim().endsWith("?")).toBe(true);
+        expect(faq.a.trim().length).toBeGreaterThanOrEqual(40);
+      }
+      expect(seo!.internalLinks.length).toBe(2);
+      expect(new Set(seo!.internalLinks.map((l) => l.href)).size).toBe(2);
+      for (const link of seo!.internalLinks) {
+        expect(link.href).toMatch(/^\/(artikel|otomasi-workflow-ai|pembuatan-|chatbot-|integrasi-ai|ai-trainer|jasa-|pelatihan-|konsultan-|audit-|keamanan-|narasumber)/);
+        expect(link.label.trim().length).toBeGreaterThanOrEqual(12);
+        expect(link.labelEn.trim().length).toBeGreaterThanOrEqual(12);
+      }
+
+      // Schema Product akurat, tanpa rating karangan.
+      const schema = buildProductSchema({
+        product: p,
+        baseUrl: "https://sigitadi.id",
+        pageUrl: `https://sigitadi.id/toko/${p.slug}`,
+        brandName: "Sigit",
+      });
       expect(schema.aggregateRating).toBeUndefined();
       expect(JSON.stringify(schema)).toContain("AffiliateAja.com");
       expect(JSON.stringify(schema)).toContain("InStock");
+      expect(schema.description).toBe(seo!.metaDescription);
       expect(String(schema.description)).not.toContain("Link afiliasi");
-      expect(p.seoContent?.headline).toContain(p.title);
-      expect(p.seoContent?.intro.join(" ").length).toBeGreaterThan(350);
-      expect(p.seoContent?.useCases.length).toBeGreaterThanOrEqual(4);
-      expect(p.seoContent?.features.length).toBeGreaterThanOrEqual(5);
-      expect(p.seoContent?.limitations.join(" ")).toContain("belum menguji");
-      expect(p.seoContent?.faqs.length).toBeGreaterThanOrEqual(3);
-      expect(p.seoContent?.internalLinks.length).toBe(2);
-      expect(p.seoContent?.imageAlt).toContain(p.title);
     }
+
+    // Template render terkunci: H1/alt/FAQ/internal link + sponsored nofollow.
+    const detail = readFileSync("src/components/public/product-detail-content.tsx", "utf8");
+    const page = readFileSync("src/app/(public)/toko/[slug]/page.tsx", "utf8");
+    expect(detail).toContain("seo.headline");
+    expect(detail).toContain("seo.imageAlt");
+    expect(detail).toContain("seo.useCases");
+    expect(detail).toContain("seo.features");
+    expect(detail).toContain("seo.limitations");
+    expect(detail).toContain("seo.faqs");
+    expect(detail).toContain("seo.internalLinks");
+    expect(detail.match(/rel="noopener noreferrer nofollow sponsored"/g)?.length).toBeGreaterThanOrEqual(2);
+    expect(page).toContain("seoContent.metaTitle");
+    expect(page).toContain("seoContent?.metaDescription");
+    expect(page).toContain('"FAQPage"');
   });
+
   it("baris DB slug sama menang", () => {
-    const out = mergeCodeProducts([{ ...CODE_PRODUCTS[0], title: "DB" }]);
-    expect(out.filter((p) => p.slug === "infory")).toHaveLength(1);
-    expect(out.find((p) => p.slug === "infory")?.title).toBe("DB");
+    const first = CODE_PRODUCTS[0];
+    const out = mergeCodeProducts([{ ...first, title: "DB" }]);
+    expect(out.filter((p) => p.slug === first.slug)).toHaveLength(1);
+    expect(out.find((p) => p.slug === first.slug)?.title).toBe("DB");
   });
 });

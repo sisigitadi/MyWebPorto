@@ -1,0 +1,59 @@
+# Template Produk Toko Affiliate (mengikat)
+
+Setiap produk AffiliateAja baru di `/toko` wajib mengikuti pola Infory dan
+VisualAds AI. Produk tipis (judul + harga + satu paragraf) tidak boleh tayang.
+Aturan ini dikunci oleh `tests/code-products.test.ts`; jadwal publish wajib
+menyebut dokumen ini dan menjalankan tes tersebut sebelum merge.
+
+## Identitas dan slug
+
+- Slug huruf kecil + tanda hubung. Produk baru memakai **brand + deskriptor**
+  sejak awal (contoh pola: `brand-fungsi-utama`), kecuali brand-nya sendiri
+  sudah deskriptif. Slug yang sudah masuk antrean GSC jangan diganti tanpa
+  redirect permanen.
+- `title`/`titleEn` nama brand; kategori spesifik, bukan “Produk Digital”.
+- Gambar resmi penjual, harga dicek pada hari publish, link affiliate resmi
+  dari member area (bukan link katalog biasa, bukan checkout langsung).
+
+## Copy wajib (ID + EN)
+
+- Deskripsi utama minimal 2 paragraf orisinal: masalah pembeli, cara produk
+  membantu, untuk siapa. Jangan menyalin klaim/testimoni/harga coret penjual.
+- Badge: `Rekomendasi afiliasi — belum saya uji sendiri`.
+- Disclosure hanya satu kalimat ringkas di akhir deskripsi:
+  “Link afiliasi — belum saya uji sendiri; saya bisa menerima komisi tanpa
+  biaya tambahan untuk Anda.” Jangan memakai paragraf disclosure panjang.
+- Tombol: `Beli di toko online partner`, link partner wajib
+  `rel="noopener noreferrer nofollow sponsored"`.
+- Tanpa janji penghasilan/passive income, resell right, WA blast/spam, atau
+  akses seumur hidup sebagai janji Sigit.
+
+## `seoContent` wajib lengkap
+
+- `headline`/`headlineEn`: H1 deskriptif memuat brand + manfaat utama.
+- `metaTitle` memuat brand + kategori/manfaat; `metaDescription` 90–180
+  karakter, faktual, tanpa disclosure.
+- `imageAlt`/`imageAltEn` deskriptif memuat brand dan fungsi produk.
+- `intro`/`introEn`: minimal 2 paragraf artikel-like orisinal (masalah →
+  cara kerja → nilai praktis), bukan salinan halaman penjual.
+- `useCases`/`useCasesEn`: minimal 4 (“Cocok untuk”).
+- `features`/`featuresEn`: minimal 5 (“Yang bisa disiapkan”), hanya fitur
+  terverifikasi dari halaman penjual/member area.
+- `limitations`/`limitationsEn`: minimal 4 (“Batasan yang perlu tahu”),
+  wajib jujur belum diuji sendiri + harga/fitur/refund mengikuti penjual.
+- `faqs`/`faqsEn`: minimal 3 tanya-jawab nyata; otomatis menjadi schema
+  `FAQPage`. Schema `Product` memakai meta description, seller AffiliateAja,
+  tanpa `aggregateRating`/review karangan.
+- `internalLinks`: tepat 2 link internal kontekstual (layanan terkait +
+  artikel terkait), anchor bervariasi, URL terverifikasi hidup.
+
+## Checklist sebelum tayang
+
+1. Harga, gambar, dan link affiliate diverifikasi hari publish.
+2. `npx vitest run tests/code-products.test.ts` hijau.
+3. Verifikasi live desktop + mobile: H1, deskripsi, cocok untuk, fitur,
+   batasan, FAQ, badge, disclosure ringkas, CTA partner.
+4. Produk muncul di `/toko`, `sitemap.xml`, dan `llms.txt`.
+5. IndexNow ping; URL masuk antrean GSC (queued ≠ indexed, berhenti saat
+   kuota kena).
+6. Laporkan link live + yang berubah + sisa, tanpa janji page one/laku.
