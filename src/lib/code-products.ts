@@ -24,7 +24,7 @@ export const CODE_PRODUCTS: ProductData[] = [
       "https://affiliateaja.com/wp-content/uploads/2026/02/1a192a24-4e57-4602-aad1-42d27c3778ef-removebg-preview-1.png",
     ctaUrl: "https://member.affiliateaja.com/aff/70741/13565/",
     purchaseType: "affiliate",
-    customButtonLabel: "Beli Langsung",
+    customButtonLabel: "Beli",
     seoContent: {
       headline: "Infory: Ubah Ide Menjadi Infografis dan Konten Visual Siap Posting",
       headlineEn: "Infory: Turn Ideas into Infographics and Ready-to-Post Visuals",
@@ -84,7 +84,7 @@ export const CODE_PRODUCTS: ProductData[] = [
       "https://affiliateaja.com/wp-content/uploads/2026/05/c414a856-3ad0-419e-be41-4323508fca7e-1.png",
     ctaUrl: "https://member.affiliateaja.com/aff/70741/14402/",
     purchaseType: "affiliate",
-    customButtonLabel: "Beli Langsung",
+    customButtonLabel: "Beli",
     seoContent: {
       headline: "VisualAds AI: Susun Hook, Copy, Banner, dan Script Iklan dari Foto Produk",
       headlineEn: "VisualAds AI: Build Hooks, Ad Copy, Banners, and Video Scripts from Product Photos",
@@ -146,7 +146,7 @@ export const CODE_PRODUCTS: ProductData[] = [
       "https://onenesiacom.swipepages.media/2026/6/6778e9f3a370740012f7906f/vps-next-gen-hero-v2.webp",
     ctaUrl: "https://member.onenesia.com/aff/2321/4921/",
     purchaseType: "affiliate",
-    customButtonLabel: "Beli Langsung",
+    customButtonLabel: "Beli",
     seoContent: {
       headline: "VPS NextGen 4 GB Singapura: Server AMD EPYC Milan untuk Web App dan Automation",
       headlineEn: "VPS NextGen 4 GB Singapura: AMD EPYC Milan Server for Web Apps and Automation",
@@ -208,7 +208,7 @@ export const CODE_PRODUCTS: ProductData[] = [
       "https://onenesiacom.swipepages.media/2026/6/6778e9f3a370740012f7906f/vps-next-gen-hero-v2.webp",
     ctaUrl: "https://member.onenesia.com/aff/2321/4916/",
     purchaseType: "affiliate",
-    customButtonLabel: "Beli Langsung",
+    customButtonLabel: "Beli",
     seoContent: {
       headline: "VPS NextGen 2 GB Singapura: Server Ringan untuk Website, Bot, dan Automation",
       headlineEn: "VPS NextGen 2 GB Singapura: Light Server for Websites, Bots, and Automation",
