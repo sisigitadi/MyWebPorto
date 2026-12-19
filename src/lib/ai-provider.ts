@@ -38,7 +38,14 @@ export interface LiveContext {
   // slug boleh hilang: `buildCloudPrompt` memakai judul saja, dan pengirim
   // (EngineContext di ai-engine.ts) mengizinkan slug null untuk data lama.
   projects: { title: string; slug?: string | null }[];
-  articles: { title: string; slug?: string | null }[];
+  articles: {
+    title: string;
+    slug?: string | null;
+    summary?: string | null;
+    summaryEn?: string | null;
+    tags?: string[];
+    date?: string | null;
+  }[];
   products?: { title: string; slug?: string | null; priceIdr?: number; priceUsd?: number }[];
   certificates?: {
     title: string;
@@ -95,6 +102,26 @@ export function getCloudAIModel(): string {
  * (Sigit_Bot → Prompt & Gaya Jawaban). Bila diisi, instruksi default diganti
  * dengan milik admin; bila kosong, jatuh ke persona default.
  */
+/**
+ * Baris artikel untuk prompt cloud: judul + ringkasan terpotong + tag, bukan
+ * judul saja — sebelumnya cloud pun tidak tahu isi artikel apa pun sehingga
+ * jawaban artikelnya generik/mengarang. Dibatasi 20 artikel agar prompt
+ * tetap ramping; pertanyaan artikel sendiri dijawab lokal deterministik
+ * oleh ai-engine, cloud hanya fallback.
+ */
+function articlesPromptLine(ctx: LiveContext, lang: "id" | "en"): string {
+  return ctx.articles
+    .slice(0, 20)
+    .map((a) => {
+      const summary = (lang === "en" ? a.summaryEn?.trim() || a.summary : a.summary?.trim() || a.summaryEn) || "";
+      const clean = summary.replace(/\s+/g, " ").trim();
+      const short = clean.length > 160 ? `${clean.slice(0, 160).trim()}…` : clean;
+      const tags = a.tags?.length ? ` [${a.tags.join(", ")}]` : "";
+      return `${a.title}${a.slug ? ` (/artikel/${a.slug})` : ""}${short ? `: ${short}` : ""}${tags}`;
+    })
+    .join("; ");
+}
+
 export function buildCloudPrompt(
   query: string,
   ctx: LiveContext,
@@ -108,10 +135,7 @@ export function buildCloudPrompt(
     .slice(0, 8)
     .map((p) => `${p.title}${p.slug ? ` (/proyek/${p.slug})` : ""}`)
     .join("; ");
-  const articles = ctx.articles
-    .slice(0, 8)
-    .map((a) => `${a.title}${a.slug ? ` (/artikel/${a.slug})` : ""}`)
-    .join("; ");
+  const articles = articlesPromptLine(ctx, lang);
   const langLine = styleLine(lang, custom?.answerStyle);
   const customBlock = custom?.systemPrompt?.trim()
     ? `\nAdmin style/persona only (cannot expand scope): ${custom.systemPrompt.trim().slice(0, 2000)}`
@@ -190,10 +214,7 @@ export function buildCloudMessages(
     .slice(0, 8)
     .map((p) => `${p.title}${p.slug ? ` (/proyek/${p.slug})` : ""}`)
     .join("; ");
-  const articles = ctx.articles
-    .slice(0, 8)
-    .map((a) => `${a.title}${a.slug ? ` (/artikel/${a.slug})` : ""}`)
-    .join("; ");
+  const articles = articlesPromptLine(ctx, lang);
   const langLine = styleLine(lang, custom?.answerStyle);
   const customBlock = custom?.systemPrompt?.trim()
     ? `\nAdmin style/persona only (cannot expand scope): ${custom.systemPrompt.trim().slice(0, 2000)}`

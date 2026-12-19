@@ -13,7 +13,7 @@ import { getWABotConfig } from "./wa-storage";
 import type { WABotConfig, WAKnowledgeFAQ } from "./wa-types";
 import type { ProductData, ServiceData, ProjectData, ArticleData, CertificateData, TestimonialData } from "@/lib/dummy-data";
 import { annotateRupiahPrices, formatRupiahWithWords } from "@/lib/price-words";
-import { isPublished } from "@/lib/public-catalog";
+import { isPublished, PUBLIC_AI_ARTICLE_LIMIT } from "@/lib/public-catalog";
 import { INVOICE_NUMBER_RE } from "@/lib/whatsapp-order";
 
 export interface CompiledKnowledgeContext {
@@ -124,7 +124,7 @@ export async function buildWhatsAppBotKnowledge(): Promise<CompiledKnowledgeCont
 
   // Susun System Prompt Komprehensif
   const projectsText = projects.filter(isPublished).slice(0, 12).map((x, i) => `${i + 1}. *${x.title}*${x.slug ? ` — https://sigitadi.id/proyek/${x.slug}` : ""}`).join("\n") || "Belum ada proyek tampil.";
-  const articlesText = articles.filter(isPublished).slice(0, 12).map((x, i) => `${i + 1}. *${x.title}*${x.slug ? ` — https://sigitadi.id/artikel/${x.slug}` : ""}`).join("\n") || "Belum ada artikel tampil.";
+  const articlesText = articles.filter(isPublished).slice(0, PUBLIC_AI_ARTICLE_LIMIT).map((x, i) => `${i + 1}. *${x.title}*${x.slug ? ` — https://sigitadi.id/artikel/${x.slug}` : ""}${x.summary ? `\n   ${x.summary.replace(/\s+/g, " ").trim().slice(0, 160)}` : ""}${x.tags?.length ? ` [Tag: ${x.tags.join(", ")}]` : ""}`).join("\n") || "Belum ada artikel tampil.";
   const certificatesText = certificates.filter(isPublished).slice(0, 12).map((x, i) => `${i + 1}. *${x.title}* — ${x.issuer} (${x.issuedDate})`).join("\n") || "Belum ada sertifikat tampil.";
   const testimonialsText = testimonials.filter(isPublished).slice(0, 8).map((x, i) => `${i + 1}. *${x.clientName}*${x.clientRole ? ` (${x.clientRole})` : ""}: ${x.content.slice(0, 180)}`).join("\n") || "Belum ada testimoni tampil.";
 

@@ -15,7 +15,7 @@ import { getApiStyle } from "@/lib/ai-providers";
 import { resolveFeatures } from "@/lib/features-config";
 import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
 import { extractClientIp } from "@/lib/client-ip";
-import { isPublished, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
+import { isPublished, PUBLIC_AI_ARTICLE_LIMIT, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
 import {
   getWhatsAppBotFaqs,
   detectAndLookupInvoice,
@@ -290,11 +290,15 @@ export async function POST(req: NextRequest) {
         })),
       articles: articles
         .filter(isPublished)
-        .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
+        .slice(0, PUBLIC_AI_ARTICLE_LIMIT)
         .map((a) => ({
           title: effectiveLang === "en" ? a.titleEn || a.title : a.title,
           titleEn: a.titleEn,
           slug: a.slug,
+          summary: a.summary || undefined,
+          summaryEn: a.summaryEn || undefined,
+          tags: a.tags || [],
+          date: a.publishAt || a.createdAt,
         })),
       products: products
         .filter(isPublished)
@@ -343,7 +347,7 @@ export async function POST(req: NextRequest) {
       : !cloudConfigured
         ? "key_missing"
         : "";
-  const deterministic = ["out_of_scope","fuzzy_catalog","products_store","catalog_item"].includes(local.intent) || /\b(berapa|harga|price|cost)\b/i.test(text);
+  const deterministic = ["out_of_scope","fuzzy_catalog","products_store","catalog_item","articles_blog","article_detail"].includes(local.intent) || /\b(berapa|harga|price|cost)\b/i.test(text);
   const cloudEnabled = !deterministic && cloudConfigured;
 
   // Saat Cloud AI aktif, SELALU eskalasi ke model cloud — mesin lokal (TF-IDF)

@@ -25,7 +25,7 @@ import { ProfileData, ServiceData, ProjectData, ArticleData, CertificateData, Pr
 import { buildSocialLinks } from "@/components/public/social-icons";
 import { MiniMarkdownInline } from "@/components/public/mini-markdown";
 import { cleanTextForTTS } from "@/lib/tts-sanitizer";
-import { PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
+import { PUBLIC_AI_ARTICLE_LIMIT, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
 import { answerFromSnapshot, refreshBotSnapshot, saveBotSnapshot } from "@/lib/bot-snapshot";
 
 interface OSCrtTerminalProps {
@@ -312,11 +312,15 @@ export function OSCrtTerminal({
         })),
       articles: articles
         .filter((a) => a.published)
-        .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
+        .slice(0, PUBLIC_AI_ARTICLE_LIMIT)
         .map((a) => ({
           title: language === "en" ? a.titleEn || a.title : a.title,
           titleEn: a.titleEn,
           slug: a.slug,
+          summary: a.summary || undefined,
+          summaryEn: a.summaryEn || undefined,
+          tags: a.tags || [],
+          date: a.publishAt || a.createdAt,
         })),
       certificates: certificates
         .filter((c) => c.published)

@@ -15,7 +15,35 @@ const CTX: EngineContext = {
   skills: ["Next.js 15", "React 19", "TypeScript", "PostgreSQL", "GSAP"],
   services: ["Pembuatan Web App Kustom", "Integrasi AI & Chatbot"],
   projects: [{ title: "MyWebPorto Retro OS", slug: "mywebporto-retro-os" }],
-  articles: [{ title: "Arsitektur Next.js 15", slug: "arsitektur-nextjs-15" }],
+  articles: [
+    {
+      title: "Arsitektur Next.js 15",
+      titleEn: "Next.js 15 Architecture",
+      slug: "arsitektur-nextjs-15",
+      summary: "Membahas struktur App Router dan Server Components untuk portofolio retro.",
+      summaryEn: "Covers App Router structure and Server Components for a retro portfolio.",
+      tags: ["Next.js", "Arsitektur"],
+      date: "2026-11-01T00:00:00.000Z",
+    },
+    {
+      title: "Wazuh False Positive: Cara Menyetel Rule agar Alert Tidak Berisik",
+      titleEn: "Wazuh False Positives: Tuning Rules so Alerts Stay Quiet",
+      slug: "wazuh-false-positive-tuning",
+      summary: "Panduan menyetel rule Wazuh agar false positive turun tanpa mematikan deteksi penting.",
+      summaryEn: "How to tune Wazuh rules so false positives drop without muting real detections.",
+      tags: ["Wazuh", "SIEM", "SOC"],
+      date: "2026-12-10T00:00:00.000Z",
+    },
+    {
+      title: "Website Kena Hack Judol? Cara Membersihkan Backdoor dan Halaman Spam",
+      titleEn: "Website Hacked by Gambling Spam? Removing Backdoors and Spam Pages",
+      slug: "website-kena-hack-judol-cara-membersihkan",
+      summary: "Langkah membersihkan backdoor, halaman spam judol, dan memulihkan indeks Google.",
+      summaryEn: "Steps to remove backdoors, gambling spam pages, and recover Google indexing.",
+      tags: ["Keamanan Web", "SEO Spam"],
+      date: "2026-12-18T00:00:00.000Z",
+    },
+  ],
   socialLinks: {
     github: "https://github.com/sisigitadi",
     linkedin: "https://linkedin.com/in/sigitadi",
@@ -235,4 +263,60 @@ describe("queryAIEngine", () => {
     });
     expect(res.text).toContain("Rp6.000.000 (enam juta rupiah)");
   });
+  it("menjawab daftar artikel lokal dengan jumlah, ringkasan, dan link langsung", () => {
+    const res = queryAIEngine("artikel apa saja yang ada?", CTX);
+    expect(res.intent).toBe("articles_blog");
+    expect(res.text).toContain("3 artikel");
+    expect(res.text).toContain("Website Kena Hack Judol");
+    expect(res.text).toContain("membersihkan backdoor");
+    expect(res.text).toContain("https://sigitadi.id/artikel/website-kena-hack-judol-cara-membersihkan");
+    expect(res.text).toContain("https://sigitadi.id/#artikel");
+  });
+
+  it("menjawab artikel terbaru terurut tanggal terbit paling baru dulu", () => {
+    const res = queryAIEngine("artikel terbaru apa?", CTX);
+    expect(res.intent).toBe("articles_blog");
+    expect(res.text.indexOf("Website Kena Hack Judol")).toBeLessThan(res.text.indexOf("Wazuh False Positive"));
+    expect(res.text.indexOf("Wazuh False Positive")).toBeLessThan(res.text.indexOf("Arsitektur Next.js 15"));
+  });
+
+  it("mencari artikel berdasarkan topik judul/tag/ringkasan", () => {
+    const res = queryAIEngine("ada artikel soal website kena hack judol?", CTX);
+    expect(res.intent).toBe("articles_blog");
+    expect(res.text).toContain("Website Kena Hack Judol");
+    expect(res.text).toContain("https://sigitadi.id/artikel/website-kena-hack-judol-cara-membersihkan");
+  });
+
+  it("jujur bila tidak ada artikel yang cocok dengan topik", () => {
+    const res = queryAIEngine("ada artikel tentang resep rendang padang?", CTX);
+    expect(res.intent).toBe("articles_blog");
+    expect(res.text).toContain("belum ada artikel yang cocok");
+    expect(res.text).toContain("https://sigitadi.id/#artikel");
+    expect(res.text).not.toContain("/artikel/resep");
+  });
+
+  it("menjelaskan isi artikel tertentu dari ringkasan katalog", () => {
+    const res = queryAIEngine("artikel tentang wazuh false positive isinya apa?", CTX);
+    expect(res.intent).toBe("article_detail");
+    expect(res.text).toContain("false positive turun");
+    expect(res.text).toContain("Tag: Wazuh, SIEM, SOC");
+    expect(res.text).toContain("2026-12-10");
+    expect(res.text).toContain("https://sigitadi.id/artikel/wazuh-false-positive-tuning");
+  });
+
+  it("menjawab daftar artikel dalam bahasa Inggris dengan judul/ringkasan EN", () => {
+    const res = queryAIEngine("what articles are available? list articles please", CTX, "en");
+    expect(res.intent).toBe("articles_blog");
+    expect(res.text).toContain("3 published articles");
+    expect(res.text).toContain("Website Hacked by Gambling Spam");
+    expect(res.text).toContain("remove backdoors");
+  });
+
+  it("item katalog artikel persis menyertakan ringkasan, bukan hanya tercatat", () => {
+    const res = queryAIEngine("Wazuh False Positive: Cara Menyetel Rule agar Alert Tidak Berisik", CTX);
+    expect(res.intent).toBe("catalog_item");
+    expect(res.text).toContain("false positive turun");
+    expect(res.text).toContain("https://sigitadi.id/artikel/wazuh-false-positive-tuning");
+  });
+
 });
