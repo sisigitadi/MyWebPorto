@@ -188,6 +188,68 @@ export const CODE_PRODUCTS: ProductData[] = [
     published: true,
     order: 103,
   },
+  {
+    id: "affiliate-onenesia-vps-nextgen-2gb",
+    slug: "vps-nextgen-2gb-singapura-onenesia",
+    title: "VPS NextGen 2 GB Singapura",
+    titleEn: "VPS NextGen 2 GB Singapura",
+    description:
+      "Tidak semua proyek butuh server besar. Website bisnis, landing page dengan backend ringan, bot, atau automation terjadwal sering cukup berjalan di VPS 2 GB, asal stack-nya ramping dan tidak dipaksa menampung database serta cache yang berat sekaligus. VPS NextGen 2 GB Singapura via Onenesia memberi RAM DDR4 2 GB, 1 core AMD EPYC Milan Zen 3, storage NVMe 10 GB, dan lokasi Singapura yang dekat secara regional untuk pengguna Indonesia.\n\nAkses root membuat Anda bebas memilih sistem operasi dan menyusun layanan sendiri: web server, runtime aplikasi, worker, atau scheduler. Partner juga menyediakan video panduan untuk membantu penyiapan awal, bandwidth 1 TB, dan perlindungan DDoS regional. Spesifikasi paket, fitur, harga akhir, garansi, refund, dan ketentuan layanan mengikuti halaman partner; tanyakan detail yang belum tertulis kepada CS Onenesia sebelum membeli." +
+      DISCLOSURE,
+    descriptionEn:
+      "Not every project needs a large server. A business website, a landing page with a light backend, a bot, or scheduled automation can run well on a 2 GB VPS when the stack stays lean. The VPS NextGen 2 GB Singapura via Onenesia provides 2 GB of DDR4 RAM, 1 AMD EPYC Milan Zen 3 core, 10 GB of NVMe storage, and a Singapore location that is regionally close for Indonesian users. Root access lets you choose the operating system and arrange your own web server, runtime, worker, or scheduler, and the partner provides setup guide videos, 1 TB of bandwidth, and regional DDoS protection. Package specifications, features, final price, warranty, refunds, and service terms follow the partner page; ask Onenesia support about anything not stated there before buying. Affiliate link — I have not tested this myself and may earn a commission at no extra cost to you.",
+    priceFormatted: "Rp4.000.000 sekali bayar",
+    priceAmount: 4000000,
+    badge: "Rekomendasi afiliasi — belum saya uji sendiri",
+    category: "VPS dan Infrastruktur Server",
+    stock: null,
+    gallery: [],
+    thumbnailUrl:
+      "https://onenesiacom.swipepages.media/2026/6/6778e9f3a370740012f7906f/vps-next-gen-hero-v2.webp",
+    ctaUrl: "https://member.onenesia.com/aff/2321/4916/",
+    purchaseType: "affiliate",
+    customButtonLabel: "Beli Langsung",
+    seoContent: {
+      headline: "VPS NextGen 2 GB Singapura: Server Ringan untuk Website, Bot, dan Automation",
+      headlineEn: "VPS NextGen 2 GB Singapura: Light Server for Websites, Bots, and Automation",
+      metaTitle: "VPS NextGen 2 GB Singapura via Onenesia — NVMe dan Root Access",
+      metaDescription: "VPS 2 GB di Singapura dengan storage NVMe dan root access untuk website, bot, worker, dan automation ringan. Detail garansi di halaman partner.",
+      imageAlt: "Tampilan VPS NextGen 2 GB Singapura via Onenesia, server virtual dengan storage NVMe",
+      imageAltEn: "VPS NextGen 2 GB Singapura via Onenesia, virtual server with NVMe storage",
+      intro: [
+        "Shared hosting terasa cukup sampai kebutuhan mulai spesifik: cron harus jalan tepat waktu, webhook tidak boleh tidur, atau aplikasi butuh runtime yang tidak disediakan panel. Pada titik itu VPS kecil sering lebih masuk akal daripada naik ke paket hosting yang lebih mahal tetapi tetap dibatasi.",
+        "Kapasitas 2 GB menuntut disiplin: pilih stack yang ringan, batasi proses yang berjalan bersamaan, dan pantau pemakaian memori sejak awal. Sebagai gantinya, Anda mendapat kendali penuh atas konfigurasi server di lokasi Singapura, dengan storage NVMe 10 GB yang membantu akses file dan database kecil tetap responsif."
+      ],
+      introEn: [
+        "Shared hosting works until requirements turn specific: cron jobs must run on time, webhooks must stay awake, or an application needs a runtime the panel does not provide. A small VPS is often the sensible next step instead of a pricier but still restricted hosting plan.",
+        "A 2 GB capacity demands discipline: keep the stack light, limit concurrent processes, and watch memory use from the start. In return you get full control over server configuration in Singapore, with 10 GB of NVMe storage keeping file and small-database access responsive."
+      ],
+      useCases: ["Website bisnis dan landing page dengan backend ringan", "Bot, worker, dan automation terjadwal berskala kecil", "API ringan dan webhook yang harus selalu siap menerima data", "Developer yang butuh server uji atau staging terpisah"],
+      useCasesEn: ["Business websites and landing pages with a light backend", "Small-scale bots, workers, and scheduled automation", "Light APIs and webhooks that must stay ready to receive data", "Developers who need a separate test or staging server"],
+      features: ["RAM DDR4 2 GB dan 1 core AMD EPYC Milan Zen 3 untuk website dan aplikasi ringan", "Storage NVMe 10 GB untuk akses file dan database kecil yang responsif", "Root access untuk instalasi OS, panel, Docker, dan stack pilihan", "Lokasi Singapura dengan bandwidth 1 TB untuk akses regional ke pengguna Indonesia", "Perlindungan DDoS regional sesuai keterangan partner", "Video panduan dari partner untuk membantu penyiapan awal"],
+      featuresEn: ["2 GB of DDR4 RAM and 1 AMD EPYC Milan Zen 3 core for websites and light applications", "10 GB of NVMe storage for responsive file and small-database access", "Root access to install an OS, panel, Docker, and your chosen stack", "Singapore location with 1 TB of bandwidth for regional access from Indonesia", "Regional DDoS protection as stated by the partner", "Partner setup guide videos to help with initial configuration"],
+      limitations: ["Saya belum menguji VPS ini sendiri; halaman ini rekomendasi afiliasi, bukan review hasil pemakaian", "RAM 2 GB dan storage 10 GB cepat sempit bila aplikasi, database, dan cache berat dijalankan bersamaan; hitung kebutuhan sebelum membeli", "Root access berarti pembeli bertanggung jawab atas keamanan, update, backup aplikasi, dan konfigurasi server", "Harga, fitur, garansi, refund, dan ketentuan lain mengikuti halaman partner; tanyakan kepada CS Onenesia bila ada bagian yang belum jelas"],
+      limitationsEn: ["I have not tested this VPS myself; this is an affiliate recommendation, not a hands-on review", "2 GB of RAM and 10 GB of storage fill quickly when a heavy application, database, and cache run together; size your needs before buying", "Root access means the buyer is responsible for security, updates, application backups, and server configuration", "Price, features, warranty, refunds, and other terms follow the partner page; ask Onenesia support about anything unclear"],
+      faqs: [
+        { q: "VPS 2 GB cukup untuk apa?", a: "Website bisnis, backend ringan, bot, worker, dan automation kecil dengan stack yang ramping. Untuk database atau trafik yang lebih berat, pertimbangkan kapasitas yang lebih besar." },
+        { q: "Apa bedanya dengan paket 4 GB?", a: "Kapasitas RAM-nya separuh, jadi ruang untuk aplikasi, database, dan cache lebih sempit. Paket 2 GB cocok untuk beban ringan; 4 GB lebih lega untuk beberapa layanan sekaligus." },
+        { q: "Siapa yang menjelaskan garansi dan ketentuan layanan?", a: "Onenesia sebagai partner penjual. Baca keterangan garansi di halaman partner dan tanyakan ke CS mereka sebelum checkout bila masih ada yang belum jelas." },
+        { q: "Apakah ini produk Sigit?", a: "Bukan. VPS ini disediakan dan didukung oleh Onenesia; tombol beli membuka toko online partner melalui link afiliasi." }
+      ],
+      faqsEn: [
+        { q: "What is a 2 GB VPS enough for?", a: "Business websites, light backends, bots, workers, and small automation with a lean stack. For heavier databases or traffic, consider a larger capacity." },
+        { q: "How does it differ from the 4 GB package?", a: "It has half the RAM, so there is less room for the application, database, and cache together. The 2 GB package suits light workloads; 4 GB is more comfortable for several services at once." },
+        { q: "Who explains the warranty and service terms?", a: "Onenesia, as the selling partner. Read the warranty details on the partner page and ask their support team before checkout if anything remains unclear." },
+        { q: "Is this Sigit's product?", a: "No. This VPS is provided and supported by Onenesia, and the buy button opens the partner store through an affiliate link." }
+      ],
+      internalLinks: [
+        { href: "/pembuatan-website", label: "pembuatan website bisnis yang siap di-hosting", labelEn: "business website development ready for hosting" },
+        { href: "/otomasi-workflow-ai", label: "otomasi workflow AI yang berjalan terjadwal", labelEn: "scheduled AI workflow automation for business" }
+      ],
+    },
+    published: true,
+    order: 104,
+  },
 ];
 
 /** Produk kode melengkapi katalog DB; baris DB dengan slug sama selalu menang. */
