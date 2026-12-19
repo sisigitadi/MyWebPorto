@@ -526,19 +526,19 @@ export function ProductDetailContent({
                   <Link
                     key={rel.id}
                     href={`/toko/${getProductSlug(rel)}`}
-                    className="group flex flex-col justify-between p-3 rounded bg-muted/30 border border-border hover:border-primary transition-all"
+                    className="group flex flex-col justify-between p-3 rounded bg-[var(--vt-card)] border-2 border-border hover:border-[var(--vt-blue)] transition-all text-[var(--vt-ink)]"
                   >
                     <div>
-                      <span className="text-xs font-mono font-bold text-primary group-hover:underline block truncate">
+                      <span className="text-sm font-heading font-bold text-[var(--vt-blue)] underline decoration-2 underline-offset-4 block">
                         {relTitle}
                       </span>
-                      <p className="text-xs font-mono font-medium text-[var(--vt-ink)] line-clamp-3 mt-1 leading-relaxed">
+                      <p className="text-sm font-mono font-medium text-[var(--vt-ink)] line-clamp-3 mt-1.5 leading-relaxed">
                         {relDesc}
                       </p>
                     </div>
                     <div className="pt-2 mt-2 border-t border-border/40 flex items-center justify-between text-xs font-heading font-bold">
-                      <span className="text-foreground">{relPrice}</span>
-                      <span className="text-primary group-hover:translate-x-0.5 transition-transform">→</span>
+                      <span className="text-[var(--vt-ink)]">{relPrice}</span>
+                      <span className="text-[var(--vt-blue)] font-bold group-hover:translate-x-0.5 transition-transform">→</span>
                     </div>
                   </Link>
                 );

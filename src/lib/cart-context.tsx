@@ -36,7 +36,7 @@ interface CartContextValue {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-const STORAGE_KEY = "sigitos_cart_v1";
+const STORAGE_KEY = "sigitos_cart_v2";
 
 // Logika stok (maxStockFor / isOutOfStock) ada di @/lib/cart-stock — modul .ts
 // murni agar bisa diuji langsung (vitest environment node tidak bisa parse JSX).
@@ -56,6 +56,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
     try {
+      localStorage.removeItem("sigitos_cart_v1");
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
@@ -76,7 +77,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                 // lokal — pembelian selalu langsung di partner.
                 it.product.purchaseType !== "affiliate" &&
                 it.product.purchaseType !== "external" &&
-                it.product.purchaseType !== "referral"
+                it.product.purchaseType !== "referral" &&
+                // Produk pensiun tidak boleh hidup lagi dari cart lama.
+                it.product.slug !== "template-portfolio-notion" &&
+                it.product.slug !== "ebook-belajar-freelance" &&
+                it.product.slug !== "gemini-pro-18-bulan"
             )
           );
         }
