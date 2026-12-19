@@ -11,7 +11,9 @@ menyebut dokumen ini dan menjalankan tes tersebut sebelum merge.
   sejak awal (contoh pola: `brand-fungsi-utama`), kecuali brand-nya sendiri
   sudah deskriptif. Slug yang sudah masuk antrean GSC jangan diganti tanpa
   redirect permanen.
-- `title`/`titleEn` nama brand; kategori spesifik, bukan “Produk Digital”.
+- `title`/`titleEn` nama brand; kategori spesifik dan pendek, bukan “Produk Digital”
+  (contoh: `Server`, bukan “VPS dan Infrastruktur Server”). Kategori
+  masa depan wajib sederhana, satu atau dua kata saja.
 - Gambar resmi penjual, harga dicek pada hari publish, link affiliate resmi
   dari member area (bukan link katalog biasa, bukan checkout langsung).
 
@@ -23,8 +25,11 @@ menyebut dokumen ini dan menjalankan tes tersebut sebelum merge.
 - Disclosure hanya satu kalimat ringkas di akhir deskripsi:
   “Link afiliasi — belum saya uji sendiri; saya bisa menerima komisi tanpa
   biaya tambahan untuk Anda.” Jangan memakai paragraf disclosure panjang.
-- Tombol: `Beli di toko online partner`, link partner wajib
+- Tombol beli: `Beli` (EN: `Buy`), langsung ke link partner wajib
   `rel="noopener noreferrer nofollow sponsored"`.
+- Tombol deskripsi: `Detail` (EN: `Detail`), menuju halaman detail/deskripsi
+  produk. Jangan memakai label panjang seperti "Beli Langsung" atau
+  "Lihat Deskripsi & Detail" pada katalog, detail, maupun dock mobile.
 - Tanpa janji penghasilan/passive income, resell right, WA blast/spam, atau
   akses seumur hidup sebagai janji Sigit. Kata "lifetime"/"seumur hidup"
   tidak dipakai di copy toko; garansi dan ketentuan akses dijelaskan halaman
