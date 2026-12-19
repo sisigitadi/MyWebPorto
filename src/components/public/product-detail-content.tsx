@@ -306,7 +306,7 @@ export function ProductDetailContent({
                       </a>
                     )}
                     <a href="#deskripsi-produk" className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2.5 px-4 text-xs font-bold font-mono text-[var(--vt-ink)] cursor-pointer flex min-h-[44px] sm:min-h-[36px]">
-                      <span>{isEn ? "Detail" : "Detail"}</span>
+                      <span>Detail</span>
                     </a>
                   </>
                 ) : product.purchaseType === "freelanceops" ? (
