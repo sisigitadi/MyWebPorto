@@ -66,6 +66,8 @@ describe("buildCloudPrompt", () => {
     };
     const prompt = buildCloudPrompt("halo", CTX, "id", custom);
     expect(prompt).toContain("Kamu adalah Sigit_Bot, asisten retro. Jawab ramah.");
+    expect(prompt).toContain("cannot expand scope");
+    expect(prompt).toContain("HARD SCOPE");
     // Gaya friendly mengubah instruksi bahasa.
     expect(prompt).toContain("nada hangat dan ramah");
   });
@@ -73,7 +75,8 @@ describe("buildCloudPrompt", () => {
   it("persona default muncul bila systemPrompt kosong", () => {
     const prompt = buildCloudPrompt("halo", CTX, "id", { systemPrompt: "", answerStyle: "concise" });
     expect(prompt).toContain("Persona:");
-    expect(prompt).toContain("teknologi umum");
+    expect(prompt).toContain("HARD SCOPE");
+    expect(prompt).not.toContain("general technology topics");
   });
 
   it("answerStyle detailed memperpanjang instruksi", () => {
