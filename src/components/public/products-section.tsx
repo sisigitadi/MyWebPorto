@@ -436,7 +436,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                               aria-label={`${language === "en" ? "View details for" : "Lihat detail"} ${title}`}
                               className="vt-btn vt-btn-chrome px-2.5 py-1 text-[11px] font-bold inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-[var(--vt-ink)]"
                             >
-                              <span>{language === "en" ? "Detail" : "Detail"}</span><ArrowUpRight className="h-3 w-3" />
+                              <span>Detail</span><ArrowUpRight className="h-3 w-3" />
                             </Link>
                           </div>
                         </td>
@@ -664,7 +664,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                           aria-label={`${language === "en" ? "View full details for" : "Lihat spesifikasi & detail"} ${title}`}
                           className="w-full vt-btn vt-btn-chrome py-1.5 px-3 text-xs font-bold text-[var(--vt-ink)] justify-between items-center group flex min-h-[44px] sm:min-h-0"
                         >
-                          <span>{language === "en" ? "Detail" : "Detail"}</span>
+                          <span>Detail</span>
                           <ArrowUpRight className="h-3 w-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                         </Link>
                       </div>
