@@ -2660,15 +2660,17 @@ export async function askSigitBot(
   // Konteks live terpadu: dipakai BOTH jalur lokal (TF-IDF) dan cloud (Gemini/OpenAI/Anthropic)
   let ctx: EngineContext;
   try {
+    // Cache-first (tag site-data dibuang tiap mutasi admin): baca segar 8
+    // getter paralel mengantre pool DB dan menembus anggaran jawaban ~3 dtk.
     const [profile, services, projects, articles, products, certificates, testimonials, storeConfig] = await Promise.all([
-      getProfile({ fresh: true }),
-      getServices({ fresh: true }),
-      getProjects({ fresh: true }),
-      getArticles({ fresh: true }),
-      getProducts({ fresh: true }).catch(() => []),
-      getCertificates({ fresh: true }).catch(() => []),
-      getTestimonials({ fresh: true }).catch(() => []),
-      import("@/lib/order-actions").then((m) => m.getStoreConfig({ fresh: true })).catch(() => null),
+      getProfile(),
+      getServices(),
+      getProjects(),
+      getArticles(),
+      getProducts().catch(() => []),
+      getCertificates().catch(() => []),
+      getTestimonials().catch(() => []),
+      import("@/lib/order-actions").then((m) => m.getStoreConfig()).catch(() => null),
     ]);
     ctx = {
       ownerName: profile.name,
