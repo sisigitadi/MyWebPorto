@@ -34,7 +34,7 @@ describe("code products affiliate", () => {
       expect(p.description.toLowerCase()).not.toContain("akses seumur hidup");
       expect(p.description.toLowerCase()).not.toContain("passive income");
       expect(p.badge).toBe("Rekomendasi afiliasi — belum saya uji sendiri");
-      expect(p.customButtonLabel).toBe("Beli Langsung");
+      expect(p.customButtonLabel).toBe("Beli");
       expect(p.ctaUrl).toMatch(
         /^https:\/\/member\.(affiliateaja\.com\/aff\/70741|onenesia\.com\/aff\/2321)\//,
       );
@@ -110,12 +110,23 @@ describe("code products affiliate", () => {
     expect(page).toContain("seoContent?.metaDescription");
     expect(page).toContain('"FAQPage"');
     // Detail affiliate: tanpa tombol/modal keranjang, heading terkait kontras,
-    // label Beli Langsung tidak membungkus dua baris.
+    // label Beli/Detail pendek dan tidak membungkus dua baris.
     expect(detail).toContain("const enableStoreCart = enableStoreCartFlag && !isAffiliateLike");
     expect(detail).toContain("if (isAffiliateLike) setIsOpen(false)");
     expect(detail).toContain('bg-[var(--vt-card)] border border-border px-3 py-2');
     const catalog = readFileSync("src/components/public/products-catalog-content.tsx", "utf8");
-    expect(catalog).toContain('<span className="whitespace-nowrap">{isEn ? "Buy Now" : "Beli Langsung"}</span>');
+    expect(catalog).toContain('<span className="whitespace-nowrap">{isEn ? "Buy" : "Beli"}</span>');
+    expect(catalog).toContain('{isEn ? "Detail" : "Detail"}');
+    expect(catalog).not.toContain("Beli Langsung");
+    expect(detail).toContain('? isEn ? "BUY" : "BELI"');
+    expect(detail).toContain('{isEn ? "Detail" : "Detail"}');
+    expect(detail).not.toContain("BELI LANGSUNG");
+    const section = readFileSync("src/components/public/products-section.tsx", "utf8");
+    expect(section).toContain('{language === "en" ? "Buy" : "Beli"}');
+    expect(section).toContain('{language === "en" ? "Detail" : "Detail"}');
+    const template = readFileSync("docs/TOKO_AFFILIATE_TEMPLATE.md", "utf8");
+    expect(template).toContain("Tombol beli: `Beli`");
+    expect(template).toContain("Tombol deskripsi: `Detail`");
   });
 
   it("baris DB slug sama menang", () => {
@@ -123,5 +134,11 @@ describe("code products affiliate", () => {
     const out = mergeCodeProducts([{ ...first, title: "DB" }]);
     expect(out.filter((p) => p.slug === first.slug)).toHaveLength(1);
     expect(out.find((p) => p.slug === first.slug)?.title).toBe("DB");
+    const stale = mergeCodeProducts([
+      { ...first, category: "VPS dan Infrastruktur Server", customButtonLabel: "Beli Langsung" },
+    ]);
+    expect(stale[0].category).toBe("VPS & Server");
+    expect(stale[0].customButtonLabel).toBe("Beli");
+    expect(CODE_PRODUCTS.filter((p) => p.category?.includes("VPS")).every((p) => p.category === "VPS & Server")).toBe(true);
   });
 });
