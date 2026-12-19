@@ -136,4 +136,10 @@ split and read digit by digit (locked in `src/lib/price-words.ts`
 `spokenPrices`, `src/lib/tts-sanitizer.ts`, and their tests). The bot
 status badge distinguishes cloud readiness from the last answer's source:
 deterministic local price/catalog answers show local plus cloud-ready,
-never plain local when cloud is configured.
+never plain local when cloud is configured. Article questions (list/latest,
+topic search, specific-article summary) are answered locally and
+deterministically from the enriched article catalog (title, summary, tags,
+publish date; cap `PUBLIC_AI_ARTICLE_LIMIT`, not the generic 20) in
+`src/lib/ai-engine.ts` — never dependent on a cloud API key; every context
+builder (retrobot route, snapshot, askSigitBot, terminal, WhatsApp) must pass
+summary/summaryEn/tags/date, and the cloud prompt includes article summaries.

@@ -53,6 +53,14 @@ export function isPublished<T extends Publishable>(item: T | null | undefined): 
 export const PUBLIC_AI_CONTEXT_LIMIT = 20;
 
 /**
+ * Batas artikel di konteks bot (Sigit_Bot/Terminal/WhatsApp/snapshot offline).
+ * Lebih besar dari kategori lain: sitemap sudah memuat 64 URL /artikel/, jadi
+ * cap 20 membuat mayoritas artikel tidak terlihat bot. Payload tetap ramping
+ * karena yang dikirim hanya judul + ringkasan + tag + tanggal, bukan isi penuh.
+ */
+export const PUBLIC_AI_ARTICLE_LIMIT = 80;
+
+/**
  * Mengembalikan seluruh proyek yang tayang (`isPublished`) tanpa batas 6 item,
  * dengan proyek `featured` ditempatkan lebih dulu secara stabil (urutan `order` tetap terjaga).
  */

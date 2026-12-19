@@ -11,6 +11,7 @@ import {
   findDirectFAQMatch,
 } from "./wa-knowledge";
 import { annotateRupiahPrices } from "@/lib/price-words";
+import { isPublished, PUBLIC_AI_ARTICLE_LIMIT } from "@/lib/public-catalog";
 import { formatForWhatsApp } from "./wa-formatter";
 import { appendWAChatLog } from "./wa-storage";
 import type { WABotSimulateResult } from "./wa-types";
@@ -157,7 +158,7 @@ export async function generateWhatsAppReply(
     skills: profile.skills || [],
     services: services.map((s) => s.title),
     projects: projects.map((p) => ({ title: p.title, slug: p.slug })),
-    articles: articles.map((a) => ({ title: a.title, slug: a.slug })),
+    articles: articles.filter(isPublished).slice(0, PUBLIC_AI_ARTICLE_LIMIT).map((a) => ({ title: a.title, titleEn: a.titleEn, slug: a.slug, summary: a.summary || undefined, summaryEn: a.summaryEn || undefined, tags: a.tags || [], date: a.publishAt || a.createdAt })),
     products: products.map((x) => ({ title: x.title, slug: x.slug, priceIdr: x.priceAmount || undefined })),
     certificates: certificates.map((x) => ({ title: x.title, category: x.category, role: x.role, issuer: x.issuer, issuedDate: x.issuedDate, topic: x.topic })),
     testimonials: testimonials.map((x) => ({ clientName: x.clientName, clientRole: x.clientRole, content: x.content, rating: x.rating })),

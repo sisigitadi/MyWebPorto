@@ -517,7 +517,15 @@ export function RetroBot() {
         ...prev,
         userMsg,
         ...(navMsg ? [navMsg] : []),
-        { id: botId, role: "assistant", text: "", streaming: true },
+        // Loading langsung saat kirim (sebelum token pertama): teks ini
+        // diganti buffer jawaban pada delta pertama, dan diganti pesan
+        // error/offline/rate-limit bila gagal — tidak pernah menggantung.
+        {
+          id: botId,
+          role: "assistant",
+          text: isInputEn ? "One moment, searching the data…" : t.retrobot_searching,
+          streaming: true,
+        },
       ]);
       setIsStreaming(true);
       setSource(null);
@@ -1025,7 +1033,7 @@ export function RetroBot() {
               {isStreaming && messages[messages.length - 1]?.streaming !== true && (
                 <div className="flex justify-start">
                   <div className="vt-card-inset px-2.5 py-1.5 text-[var(--vt-ink)] opacity-80">
-                    {t.retrobot_thinking}
+                    {t.retrobot_searching}
                   </div>
                 </div>
               )}

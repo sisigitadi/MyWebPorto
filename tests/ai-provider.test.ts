@@ -27,7 +27,7 @@ const CTX: LiveContext = {
   skills: ["Next.js", "TypeScript"],
   services: ["Web Development"],
   projects: [{ title: "MyWebPorto", slug: "mywebporto" }],
-  articles: [{ title: "Intro AI", slug: "intro-ai" }],
+  articles: [{ title: "Intro AI", slug: "intro-ai", summary: "Pengenalan AI untuk pemula.", summaryEn: "An AI introduction for beginners.", tags: ["AI"] }],
 };
 
 describe("isCloudAIEnabled", () => {
@@ -77,6 +77,13 @@ describe("buildCloudPrompt", () => {
     expect(prompt).toContain("Persona:");
     expect(prompt).toContain("HARD SCOPE");
     expect(prompt).not.toContain("general technology topics");
+  });
+
+  it("prompt cloud menyertakan ringkasan artikel, bukan judul saja", () => {
+    const prompt = buildCloudPrompt("artikel intro ai isinya apa?", CTX, "id");
+    expect(prompt).toContain("Intro AI (/artikel/intro-ai): Pengenalan AI untuk pemula.");
+    const msgs = buildCloudMessages("what is the intro ai article about?", CTX, "en");
+    expect(msgs[0].content).toContain("An AI introduction for beginners.");
   });
 
   it("answerStyle detailed memperpanjang instruksi", () => {

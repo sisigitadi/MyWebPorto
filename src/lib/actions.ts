@@ -116,7 +116,7 @@ import {
   matchesImageSignature,
   putMedia,
 } from "@/lib/storage";
-import { isPublished, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
+import { isPublished, PUBLIC_AI_ARTICLE_LIMIT, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
 import { bustSiteDataCache, getCachedSiteData } from "@/lib/data-cache";
 
 function revalidateCatalogFeeds() {
@@ -2698,11 +2698,15 @@ export async function askSigitBot(
         })),
       articles: articles
         .filter((a) => a.published)
-        .slice(0, PUBLIC_AI_CONTEXT_LIMIT)
+        .slice(0, PUBLIC_AI_ARTICLE_LIMIT)
         .map((a) => ({
           title: lang === "en" ? a.titleEn || a.title : a.title,
           titleEn: a.titleEn,
           slug: a.slug,
+          summary: a.summary || undefined,
+          summaryEn: a.summaryEn || undefined,
+          tags: a.tags || [],
+          date: a.publishAt || a.createdAt,
         })),
       products: products
         .filter(isPublished)
@@ -2748,7 +2752,7 @@ export async function askSigitBot(
   }
 
   const local = queryAIEngine(cleanInput, ctx, lang);
-  if (local.intent === "out_of_scope" || local.intent === "fuzzy_catalog" || local.intent === "catalog_item" || local.intent === "products_store") return { ...local, source: "local" };
+  if (local.intent === "out_of_scope" || local.intent === "fuzzy_catalog" || local.intent === "catalog_item" || local.intent === "products_store" || local.intent === "articles_blog" || local.intent === "article_detail") return { ...local, source: "local" };
   // Config efektif (pengaturan admin > env) dari promise paralel di atas.
   const cloudCfg = await cloudCfgPromise;
   if (cloudCfg.provider === "off" || isPlaceholderKey(cloudCfg.apiKey)) {

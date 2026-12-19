@@ -41,6 +41,15 @@ function clearLocalSettings(): void {
 beforeEach(clearLocalSettings);
 afterEach(clearLocalSettings);
 
+describe("teks loading Sigit_Bot", () => {
+  it("memakai teks persis permintaan pemilik di widget dan terminal", () => {
+    expect(translations.id.retrobot_searching).toBe("Sebentar, data sedang dicari…");
+    expect(translations.en.retrobot_searching).toBe("One moment, searching the data…");
+    expect(translations.id.terminal_log_inferencing).toContain("Sebentar, data sedang dicari…");
+    expect(translations.en.terminal_log_inferencing).toContain("One moment, searching the data…");
+  });
+});
+
 describe("sanitizeStringValue (plain-text)", () => {
   it("membuang tag HTML", () => {
     expect(sanitizeStringValue("<b>Halo</b> <i>dunia</i>")).toBe("Halo dunia");

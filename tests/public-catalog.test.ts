@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getVisibleProjects, isPublished, isRetiredProductSlug, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
+import { getVisibleProjects, isPublished, isRetiredProductSlug, PUBLIC_AI_ARTICLE_LIMIT, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
 
 describe("getVisibleProjects", () => {
   it("menampilkan semua proyek terbit termasuk yang tidak ditandai featured", () => {
@@ -48,5 +48,7 @@ describe("getVisibleProjects", () => {
 
   it("PUBLIC_AI_CONTEXT_LIMIT cukup untuk katalog aktif (20)", () => {
     expect(PUBLIC_AI_CONTEXT_LIMIT).toBe(20);
+    // Artikel bot harus mencakup seluruh katalog artikel (sitemap 64 URL).
+    expect(PUBLIC_AI_ARTICLE_LIMIT).toBe(80);
   });
 });

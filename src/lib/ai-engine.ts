@@ -26,6 +26,17 @@ export interface AIIntentMatch {
  * diisi oleh pemanggil: terminal dari props SSR, `askSigitBot` dari DB —
  * sama seperti jalur cloud sudah lakukan via `LiveContext` di ai-provider.
  */
+export interface EngineArticle {
+  title: string;
+  titleEn?: string | null;
+  slug?: string | null;
+  summary?: string | null;
+  summaryEn?: string | null;
+  tags?: string[];
+  /** Tanggal terbit (publishAt || createdAt), ISO string bila ada. */
+  date?: string | null;
+}
+
 export interface EngineContext {
   ownerName: string;
   headline: string;
@@ -40,7 +51,7 @@ export interface EngineContext {
   services: string[];
   servicesEn?: string[];
   projects: { title: string; titleEn?: string | null; slug?: string | null }[];
-  articles: { title: string; titleEn?: string | null; slug?: string | null }[];
+  articles: EngineArticle[];
   products?: { title: string; titleEn?: string | null; priceIdr?: number; priceUsd?: number; slug?: string | null }[];
   certificates?: {
     title: string;
@@ -95,6 +106,182 @@ function getProjectsList(ctx: EngineContext, lang: "id" | "en"): { title: string
     title: lang === "en" ? p.titleEn?.trim() || p.title : p.title,
     slug: p.slug,
   }));
+}
+
+/**
+ * Retrieval artikel deterministik (lokal, tanpa cloud/API key).
+ *
+ * Sebelumnya engine tidak punya intent artikel sama sekali dan konteks hanya
+ * membawa judul+slug, jadi "artikel apa saja yang ada?" jatuh ke redirect
+ * generik / eskalasi cloud yang juga hanya tahu judul. Sekarang konteks
+ * membawa summary/tags/date dan pertanyaan artikel dijawab langsung dari
+ * katalog yang tampil: daftar/terbaru, pencarian topik, dan ringkasan
+ * artikel tertentu — tidak pernah mengarang isi di luar katalog.
+ */
+function articleTitle(a: EngineArticle, lang: "id" | "en"): string {
+  return lang === "en" ? a.titleEn?.trim() || a.title : a.title;
+}
+
+function articleSummary(a: EngineArticle, lang: "id" | "en"): string {
+  const raw = lang === "en" ? a.summaryEn?.trim() || a.summary : a.summary?.trim() || a.summaryEn;
+  return raw ? clampText(raw, 400) : "";
+}
+
+function articleUrl(a: EngineArticle): string {
+  return a.slug ? `https://sigitadi.id/artikel/${a.slug}` : "https://sigitadi.id/#artikel";
+}
+
+function articleDateLabel(a: EngineArticle): string {
+  if (!a.date) return "";
+  const t = Date.parse(a.date);
+  return Number.isNaN(t) ? "" : new Date(t).toISOString().slice(0, 10);
+}
+
+/** Artikel terurut paling baru dulu (tanggal terbit); tanpa tanggal tetap di belakang sesuai urutan katalog. */
+function sortedArticles(ctx: EngineContext): EngineArticle[] {
+  return ctx.articles
+    .map((a, i) => ({ a, i, t: a.date ? Date.parse(a.date) : NaN }))
+    .sort((x, y) => {
+      const xt = Number.isNaN(x.t) ? -Infinity : x.t;
+      const yt = Number.isNaN(y.t) ? -Infinity : y.t;
+      return yt - xt || x.i - y.i;
+    })
+    .map((x) => x.a);
+}
+
+function formatArticleLine(a: EngineArticle, lang: "id" | "en", index: number, summaryMax = 160): string {
+  const date = articleDateLabel(a);
+  const summary = articleSummary(a, lang);
+  const head = `${index + 1}. ${articleTitle(a, lang)}${date ? ` (${date})` : ""}`;
+  return summary ? `${head}\n   ${clampText(summary, summaryMax)}\n   ${articleUrl(a)}` : `${head}\n   ${articleUrl(a)}`;
+}
+
+function articleListText(ctx: EngineContext, lang: "id" | "en", latest: boolean): string {
+  const all = sortedArticles(ctx);
+  if (all.length === 0) {
+    return lang === "en"
+      ? "No articles are published in the catalog I can see right now. The article section is at https://sigitadi.id/#artikel"
+      : "Belum ada artikel yang tampil di katalog saya saat ini. Bagian artikelnya ada di https://sigitadi.id/#artikel";
+  }
+  const lines = all.slice(0, 5).map((a, i) => formatArticleLine(a, lang, i)).join("\n");
+  if (lang === "en") {
+    const head = latest
+      ? `Latest articles on this portfolio (${all.length} published in total):`
+      : `There are ${all.length} published articles on this portfolio. Here are the 5 most recent:`;
+    return `${head}\n${lines}\n\nFull list: https://sigitadi.id/#artikel`;
+  }
+  const head = latest
+    ? `Artikel terbaru di portofolio ini (total ${all.length} artikel yang tampil):`
+    : `Ada ${all.length} artikel yang tampil di portofolio ini. Ini 5 yang paling baru:`;
+  return `${head}\n${lines}\n\nDaftar lengkap: https://sigitadi.id/#artikel`;
+}
+
+const ARTICLE_TOPIC_STOP = new Set([
+  "artikel", "article", "articles", "blog", "tulisan", "postingan", "apa", "saja", "yang", "ada",
+  "daftar", "list", "semua", "terbaru", "terakhir", "paling", "baru", "tentang", "soal", "mengenai",
+  "isi", "isinya", "ringkas", "ringkasan", "jelaskan", "detail", "bahas", "membahas", "tolong",
+  "cari", "carikan", "tampilkan", "lihat", "baca", "link", "tautan", "url", "di", "ke", "dari",
+  "untuk", "dengan", "dan", "atau", "ini", "itu", "sigit", "portofolio", "portfolio", "situs",
+  "saya", "kamu", "anda", "mau", "ingin", "tahu", "bisa", "dong", "ya", "nih", "cek", "kasih",
+  "beri", "berikan", "sebutkan", "judulnya", "what", "are", "is", "there", "any", "the", "of",
+  "on", "about", "latest", "newest", "recent", "most", "show", "me", "please", "summary",
+  "summarize", "explain", "content", "for", "in", "to", "and", "or", "your", "have", "has",
+  "do", "does", "give", "tell", "available", "tersedia", "published", "tampil", "ditampilkan", "written", "judul",
+]);
+
+function articleTopicTokens(input: string): string[] {
+  return [...new Set(normalizeScopeText(input).split(" ").filter((t) => t.length >= 2 && !ARTICLE_TOPIC_STOP.has(t)))];
+}
+
+function rankArticles(topic: string[], ctx: EngineContext): { article: EngineArticle; score: number }[] {
+  const scored: { article: EngineArticle; score: number; t: number }[] = [];
+  for (const a of ctx.articles) {
+    const titleTokens = new Set(normalizeScopeText(`${a.title} ${a.titleEn || ""}`).split(" ").filter(Boolean));
+    const tagTokens = new Set(normalizeScopeText((a.tags || []).join(" ")).split(" ").filter(Boolean));
+    const slugTokens = new Set(normalizeScopeText(a.slug || "").split(" ").filter(Boolean));
+    const summaryTokens = new Set(normalizeScopeText(`${a.summary || ""} ${a.summaryEn || ""}`).split(" ").filter(Boolean));
+    let score = 0;
+    for (const token of topic) {
+      if (titleTokens.has(token)) score += 3;
+      else if (tagTokens.has(token) || slugTokens.has(token)) score += 2;
+      else if (summaryTokens.has(token)) score += 1;
+      else if (token.length >= 5) {
+        // Typo satu-dua huruf pada kata judul/tag tetap dikenali (mis. wazuhh).
+        for (const cand of [...titleTokens, ...tagTokens]) {
+          if (cand.length >= 5 && editDistance(token, cand) <= (cand.length >= 8 ? 2 : 1)) { score += 1.5; break; }
+        }
+      }
+    }
+    if (score >= 2 || (topic.length === 1 && score >= 1)) {
+      const t = a.date ? Date.parse(a.date) : NaN;
+      scored.push({ article: a, score, t: Number.isNaN(t) ? -Infinity : t });
+    }
+  }
+  return scored.sort((x, y) => y.score - x.score || y.t - x.t).map(({ article, score }) => ({ article, score }));
+}
+
+function articleDetailText(a: EngineArticle, lang: "id" | "en", prefix = ""): string {
+  const date = articleDateLabel(a);
+  const tags = (a.tags || []).filter(Boolean).join(", ");
+  const meta = [
+    date ? (lang === "en" ? `Published: ${date}` : `Terbit: ${date}`) : "",
+    tags ? `Tag: ${tags}` : "",
+  ].filter(Boolean).join(" • ");
+  const summary = articleSummary(a, lang);
+  const body = summary || (lang === "en"
+    ? "Its summary is not listed in the catalog I can see, so I will not improvise the contents."
+    : "Ringkasannya belum tercantum di katalog yang saya baca, jadi saya tidak akan mengarang isinya.");
+  const readLabel = lang === "en" ? "Read in full" : "Baca lengkap";
+  return `${prefix}“${articleTitle(a, lang)}”${meta ? `\n${meta}` : ""}\n${body}\n\n${readLabel}: ${articleUrl(a)}`;
+}
+
+/**
+ * Jawaban artikel deterministik; null bila pertanyaan bukan soal artikel
+ * (atau typo mengarah ke item non-artikel, biar jalur fuzzy yang menangani).
+ */
+function articleAnswer(
+  input: string,
+  ctx: EngineContext,
+  lang: "id" | "en"
+): { text: string; intent: string; confidence: number } | null {
+  if (!/\b(artikel|articles?|blog|tulisan|postingan)\b/i.test(input)) return null;
+  const topic = articleTopicTokens(input);
+  const wantsLatest = /\b(terbaru|terakhir|paling baru|latest|newest|most recent|recent)\b/i.test(input);
+  if (topic.length === 0) {
+    return { text: articleListText(ctx, lang, wantsLatest), intent: "articles_blog", confidence: 1 };
+  }
+  const ranked = rankArticles(topic, ctx);
+  if (ranked.length === 0) {
+    const fuzzy = fuzzyCatalogEntry(input, ctx);
+    if (fuzzy && !fuzzy.entry.path.startsWith("/artikel/")) return null;
+    if (fuzzy) {
+      const slug = fuzzy.entry.path.replace("/artikel/", "");
+      const found = ctx.articles.find((a) => a.slug === slug);
+      if (found) {
+        const prefix = lang === "en" ? `Did you mean this article?\n` : `Maksudnya artikel ini?\n`;
+        return { text: articleDetailText(found, lang, prefix), intent: "article_detail", confidence: 0.9 };
+      }
+    }
+    return {
+      text: lang === "en"
+        ? "I checked the published article catalog and none of them matches that topic, so I will not invent one. The articles that do exist are listed at https://sigitadi.id/#artikel"
+        : "Saya cek katalog artikel yang tampil, belum ada artikel yang cocok dengan topik itu — jadi saya tidak akan mengarang isinya. Artikel yang memang ada bisa dilihat di https://sigitadi.id/#artikel",
+      intent: "articles_blog",
+      confidence: 0.9,
+    };
+  }
+  const wantsDetail = /\b(isi|isinya|ringkas|ringkasan|jelaskan|detail|bahas|summary|summarize|explain|content)\b/i.test(input);
+  if (wantsDetail) {
+    return { text: articleDetailText(ranked[0].article, lang), intent: "article_detail", confidence: 1 };
+  }
+  const lines = ranked.slice(0, 3).map((r, i) => formatArticleLine(r.article, lang, i, 200)).join("\n");
+  return {
+    text: lang === "en"
+      ? `Closest matching article${ranked.length > 1 ? "s" : ""} on this portfolio:\n${lines}`
+      : `Artikel yang paling dekat dengan topik itu di portofolio ini:\n${lines}`,
+    intent: "articles_blog",
+    confidence: 1,
+  };
 }
 
 /** Rangkai daftar kontak hanya dari field yang benar-benar terisi. */
@@ -381,6 +568,15 @@ const INTENTS: IntentDef[] = [
           ],
   },
   {
+    intent: "articles_blog",
+    keywords: ["artikel", "articles", "article", "blog", "tulisan", "postingan"],
+    patterns: [
+      /(artikel|blog|tulisan)/i,
+      /(articles|blog posts|what have you written)/i,
+    ],
+    build: (ctx, lang) => [articleListText(ctx, lang, false)],
+  },
+  {
     intent: "products_store",
     keywords: ["produk", "toko", "beli", "jual", "store", "product", "shop", "template", "ebook", "harga", "price", "katalog", "order"],
     patterns: [
@@ -507,23 +703,31 @@ function normalizeScopeText(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 
-interface CatalogEntry { label: string; path: string; tokens: Set<string>; detail?: string }
+interface CatalogEntry { label: string; path: string; tokens: Set<string>; detail?: string; detailIsPrice?: boolean }
 
 function catalogEntries(ctx: EngineContext): CatalogEntry[] {
   const stop = new Set(["dan","yang","untuk","dengan","dari","pada","the","and","for","with","from","cara","ai"]);
-  const make = (label: string, path: string, detail?: string): CatalogEntry => ({
+  const make = (label: string, path: string, detail?: string, detailIsPrice?: boolean): CatalogEntry => ({
     label,
     path,
     tokens: new Set(normalizeScopeText(label).split(" ").filter((t) => t.length >= 4 && !stop.has(t))),
     detail,
+    detailIsPrice,
   });
   return [
     ...ctx.skills.map((x) => make(x, "/#profil")),
     ...ctx.services.map((x) => make(x, "/#layanan")),
     ...(ctx.servicesEn || []).map((x) => make(x, "/#layanan")),
     ...ctx.projects.map((x) => make(x.title, x.slug ? `/proyek/${x.slug}` : "/#proyek")),
-    ...ctx.articles.map((x) => make(x.title, x.slug ? `/artikel/${x.slug}` : "/#artikel")),
-    ...(ctx.products || []).map((x) => make(x.title, x.slug ? `/toko/${x.slug}` : "/#toko", x.priceIdr ? formatRupiahWithWords(x.priceIdr) : undefined)),
+    ...ctx.articles.flatMap((x) => {
+      const path = x.slug ? `/artikel/${x.slug}` : "/#artikel";
+      const entries = [make(x.title, path, x.summary?.trim() || undefined)];
+      if (x.titleEn?.trim() && x.titleEn.trim() !== x.title) {
+        entries.push(make(x.titleEn, path, x.summaryEn?.trim() || x.summary?.trim() || undefined));
+      }
+      return entries;
+    }),
+    ...(ctx.products || []).map((x) => make(x.title, x.slug ? `/toko/${x.slug}` : "/#toko", x.priceIdr ? formatRupiahWithWords(x.priceIdr) : undefined, true)),
     ...(ctx.certificates || []).map((x) => make(x.title, "/#sertifikat")),
     ...(ctx.testimonials || []).map((x) => make(x.clientName, "/#testimoni")),
   ].filter((x) => x.label.trim());
@@ -716,14 +920,27 @@ export function queryAIEngine(
     };
   }
 
+  // Fakta artikel dijawab lokal deterministik dari katalog (summary/tags/
+  // tanggal), sebelum fuzzy/intent generik dan sebelum eskalasi cloud —
+  // jadi tidak bergantung API key cloud.
+  const article = articleAnswer(cleanInput, ctx, lang);
+  if (article) {
+    return { ...article, text: annotateRupiahPrices(article.text) };
+  }
+
+  const catalogDetail = (entry: CatalogEntry): string => {
+    if (!entry.detail) return "";
+    if (entry.detailIsPrice) return lang === "en" ? ` Price: ${entry.detail}.` : ` Harganya ${entry.detail}.`;
+    return ` ${clampText(entry.detail, 320)}`;
+  };
   const exact = matchedCatalogEntry(cleanInput, ctx);
   if (exact) {
-    const detail = exact.detail ? ` Harganya ${exact.detail}.` : "";
+    const detail = catalogDetail(exact);
     return { text: lang === "en" ? `“${exact.label}” is listed in this portfolio.${detail}\n\nDirect link: https://sigitadi.id${exact.path}` : `“${exact.label}” tercatat di portofolio ini.${detail}\n\nLihat langsung: https://sigitadi.id${exact.path}`, intent: "catalog_item", confidence: 1 };
   }
   const fuzzy = exact ? null : fuzzyCatalogEntry(cleanInput, ctx);
   if (fuzzy) {
-    const detail = fuzzy.entry.detail ? ` Harganya ${fuzzy.entry.detail}.` : "";
+    const detail = catalogDetail(fuzzy.entry);
     return {
       text: lang === "en"
         ? `Did you mean “${fuzzy.entry.label}”?${detail} Here is the closest published item: https://sigitadi.id${fuzzy.entry.path}. If that is not it, tell me the section you meant.`
