@@ -981,6 +981,9 @@ export function RetroBot() {
                     {m.streaming && (
                       <span className="rb-cursor inline-block w-1.5 h-3 ml-0.5 bg-current align-middle" />
                     )}
+                    {m.role === "assistant" && !m.streaming && [...new Set(m.text.match(/https:\/\/sigitadi\.id[^\s)]*/g) || [])].map((url) => (
+                      <a key={url} href={url} target="_blank" rel="noreferrer" className="mt-1.5 mr-1 vt-btn vt-btn-chrome px-2 py-0.5 text-[9px] font-bold inline-flex items-center gap-1 min-h-[44px] sm:min-h-[32px]">Buka: {url.replace("https://sigitadi.id", "") || "Beranda"}</a>
+                    ))}
                     {m.navTo && (
                       <button
                         type="button"

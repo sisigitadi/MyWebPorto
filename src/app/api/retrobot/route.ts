@@ -292,7 +292,7 @@ export async function POST(req: NextRequest) {
   // Config efektif (pengaturan admin menimpa env) — di-resolve sekali di luar
   // stream agar key/model konsisten untuk seluruh permintaan ini.
   const cloudCfg = await timeoutValue(resolveCloudAIConfig(), 3000, { provider: "off" } as Awaited<ReturnType<typeof resolveCloudAIConfig>>);
-  const deterministic = ["out_of_scope","fuzzy_catalog","products_store"].includes(local.intent) || /\b(berapa|harga|price|cost)\b/i.test(text);
+  const deterministic = ["out_of_scope","fuzzy_catalog","products_store","catalog_item"].includes(local.intent) || /\b(berapa|harga|price|cost)\b/i.test(text);
   const cloudEnabled = !deterministic && (await timeoutValue(isCloudAIConfigEnabled(), 3000, false));
 
   // Saat Cloud AI aktif, SELALU eskalasi ke model cloud — mesin lokal (TF-IDF)
