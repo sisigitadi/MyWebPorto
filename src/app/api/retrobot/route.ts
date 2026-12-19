@@ -349,6 +349,7 @@ export async function POST(req: NextRequest) {
       ].filter((m): m is { role: "user" | "system" | "assistant"; content: string } => m !== null);
 
       let sentAny = false;
+      let cloudText = "";
       // Alasan kegagalan cloud (string generic, tanpa membocorkan key) untuk
       // meta fallback — membantu admin mendiagnosis kenapa RetroBot jatuh ke
       // lokal: mis. "status_401" (key salah/expired) atau "status_429" (quota).
@@ -386,10 +387,7 @@ export async function POST(req: NextRequest) {
                   throw new Error(cloudError);
                 }
                 const delta: string = json.choices?.[0]?.delta?.content ?? "";
-                if (delta) {
-                  sentAny = true;
-                  emit("delta", { t: delta });
-                }
+                if (delta) cloudText += delta;
               } catch (e) {
                 // JSON parsial / error → hentikan upstream, fallback lokal.
                 reader.cancel().catch(() => {});
@@ -399,10 +397,15 @@ export async function POST(req: NextRequest) {
             }
           }
 
-          if (!sentAny) {
+          if (!cloudText.trim()) {
             cloudError = "empty_stream";
             throw new Error("empty_stream");
           }
+          // Buffer dulu: anotasi harga butuh angka utuh, chunk stream bisa
+          // memotong Rp6.000.000 di tengah dan model sering menghilangkan
+          // bacaan katanya. Emit sesudah annotate agar selalu benar.
+          sentAny = true;
+          for (const w of annotateRupiahPrices(cloudText).split(/(\s+)/)) emit("delta", { t: w });
         } else {
           // Gemini & Anthropic tidak menyediakan SSE OpenAI-compatible:
           // panggilan non-streaming, hasil dipecah per kata untuk efek ketik

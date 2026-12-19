@@ -546,6 +546,7 @@ export function isPortfolioQuestion(input: string, ctx: EngineContext): boolean 
   const text = input.trim();
   if (PORTFOLIO_SCOPE_PATTERNS.some((p) => p.test(text))) return true;
   const entry = matchedCatalogEntry(text, ctx);
+  if (/\b(berapa|harga|price|cost)\b/i.test(text) && entry) return true;
   if (!entry) return false;
   // Judul katalog persis adalah pertanyaan tentang isi web ini.
   return normalizeScopeText(text).includes(normalizeScopeText(entry.label));

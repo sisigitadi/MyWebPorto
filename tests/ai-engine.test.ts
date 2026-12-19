@@ -213,6 +213,9 @@ describe("queryAIEngine", () => {
     expect(indonesianNumberWords(97_000)).toBe("sembilan puluh tujuh ribu");
     expect(indonesianNumberWords(1_250_000)).toBe("satu juta dua ratus lima puluh ribu");
     expect(formatRupiahWithWords(6_000_000)).toBe("Rp6.000.000 (enam juta rupiah)");
+    expect(annotateRupiahPrices("VPS Rp6.000.000 (/toko/vps)")).toBe(
+      "VPS Rp6.000.000 (enam juta rupiah) (/toko/vps)"
+    );
     expect(annotateRupiahPrices("Harga Rp. 6.000.000 dan Rp97.000")).toBe(
       "Harga Rp6.000.000 (enam juta rupiah) dan Rp97.000 (sembilan puluh tujuh ribu rupiah)"
     );

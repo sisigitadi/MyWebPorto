@@ -43,7 +43,7 @@ export function formatRupiahWithWords(amount: number): string {
 
 /** Tambahkan bacaan kata pada harga Rp yang belum dianotasi. */
 export function annotateRupiahPrices(text: string): string {
-  return text.replace(/\bRp\.?\s*(\d{1,3}(?:\.\d{3})+|\d+)(?![\d.])(?!\s*\()/g, (_m, raw: string) => {
+  return text.replace(/\bRp\.?\s*(\d{1,3}(?:\.\d{3})+|\d+)(?![\d.])(?!\s*\([^)]*\brupiah\))/g, (_m, raw: string) => {
     const amount = Number(raw.replace(/\./g, ""));
     return Number.isSafeInteger(amount) ? formatRupiahWithWords(amount) : _m;
   });
