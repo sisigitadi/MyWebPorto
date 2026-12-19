@@ -37,7 +37,9 @@ vi.mock("@/lib/actions", () => ({
   getProjects: vi.fn().mockResolvedValue([
     { id: "pr-1", title: "FreelanceOps Platform", slug: "freelanceops", published: true },
   ]),
-  getArticles: vi.fn().mockResolvedValue([]),
+  getArticles: vi.fn().mockResolvedValue([{ id: "a-1", title: "Artikel Terbaru", slug: "artikel-terbaru", published: true }]),
+  getCertificates: vi.fn().mockResolvedValue([{ id: "c-1", title: "Sertifikat Terbaru", issuer: "Lembaga", issuedDate: "2026", published: true }]),
+  getTestimonials: vi.fn().mockResolvedValue([{ id: "t-1", clientName: "Klien Terbaru", clientRole: "Owner", content: "Puas", rating: 5, published: true }]),
 }));
 
 vi.mock("@/lib/order-actions", () => ({
@@ -111,7 +113,11 @@ describe("WhatsApp Bot Knowledge Engine", () => {
     const knowledge = await buildWhatsAppBotKnowledge();
 
     expect(knowledge.systemPrompt).toContain("Template Dashboard SaaS");
-    expect(knowledge.systemPrompt).toContain("Rp 250.000");
+    expect(knowledge.systemPrompt).toContain("FreelanceOps Platform");
+    expect(knowledge.systemPrompt).toContain("Artikel Terbaru");
+    expect(knowledge.systemPrompt).toContain("Sertifikat Terbaru");
+    expect(knowledge.systemPrompt).toContain("Klien Terbaru");
+    expect(knowledge.systemPrompt).toContain("Rp250.000 (dua ratus lima puluh ribu rupiah)");
     expect(knowledge.systemPrompt).toContain("1550013789089"); // No rekening Mandiri
     expect(knowledge.systemPrompt).toContain("5560605660"); // No rekening BNI
     expect(knowledge.systemPrompt).toContain("Sigit AI Assistant");

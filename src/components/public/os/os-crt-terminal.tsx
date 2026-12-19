@@ -1132,18 +1132,22 @@ export function OSCrtTerminal({
     inferTimeoutRef.current = setTimeout(async () => {
       const currentLang = languageRef.current;
       const result = queryAIEngine(raw, aiContext, currentLang);
-      if (result.confidence < 0.55 && cloudOn) {
-        if (isCurrent()) appendLogs([markPlaceholder(t.terminal_log_cloud)]);
+      // Selalu tanya server dulu agar Terminal membaca katalog terbaru tiap
+      // pertanyaan, bukan konteks props saat halaman pertama dibuka.
+      {
+        if (cloudOn && result.confidence < 0.55 && isCurrent()) appendLogs([markPlaceholder(t.terminal_log_cloud)]);
         try {
           const cloud = await askSigitBot(raw, currentLang);
           if (!isCurrent()) return done();
-          if (cloud.source === "cloud") {
+          if (cloud.source === "cloud" || (cloud.intent !== "rate_limited" && cloud.intent !== "context_error" && cloud.intent !== "disabled")) {
             const outputLines = cloud.text.split("\n");
             setLogs((prev) => [
               ...prev.filter((l) => !isPlaceholderLine(l)),
-              t.terminal_cloud_tag
-                .replace("{provider}", cloudProviderLabel || "Cloud")
-                .replace("{intent}", cloud.intent),
+              cloud.source === "cloud"
+                ? t.terminal_cloud_tag
+                    .replace("{provider}", cloudProviderLabel || "Cloud")
+                    .replace("{intent}", cloud.intent)
+                : `[Sigit_Bot.ai | Confidence: ${(cloud.confidence * 100).toFixed(0)}% | Intent: ${cloud.intent}]`,
               ...outputLines,
             ]);
             playOS("notify");

@@ -86,6 +86,15 @@ describe("getCachedSiteData", () => {
     expect(fallback).not.toHaveBeenCalled();
   });
 
+  it("fresh melewati cache dan membaca katalog terbaru tiap panggilan", async () => {
+    let version = 0;
+    const loadStrict = vi.fn(async () => [`v${++version}`]);
+    const opts = { fallback: async () => ["fallback"], lastResort: [] as string[], fresh: true };
+    await expect(getCachedSiteData("uji-fresh", loadStrict, opts)).resolves.toEqual(["v1"]);
+    await expect(getCachedSiteData("uji-fresh", loadStrict, opts)).resolves.toEqual(["v2"]);
+    expect(loadStrict).toHaveBeenCalledTimes(2);
+  });
+
   it("loader strict yang gagal tidak ter-cache dan jatuh ke fallback", async () => {
     const loadStrict = vi
       .fn<() => Promise<string[]>>()

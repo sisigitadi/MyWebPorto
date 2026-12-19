@@ -1,5 +1,6 @@
 // Client-side Machine Learning / NLP Inference Engine for MyWebPorto
 // Powers both CRT Terminal (Terminal.bat) and the interactive AI Bot (Sigit_Bot.ai)
+import { annotateRupiahPrices, formatRupiahWithWords } from "./price-words";
 
 export interface AIMessage {
   id: string;
@@ -50,6 +51,7 @@ export interface EngineContext {
     issuedDate: string;
     topic?: string | null;
   }[];
+  testimonials?: { clientName: string; clientRole?: string | null; content: string; rating?: number }[];
   bankAccounts?: { bankName: string; accountNumber: string; accountHolder: string }[];
   socialLinks?: {
     github?: string | null;
@@ -396,13 +398,24 @@ const INTENTS: IntentDef[] = [
         .slice(0, 5)
         .map((p) => {
           const title = lang === "en" && p.titleEn ? p.titleEn : p.title;
-          const price = lang === "en" && p.priceUsd ? `$${p.priceUsd}` : p.priceIdr ? `Rp ${p.priceIdr.toLocaleString("id-ID")}` : "Tersedia";
+          const price = lang === "en" && p.priceUsd ? `$${p.priceUsd}` : p.priceIdr ? formatRupiahWithWords(p.priceIdr) : "Tersedia";
           return `• ${title} (${price})`;
         })
         .join("\n");
       return lang === "en"
         ? [`Featured digital products in Toko.zip:\n${list}\n\nOpen the Store section for each product description and its purchase route.`]
         : [`Produk digital unggulan di Toko.zip:\n${list}\n\nBuka bagian Toko untuk deskripsi tiap produk dan jalur pembeliannya.`];
+    },
+  },
+  {
+    intent: "testimonials",
+    keywords: ["testimoni", "testimonial", "testimonials", "ulasan", "review", "reviews"],
+    patterns: [/(testimoni|ulasan|review)/i],
+    build: (ctx, lang) => {
+      const items = ctx.testimonials || [];
+      if (!items.length) return [lang === "en" ? "No testimonials are published in the catalog I can see right now." : "Belum ada testimoni yang tampil di katalog saya saat ini."];
+      const list = items.slice(0, 5).map((t) => `• ${t.clientName}${t.clientRole ? ` (${t.clientRole})` : ""}: ${clampText(t.content, 180)}`).join("\n");
+      return [lang === "en" ? `Published testimonials:\n${list}` : `Testimoni yang tampil:\n${list}`];
     },
   },
   {
@@ -485,7 +498,7 @@ const PORTFOLIO_SCOPE_PATTERNS: RegExp[] = [
   /^(halo|hai|hi|hey|hello|ping|greetings|assalamualaikum)\b/i,
   /\b(selamat (pagi|siang|sore|malam)|good (morning|afternoon|evening|day)|terima kasih|makasih|thank you|thanks)\b/i,
   /\b(sigit|sigitadi|mywebporto|sigit_bot|retrobot|portofolio|portfolio|website ini|situs ini|this website|this site)\b/i,
-  /\b(profil|profile|pengalaman|experience|keahlian(?:mu|nya)?|skills?|tech stack|layanan|jasa|services?|proyek|projects?|karya|artikel|articles?|blog|sertifikat|certificates?|narasumber|speaker|toko|store|produk digital|digital products?|kontak|menghubungi(?:mu|nya)?|contact|email|whatsapp|github|linkedin|cv|(?:di)?hire|freelance|kolaborasi|collaborat\w*|invoice|pesanan|order tracking|lacak|pembayaran|payment|rekening|qris)\b/i,
+  /\b(profil|profile|pengalaman|experience|keahlian(?:mu|nya)?|skills?|tech stack|layanan|jasa|services?|proyek|projects?|karya|artikel|articles?|blog|sertifikat|certificates?|testimoni|testimonials?|ulasan|reviews?|narasumber|speaker|toko|store|produk digital|digital products?|kontak|menghubungi(?:mu|nya)?|contact|email|whatsapp|github|linkedin|cv|(?:di)?hire|freelance|kolaborasi|collaborat\w*|invoice|pesanan|order tracking|lacak|pembayaran|payment|rekening|qris)\b/i,
   /\b(butuh|perlu|mau|ingin|bisa|tolong|bantu|konsultasi|need|want|looking for|can you|help me)\b.{0,60}\b(website|web app|aplikasi|chatbot|audit keamanan|security audit|wazuh|siem|prompt engineering|evaluasi llm|llm evaluation|seo|otomasi|automation|pelatihan|training|narasumber)\b/i,
   /\b(website|web app|aplikasi|chatbot|audit keamanan|security audit|wazuh|siem|prompt engineering|evaluasi llm|llm evaluation|seo|otomasi|automation|pelatihan|training|narasumber)\b.{0,60}\b(butuh|perlu|mau|ingin|bisa|jasa|layanan|harga|biaya|konsultasi|need|want|price|cost|service)\b/i,
   /\b(siapa kamu|who are you|ai model|neural engine|model ai|fitur ai|kamu bisa apa|what can you do|menu|bantuan|help)\b/i,
@@ -512,6 +525,7 @@ function catalogEntries(ctx: EngineContext): CatalogEntry[] {
     ...ctx.articles.map((x) => make(x.title, x.slug ? `/artikel/${x.slug}` : "/#artikel")),
     ...(ctx.products || []).map((x) => make(x.title, x.slug ? `/toko/${x.slug}` : "/#toko")),
     ...(ctx.certificates || []).map((x) => make(x.title, "/#sertifikat")),
+    ...(ctx.testimonials || []).map((x) => make(x.clientName, "/#testimoni")),
   ].filter((x) => x.label.trim());
 }
 
@@ -650,7 +664,7 @@ export function queryAIEngine(
     const responses = bestMatch.build(ctx, lang);
     const randomIdx = Math.floor(Math.random() * responses.length);
     return {
-      text: responses[randomIdx],
+      text: annotateRupiahPrices(responses[randomIdx]),
       intent: bestMatch.intent,
       confidence: Math.min(1, bestScore / 4),
     };

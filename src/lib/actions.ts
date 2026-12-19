@@ -52,6 +52,7 @@ import { isLivePublished, normalizePublishAt } from "@/lib/publish";
 import { extractClientIp } from "@/lib/client-ip";
 import { isPlaceholderKey } from "@/lib/env";
 import { queryAIEngine, detectLanguage, type EngineContext } from "@/lib/ai-engine";
+import { annotateRupiahPrices } from "@/lib/price-words";
 import {
   resolveCloudAIConfig,
   saveCloudAIConfig,
@@ -357,15 +358,16 @@ async function getProfileInternal(strict = false): Promise<ProfileData> {
   }
 }
 
-const getProfileCached = cache(async (): Promise<ProfileData> =>
+const getProfileCached = cache(async (fresh: boolean): Promise<ProfileData> =>
   getCachedSiteData("profile", () => getProfileInternal(true), {
     fallback: () => getProfileInternal(false),
     lastResort: DUMMY_PROFILE,
+    fresh,
   })
 );
 
-export async function getProfile(): Promise<ProfileData> {
-  return getProfileCached();
+export async function getProfile(opts: { fresh?: boolean } = {}): Promise<ProfileData> {
+  return getProfileCached(Boolean(opts.fresh));
 }
 
 export async function updateProfile(data: unknown) {
@@ -608,7 +610,7 @@ async function getProjectsInternal(includeScheduled: boolean, strict = false): P
 
 // Publik lewat Data Cache; admin (includeScheduled) selalu baca DB langsung
 // agar proyek terjadwal & hasil simpan langsung terlihat apa adanya.
-const getProjectsCached = cache(async (includeScheduled: boolean): Promise<ProjectData[]> => {
+const getProjectsCached = cache(async (includeScheduled: boolean, fresh = false): Promise<ProjectData[]> => {
   // Admin (includeScheduled) membaca database apa adanya; proyek kode
   // (Agency Hub) hanya digabung ke daftar publik agar katalog, detail,
   // sitemap, dan llms.txt konsisten tanpa baris database. Slug yang
@@ -617,17 +619,18 @@ const getProjectsCached = cache(async (includeScheduled: boolean): Promise<Proje
   const list = await getCachedSiteData("projects", () => getProjectsInternal(false, true), {
     fallback: () => getProjectsInternal(false, false),
     lastResort: DUMMY_PROJECTS,
+    fresh,
   });
   return mergeCodeProjects(list);
 });
 
 export async function getProjects(
-  opts: { includeScheduled?: boolean } = {}
+  opts: { includeScheduled?: boolean; fresh?: boolean } = {}
 ): Promise<ProjectData[]> {
   if (opts.includeScheduled) {
     await verifyAdmin();
   }
-  return getProjectsCached(Boolean(opts.includeScheduled));
+  return getProjectsCached(Boolean(opts.includeScheduled), Boolean(opts.fresh));
 }
 
 export async function saveProject(data: unknown) {
@@ -939,21 +942,22 @@ async function getServicesInternal(includeUnpublished = false, strict = false): 
   }
 }
 
-const getServicesCached = cache(async (includeUnpublished: boolean): Promise<ServiceData[]> => {
+const getServicesCached = cache(async (includeUnpublished: boolean, fresh = false): Promise<ServiceData[]> => {
   if (includeUnpublished) return getServicesInternal(true, false);
   return getCachedSiteData("services", () => getServicesInternal(false, true), {
     fallback: () => getServicesInternal(false, false),
     lastResort: DUMMY_SERVICES.filter(isPublished),
+    fresh,
   });
 });
 
 export async function getServices(
-  opts: { includeUnpublished?: boolean } = {}
+  opts: { includeUnpublished?: boolean; fresh?: boolean } = {}
 ): Promise<ServiceData[]> {
   if (opts.includeUnpublished) {
     await verifyAdmin();
   }
-  return getServicesCached(Boolean(opts.includeUnpublished));
+  return getServicesCached(Boolean(opts.includeUnpublished), Boolean(opts.fresh));
 }
 
 export async function saveService(data: unknown) {
@@ -1239,16 +1243,17 @@ async function getProductsInternal(includeUnpublished = false, strict = false): 
   }
 }
 
-const getProductsCached = cache(async (includeUnpublished: boolean): Promise<ProductData[]> => {
+const getProductsCached = cache(async (includeUnpublished: boolean, fresh = false): Promise<ProductData[]> => {
   if (includeUnpublished) return getProductsInternal(true, false);
   return getCachedSiteData("products", () => getProductsInternal(false, true), {
     fallback: () => getProductsInternal(false, false),
     lastResort: mergeCodeProducts(DUMMY_PRODUCTS).filter(isPublished),
+    fresh,
   });
 });
 
 export async function getProducts(
-  opts: { includeUnpublished?: boolean } = {}
+  opts: { includeUnpublished?: boolean; fresh?: boolean } = {}
 ): Promise<ProductData[]> {
   if (opts.includeUnpublished) {
     await verifyAdmin();
@@ -1257,7 +1262,7 @@ export async function getProducts(
   // tetap terbaca di sitemap/llms.txt saat cache lama aktif, sambil menjaga
   // isolasi item unpublished untuk pemanggil non-admin.
   const merged = mergeCodeProducts(
-    await getProductsCached(Boolean(opts.includeUnpublished))
+    await getProductsCached(Boolean(opts.includeUnpublished), Boolean(opts.fresh))
   );
   return opts.includeUnpublished ? merged : merged.filter(isPublished);
 }
@@ -1585,21 +1590,22 @@ async function getTestimonialsInternal(includeUnpublished = false, strict = fals
   }
 }
 
-const getTestimonialsCached = cache(async (includeUnpublished: boolean): Promise<TestimonialData[]> => {
+const getTestimonialsCached = cache(async (includeUnpublished: boolean, fresh = false): Promise<TestimonialData[]> => {
   if (includeUnpublished) return getTestimonialsInternal(true, false);
   return getCachedSiteData("testimonials", () => getTestimonialsInternal(false, true), {
     fallback: () => getTestimonialsInternal(false, false),
     lastResort: DUMMY_TESTIMONIALS.filter(isPublished),
+    fresh,
   });
 });
 
 export async function getTestimonials(
-  opts: { includeUnpublished?: boolean } = {}
+  opts: { includeUnpublished?: boolean; fresh?: boolean } = {}
 ): Promise<TestimonialData[]> {
   if (opts.includeUnpublished) {
     await verifyAdmin();
   }
-  return getTestimonialsCached(Boolean(opts.includeUnpublished));
+  return getTestimonialsCached(Boolean(opts.includeUnpublished), Boolean(opts.fresh));
 }
 
 export async function saveTestimonial(data: unknown) {
@@ -1869,21 +1875,22 @@ async function getCertificatesInternal(includeUnpublished = false, strict = fals
   }
 }
 
-const getCertificatesCached = cache(async (includeUnpublished: boolean): Promise<CertificateData[]> => {
+const getCertificatesCached = cache(async (includeUnpublished: boolean, fresh = false): Promise<CertificateData[]> => {
   if (includeUnpublished) return getCertificatesInternal(true, false);
   return getCachedSiteData("certificates", () => getCertificatesInternal(false, true), {
     fallback: () => getCertificatesInternal(false, false),
     lastResort: DUMMY_CERTIFICATES.filter(isPublished),
+    fresh,
   });
 });
 
 export async function getCertificates(
-  opts: { includeUnpublished?: boolean } = {}
+  opts: { includeUnpublished?: boolean; fresh?: boolean } = {}
 ): Promise<CertificateData[]> {
   if (opts.includeUnpublished) {
     await verifyAdmin();
   }
-  return getCertificatesCached(Boolean(opts.includeUnpublished));
+  return getCertificatesCached(Boolean(opts.includeUnpublished), Boolean(opts.fresh));
 }
 
 export async function saveCertificate(data: unknown) {
@@ -2235,21 +2242,22 @@ async function getArticlesInternal(includeScheduled: boolean, strict = false): P
   }
 }
 
-const getArticlesCached = cache(async (includeScheduled: boolean): Promise<ArticleData[]> => {
+const getArticlesCached = cache(async (includeScheduled: boolean, fresh = false): Promise<ArticleData[]> => {
   if (includeScheduled) return getArticlesInternal(true, false);
   return getCachedSiteData("articles", () => getArticlesInternal(false, true), {
     fallback: () => getArticlesInternal(false, false),
     lastResort: DUMMY_ARTICLES,
+    fresh,
   });
 });
 
 export async function getArticles(
-  opts: { includeScheduled?: boolean } = {}
+  opts: { includeScheduled?: boolean; fresh?: boolean } = {}
 ): Promise<ArticleData[]> {
   if (opts.includeScheduled) {
     await verifyAdmin();
   }
-  return getArticlesCached(Boolean(opts.includeScheduled));
+  return getArticlesCached(Boolean(opts.includeScheduled), Boolean(opts.fresh));
 }
 
 export async function getArticleBySlug(slug: string): Promise<ArticleData | null> {
@@ -2613,7 +2621,7 @@ export async function askSigitBot(
     const invoiceReply = await detectAndLookupInvoice(cleanInput);
     if (invoiceReply) {
       return {
-        text: invoiceReply,
+        text: annotateRupiahPrices(invoiceReply),
         intent: "order_status",
         confidence: 1.0,
         source: "local",
@@ -2631,7 +2639,7 @@ export async function askSigitBot(
       const directFAQ = findDirectFAQMatch(cleanInput, waKnowledge.config.faqs);
       if (directFAQ) {
         return {
-          text: directFAQ,
+          text: annotateRupiahPrices(directFAQ),
           intent: "faq",
           confidence: 0.95,
           source: "local",
@@ -2645,14 +2653,15 @@ export async function askSigitBot(
   // Konteks live terpadu: dipakai BOTH jalur lokal (TF-IDF) dan cloud (Gemini/OpenAI/Anthropic)
   let ctx: EngineContext;
   try {
-    const [profile, services, projects, articles, products, certificates, storeConfig] = await Promise.all([
-      getProfile(),
-      getServices(),
-      getProjects(),
-      getArticles(),
-      getProducts().catch(() => []),
-      getCertificates().catch(() => []),
-      import("@/lib/order-actions").then((m) => m.getStoreConfig()).catch(() => null),
+    const [profile, services, projects, articles, products, certificates, testimonials, storeConfig] = await Promise.all([
+      getProfile({ fresh: true }),
+      getServices({ fresh: true }),
+      getProjects({ fresh: true }),
+      getArticles({ fresh: true }),
+      getProducts({ fresh: true }).catch(() => []),
+      getCertificates({ fresh: true }).catch(() => []),
+      getTestimonials({ fresh: true }).catch(() => []),
+      import("@/lib/order-actions").then((m) => m.getStoreConfig({ fresh: true })).catch(() => null),
     ]);
     ctx = {
       ownerName: profile.name,
@@ -2710,6 +2719,12 @@ export async function askSigitBot(
           issuedDate: c.issuedDate,
           topic: lang === "en" ? c.topicEn || c.topic : c.topic,
         })),
+      testimonials: testimonials.filter((t) => t.published).slice(0, PUBLIC_AI_CONTEXT_LIMIT).map((t) => ({
+        clientName: t.clientName,
+        clientRole: lang === "en" ? t.clientRoleEn || t.clientRole : t.clientRole,
+        content: lang === "en" ? t.contentEn || t.content : t.content,
+        rating: t.rating,
+      })),
       bankAccounts: (storeConfig?.bankAccounts || []).filter((b) => b.isActive !== false),
     };
   } catch (err) {
@@ -2736,7 +2751,7 @@ export async function askSigitBot(
   try {
     const cloud = await submitToSigitBotCloud(cleanInput, ctx, lang);
     if (cloud.success) {
-      return { text: cloud.text, intent: local.intent, confidence: local.confidence, source: "cloud" };
+      return { text: annotateRupiahPrices(cloud.text), intent: local.intent, confidence: local.confidence, source: "cloud" };
     }
   } catch (err) {
     console.error("askSigitBot cloud fallback gagal:", err instanceof Error ? err.message.slice(0, 200) : err);
