@@ -139,7 +139,7 @@ export const CODE_PRODUCTS: ProductData[] = [
     priceFormatted: "Rp6.000.000 sekali bayar",
     priceAmount: 6000000,
     badge: "Rekomendasi afiliasi — belum saya uji sendiri",
-    category: "VPS & Server",
+    category: "Server",
     stock: null,
     gallery: [],
     thumbnailUrl:
@@ -201,7 +201,7 @@ export const CODE_PRODUCTS: ProductData[] = [
     priceFormatted: "Rp4.000.000 sekali bayar",
     priceAmount: 4000000,
     badge: "Rekomendasi afiliasi — belum saya uji sendiri",
-    category: "VPS & Server",
+    category: "Server",
     stock: null,
     gallery: [],
     thumbnailUrl:
@@ -256,7 +256,7 @@ export const CODE_PRODUCTS: ProductData[] = [
 export function mergeCodeProducts(products: ProductData[]): ProductData[] {
   const normalized = products.map((p) => ({
     ...p,
-    category: p.category === "VPS dan Infrastruktur Server" ? "VPS & Server" : p.category,
+    category: (p.category === "VPS dan Infrastruktur Server" || p.category === "VPS & Server") ? "Server" : p.category,
     customButtonLabel:
       p.purchaseType === "affiliate" && p.customButtonLabel === "Beli Langsung"
         ? "Beli"
