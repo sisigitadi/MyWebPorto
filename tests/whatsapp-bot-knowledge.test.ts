@@ -111,7 +111,7 @@ describe("WhatsApp Bot Knowledge Engine", () => {
     const knowledge = await buildWhatsAppBotKnowledge();
 
     expect(knowledge.systemPrompt).toContain("Template Dashboard SaaS");
-    expect(knowledge.systemPrompt).toContain("Rp 250.000");
+    expect(knowledge.systemPrompt).toContain("Rp250.000 (dua ratus lima puluh ribu rupiah)");
     expect(knowledge.systemPrompt).toContain("1550013789089"); // No rekening Mandiri
     expect(knowledge.systemPrompt).toContain("5560605660"); // No rekening BNI
     expect(knowledge.systemPrompt).toContain("Sigit AI Assistant");

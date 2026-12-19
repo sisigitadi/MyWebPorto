@@ -1,5 +1,6 @@
 // Client-side Machine Learning / NLP Inference Engine for MyWebPorto
 // Powers both CRT Terminal (Terminal.bat) and the interactive AI Bot (Sigit_Bot.ai)
+import { annotateRupiahPrices, formatRupiahWithWords } from "./price-words";
 
 export interface AIMessage {
   id: string;
@@ -396,7 +397,7 @@ const INTENTS: IntentDef[] = [
         .slice(0, 5)
         .map((p) => {
           const title = lang === "en" && p.titleEn ? p.titleEn : p.title;
-          const price = lang === "en" && p.priceUsd ? `$${p.priceUsd}` : p.priceIdr ? `Rp ${p.priceIdr.toLocaleString("id-ID")}` : "Tersedia";
+          const price = lang === "en" && p.priceUsd ? `$${p.priceUsd}` : p.priceIdr ? formatRupiahWithWords(p.priceIdr) : "Tersedia";
           return `• ${title} (${price})`;
         })
         .join("\n");
@@ -650,7 +651,7 @@ export function queryAIEngine(
     const responses = bestMatch.build(ctx, lang);
     const randomIdx = Math.floor(Math.random() * responses.length);
     return {
-      text: responses[randomIdx],
+      text: annotateRupiahPrices(responses[randomIdx]),
       intent: bestMatch.intent,
       confidence: Math.min(1, bestScore / 4),
     };

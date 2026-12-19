@@ -106,6 +106,8 @@ export interface CachedSiteDataOptions<T> {
   lastResort: T;
   timeoutMs?: number;
   fallbackTimeoutMs?: number;
+  /** Bot: baca sumber terbaru tiap jawaban, lewati Data Cache 300 detik. */
+  fresh?: boolean;
 }
 
 /**
@@ -129,6 +131,20 @@ export async function getCachedSiteData<T>(
   const keyArgs = options.keyArgs ?? [];
   const key = siteDataKey(name, keyArgs);
   const timeoutMs = options.timeoutMs ?? SITE_DATA_TIMEOUT_MS;
+
+  if (options.fresh) {
+    try {
+      const value = await withTimeout(loadStrict(), timeoutMs, name);
+      rememberLastGood(key, value);
+      return value;
+    } catch (err) {
+      console.warn(`Baca segar "${name}" gagal, memakai last-good/fallback:`, err instanceof Error ? err.message : err);
+      const last = getLastGood<T>(key);
+      if (last !== undefined) return last;
+      try { return await withTimeout(options.fallback(), options.fallbackTimeoutMs ?? SITE_DATA_FALLBACK_TIMEOUT_MS, `${name}:fallback`); }
+      catch { return options.lastResort; }
+    }
+  }
 
   let loader = cachedLoaders.get(key);
   if (!loader) {

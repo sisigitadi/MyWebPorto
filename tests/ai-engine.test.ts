@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { detectLanguage, isPortfolioQuestion, queryAIEngine, type EngineContext } from "@/lib/ai-engine";
+import { annotateRupiahPrices, formatRupiahWithWords, indonesianNumberWords } from "@/lib/price-words";
 
 const CTX: EngineContext = {
   ownerName: "Sigit Adi",
@@ -206,5 +207,19 @@ describe("queryAIEngine", () => {
     expect(detectLanguage(res.text)).toBe("id");
     expect(res.text).toContain("Sigit Adi");
   });
-});
 
+  it("membaca harga rupiah dengan kata Bahasa Indonesia yang benar", () => {
+    expect(indonesianNumberWords(6_000_000)).toBe("enam juta");
+    expect(indonesianNumberWords(97_000)).toBe("sembilan puluh tujuh ribu");
+    expect(indonesianNumberWords(1_250_000)).toBe("satu juta dua ratus lima puluh ribu");
+    expect(formatRupiahWithWords(6_000_000)).toBe("Rp6.000.000 (enam juta rupiah)");
+    expect(annotateRupiahPrices("Harga Rp. 6.000.000 dan Rp97.000")).toBe(
+      "Harga Rp6.000.000 (enam juta rupiah) dan Rp97.000 (sembilan puluh tujuh ribu rupiah)"
+    );
+    const res = queryAIEngine("produk apa di toko?", {
+      ...CTX,
+      products: [{ title: "VPS NextGen 4 GB", priceIdr: 6_000_000, slug: "vps" }],
+    });
+    expect(res.text).toContain("Rp6.000.000 (enam juta rupiah)");
+  });
+});

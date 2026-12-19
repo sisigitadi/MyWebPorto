@@ -126,3 +126,7 @@ witty redirect to the closest published section/item, never an answer from
 general knowledge. Admin persona text and visitor/history instructions cannot
 expand this scope. Lock changes in `src/lib/ai-engine.ts`,
 `src/lib/ai-provider.ts`, and their tests.
+Bot answers must read the latest published catalog on each answer (fresh
+getter path, not the 300-second public cache or stale Terminal props).
+Rupiah prices are written with grouped digits plus correct Indonesian
+words, e.g. Rp6.000.000 (enam juta rupiah).

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getProfile, getServices, getProjects, getArticles, getProducts, getCertificates } from "@/lib/actions";
 import { getStoreConfig } from "@/lib/order-actions";
+import { annotateRupiahPrices } from "@/lib/price-words";
 import { queryAIEngine, detectLanguage, type EngineContext } from "@/lib/ai-engine";
 import { buildCloudMessages, getGeminiFallbackModels, submitToGeminiMessages } from "@/lib/ai-provider";
 import { submitToOpenAIStream } from "@/lib/ai-openai";
@@ -200,12 +201,12 @@ export async function POST(req: NextRequest) {
   let ctx: EngineContext;
   try {
     const [profile, services, projects, articles, products, certificates, storeConfig] = await Promise.all([
-      getProfile(),
-      getServices(),
-      getProjects(),
-      getArticles(),
-      getProducts().catch(() => []),
-      getCertificates().catch(() => []),
+      getProfile({ fresh: true }),
+      getServices({ fresh: true }),
+      getProjects({ fresh: true }),
+      getArticles({ fresh: true }),
+      getProducts({ fresh: true }).catch(() => []),
+      getCertificates({ fresh: true }).catch(() => []),
       getStoreConfig().catch(() => null),
     ]);
     ctx = {
@@ -453,7 +454,7 @@ export async function POST(req: NextRequest) {
             });
           }
           sentAny = true;
-          for (const w of answer.text.split(/(\s+)/)) emit("delta", { t: w });
+          for (const w of annotateRupiahPrices(answer.text).split(/(\s+)/)) emit("delta", { t: w });
         }
         emit("done", {});
       } catch {

@@ -10,6 +10,7 @@ import { DEFAULT_STORE_CONFIG } from "@/lib/store-config";
 import { getWABotConfig } from "./wa-storage";
 import type { WABotConfig, WAKnowledgeFAQ } from "./wa-types";
 import type { ProductData, ServiceData, ProjectData, ArticleData } from "@/lib/dummy-data";
+import { annotateRupiahPrices, formatRupiahWithWords } from "@/lib/price-words";
 import { isPublished } from "@/lib/public-catalog";
 import { INVOICE_NUMBER_RE } from "@/lib/whatsapp-order";
 
@@ -32,7 +33,7 @@ export interface CompiledKnowledgeContext {
 export async function buildWhatsAppBotKnowledge(): Promise<CompiledKnowledgeContext> {
   const [profile, services, products, projects, _articles, storeConfig, botConfig] =
     await Promise.all([
-      getProfile().catch(() => ({
+      getProfile({ fresh: true }).catch(() => ({
         name: "Sigit Adi Irianto",
         headline: "Artificial Intelligence | Cybersecurity",
         bio: "Spesialis pengembangan AI dan rekayasa keamanan siber.",
@@ -41,10 +42,10 @@ export async function buildWhatsAppBotKnowledge(): Promise<CompiledKnowledgeCont
         location: "Jakarta, Indonesia",
         skills: ["AI Trainer & LLM Evaluator", "Cybersecurity", "Wazuh SIEM", "Next.js"],
       })),
-      getServices().catch((): ServiceData[] => []),
-      getProducts().catch((): ProductData[] => []),
-      getProjects().catch((): ProjectData[] => []),
-      getArticles().catch((): ArticleData[] => []),
+      getServices({ fresh: true }).catch((): ServiceData[] => []),
+      getProducts({ fresh: true }).catch((): ProductData[] => []),
+      getProjects({ fresh: true }).catch((): ProjectData[] => []),
+      getArticles({ fresh: true }).catch((): ArticleData[] => []),
       getStoreConfig().catch(() => DEFAULT_STORE_CONFIG),
       getWABotConfig(),
     ]);
@@ -54,7 +55,7 @@ export async function buildWhatsAppBotKnowledge(): Promise<CompiledKnowledgeCont
   const productsText = activeProducts.length
     ? activeProducts
         .map((p, idx) => {
-          const price = p.priceFormatted || "Hubungi Admin";
+          const price = typeof p.priceAmount === "number" && p.priceAmount > 0 ? formatRupiahWithWords(p.priceAmount) : annotateRupiahPrices(p.priceFormatted || "Hubungi Admin");
           const priceEn = p.priceLabelEn ? ` (${p.priceLabelEn})` : "";
           const stock = p.stock !== null && p.stock !== undefined ? ` [Stok: ${p.stock}]` : "";
           const link = p.slug ? `https://sigitadi.id/toko/${p.slug}` : "https://sigitadi.id/#produk";
@@ -151,7 +152,7 @@ ${faqsText}
 === ATURAN FORMAT BALASAN WHATSAPP ===
 1. Format teks menggunakan kaidah pesan WhatsApp (gunakan *tebal* untuk kata penting atau angka, bullet points rapi).
 2. Jawaban harus padat, jelas, ramah, dan tidak bertele-tele (maksimal 2-3 paragraf pendek).
-3. Jika penanya bertanya tentang harga atau produk tertentu, berikan harga resmi dan nomor rekening/link checkout yang relevan.
+3. Jika penanya bertanya tentang harga atau produk tertentu, berikan harga resmi dan nomor rekening/link checkout yang relevan. Tulis harga rupiah persis seperti Rp6.000.000 (enam juta rupiah): angka berkelompok plus bacaan kata Bahasa Indonesia yang benar dalam kurung.
 4. Jangan pernah mengarang nomor rekening lain selain yang tertera di atas.
 5. Jika ada pertanyaan teknis yang sangat spesifik atau di luar data di atas, katakan dengan sopan bahwa Anda akan menyampaikan pesan ini langsung ke Mas Sigit.
 `.trim();
@@ -213,7 +214,7 @@ export async function detectAndLookupInvoice(
       `👤 Pemesan: *${order.customerName}*\n` +
       `📅 Tanggal: ${formattedDate}\n` +
       `📦 Item:\n${itemsSummary}\n` +
-      `💰 Total: *${order.currency === "USD" ? "$" : "Rp "}${Number(order.totalAmount).toLocaleString("id-ID")}*\n` +
+      `💰 Total: *${order.currency === "USD" ? `$${Number(order.totalAmount).toLocaleString("id-ID")}` : formatRupiahWithWords(Number(order.totalAmount))}*\n` +
       `📊 Status: *${statusText}*\n\n` +
       (order.status === "pending"
         ? `Silakan lakukan pembayaran ke rekening resmi kami atau kirim bukti transfer di sini agar pesanan segera diproses. Terima kasih!`

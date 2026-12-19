@@ -10,6 +10,7 @@ import {
   detectAndLookupInvoice,
   findDirectFAQMatch,
 } from "./wa-knowledge";
+import { annotateRupiahPrices } from "@/lib/price-words";
 import { formatForWhatsApp } from "./wa-formatter";
 import { appendWAChatLog } from "./wa-storage";
 import type { WABotSimulateResult } from "./wa-types";
@@ -29,7 +30,7 @@ export async function generateWhatsAppReply(
   // 1. Prioritas Utama: Deteksi Nomor Invoice / Lacak Pesanan
   const rawInvoiceReply = await detectAndLookupInvoice(trimmed);
   if (rawInvoiceReply) {
-    const invoiceReply = formatForWhatsApp(rawInvoiceReply);
+    const invoiceReply = formatForWhatsApp(annotateRupiahPrices(rawInvoiceReply));
     await appendWAChatLog({
       senderPhone,
       senderName,
@@ -53,7 +54,7 @@ export async function generateWhatsAppReply(
   // 3. Cek Jawaban Instan dari FAQ
   const directFAQ = findDirectFAQMatch(trimmed, config.faqs);
   if (directFAQ) {
-    const formattedFaq = formatForWhatsApp(`${directFAQ}\n\n_Dijawab otomatis oleh ${config.botName}_`);
+    const formattedFaq = formatForWhatsApp(`${annotateRupiahPrices(directFAQ)}\n\n_Dijawab otomatis oleh ${config.botName}_`);
     await appendWAChatLog({
       senderPhone,
       senderName,
@@ -115,7 +116,7 @@ export async function generateWhatsAppReply(
       }
 
       if (cloudText.trim()) {
-        const cleanReply = formatForWhatsApp(cloudText.trim());
+        const cleanReply = formatForWhatsApp(annotateRupiahPrices(cloudText.trim()));
         await appendWAChatLog({
           senderPhone,
           senderName,
@@ -139,10 +140,10 @@ export async function generateWhatsAppReply(
 
   // 5. Fallback ke AI Lokal (TF-IDF & Template Cerdas)
   const [profile, services, projects, articles] = await Promise.all([
-    getProfile(),
-    getServices(),
-    getProjects(),
-    getArticles(),
+    getProfile({ fresh: true }),
+    getServices({ fresh: true }),
+    getProjects({ fresh: true }),
+    getArticles({ fresh: true }),
   ]);
 
   const lang = detectLanguage(trimmed);
@@ -170,7 +171,7 @@ export async function generateWhatsAppReply(
         ? `Hello! Thank you for reaching out. I've received your message. You can explore my portfolio, services, and digital products at https://sigitadi.id, or track project collaboration at https://agency.sigitadi.id. Mas Sigit will also get back to you shortly!`
         : `Halo! Terima kasih telah menghubungi kami. Pesan Anda telah kami terima. Anda dapat melihat katalog produk, portofolio, dan layanan kami di https://sigitadi.id, atau kolaborasi jasa di https://agency.sigitadi.id. Mas Sigit juga akan segera merespons Anda kembali!`;
   }
-  localReply = formatForWhatsApp(localReply);
+  localReply = formatForWhatsApp(annotateRupiahPrices(localReply));
 
   await appendWAChatLog({
     senderPhone,
