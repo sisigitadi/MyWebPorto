@@ -103,8 +103,44 @@ function envProvider(): CloudProvider {
  * jatuh ke env, lalu default. Memanggil DB sekali; bungkus dengan cache
  * per-request bila ini jadi hot path.
  */
-export async function resolveCloudAIConfig(): Promise<ResolvedCloudAIConfig> {
+// Cache config terakhir yang berhasil di-resolve di instance ini.
+// Query settings sering kalah antre pool DB (max 2) melawan katalog fresh
+// bot sehingga resolve timeout dan cloud terbaca "off" padahal
+// terkonfigurasi. Cache 60 detik membuat request berikutnya tidak
+// menyentuh DB; nilai stale maksimal 10 menit hanya dipakai bila baca
+// DB berikutnya gagal/kosong. Simpan admin memperbarui cache seketika.
+// Dinonaktifkan di test agar pergantian env antar-test tetap terbaca.
+const CONFIG_CACHE_TTL_MS = 60_000;
+const CONFIG_STALE_MAX_MS = 10 * 60_000;
+let cachedConfig: { cfg: ResolvedCloudAIConfig; at: number } | null = null;
+
+function configCacheEnabled(): boolean {
+  return process.env.NODE_ENV !== "test" && !process.env.VITEST;
+}
+
+export async function resolveCloudAIConfig(
+  force = false
+): Promise<ResolvedCloudAIConfig> {
+  if (
+    !force &&
+    configCacheEnabled() &&
+    cachedConfig &&
+    Date.now() - cachedConfig.at < CONFIG_CACHE_TTL_MS
+  ) {
+    return cachedConfig.cfg;
+  }
   const stored = await getSetting<StoredCloudAIConfig>(SETTING_KEY);
+  if (
+    !stored &&
+    configCacheEnabled() &&
+    cachedConfig &&
+    Date.now() - cachedConfig.at < CONFIG_STALE_MAX_MS &&
+    envProvider() === "off"
+  ) {
+    // Baca DB kosong/gagal sesaat: config aktif terakhir lebih benar
+    // daripada menganggap cloud mati.
+    return cachedConfig.cfg;
+  }
 
   const provider: CloudProvider = isCloudProvider(stored?.provider)
     ? stored.provider
@@ -135,7 +171,7 @@ export async function resolveCloudAIConfig(): Promise<ResolvedCloudAIConfig> {
   const answerStyle: "concise" | "detailed" | "friendly" =
     styleRaw === "detailed" || styleRaw === "friendly" ? styleRaw : "concise";
 
-  return {
+  const cfg: ResolvedCloudAIConfig = {
     provider,
     apiKey,
     model,
@@ -145,6 +181,15 @@ export async function resolveCloudAIConfig(): Promise<ResolvedCloudAIConfig> {
     answerStyle,
     source: stored && (stored.provider || stored.apiKey || stored.model || stored.baseUrl || stored.systemPrompt) ? "admin" : "env",
   };
+  if (configCacheEnabled()) {
+    if (provider !== "off" && !isPlaceholderKey(apiKey)) {
+      cachedConfig = { cfg, at: Date.now() };
+    } else if (stored?.provider === "off") {
+      // Admin mematikan cloud secara eksplisit: hormati seketika.
+      cachedConfig = { cfg, at: Date.now() };
+    }
+  }
+  return cfg;
 }
 
 /** True bila provider dipilih DAN key terisi non-placeholder. */
@@ -231,4 +276,6 @@ export async function saveCloudAIConfig(input: StoredCloudAIConfig): Promise<voi
   }
 
   await setSetting(SETTING_KEY, next);
+  cachedConfig = null;
+  if (configCacheEnabled()) await resolveCloudAIConfig(true);
 }
