@@ -139,7 +139,7 @@ export const CODE_PRODUCTS: ProductData[] = [
     priceFormatted: "Rp6.000.000 sekali bayar",
     priceAmount: 6000000,
     badge: "Rekomendasi afiliasi — belum saya uji sendiri",
-    category: "VPS dan Infrastruktur Server",
+    category: "VPS & Server",
     stock: null,
     gallery: [],
     thumbnailUrl:
@@ -201,7 +201,7 @@ export const CODE_PRODUCTS: ProductData[] = [
     priceFormatted: "Rp4.000.000 sekali bayar",
     priceAmount: 4000000,
     badge: "Rekomendasi afiliasi — belum saya uji sendiri",
-    category: "VPS dan Infrastruktur Server",
+    category: "VPS & Server",
     stock: null,
     gallery: [],
     thumbnailUrl:
@@ -254,8 +254,16 @@ export const CODE_PRODUCTS: ProductData[] = [
 
 /** Produk kode melengkapi katalog DB; baris DB dengan slug sama selalu menang. */
 export function mergeCodeProducts(products: ProductData[]): ProductData[] {
-  const slugs = new Set(products.map((p) => p.slug).filter(Boolean));
-  return [...products, ...CODE_PRODUCTS.filter((p) => !slugs.has(p.slug))].sort(
+  const normalized = products.map((p) => ({
+    ...p,
+    category: p.category === "VPS dan Infrastruktur Server" ? "VPS & Server" : p.category,
+    customButtonLabel:
+      p.purchaseType === "affiliate" && p.customButtonLabel === "Beli Langsung"
+        ? "Beli"
+        : p.customButtonLabel,
+  }));
+  const slugs = new Set(normalized.map((p) => p.slug).filter(Boolean));
+  return [...normalized, ...CODE_PRODUCTS.filter((p) => !slugs.has(p.slug))].sort(
     (a, b) => (a.order ?? 0) - (b.order ?? 0),
   );
 }
