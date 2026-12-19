@@ -137,8 +137,8 @@ describe("code products affiliate", () => {
     const stale = mergeCodeProducts([
       { ...first, category: "VPS dan Infrastruktur Server", customButtonLabel: "Beli Langsung" },
     ]);
-    expect(stale[0].category).toBe("VPS & Server");
+    expect(stale[0].category).toBe("Server");
     expect(stale[0].customButtonLabel).toBe("Beli");
-    expect(CODE_PRODUCTS.filter((p) => p.category?.includes("VPS")).every((p) => p.category === "VPS & Server")).toBe(true);
+    expect(CODE_PRODUCTS.filter((p) => p.category?.includes("VPS")).every((p) => p.category === "Server")).toBe(true);
   });
 });
