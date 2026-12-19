@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
+
+export const maxDuration = 60;
 import { getProfile, getServices, getProjects, getArticles, getProducts, getCertificates, getTestimonials } from "@/lib/actions";
 import { getStoreConfig } from "@/lib/order-actions";
 import { annotateRupiahPrices } from "@/lib/price-words";
-import { queryAIEngine, detectLanguage, type EngineContext } from "@/lib/ai-engine";
+import { queryAIEngine,
+  appendPortfolioLink, detectLanguage, type EngineContext } from "@/lib/ai-engine";
 import { buildCloudMessages, getGeminiFallbackModels, submitToGeminiMessages } from "@/lib/ai-provider";
 import { submitToOpenAIStream } from "@/lib/ai-openai";
 import { submitToAnthropic } from "@/lib/ai-anthropic";
@@ -13,7 +16,7 @@ import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
 import { extractClientIp } from "@/lib/client-ip";
 import { isPublished, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
 import {
-  buildWhatsAppBotKnowledge,
+  getWhatsAppBotFaqs,
   detectAndLookupInvoice,
   findDirectFAQMatch,
 } from "@/lib/whatsapp-bot/wa-knowledge";
@@ -164,9 +167,9 @@ export async function POST(req: NextRequest) {
   }
 
   // 2. Cek Jawaban Instan dari FAQ Kustom Admin
-  const waKnowledge = await buildWhatsAppBotKnowledge().catch(() => null);
-  if (waKnowledge) {
-    const directFAQ = findDirectFAQMatch(text, waKnowledge.config.faqs);
+  const faqs = await getWhatsAppBotFaqs().catch(() => []);
+  if (faqs.length) {
+    const directFAQ = findDirectFAQMatch(text, faqs);
     if (directFAQ) {
       const encoder = new TextEncoder();
       const stream = new ReadableStream<Uint8Array>({
@@ -285,7 +288,7 @@ export async function POST(req: NextRequest) {
   // Config efektif (pengaturan admin menimpa env) — di-resolve sekali di luar
   // stream agar key/model konsisten untuk seluruh permintaan ini.
   const cloudCfg = await resolveCloudAIConfig();
-  const cloudEnabled = local.intent !== "out_of_scope" && (await isCloudAIConfigEnabled());
+  const cloudEnabled = local.intent !== "out_of_scope" && local.intent !== "fuzzy_catalog" && (await isCloudAIConfigEnabled());
 
   // Saat Cloud AI aktif, SELALU eskalasi ke model cloud — mesin lokal (TF-IDF)
   // hanya dipakai sebagai fallback bila cloud gagal (ditangsi di catch bawah).
@@ -349,6 +352,7 @@ export async function POST(req: NextRequest) {
       ].filter((m): m is { role: "user" | "system" | "assistant"; content: string } => m !== null);
 
       let sentAny = false;
+      let cloudText = "";
       // Alasan kegagalan cloud (string generic, tanpa membocorkan key) untuk
       // meta fallback — membantu admin mendiagnosis kenapa RetroBot jatuh ke
       // lokal: mis. "status_401" (key salah/expired) atau "status_429" (quota).
@@ -386,10 +390,7 @@ export async function POST(req: NextRequest) {
                   throw new Error(cloudError);
                 }
                 const delta: string = json.choices?.[0]?.delta?.content ?? "";
-                if (delta) {
-                  sentAny = true;
-                  emit("delta", { t: delta });
-                }
+                if (delta) cloudText += delta;
               } catch (e) {
                 // JSON parsial / error → hentikan upstream, fallback lokal.
                 reader.cancel().catch(() => {});
@@ -399,10 +400,15 @@ export async function POST(req: NextRequest) {
             }
           }
 
-          if (!sentAny) {
+          if (!cloudText.trim()) {
             cloudError = "empty_stream";
             throw new Error("empty_stream");
           }
+          // Buffer dulu: anotasi harga butuh angka utuh, chunk stream bisa
+          // memotong Rp6.000.000 di tengah dan model sering menghilangkan
+          // bacaan katanya. Emit sesudah annotate agar selalu benar.
+          sentAny = true;
+          for (const w of appendPortfolioLink(annotateRupiahPrices(cloudText), text, ctx, effectiveLang, local.intent).split(/(\s+)/)) emit("delta", { t: w });
         } else {
           // Gemini & Anthropic tidak menyediakan SSE OpenAI-compatible:
           // panggilan non-streaming, hasil dipecah per kata untuk efek ketik
@@ -461,7 +467,7 @@ export async function POST(req: NextRequest) {
             });
           }
           sentAny = true;
-          for (const w of annotateRupiahPrices(answer.text).split(/(\s+)/)) emit("delta", { t: w });
+          for (const w of appendPortfolioLink(annotateRupiahPrices(answer.text), text, ctx, effectiveLang, local.intent).split(/(\s+)/)) emit("delta", { t: w });
         }
         emit("done", {});
       } catch {

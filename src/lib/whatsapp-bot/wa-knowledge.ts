@@ -32,6 +32,8 @@ export interface CompiledKnowledgeContext {
  * Membangun konteks knowledge komprehensif untuk WhatsApp Bot.
  * Menggabungkan live database porto (produk, jasa, bank) + custom admin input.
  */
+export async function getWhatsAppBotFaqs(): Promise<WAKnowledgeFAQ[]> { const c = await getWABotConfig(); return c.faqs || []; }
+
 export async function buildWhatsAppBotKnowledge(): Promise<CompiledKnowledgeContext> {
   const [profile, services, products, projects, articles, certificates, testimonials, storeConfig, botConfig] =
     await Promise.all([
