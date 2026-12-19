@@ -4,7 +4,7 @@ import { submitToGeminiMessages, getGeminiFallbackModels } from "@/lib/ai-provid
 import { submitToOpenAI, type ChatMessage } from "@/lib/ai-openai";
 import { submitToAnthropic } from "@/lib/ai-anthropic";
 import { queryAIEngine, detectLanguage, type EngineContext } from "@/lib/ai-engine";
-import { getProfile, getServices, getProjects, getArticles } from "@/lib/actions";
+import { getProfile, getServices, getProjects, getArticles, getProducts, getCertificates, getTestimonials } from "@/lib/actions";
 import {
   buildWhatsAppBotKnowledge,
   detectAndLookupInvoice,
@@ -139,11 +139,14 @@ export async function generateWhatsAppReply(
   }
 
   // 5. Fallback ke AI Lokal (TF-IDF & Template Cerdas)
-  const [profile, services, projects, articles] = await Promise.all([
+  const [profile, services, projects, articles, products, certificates, testimonials] = await Promise.all([
     getProfile({ fresh: true }),
     getServices({ fresh: true }),
     getProjects({ fresh: true }),
     getArticles({ fresh: true }),
+    getProducts({ fresh: true }).catch(() => []),
+    getCertificates({ fresh: true }).catch(() => []),
+    getTestimonials({ fresh: true }).catch(() => []),
   ]);
 
   const lang = detectLanguage(trimmed);
@@ -155,6 +158,9 @@ export async function generateWhatsAppReply(
     services: services.map((s) => s.title),
     projects: projects.map((p) => ({ title: p.title, slug: p.slug })),
     articles: articles.map((a) => ({ title: a.title, slug: a.slug })),
+    products: products.map((x) => ({ title: x.title, slug: x.slug, priceIdr: x.priceAmount || undefined })),
+    certificates: certificates.map((x) => ({ title: x.title, category: x.category, role: x.role, issuer: x.issuer, issuedDate: x.issuedDate, topic: x.topic })),
+    testimonials: testimonials.map((x) => ({ clientName: x.clientName, clientRole: x.clientRole, content: x.content, rating: x.rating })),
     email: profile.email,
     phone: profile.phone,
     availableForHire: true,

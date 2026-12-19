@@ -48,6 +48,7 @@ export interface LiveContext {
     issuedDate: string;
     topic?: string | null;
   }[];
+  testimonials?: { clientName: string; clientRole?: string | null; content: string; rating?: number }[];
   bankAccounts?: Array<string | { bankName: string; accountNumber: string; accountHolder: string }>;
 }
 
@@ -127,6 +128,12 @@ export function buildCloudPrompt(
       : []),
     ...(ctx.products && ctx.products.length
       ? [`Digital products: ${ctx.products.map((p) => `${p.title}${"slug" in p && p.slug ? ` (/toko/${p.slug})` : ""}${p.priceIdr ? ` (${formatRupiahWithWords(p.priceIdr)})` : ""}${p.priceUsd ? ` ($${p.priceUsd})` : ""}`).join("; ")}.`]
+      : []),
+    ...(ctx.testimonials && ctx.testimonials.length
+      ? [`Testimonials: ${ctx.testimonials.slice(0, 8).map((t) => `${t.clientName}${t.clientRole ? ` (${t.clientRole})` : ""}: ${t.content.slice(0, 180)}`).join("; ")}.`]
+      : []),
+    ...(ctx.testimonials && ctx.testimonials.length
+      ? [`Testimonials: ${ctx.testimonials.slice(0, 8).map((t) => `${t.clientName}${t.clientRole ? ` (${t.clientRole})` : ""}: ${t.content.slice(0, 180)}`).join("; ")}.`]
       : []),
     ...(ctx.bankAccounts && ctx.bankAccounts.length
       ? [`Official payment accounts: ${ctx.bankAccounts.map((b) => (typeof b === "string" ? b : `${b.bankName} ${b.accountNumber} a.n ${b.accountHolder}`)).join("; ")}.`]

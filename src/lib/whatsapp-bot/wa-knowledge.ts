@@ -4,12 +4,14 @@ import {
   getProducts,
   getProjects,
   getArticles,
+  getCertificates,
+  getTestimonials,
 } from "@/lib/actions";
 import { getStoreConfig, getOrderByInvoice } from "@/lib/order-actions";
 import { DEFAULT_STORE_CONFIG } from "@/lib/store-config";
 import { getWABotConfig } from "./wa-storage";
 import type { WABotConfig, WAKnowledgeFAQ } from "./wa-types";
-import type { ProductData, ServiceData, ProjectData, ArticleData } from "@/lib/dummy-data";
+import type { ProductData, ServiceData, ProjectData, ArticleData, CertificateData, TestimonialData } from "@/lib/dummy-data";
 import { annotateRupiahPrices, formatRupiahWithWords } from "@/lib/price-words";
 import { isPublished } from "@/lib/public-catalog";
 import { INVOICE_NUMBER_RE } from "@/lib/whatsapp-order";
@@ -31,7 +33,7 @@ export interface CompiledKnowledgeContext {
  * Menggabungkan live database porto (produk, jasa, bank) + custom admin input.
  */
 export async function buildWhatsAppBotKnowledge(): Promise<CompiledKnowledgeContext> {
-  const [profile, services, products, projects, _articles, storeConfig, botConfig] =
+  const [profile, services, products, projects, articles, certificates, testimonials, storeConfig, botConfig] =
     await Promise.all([
       getProfile({ fresh: true }).catch(() => ({
         name: "Sigit Adi Irianto",
@@ -46,7 +48,9 @@ export async function buildWhatsAppBotKnowledge(): Promise<CompiledKnowledgeCont
       getProducts({ fresh: true }).catch((): ProductData[] => []),
       getProjects({ fresh: true }).catch((): ProjectData[] => []),
       getArticles({ fresh: true }).catch((): ArticleData[] => []),
-      getStoreConfig().catch(() => DEFAULT_STORE_CONFIG),
+      getCertificates({ fresh: true }).catch((): CertificateData[] => []),
+      getTestimonials({ fresh: true }).catch((): TestimonialData[] => []),
+      getStoreConfig({ fresh: true }).catch(() => DEFAULT_STORE_CONFIG),
       getWABotConfig(),
     ]);
 
@@ -117,6 +121,11 @@ export async function buildWhatsAppBotKnowledge(): Promise<CompiledKnowledgeCont
     : "• Pembayaran QRIS saat ini sedang dinonaktifkan.";
 
   // Susun System Prompt Komprehensif
+  const projectsText = projects.filter(isPublished).slice(0, 12).map((x, i) => `${i + 1}. *${x.title}*${x.slug ? ` — https://sigitadi.id/proyek/${x.slug}` : ""}`).join("\n") || "Belum ada proyek tampil.";
+  const articlesText = articles.filter(isPublished).slice(0, 12).map((x, i) => `${i + 1}. *${x.title}*${x.slug ? ` — https://sigitadi.id/artikel/${x.slug}` : ""}`).join("\n") || "Belum ada artikel tampil.";
+  const certificatesText = certificates.filter(isPublished).slice(0, 12).map((x, i) => `${i + 1}. *${x.title}* — ${x.issuer} (${x.issuedDate})`).join("\n") || "Belum ada sertifikat tampil.";
+  const testimonialsText = testimonials.filter(isPublished).slice(0, 8).map((x, i) => `${i + 1}. *${x.clientName}*${x.clientRole ? ` (${x.clientRole})` : ""}: ${x.content.slice(0, 180)}`).join("\n") || "Belum ada testimoni tampil.";
+
   const systemPrompt = `
 === IDENTITAS & PERSONA BOT ===
 Nama Bot: ${botConfig.botName || "Sigit AI Assistant"}
@@ -137,8 +146,13 @@ ${botConfig.businessSOP || "Balas secara ramah dan tawarkan bantuan solusi terba
 === KATALOG PRODUK DIGITAL TERBARU ===
 ${productsText}
 
-=== LAYANAN & JASA YANG TERSEDIA ===
-${servicesText}
+=== PROFIL & KONTAK TERBARU ===
+${profile.bio || ""}\nLokasi: ${profile.location || "-"}\nKeahlian: ${(profile.skills || []).join(", ")}\n\n=== LAYANAN & JASA YANG TERSEDIA ===
+${servicesText}\n\n=== PROYEK TERBARU ===
+${projectsText}\n\n=== ARTIKEL TERBARU ===
+${articlesText}\n\n=== SERTIFIKAT TERBARU ===
+${certificatesText}\n\n=== TESTIMONI TERBARU ===
+${testimonialsText}
 (Catatan: Untuk negosiasi dan manajemen proyek jasa terstruktur, klien juga bisa diarahkan ke Agency Hub di https://agency.sigitadi.id)
 
 === REKENING & METODE PEMBAYARAN RESMI ===

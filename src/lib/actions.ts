@@ -1590,21 +1590,22 @@ async function getTestimonialsInternal(includeUnpublished = false, strict = fals
   }
 }
 
-const getTestimonialsCached = cache(async (includeUnpublished: boolean): Promise<TestimonialData[]> => {
+const getTestimonialsCached = cache(async (includeUnpublished: boolean, fresh = false): Promise<TestimonialData[]> => {
   if (includeUnpublished) return getTestimonialsInternal(true, false);
   return getCachedSiteData("testimonials", () => getTestimonialsInternal(false, true), {
     fallback: () => getTestimonialsInternal(false, false),
     lastResort: DUMMY_TESTIMONIALS.filter(isPublished),
+    fresh,
   });
 });
 
 export async function getTestimonials(
-  opts: { includeUnpublished?: boolean } = {}
+  opts: { includeUnpublished?: boolean; fresh?: boolean } = {}
 ): Promise<TestimonialData[]> {
   if (opts.includeUnpublished) {
     await verifyAdmin();
   }
-  return getTestimonialsCached(Boolean(opts.includeUnpublished));
+  return getTestimonialsCached(Boolean(opts.includeUnpublished), Boolean(opts.fresh));
 }
 
 export async function saveTestimonial(data: unknown) {
@@ -2652,14 +2653,15 @@ export async function askSigitBot(
   // Konteks live terpadu: dipakai BOTH jalur lokal (TF-IDF) dan cloud (Gemini/OpenAI/Anthropic)
   let ctx: EngineContext;
   try {
-    const [profile, services, projects, articles, products, certificates, storeConfig] = await Promise.all([
+    const [profile, services, projects, articles, products, certificates, testimonials, storeConfig] = await Promise.all([
       getProfile({ fresh: true }),
       getServices({ fresh: true }),
       getProjects({ fresh: true }),
       getArticles({ fresh: true }),
       getProducts({ fresh: true }).catch(() => []),
       getCertificates({ fresh: true }).catch(() => []),
-      import("@/lib/order-actions").then((m) => m.getStoreConfig()).catch(() => null),
+      getTestimonials({ fresh: true }).catch(() => []),
+      import("@/lib/order-actions").then((m) => m.getStoreConfig({ fresh: true })).catch(() => null),
     ]);
     ctx = {
       ownerName: profile.name,
@@ -2717,6 +2719,12 @@ export async function askSigitBot(
           issuedDate: c.issuedDate,
           topic: lang === "en" ? c.topicEn || c.topic : c.topic,
         })),
+      testimonials: testimonials.filter((t) => t.published).slice(0, PUBLIC_AI_CONTEXT_LIMIT).map((t) => ({
+        clientName: t.clientName,
+        clientRole: lang === "en" ? t.clientRoleEn || t.clientRole : t.clientRole,
+        content: lang === "en" ? t.contentEn || t.content : t.content,
+        rating: t.rating,
+      })),
       bankAccounts: (storeConfig?.bankAccounts || []).filter((b) => b.isActive !== false),
     };
   } catch (err) {

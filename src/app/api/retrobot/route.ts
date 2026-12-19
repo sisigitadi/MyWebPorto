@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getProfile, getServices, getProjects, getArticles, getProducts, getCertificates } from "@/lib/actions";
+import { getProfile, getServices, getProjects, getArticles, getProducts, getCertificates, getTestimonials } from "@/lib/actions";
 import { getStoreConfig } from "@/lib/order-actions";
 import { annotateRupiahPrices } from "@/lib/price-words";
 import { queryAIEngine, detectLanguage, type EngineContext } from "@/lib/ai-engine";
@@ -200,14 +200,15 @@ export async function POST(req: NextRequest) {
   // Konteks live terpadu: portofolio, produk digital, dan rekening toko.
   let ctx: EngineContext;
   try {
-    const [profile, services, projects, articles, products, certificates, storeConfig] = await Promise.all([
+    const [profile, services, projects, articles, products, certificates, testimonials, storeConfig] = await Promise.all([
       getProfile({ fresh: true }),
       getServices({ fresh: true }),
       getProjects({ fresh: true }),
       getArticles({ fresh: true }),
       getProducts({ fresh: true }).catch(() => []),
       getCertificates({ fresh: true }).catch(() => []),
-      getStoreConfig().catch(() => null),
+      getTestimonials({ fresh: true }).catch(() => []),
+      getStoreConfig({ fresh: true }).catch(() => null),
     ]);
     ctx = {
       ownerName: profile.name,
@@ -268,6 +269,12 @@ export async function POST(req: NextRequest) {
           issuedDate: c.issuedDate,
           topic: effectiveLang === "en" ? c.topicEn || c.topic : c.topic,
         })),
+      testimonials: testimonials.filter(isPublished).slice(0, PUBLIC_AI_CONTEXT_LIMIT).map((t) => ({
+        clientName: t.clientName,
+        clientRole: effectiveLang === "en" ? t.clientRoleEn || t.clientRole : t.clientRole,
+        content: effectiveLang === "en" ? t.contentEn || t.content : t.content,
+        rating: t.rating,
+      })),
       bankAccounts: (storeConfig?.bankAccounts || []).filter((b) => b.isActive !== false),
     };
   } catch {
