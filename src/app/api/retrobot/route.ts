@@ -277,7 +277,7 @@ export async function POST(req: NextRequest) {
   // Config efektif (pengaturan admin menimpa env) — di-resolve sekali di luar
   // stream agar key/model konsisten untuk seluruh permintaan ini.
   const cloudCfg = await resolveCloudAIConfig();
-  const cloudEnabled = await isCloudAIConfigEnabled();
+  const cloudEnabled = local.intent !== "out_of_scope" && (await isCloudAIConfigEnabled());
 
   // Saat Cloud AI aktif, SELALU eskalasi ke model cloud — mesin lokal (TF-IDF)
   // hanya dipakai sebagai fallback bila cloud gagal (ditangsi di catch bawah).

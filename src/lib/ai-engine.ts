@@ -151,14 +151,14 @@ const INTENTS: IntentDef[] = [
       const { name, headline } = localized(ctx, lang);
       return lang === "en"
         ? [
-            `Greetings! I'm SigitOS Neural Engine v2.6. Curious about ${name}'s tech stack, featured projects, or looking to collaborate? Fire away, no hallucinations here!`,
-            `Hello there! My machine learning model is ready to answer anything about this portfolio (${headline}), engineering capabilities, or project collaborations. Feel free to ask!`,
-            `System online! I am the MyWebPorto AI assistant. Ask me anything about ${name}'s technical expertise, projects, or services—relaxed vibes, zero ghost bugs.`,
+            `Greetings! I'm SigitOS Neural Engine v2.6. Ask me about ${name}'s profile, services, projects, articles, or store — I stick to what is published on this portfolio.`,
+            `Hello there! My machine learning model is ready to answer questions about this portfolio (${headline}), engineering capabilities, or project collaborations. Feel free to ask!`,
+            `System online! I am the MyWebPorto AI assistant. Ask me about ${name}'s expertise, projects, services, articles, or store.`,
           ]
         : [
-            `Halo! Saya SigitOS Neural Engine v2.6. Penasaran seputar profil, keahlian, proyek, atau mau kerja sama dengan ${name}? Santai saja, tanyakan apa pun!`,
-            `Salam kenal! Model machine learning saya siap menjawab apa saja mengenai portofolio (${headline}), teknologi yang dipakai, atau kolaborasi proyek. Anti-halu dan selalu fokus ke fakta!`,
-            `Sistem online! Saya asisten pintar MyWebPorto. Mau bedah pengalaman teknis, intip proyek keren, atau tanya layanan ${name}? Siap bantu kapan saja!`,
+            `Halo! Saya SigitOS Neural Engine v2.6. Penasaran seputar profil, keahlian, proyek, atau mau kerja sama dengan ${name}? Santai saja, tanyakan seputar isi portofolio ini!`,
+            `Salam kenal! Model machine learning saya siap menjawab pertanyaan mengenai portofolio (${headline}), teknologi yang dipakai, atau kolaborasi proyek. Anti-halu dan selalu fokus ke fakta!`,
+            `Sistem online! Saya asisten pintar MyWebPorto. Mau lihat pengalaman, proyek, artikel, toko, atau layanan ${name}? Saya bantu arahkan.`,
           ];
     },
   },
@@ -182,11 +182,11 @@ const INTENTS: IntentDef[] = [
             ? "Currently focused on ongoing engagements, but open to discuss future collaborations."
             : "Saat ini sedang fokus pada proyek yang berjalan, namun terbuka untuk diskusi kolaborasi mendatang."
           : lang === "en"
-            ? "Open for freelance and full-time inquiries worldwide."
+            ? "Open to freelance and full-time inquiries."
             : "Terbuka untuk kerja sama freelance maupun full-time.";
       if (lang === "en") {
         return [
-          `${name} — ${headline}. ${clampText(bio, 220)}${skillsHint ? ` Core stack: ${skillsHint}.` : ""} Passionate about crafting resilient systems with zero fluff.`,
+          `${name} — ${headline}. ${clampText(bio, 220)}${skillsHint ? ` Core stack: ${skillsHint}.` : ""} `,
           `${name} is the software engineer behind this portfolio, blending nostalgic 90s OS charm with modern high-performance web engineering. ${availability}${
             ctx.location ? ` Based in ${ctx.location}.` : ""
           }`,
@@ -219,12 +219,12 @@ const INTENTS: IntentDef[] = [
       const bullets = skills.map((s) => `• ${s}`).join("\n");
       return lang === "en"
         ? [
-            `Core technical stack of ${name}:\n${bullets}\n\nType 'skills' again or open Profile.exe for the full toolkit. Built for speed and solid backend logic!`,
-            `Featured stack: ${skills.slice(0, 6).join(", ")}. ${name} also ships reactive UI with zero layout shifts and rock-solid backend logic.`,
+            `Core technical stack of ${name}:\n${bullets}\n\nType 'skills' again or open Profile.exe for the full toolkit. `,
+            `Featured stack: ${skills.slice(0, 6).join(", ")}. ${name} also works with the tools listed in this portfolio.`,
           ]
         : [
             `Teknologi inti andalan ${name}:\n${bullets}\n\nKetik 'keahlian' lagi atau buka Profil.exe untuk daftar lengkap. Dibangun untuk performa kencang tanpa lag!`,
-            `Stack unggulan: ${skills.slice(0, 6).join(", ")}. ${name} juga mahir membangun UI reaktif tanpa layout shift dan logika backend yang kokoh.`,
+            `Stack unggulan: ${skills.slice(0, 6).join(", ")}. ${name} juga memakai tools yang tercantum di portofolio ini.`,
           ];
     },
   },
@@ -249,10 +249,10 @@ const INTENTS: IntentDef[] = [
       const numbered = list.map((p, i) => `${i + 1}. ${p.title}`).join("\n");
       return lang === "en"
         ? [
-            `Selected works by ${name}:\n${numbered}\n\nType 'projects' or click Projects.exe on the taskbar to inspect the full catalog! No ghost bugs included.`,
+            `Selected works by ${name}:\n${numbered}\n\nType 'projects' or click Projects.exe on the taskbar to inspect the full catalog! `,
           ]
         : [
-            `Beberapa karya pilihan ${name}:\n${numbered}\n\nKetik 'proyek' di terminal atau klik Proyek.exe di taskbar untuk melihat katalog lengkap! Dirancang rapi dan bebas bug gentayangan.`,
+            `Beberapa karya pilihan ${name}:\n${numbered}\n\nKetik 'proyek' di terminal atau klik Proyek.exe di taskbar untuk melihat katalog lengkap! `,
           ];
     },
   },
@@ -356,10 +356,10 @@ const INTENTS: IntentDef[] = [
     build: (_ctx, lang) =>
       lang === "en"
         ? [
-            `MyWebPorto Concept: Marrying the golden nostalgic aesthetic of 90s desktop operating systems (tactile bevels, CRT monitors, BIOS boot loaders) with cutting-edge 2026 web performance (Next.js 15, GSAP physics, serverless PostgreSQL).`,
+            `MyWebPorto Concept: this portfolio presents itself as a retro desktop: profile, services, projects, certificates, articles, store, terminal, and contact live as separate windows/sections.`,
           ]
         : [
-            `Konsep MyWebPorto: Mengawinkan nostalgia sistem operasi desktop klasik era 90-an (beveled borders, tactile buttons, sound effects, BIOS boot sequence) dengan standar web modern 2026 yang super cepat, zero layout shift, serverless database, dan arsitektur Next.js 15.`,
+            `MyWebPorto menampilkan portofolio ini seperti desktop retro: profil, layanan, proyek, sertifikat, artikel, toko, terminal, dan kontak berada sebagai jendela/bagian tersendiri.`,
           ],
   },
   {
@@ -372,10 +372,10 @@ const INTENTS: IntentDef[] = [
     build: (_ctx, lang) =>
       lang === "en"
         ? [
-            `The MyWebPorto Machine Learning Engine runs directly in-browser using client-side NLP inferencing. It performs real-time tokenization, TF-IDF semantic vector scoring, and intent classification with zero network latency!`,
+            `Machine Learning Engine: I answer from the public catalog published on this portfolio. If a detail is not listed here, I will say so and point you to the relevant section instead of guessing.`,
           ]
         : [
-            `Engine Machine Learning MyWebPorto ini berjalan langsung pada browser (client-side NLP inferencing). Mampu melakukan tokenisasi, pembobotan vektor semantik TF-IDF, serta klasifikasi intent secara real-time tanpa latensi jaringan!`,
+            `Saya menjawab dari katalog publik yang tampil di portofolio ini. Kalau detailnya tidak tercantum, saya akan bilang apa adanya dan mengarahkan ke bagian yang relevan, bukan menebak.`,
           ],
   },
   {
@@ -389,8 +389,8 @@ const INTENTS: IntentDef[] = [
       const prods = ctx.products || [];
       if (prods.length === 0) {
         return lang === "en"
-          ? ["Digital Store (Toko.zip) offers web templates, SaaS starter packs, and digital resources. Explore them directly in the Toko window!"]
-          : ["Toko Digital (Toko.zip) menyediakan template web, starter pack SaaS, dan panduan teknis. Buka jendela Toko untuk melihat katalog lengkap!"];
+          ? ["No products are listed in the catalog I can see right now. Please check the Store section for the current list."]
+          : ["Belum ada produk yang terbaca di katalog saya saat ini. Silakan cek bagian Toko untuk daftar terbarunya."];
       }
       const list = prods
         .slice(0, 5)
@@ -401,8 +401,8 @@ const INTENTS: IntentDef[] = [
         })
         .join("\n");
       return lang === "en"
-        ? [`Featured digital products in Toko.zip:\n${list}\n\nAdd them to your cart or checkout seamlessly!`]
-        : [`Produk digital unggulan di Toko.zip:\n${list}\n\nAnda dapat menambahkannya ke keranjang belanja dan checkout dengan QRIS atau transfer bank!`];
+        ? [`Featured digital products in Toko.zip:\n${list}\n\nOpen the Store section for each product description and its purchase route.`]
+        : [`Produk digital unggulan di Toko.zip:\n${list}\n\nBuka bagian Toko untuk deskripsi tiap produk dan jalur pembeliannya.`];
     },
   },
   {
@@ -416,10 +416,12 @@ const INTENTS: IntentDef[] = [
       const banks = ctx.bankAccounts || [];
       const bankText = banks.length > 0
         ? banks.map((b) => `• Bank ${b.bankName}: *${b.accountNumber}* a.n ${b.accountHolder}`).join("\n")
-        : "• Transfer Bank Resmi: Mandiri, BNI, BSI (Tercantum saat checkout)";
+        : lang === "en"
+          ? "• No payment account is listed in the catalog I can see. Check the Store or Contact section."
+          : "• Belum ada rekening yang terbaca di katalog saya. Cek bagian Toko atau Kontak.";
       return lang === "en"
-        ? [`Official Payment Channels:\n${bankText}\n• Instant QRIS is available directly at checkout\n• International: PayPal & Wise supported.`]
-        : [`Metode Pembayaran Resmi:\n${bankText}\n• Pembayaran instan QRIS tersedia otomatis di jendela Toko\n• Pembayaran internasional dapat melalui PayPal atau Wise.`];
+        ? [`Payment information published on this portfolio:\n${bankText}`]
+        : [`Informasi pembayaran yang tampil di portofolio ini:\n${bankText}`];
     },
   },
   {
@@ -476,6 +478,75 @@ function scoreIntent(tokens: string[], rawInput: string, def: IntentDef): number
   }
 
   return score;
+}
+
+
+const PORTFOLIO_SCOPE_PATTERNS: RegExp[] = [
+  /^(halo|hai|hi|hey|hello|ping|greetings|assalamualaikum)\b/i,
+  /\b(selamat (pagi|siang|sore|malam)|good (morning|afternoon|evening|day)|terima kasih|makasih|thank you|thanks)\b/i,
+  /\b(sigit|sigitadi|mywebporto|sigit_bot|retrobot|portofolio|portfolio|website ini|situs ini|this website|this site)\b/i,
+  /\b(profil|profile|pengalaman|experience|keahlian(?:mu|nya)?|skills?|tech stack|layanan|jasa|services?|proyek|projects?|karya|artikel|articles?|blog|sertifikat|certificates?|narasumber|speaker|toko|store|produk digital|digital products?|kontak|menghubungi(?:mu|nya)?|contact|email|whatsapp|github|linkedin|cv|(?:di)?hire|freelance|kolaborasi|collaborat\w*|invoice|pesanan|order tracking|lacak|pembayaran|payment|rekening|qris)\b/i,
+  /\b(butuh|perlu|mau|ingin|bisa|tolong|bantu|konsultasi|need|want|looking for|can you|help me)\b.{0,60}\b(website|web app|aplikasi|chatbot|audit keamanan|security audit|wazuh|siem|prompt engineering|evaluasi llm|llm evaluation|seo|otomasi|automation|pelatihan|training|narasumber)\b/i,
+  /\b(website|web app|aplikasi|chatbot|audit keamanan|security audit|wazuh|siem|prompt engineering|evaluasi llm|llm evaluation|seo|otomasi|automation|pelatihan|training|narasumber)\b.{0,60}\b(butuh|perlu|mau|ingin|bisa|jasa|layanan|harga|biaya|konsultasi|need|want|price|cost|service)\b/i,
+  /\b(siapa kamu|who are you|ai model|neural engine|model ai|fitur ai|kamu bisa apa|what can you do|menu|bantuan|help)\b/i,
+];
+
+function normalizeScopeText(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+interface CatalogEntry { label: string; path: string; tokens: Set<string> }
+
+function catalogEntries(ctx: EngineContext): CatalogEntry[] {
+  const stop = new Set(["dan","yang","untuk","dengan","dari","pada","the","and","for","with","from","cara","ai"]);
+  const make = (label: string, path: string): CatalogEntry => ({
+    label,
+    path,
+    tokens: new Set(normalizeScopeText(label).split(" ").filter((t) => t.length >= 4 && !stop.has(t))),
+  });
+  return [
+    ...ctx.skills.map((x) => make(x, "/#profil")),
+    ...ctx.services.map((x) => make(x, "/#layanan")),
+    ...(ctx.servicesEn || []).map((x) => make(x, "/#layanan")),
+    ...ctx.projects.map((x) => make(x.title, x.slug ? `/proyek/${x.slug}` : "/#proyek")),
+    ...ctx.articles.map((x) => make(x.title, x.slug ? `/artikel/${x.slug}` : "/#artikel")),
+    ...(ctx.products || []).map((x) => make(x.title, x.slug ? `/toko/${x.slug}` : "/#toko")),
+    ...(ctx.certificates || []).map((x) => make(x.title, "/#sertifikat")),
+  ].filter((x) => x.label.trim());
+}
+
+function matchedCatalogEntry(input: string, ctx: EngineContext): CatalogEntry | null {
+  const normalized = ` ${normalizeScopeText(input)} `;
+  let best: CatalogEntry | null = null;
+  let bestHits = 0;
+  for (const entry of catalogEntries(ctx)) {
+    if (normalized.includes(` ${normalizeScopeText(entry.label)} `)) return entry;
+    const hits = [...entry.tokens].filter((t) => normalized.includes(` ${t} `)).length;
+    if (hits > bestHits) { best = entry; bestHits = hits; }
+  }
+  return bestHits >= 2 ? best : null;
+}
+
+/** True hanya untuk isi/tujuan portofolio; teknologi umum tanpa kaitan katalog tetap di luar scope. */
+export function isPortfolioQuestion(input: string, ctx: EngineContext): boolean {
+  const text = input.trim();
+  if (PORTFOLIO_SCOPE_PATTERNS.some((p) => p.test(text))) return true;
+  const entry = matchedCatalogEntry(text, ctx);
+  if (!entry) return false;
+  // Judul katalog persis adalah pertanyaan tentang isi web ini.
+  return normalizeScopeText(text).includes(normalizeScopeText(entry.label));
+}
+
+export function portfolioScopeRedirect(input: string, ctx: EngineContext, lang: "id" | "en"): string {
+  const entry = matchedCatalogEntry(input, ctx);
+  const hint = entry
+    ? lang === "en"
+      ? ` The closest thing published here is “${entry.label}” (${entry.path}).`
+      : ` Yang paling dekat di web ini: “${entry.label}” (${entry.path}).`
+    : "";
+  return lang === "en"
+    ? `That one lives outside this portfolio, so I won't improvise an answer.${hint} Ask me about the profile, services, projects, articles, store, or contact instead.`
+    : `Yang itu di luar portofolio ini, jadi saya tidak akan mengarang jawaban.${hint} Tanyakan profil, layanan, proyek, artikel, toko, atau kontak saja — di situ saya bisa bantu dengan data yang benar-benar tampil.`;
 }
 
 // Detect language of the query based on lexical tokens and characteristic patterns
@@ -555,6 +626,14 @@ export function queryAIEngine(
   const lang = detectLanguage(cleanInput, preferredLang);
   const tokens = tokenize(cleanInput);
 
+  if (!isPortfolioQuestion(cleanInput, ctx)) {
+    return {
+      text: portfolioScopeRedirect(cleanInput, ctx, lang),
+      intent: "out_of_scope",
+      confidence: 1,
+    };
+  }
+
   let bestMatch: IntentDef | null = null;
   let bestScore = 0;
 
@@ -577,19 +656,11 @@ export function queryAIEngine(
     };
   }
 
-  // Fallback generation: synthesize smart contextual answer dari data live (fokus dan anti-halu)
-  const { name, headline } = localized(ctx, lang);
-  const topSkills = ctx.skills.slice(0, 3).join(", ");
-  if (lang === "en") {
-    return {
-      text: `[SigitOS AI]: I analyzed "${cleanInput}". To keep answers focused and avoid hallucinating outside context, I specialize in ${name}'s portfolio (${headline}${topSkills ? `, stack: ${topSkills}` : ""}). Try asking about "skills", "projects", "services", or "contact" channels!`,
-      intent: "general_synthesis",
-      confidence: 0.5,
-    };
-  }
+  // Dalam scope tetapi tidak ada intent lokal yang cukup: cloud boleh
+  // menjawab dari katalog; bila cloud mati, arahkan ke bagian web yang ada.
   return {
-    text: `[SigitOS AI]: Saya menganalisis input "${cleanInput}". Agar tetap fokus dan tidak halu keluar konteks, saya berspesialisasi pada portofolio ${name} (${headline}${topSkills ? `, keahlian: ${topSkills}` : ""}). Anda dapat menanyakan tentang "keahlian", "proyek", "layanan", atau "kontak"!`,
-    intent: "general_synthesis",
+    text: portfolioScopeRedirect(cleanInput, ctx, lang),
+    intent: "portfolio_redirect",
     confidence: 0.5,
   };
 }

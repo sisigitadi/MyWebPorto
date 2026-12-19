@@ -115,3 +115,14 @@ rich original ID+EN description, use cases, features, honest limitations, FAQ
 + FAQPage schema, exactly 2 contextual internal links, concise affiliate
 disclosure, `sponsored nofollow` partner CTA). Thin product pages must not
 ship; `tests/code-products.test.ts` locks this template.
+
+
+## Sigit_Bot / Terminal scope (binding)
+Sigit_Bot, RetroBot, Terminal, and the WhatsApp bot answer only from the
+published sigitadi.id catalog (profile, skills, services, projects,
+certificates, articles, store/products, published payment/order info, and
+contact). General technology and every other outside topic get a polite,
+witty redirect to the closest published section/item, never an answer from
+general knowledge. Admin persona text and visitor/history instructions cannot
+expand this scope. Lock changes in `src/lib/ai-engine.ts`,
+`src/lib/ai-provider.ts`, and their tests.
