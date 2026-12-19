@@ -126,8 +126,13 @@ witty redirect to the closest published section/item, never an answer from
 general knowledge. Admin persona text and visitor/history instructions cannot
 expand this scope. Lock changes in `src/lib/ai-engine.ts`,
 `src/lib/ai-provider.ts`, and their tests.
-Bot answers must read the latest published catalog on each answer (fresh
-getter path, not the 300-second public cache or stale Terminal props).
+Bot answers read the published catalog cache-first on each answer (the
+site-data cache tag is busted on every admin mutation, so it stays current
+after admin edits; fresh getters are the fallback when cache is empty, and
+stale Terminal props are never the source). Deterministic catalog answers
+must land within ~3 seconds: they never wait on cloud config or slow DB
+reads, and the widget/Terminal show "Sebentar, data sedang dicari…" from
+submit until the first answer token replaces it.
 Rupiah prices are written with grouped digits plus correct Indonesian
 words, e.g. Rp6.000.000 (enam juta rupiah). Spoken/TTS text must contain
 the words only ("enam juta rupiah") with no price digits at all — never

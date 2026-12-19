@@ -48,14 +48,15 @@ async function timeoutValue<T>(p: Promise<T>, ms: number, fallback: T): Promise<
   return Promise.race([p.catch(() => fallback), new Promise<T>((r) => setTimeout(() => r(fallback), ms))]);
 }
 
-async function freshOrCached<T>(fresh: Promise<T>, cached: () => Promise<T>, fallback: T): Promise<T> {
-  // Anggaran latensi bot maks ~3 detik: fresh dibatasi 1,8 dtk (data-cache
-  // sendiri membatasi baca segar 1,5 dtk lalu jatuh ke last-good), jalur
-  // cache 0,9 dtk. Jawaban katalog deterministik tidak boleh menggantung
-  // menunggu DB lambat.
-  const value = await timeoutValue(fresh, 1800, fallback);
+async function cachedOrFresh<T>(cached: () => Promise<T>, fresh: () => Promise<T>, fallback: T): Promise<T> {
+  // Anggaran latensi bot maks ~3 detik, prioritas cache: baca segar 8 getter
+  // paralel membuat pool DB (max 2) antre dan jawaban katalog deterministik
+  // terukur 3,1-4,2 dtk live. Cache data publik dibuang (tag site-data)
+  // setiap mutasi admin, jadi cache-first tetap mutakhir sesudah edit admin;
+  // fresh hanya bila cache kosong/gagal, keduanya dibatasi waktu.
+  const value = await timeoutValue(cached(), 900, fallback);
   const empty = Array.isArray(value) ? value.length === 0 : !value;
-  return empty ? timeoutValue(cached(), 900, fallback) : value;
+  return empty ? timeoutValue(fresh(), 1500, fallback) : value;
 }
 
 function appContextLine(app: string, lang: "id" | "en"): string {
@@ -90,7 +91,7 @@ export async function POST(req: NextRequest) {
   // widget client sudah di-return null (spec §5: client gate saja tidak
   // cukup). Diletakkan paling atas (sebelum parsing body & rate-limit) agar
   // penolakan murah dan cepat.
-  const features = await timeoutValue(resolveFeatures(), 1200, { enable_terminal: true } as Awaited<ReturnType<typeof resolveFeatures>>);
+  const features = await timeoutValue(resolveFeatures(), 700, { enable_terminal: true } as Awaited<ReturnType<typeof resolveFeatures>>);
   if (!features.enable_terminal) {
     return NextResponse.json(
       { error: "Fitur terminal sedang dinonaktifkan." },
@@ -187,10 +188,10 @@ export async function POST(req: NextRequest) {
   // Dahulukan config cloud sebelum query invoice/FAQ/katalog fresh:
   // query settings yang antre di belakang katalog adalah penyebab
   // config_timeout. Dengan cache instance, await ini biasanya instan.
-  // Anggaran maks 1,2 dtk di titik ini: jawaban deterministik lokal tidak
+  // Anggaran maks 0,5 dtk di titik ini: jawaban deterministik lokal tidak
   // boleh menunggu config cloud sampai 8 dtk; sisa resolve hanya ditunggu
   // penuh bila pertanyaan memang akan dieskalasi ke cloud (di bawah).
-  let cloudCfgResult = await timeoutValue(cloudCfgPromise, 1200, null);
+  let cloudCfgResult = await timeoutValue(cloudCfgPromise, 500, null);
 
   // 1. Cek Deteksi Nomor Invoice / Lacak Pesanan Langsung
   const invoiceReply = await timeoutValue(detectAndLookupInvoice(text), 1500, null);
@@ -220,7 +221,7 @@ export async function POST(req: NextRequest) {
   }
 
   // 2. Cek Jawaban Instan dari FAQ Kustom Admin
-  const faqs = await timeoutValue(getWhatsAppBotFaqs(), 1200, []);
+  const faqs = await timeoutValue(getWhatsAppBotFaqs(), 600, []);
   if (faqs.length) {
     const directFAQ = findDirectFAQMatch(text, faqs);
     if (directFAQ) {
@@ -257,14 +258,14 @@ export async function POST(req: NextRequest) {
   let ctx: EngineContext;
   try {
     const [profile, services, projects, articles, products, certificates, testimonials, storeConfig] = await Promise.all([
-      timeoutValue(getProfile({ fresh: true }), 1800, { name: "Sigit Adi Irianto", headline: "Artificial Intelligence | Cybersecurity", bio: "", location: "Jakarta, Indonesia", email: "x@sigitadi.id", availableForHire: true, skills: [] } as unknown as Awaited<ReturnType<typeof getProfile>>),
-      freshOrCached(getServices({ fresh: true }), () => getServices(), []),
-      freshOrCached(getProjects({ fresh: true }), () => getProjects(), []),
-      freshOrCached(getArticles({ fresh: true }), () => getArticles(), []),
-      freshOrCached(getProducts({ fresh: true }), () => getProducts(), []).catch(() => []),
-      freshOrCached(getCertificates({ fresh: true }), () => getCertificates(), []).catch(() => []),
-      freshOrCached(getTestimonials({ fresh: true }), () => getTestimonials(), []).catch(() => []),
-      freshOrCached(getStoreConfig({ fresh: true }), () => getStoreConfig(), null),
+      cachedOrFresh(() => getProfile(), () => getProfile({ fresh: true }), { name: "Sigit Adi Irianto", headline: "Artificial Intelligence | Cybersecurity", bio: "", location: "Jakarta, Indonesia", email: "x@sigitadi.id", availableForHire: true, skills: [] } as unknown as Awaited<ReturnType<typeof getProfile>>),
+      cachedOrFresh(() => getServices(), () => getServices({ fresh: true }), []),
+      cachedOrFresh(() => getProjects(), () => getProjects({ fresh: true }), []),
+      cachedOrFresh(() => getArticles(), () => getArticles({ fresh: true }), []),
+      cachedOrFresh(() => getProducts(), () => getProducts({ fresh: true }), []).catch(() => []),
+      cachedOrFresh(() => getCertificates(), () => getCertificates({ fresh: true }), []).catch(() => []),
+      cachedOrFresh(() => getTestimonials(), () => getTestimonials({ fresh: true }), []).catch(() => []),
+      cachedOrFresh(() => getStoreConfig(), () => getStoreConfig({ fresh: true }), null),
     ]);
     ctx = {
       ownerName: profile.name,
