@@ -2726,6 +2726,7 @@ export async function askSigitBot(
   }
 
   const local = queryAIEngine(cleanInput, ctx, lang);
+  if (local.intent === "out_of_scope") return { ...local, source: "local" };
   // Config efektif (pengaturan admin > env) — resolve sekali untuk kedua cek.
   const cloudCfg = await resolveCloudAIConfig();
   if (cloudCfg.provider === "off" || isPlaceholderKey(cloudCfg.apiKey)) {
