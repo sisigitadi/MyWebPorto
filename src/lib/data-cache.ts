@@ -134,14 +134,14 @@ export async function getCachedSiteData<T>(
 
   if (options.fresh) {
     try {
-      const value = await withTimeout(loadStrict(), Math.min(timeoutMs, 2_500), name);
+      const value = await withTimeout(loadStrict(), Math.min(timeoutMs, 1_500), name);
       rememberLastGood(key, value);
       return value;
     } catch (err) {
       console.warn(`Baca segar "${name}" gagal, memakai last-good/fallback:`, err instanceof Error ? err.message : err);
       const last = getLastGood<T>(key);
       if (last !== undefined) return last;
-      try { return await withTimeout(options.fallback(), options.fallbackTimeoutMs ?? SITE_DATA_FALLBACK_TIMEOUT_MS, `${name}:fallback`); }
+      try { return await withTimeout(options.fallback(), Math.min(options.fallbackTimeoutMs ?? SITE_DATA_FALLBACK_TIMEOUT_MS, 700), `${name}:fallback`); }
       catch { return options.lastResort; }
     }
   }

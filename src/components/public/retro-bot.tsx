@@ -39,6 +39,7 @@ import { playOS } from "@/lib/os-sound";
 import { RetroBotAvatar, type RetroBotMood } from "./retro-bot-avatar";
 import { MiniMarkdown } from "./mini-markdown";
 import { detectLanguage } from "@/lib/ai-engine";
+import { answerFromSnapshot, refreshBotSnapshot } from "@/lib/bot-snapshot";
 
 type Source = "local" | "cloud" | null;
 
@@ -447,6 +448,14 @@ export function RetroBot() {
   );
 
   /** Kirim pertanyaan ke /api/retrobot dan konsumsi SSE. */
+  useEffect(() => {
+    void refreshBotSnapshot();
+    const onOnline = () => void refreshBotSnapshot();
+    window.addEventListener("online", onOnline);
+    const id = window.setInterval(() => void refreshBotSnapshot(), 5 * 60_000);
+    return () => { window.removeEventListener("online", onOnline); window.clearInterval(id); };
+  }, []);
+
   const sendMessage = useCallback(
     async (raw: string) => {
       const text = raw.trim().slice(0, 500);
@@ -609,9 +618,9 @@ export function RetroBot() {
               m.id === botId
                 ? {
                   ...m,
-                  text: isInputEn
+                  text: answerFromSnapshot(text, inputLang) || (isInputEn
                     ? "I couldn't reach the AI assistant right now. Try asking about skills, projects, services, or contact."
-                    : t.retrobot_offline,
+                    : t.retrobot_offline),
                   source: "local",
                 }
                 : m
@@ -628,9 +637,9 @@ export function RetroBot() {
             m.id === botId
               ? {
                 ...m,
-                text: isInputEn
+                text: answerFromSnapshot(text, inputLang) || (isInputEn
                   ? "I couldn't reach the AI assistant right now. Try asking about skills, projects, services, or contact."
-                  : t.retrobot_offline,
+                  : t.retrobot_offline),
                 streaming: false,
                 source: "local",
               }
