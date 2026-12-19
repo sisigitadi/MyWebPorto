@@ -141,8 +141,7 @@ export async function getCachedSiteData<T>(
       console.warn(`Baca segar "${name}" gagal, memakai last-good/fallback:`, err instanceof Error ? err.message : err);
       const last = getLastGood<T>(key);
       if (last !== undefined) return last;
-      try { return await withTimeout(options.fallback(), Math.min(options.fallbackTimeoutMs ?? SITE_DATA_FALLBACK_TIMEOUT_MS, 700), `${name}:fallback`); }
-      catch { return options.lastResort; }
+      return getCachedSiteData(name, loadStrict, { ...options, fresh: false });
     }
   }
 

@@ -47,6 +47,12 @@ async function timeoutValue<T>(p: Promise<T>, ms: number, fallback: T): Promise<
   return Promise.race([p.catch(() => fallback), new Promise<T>((r) => setTimeout(() => r(fallback), ms))]);
 }
 
+async function freshOrCached<T>(fresh: Promise<T>, cached: () => Promise<T>, fallback: T): Promise<T> {
+  const value = await timeoutValue(fresh, 4000, fallback);
+  const empty = Array.isArray(value) ? value.length === 0 : !value;
+  return empty ? timeoutValue(cached(), 4000, fallback) : value;
+}
+
 function appContextLine(app: string, lang: "id" | "en"): string {
   const known: Record<string, string> = {
     profil: lang === "en" ? "Profile" : "Profil",
@@ -209,13 +215,13 @@ export async function POST(req: NextRequest) {
   try {
     const [profile, services, projects, articles, products, certificates, testimonials, storeConfig] = await Promise.all([
       timeoutValue(getProfile({ fresh: true }), 4000, { name: "Sigit Adi Irianto", headline: "Artificial Intelligence | Cybersecurity", bio: "", location: "Jakarta, Indonesia", email: "x@sigitadi.id", availableForHire: true, skills: [] } as unknown as Awaited<ReturnType<typeof getProfile>>),
-      timeoutValue(getServices({ fresh: true }), 4000, []),
-      timeoutValue(getProjects({ fresh: true }), 4000, []),
-      timeoutValue(getArticles({ fresh: true }), 4000, []),
-      timeoutValue(getProducts({ fresh: true }), 4000, []).catch(() => []),
-      timeoutValue(getCertificates({ fresh: true }), 4000, []).catch(() => []),
-      timeoutValue(getTestimonials({ fresh: true }), 4000, []).catch(() => []),
-      timeoutValue(getStoreConfig({ fresh: true }), 4000, null),
+      freshOrCached(getServices({ fresh: true }), () => getServices(), []),
+      freshOrCached(getProjects({ fresh: true }), () => getProjects(), []),
+      freshOrCached(getArticles({ fresh: true }), () => getArticles(), []),
+      freshOrCached(getProducts({ fresh: true }), () => getProducts(), []).catch(() => []),
+      freshOrCached(getCertificates({ fresh: true }), () => getCertificates(), []).catch(() => []),
+      freshOrCached(getTestimonials({ fresh: true }), () => getTestimonials(), []).catch(() => []),
+      freshOrCached(getStoreConfig({ fresh: true }), () => getStoreConfig(), null),
     ]);
     ctx = {
       ownerName: profile.name,

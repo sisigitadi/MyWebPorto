@@ -717,7 +717,7 @@ export function queryAIEngine(
   }
 
   const exact = matchedCatalogEntry(cleanInput, ctx);
-  if (exact && normalizeScopeText(cleanInput).includes(normalizeScopeText(exact.label))) {
+  if (exact) {
     const detail = exact.detail ? ` Harganya ${exact.detail}.` : "";
     return { text: lang === "en" ? `“${exact.label}” is listed in this portfolio.${detail}\n\nDirect link: https://sigitadi.id${exact.path}` : `“${exact.label}” tercatat di portofolio ini.${detail}\n\nLihat langsung: https://sigitadi.id${exact.path}`, intent: "catalog_item", confidence: 1 };
   }
