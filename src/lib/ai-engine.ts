@@ -395,11 +395,10 @@ const INTENTS: IntentDef[] = [
           : ["Belum ada produk yang terbaca di katalog saya saat ini. Silakan cek bagian Toko untuk daftar terbarunya."];
       }
       const list = prods
-        .slice(0, 5)
         .map((p) => {
           const title = lang === "en" && p.titleEn ? p.titleEn : p.title;
           const price = lang === "en" && p.priceUsd ? `$${p.priceUsd}` : p.priceIdr ? formatRupiahWithWords(p.priceIdr) : "Tersedia";
-          return `• ${title} (${price})`;
+          return `• ${title} — ${price}\n  https://sigitadi.id${p.slug ? `/toko/${p.slug}` : "/toko"}`;
         })
         .join("\n");
       return lang === "en"
@@ -717,7 +716,12 @@ export function queryAIEngine(
     };
   }
 
-  const fuzzy = fuzzyCatalogEntry(cleanInput, ctx);
+  const exact = matchedCatalogEntry(cleanInput, ctx);
+  if (exact && normalizeScopeText(cleanInput).includes(normalizeScopeText(exact.label))) {
+    const detail = exact.detail ? ` Harganya ${exact.detail}.` : "";
+    return { text: lang === "en" ? `“${exact.label}” is listed in this portfolio.${detail}\n\nDirect link: https://sigitadi.id${exact.path}` : `“${exact.label}” tercatat di portofolio ini.${detail}\n\nLihat langsung: https://sigitadi.id${exact.path}`, intent: "catalog_item", confidence: 1 };
+  }
+  const fuzzy = exact ? null : fuzzyCatalogEntry(cleanInput, ctx);
   if (fuzzy) {
     const detail = fuzzy.entry.detail ? ` Harganya ${fuzzy.entry.detail}.` : "";
     return {
