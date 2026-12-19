@@ -12,7 +12,8 @@ menyebut dokumen ini dan menjalankan tes tersebut sebelum merge.
   sudah deskriptif. Slug yang sudah masuk antrean GSC jangan diganti tanpa
   redirect permanen.
 - `title`/`titleEn` nama brand; kategori spesifik dan pendek, bukan “Produk Digital”
-  (contoh: `VPS & Server`, bukan “VPS dan Infrastruktur Server”).
+  (contoh: `Server`, bukan “VPS dan Infrastruktur Server”). Kategori
+  masa depan wajib sederhana, satu atau dua kata saja.
 - Gambar resmi penjual, harga dicek pada hari publish, link affiliate resmi
   dari member area (bukan link katalog biasa, bukan checkout langsung).
 
