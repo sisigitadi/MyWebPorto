@@ -109,6 +109,13 @@ describe("code products affiliate", () => {
     expect(page).toContain("seoContent.metaTitle");
     expect(page).toContain("seoContent?.metaDescription");
     expect(page).toContain('"FAQPage"');
+    // Detail affiliate: tanpa tombol/modal keranjang, heading terkait kontras,
+    // label Beli Langsung tidak membungkus dua baris.
+    expect(detail).toContain("const enableStoreCart = enableStoreCartFlag && !isAffiliateLike");
+    expect(detail).toContain("if (isAffiliateLike) setIsOpen(false)");
+    expect(detail).toContain('bg-[var(--vt-card)] border border-border px-3 py-2');
+    const catalog = readFileSync("src/components/public/products-catalog-content.tsx", "utf8");
+    expect(catalog).toContain('<span className="whitespace-nowrap">{isEn ? "Buy Now" : "Beli Langsung"}</span>');
   });
 
   it("baris DB slug sama menang", () => {
