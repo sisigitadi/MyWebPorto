@@ -20,7 +20,8 @@ describe("code products affiliate", () => {
       expect(p.slug!.length).toBeGreaterThanOrEqual(3);
       expect(p.title.trim().length).toBeGreaterThanOrEqual(3);
       expect(p.titleEn?.trim().length).toBeGreaterThanOrEqual(3);
-      expect(p.category?.trim().length).toBeGreaterThanOrEqual(8);
+      expect(p.category?.trim().length).toBeGreaterThanOrEqual(3);
+      expect(p.category?.trim().split(/\s+/).length).toBeLessThanOrEqual(2);
       expect(p.thumbnailUrl).toMatch(/^https:\/\//);
       expect(p.priceAmount).toBeGreaterThan(0);
       expect(p.priceFormatted).toMatch(/^Rp[\d.]+/);
