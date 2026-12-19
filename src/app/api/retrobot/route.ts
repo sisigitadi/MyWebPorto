@@ -180,6 +180,11 @@ export async function POST(req: NextRequest) {
     ),
   ]);
 
+  // Dahulukan config cloud sebelum query invoice/FAQ/katalog fresh:
+  // query settings yang antre di belakang katalog adalah penyebab
+  // config_timeout. Dengan cache instance, await ini biasanya instan.
+  const cloudCfgResult = await cloudCfgPromise;
+
   // 1. Cek Deteksi Nomor Invoice / Lacak Pesanan Langsung
   const invoiceReply = await timeoutValue(detectAndLookupInvoice(text), 3000, null);
   if (invoiceReply) {
@@ -329,7 +334,7 @@ export async function POST(req: NextRequest) {
   // Config efektif (pengaturan admin menimpa env) dari promise paralel di
   // atas — satu resolve untuk cek enabled DAN panggilan cloud, agar
   // key/model konsisten dan tidak ada resolve kedua yang timeout sendiri.
-  const { cfg: cloudCfg, timedOut: cloudConfigTimedOut } = await cloudCfgPromise;
+  const { cfg: cloudCfg, timedOut: cloudConfigTimedOut } = cloudCfgResult;
   const cloudConfigured = cloudCfg.provider !== "off" && !isPlaceholderKey(cloudCfg.apiKey);
   const cloudReason = cloudConfigTimedOut
     ? "config_timeout"
