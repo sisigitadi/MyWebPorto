@@ -17,7 +17,7 @@ export const CODE_PRODUCTS: ProductData[] = [
     priceFormatted: "Rp97.000 sekali bayar",
     priceAmount: 97000,
     badge: "Rekomendasi afiliasi — belum saya uji sendiri",
-    category: "Tools AI untuk Konten UMKM",
+    category: "AI Tools",
     stock: null,
     gallery: [],
     thumbnailUrl:
@@ -77,7 +77,7 @@ export const CODE_PRODUCTS: ProductData[] = [
     priceFormatted: "Rp97.000 sekali bayar",
     priceAmount: 97000,
     badge: "Rekomendasi afiliasi — belum saya uji sendiri",
-    category: "Tools AI untuk Konten UMKM",
+    category: "AI Tools",
     stock: null,
     gallery: [],
     thumbnailUrl:
@@ -256,7 +256,12 @@ export const CODE_PRODUCTS: ProductData[] = [
 export function mergeCodeProducts(products: ProductData[]): ProductData[] {
   const normalized = products.map((p) => ({
     ...p,
-    category: (p.category === "VPS dan Infrastruktur Server" || p.category === "VPS & Server") ? "Server" : p.category,
+    category:
+      p.category === "VPS dan Infrastruktur Server" || p.category === "VPS & Server"
+        ? "Server"
+        : p.category === "Tools AI untuk Konten UMKM"
+          ? "AI Tools"
+          : p.category,
     customButtonLabel:
       p.purchaseType === "affiliate" && p.customButtonLabel === "Beli Langsung"
         ? "Beli"
