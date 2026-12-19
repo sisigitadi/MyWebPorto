@@ -49,7 +49,9 @@ export function ProductDetailContent({
   const { language } = useTranslation();
   const { addItem, buyNow, totalCount, setIsOpen } = useCart();
 
-  const enableStoreCart = useFeature("enable_store_cart");
+  const enableStoreCartFlag = useFeature("enable_store_cart");
+  const isAffiliateLike = product.purchaseType === "affiliate" || product.purchaseType === "external" || product.purchaseType === "referral";
+  const enableStoreCart = enableStoreCartFlag && !isAffiliateLike;
 
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -69,6 +71,10 @@ export function ProductDetailContent({
   const [copiedCoupon, setCopiedCoupon] = useState(false);
   const [adminPhone, setAdminPhone] = useState(product.customWhatsapp || profile?.phone || "");
   const [storeConfig, setStoreConfig] = useState<StoreConfig | null>(null);
+
+  useEffect(() => {
+    if (isAffiliateLike) setIsOpen(false);
+  }, [isAffiliateLike, setIsOpen]);
 
   useEffect(() => {
     getStoreConfig()
@@ -281,9 +287,9 @@ export function ProductDetailContent({
                         href={product.ctaUrl}
                         target="_blank"
                         rel="noopener noreferrer nofollow sponsored"
-                        className="vt-btn vt-btn-pink w-full justify-center items-center gap-2 py-3 px-4 text-xs font-bold font-mono text-white hover:brightness-110 cursor-pointer shadow-md flex"
+                        className="vt-btn vt-btn-pink w-full justify-center items-center gap-2 py-3 px-4 text-xs font-bold font-mono text-white hover:brightness-110 cursor-pointer shadow-md flex whitespace-nowrap"
                       >
-                        <ExternalLink className="h-4 w-4" />
+                        <ExternalLink className="h-4 w-4 shrink-0" />
                         <span>
                           {product.purchaseType === "affiliate"
                             ? isEn ? "BUY NOW" : "BELI LANGSUNG"
@@ -513,8 +519,8 @@ export function ProductDetailContent({
         {/* Related Products from Store (Internal Linking) */}
         {relatedProducts.length > 0 && (
           <div className="pt-2 space-y-3">
-            <h2 className="text-sm font-mono font-bold text-foreground flex items-center gap-2 border-b border-border/60 pb-2">
-              <Package className="h-4 w-4 text-primary" />
+            <h2 className="text-sm font-mono font-bold text-[var(--vt-ink)] bg-[var(--vt-card)] border border-border px-3 py-2 flex items-center gap-2">
+              <Package className="h-4 w-4 text-[var(--vt-blue)] shrink-0" />
               <span>{isEn ? "Other Digital Products" : "Produk Digital Lainnya"}</span>
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -568,9 +574,9 @@ export function ProductDetailContent({
               href={product.ctaUrl}
               target="_blank"
               rel="noopener noreferrer nofollow sponsored"
-              className="vt-btn vt-btn-pink min-h-[44px] px-3.5 text-xs font-bold font-mono text-white flex items-center gap-1.5 cursor-pointer shadow-md"
+              className="vt-btn vt-btn-pink min-h-[44px] px-3.5 text-xs font-bold font-mono text-white flex items-center gap-1.5 cursor-pointer shadow-md whitespace-nowrap shrink-0"
             >
-              <span>
+              <span className="whitespace-nowrap">
                 {product.purchaseType === "affiliate"
                   ? isEn ? "BUY NOW" : "BELI LANGSUNG"
                   : product.customButtonLabel ||
