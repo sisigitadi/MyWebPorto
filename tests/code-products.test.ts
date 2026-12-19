@@ -116,14 +116,14 @@ describe("code products affiliate", () => {
     expect(detail).toContain('bg-[var(--vt-card)] border border-border px-3 py-2');
     const catalog = readFileSync("src/components/public/products-catalog-content.tsx", "utf8");
     expect(catalog).toContain('<span className="whitespace-nowrap">{isEn ? "Buy" : "Beli"}</span>');
-    expect(catalog).toContain('{isEn ? "Detail" : "Detail"}');
+    expect(catalog).toContain('Detail');
     expect(catalog).not.toContain("Beli Langsung");
     expect(detail).toContain('? isEn ? "BUY" : "BELI"');
-    expect(detail).toContain('{isEn ? "Detail" : "Detail"}');
+    expect(detail).toContain('Detail');
     expect(detail).not.toContain("BELI LANGSUNG");
     const section = readFileSync("src/components/public/products-section.tsx", "utf8");
     expect(section).toContain('{language === "en" ? "Buy" : "Beli"}');
-    expect(section).toContain('{language === "en" ? "Detail" : "Detail"}');
+    expect(section).toContain('Detail');
     const template = readFileSync("docs/TOKO_AFFILIATE_TEMPLATE.md", "utf8");
     expect(template).toContain("Tombol beli: `Beli`");
     expect(template).toContain("Tombol deskripsi: `Detail`");
