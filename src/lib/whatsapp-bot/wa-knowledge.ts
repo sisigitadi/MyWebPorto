@@ -4,12 +4,15 @@ import {
   getProducts,
   getProjects,
   getArticles,
+  getCertificates,
+  getTestimonials,
 } from "@/lib/actions";
 import { getStoreConfig, getOrderByInvoice } from "@/lib/order-actions";
 import { DEFAULT_STORE_CONFIG } from "@/lib/store-config";
 import { getWABotConfig } from "./wa-storage";
 import type { WABotConfig, WAKnowledgeFAQ } from "./wa-types";
-import type { ProductData, ServiceData, ProjectData, ArticleData } from "@/lib/dummy-data";
+import type { ProductData, ServiceData, ProjectData, ArticleData, CertificateData, TestimonialData } from "@/lib/dummy-data";
+import { annotateRupiahPrices, formatRupiahWithWords } from "@/lib/price-words";
 import { isPublished } from "@/lib/public-catalog";
 import { INVOICE_NUMBER_RE } from "@/lib/whatsapp-order";
 
@@ -30,9 +33,9 @@ export interface CompiledKnowledgeContext {
  * Menggabungkan live database porto (produk, jasa, bank) + custom admin input.
  */
 export async function buildWhatsAppBotKnowledge(): Promise<CompiledKnowledgeContext> {
-  const [profile, services, products, projects, _articles, storeConfig, botConfig] =
+  const [profile, services, products, projects, articles, certificates, testimonials, storeConfig, botConfig] =
     await Promise.all([
-      getProfile().catch(() => ({
+      getProfile({ fresh: true }).catch(() => ({
         name: "Sigit Adi Irianto",
         headline: "Artificial Intelligence | Cybersecurity",
         bio: "Spesialis pengembangan AI dan rekayasa keamanan siber.",
@@ -41,11 +44,13 @@ export async function buildWhatsAppBotKnowledge(): Promise<CompiledKnowledgeCont
         location: "Jakarta, Indonesia",
         skills: ["AI Trainer & LLM Evaluator", "Cybersecurity", "Wazuh SIEM", "Next.js"],
       })),
-      getServices().catch((): ServiceData[] => []),
-      getProducts().catch((): ProductData[] => []),
-      getProjects().catch((): ProjectData[] => []),
-      getArticles().catch((): ArticleData[] => []),
-      getStoreConfig().catch(() => DEFAULT_STORE_CONFIG),
+      getServices({ fresh: true }).catch((): ServiceData[] => []),
+      getProducts({ fresh: true }).catch((): ProductData[] => []),
+      getProjects({ fresh: true }).catch((): ProjectData[] => []),
+      getArticles({ fresh: true }).catch((): ArticleData[] => []),
+      getCertificates({ fresh: true }).catch((): CertificateData[] => []),
+      getTestimonials({ fresh: true }).catch((): TestimonialData[] => []),
+      getStoreConfig({ fresh: true }).catch(() => DEFAULT_STORE_CONFIG),
       getWABotConfig(),
     ]);
 
@@ -54,7 +59,7 @@ export async function buildWhatsAppBotKnowledge(): Promise<CompiledKnowledgeCont
   const productsText = activeProducts.length
     ? activeProducts
         .map((p, idx) => {
-          const price = p.priceFormatted || "Hubungi Admin";
+          const price = typeof p.priceAmount === "number" && p.priceAmount > 0 ? formatRupiahWithWords(p.priceAmount) : annotateRupiahPrices(p.priceFormatted || "Hubungi Admin");
           const priceEn = p.priceLabelEn ? ` (${p.priceLabelEn})` : "";
           const stock = p.stock !== null && p.stock !== undefined ? ` [Stok: ${p.stock}]` : "";
           const link = p.slug ? `https://sigitadi.id/toko/${p.slug}` : "https://sigitadi.id/#produk";
@@ -116,6 +121,11 @@ export async function buildWhatsAppBotKnowledge(): Promise<CompiledKnowledgeCont
     : "• Pembayaran QRIS saat ini sedang dinonaktifkan.";
 
   // Susun System Prompt Komprehensif
+  const projectsText = projects.filter(isPublished).slice(0, 12).map((x, i) => `${i + 1}. *${x.title}*${x.slug ? ` — https://sigitadi.id/proyek/${x.slug}` : ""}`).join("\n") || "Belum ada proyek tampil.";
+  const articlesText = articles.filter(isPublished).slice(0, 12).map((x, i) => `${i + 1}. *${x.title}*${x.slug ? ` — https://sigitadi.id/artikel/${x.slug}` : ""}`).join("\n") || "Belum ada artikel tampil.";
+  const certificatesText = certificates.filter(isPublished).slice(0, 12).map((x, i) => `${i + 1}. *${x.title}* — ${x.issuer} (${x.issuedDate})`).join("\n") || "Belum ada sertifikat tampil.";
+  const testimonialsText = testimonials.filter(isPublished).slice(0, 8).map((x, i) => `${i + 1}. *${x.clientName}*${x.clientRole ? ` (${x.clientRole})` : ""}: ${x.content.slice(0, 180)}`).join("\n") || "Belum ada testimoni tampil.";
+
   const systemPrompt = `
 === IDENTITAS & PERSONA BOT ===
 Nama Bot: ${botConfig.botName || "Sigit AI Assistant"}
@@ -136,8 +146,13 @@ ${botConfig.businessSOP || "Balas secara ramah dan tawarkan bantuan solusi terba
 === KATALOG PRODUK DIGITAL TERBARU ===
 ${productsText}
 
-=== LAYANAN & JASA YANG TERSEDIA ===
-${servicesText}
+=== PROFIL & KONTAK TERBARU ===
+${profile.bio || ""}\nLokasi: ${profile.location || "-"}\nKeahlian: ${(profile.skills || []).join(", ")}\n\n=== LAYANAN & JASA YANG TERSEDIA ===
+${servicesText}\n\n=== PROYEK TERBARU ===
+${projectsText}\n\n=== ARTIKEL TERBARU ===
+${articlesText}\n\n=== SERTIFIKAT TERBARU ===
+${certificatesText}\n\n=== TESTIMONI TERBARU ===
+${testimonialsText}
 (Catatan: Untuk negosiasi dan manajemen proyek jasa terstruktur, klien juga bisa diarahkan ke Agency Hub di https://agency.sigitadi.id)
 
 === REKENING & METODE PEMBAYARAN RESMI ===
@@ -151,7 +166,7 @@ ${faqsText}
 === ATURAN FORMAT BALASAN WHATSAPP ===
 1. Format teks menggunakan kaidah pesan WhatsApp (gunakan *tebal* untuk kata penting atau angka, bullet points rapi).
 2. Jawaban harus padat, jelas, ramah, dan tidak bertele-tele (maksimal 2-3 paragraf pendek).
-3. Jika penanya bertanya tentang harga atau produk tertentu, berikan harga resmi dan nomor rekening/link checkout yang relevan.
+3. Jika penanya bertanya tentang harga atau produk tertentu, berikan harga resmi dan nomor rekening/link checkout yang relevan. Tulis harga rupiah persis seperti Rp6.000.000 (enam juta rupiah): angka berkelompok plus bacaan kata Bahasa Indonesia yang benar dalam kurung.
 4. Jangan pernah mengarang nomor rekening lain selain yang tertera di atas.
 5. Jika ada pertanyaan teknis yang sangat spesifik atau di luar data di atas, katakan dengan sopan bahwa Anda akan menyampaikan pesan ini langsung ke Mas Sigit.
 `.trim();
@@ -213,7 +228,7 @@ export async function detectAndLookupInvoice(
       `👤 Pemesan: *${order.customerName}*\n` +
       `📅 Tanggal: ${formattedDate}\n` +
       `📦 Item:\n${itemsSummary}\n` +
-      `💰 Total: *${order.currency === "USD" ? "$" : "Rp "}${Number(order.totalAmount).toLocaleString("id-ID")}*\n` +
+      `💰 Total: *${order.currency === "USD" ? `$${Number(order.totalAmount).toLocaleString("id-ID")}` : formatRupiahWithWords(Number(order.totalAmount))}*\n` +
       `📊 Status: *${statusText}*\n\n` +
       (order.status === "pending"
         ? `Silakan lakukan pembayaran ke rekening resmi kami atau kirim bukti transfer di sini agar pesanan segera diproses. Terima kasih!`

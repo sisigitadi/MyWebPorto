@@ -107,15 +107,16 @@ async function getStoreConfigInternal(strict = false): Promise<StoreConfig> {
   }
 }
 
-const getStoreConfigCached = cache(async (): Promise<StoreConfig> =>
+const getStoreConfigCached = cache(async (fresh: boolean): Promise<StoreConfig> =>
   getCachedSiteData("store-config", () => getStoreConfigInternal(true), {
     fallback: () => getStoreConfigInternal(false),
     lastResort: DEFAULT_STORE_CONFIG,
+    fresh,
   })
 );
 
-export async function getStoreConfig(): Promise<StoreConfig> {
-  return getStoreConfigCached();
+export async function getStoreConfig(opts: { fresh?: boolean } = {}): Promise<StoreConfig> {
+  return getStoreConfigCached(Boolean(opts.fresh));
 }
 
 /**

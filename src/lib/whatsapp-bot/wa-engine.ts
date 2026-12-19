@@ -4,12 +4,13 @@ import { submitToGeminiMessages, getGeminiFallbackModels } from "@/lib/ai-provid
 import { submitToOpenAI, type ChatMessage } from "@/lib/ai-openai";
 import { submitToAnthropic } from "@/lib/ai-anthropic";
 import { queryAIEngine, detectLanguage, type EngineContext } from "@/lib/ai-engine";
-import { getProfile, getServices, getProjects, getArticles } from "@/lib/actions";
+import { getProfile, getServices, getProjects, getArticles, getProducts, getCertificates, getTestimonials } from "@/lib/actions";
 import {
   buildWhatsAppBotKnowledge,
   detectAndLookupInvoice,
   findDirectFAQMatch,
 } from "./wa-knowledge";
+import { annotateRupiahPrices } from "@/lib/price-words";
 import { formatForWhatsApp } from "./wa-formatter";
 import { appendWAChatLog } from "./wa-storage";
 import type { WABotSimulateResult } from "./wa-types";
@@ -29,7 +30,7 @@ export async function generateWhatsAppReply(
   // 1. Prioritas Utama: Deteksi Nomor Invoice / Lacak Pesanan
   const rawInvoiceReply = await detectAndLookupInvoice(trimmed);
   if (rawInvoiceReply) {
-    const invoiceReply = formatForWhatsApp(rawInvoiceReply);
+    const invoiceReply = formatForWhatsApp(annotateRupiahPrices(rawInvoiceReply));
     await appendWAChatLog({
       senderPhone,
       senderName,
@@ -53,7 +54,7 @@ export async function generateWhatsAppReply(
   // 3. Cek Jawaban Instan dari FAQ
   const directFAQ = findDirectFAQMatch(trimmed, config.faqs);
   if (directFAQ) {
-    const formattedFaq = formatForWhatsApp(`${directFAQ}\n\n_Dijawab otomatis oleh ${config.botName}_`);
+    const formattedFaq = formatForWhatsApp(`${annotateRupiahPrices(directFAQ)}\n\n_Dijawab otomatis oleh ${config.botName}_`);
     await appendWAChatLog({
       senderPhone,
       senderName,
@@ -115,7 +116,7 @@ export async function generateWhatsAppReply(
       }
 
       if (cloudText.trim()) {
-        const cleanReply = formatForWhatsApp(cloudText.trim());
+        const cleanReply = formatForWhatsApp(annotateRupiahPrices(cloudText.trim()));
         await appendWAChatLog({
           senderPhone,
           senderName,
@@ -138,11 +139,14 @@ export async function generateWhatsAppReply(
   }
 
   // 5. Fallback ke AI Lokal (TF-IDF & Template Cerdas)
-  const [profile, services, projects, articles] = await Promise.all([
-    getProfile(),
-    getServices(),
-    getProjects(),
-    getArticles(),
+  const [profile, services, projects, articles, products, certificates, testimonials] = await Promise.all([
+    getProfile({ fresh: true }),
+    getServices({ fresh: true }),
+    getProjects({ fresh: true }),
+    getArticles({ fresh: true }),
+    getProducts({ fresh: true }).catch(() => []),
+    getCertificates({ fresh: true }).catch(() => []),
+    getTestimonials({ fresh: true }).catch(() => []),
   ]);
 
   const lang = detectLanguage(trimmed);
@@ -154,6 +158,9 @@ export async function generateWhatsAppReply(
     services: services.map((s) => s.title),
     projects: projects.map((p) => ({ title: p.title, slug: p.slug })),
     articles: articles.map((a) => ({ title: a.title, slug: a.slug })),
+    products: products.map((x) => ({ title: x.title, slug: x.slug, priceIdr: x.priceAmount || undefined })),
+    certificates: certificates.map((x) => ({ title: x.title, category: x.category, role: x.role, issuer: x.issuer, issuedDate: x.issuedDate, topic: x.topic })),
+    testimonials: testimonials.map((x) => ({ clientName: x.clientName, clientRole: x.clientRole, content: x.content, rating: x.rating })),
     email: profile.email,
     phone: profile.phone,
     availableForHire: true,
@@ -170,7 +177,7 @@ export async function generateWhatsAppReply(
         ? `Hello! Thank you for reaching out. I've received your message. You can explore my portfolio, services, and digital products at https://sigitadi.id, or track project collaboration at https://agency.sigitadi.id. Mas Sigit will also get back to you shortly!`
         : `Halo! Terima kasih telah menghubungi kami. Pesan Anda telah kami terima. Anda dapat melihat katalog produk, portofolio, dan layanan kami di https://sigitadi.id, atau kolaborasi jasa di https://agency.sigitadi.id. Mas Sigit juga akan segera merespons Anda kembali!`;
   }
-  localReply = formatForWhatsApp(localReply);
+  localReply = formatForWhatsApp(annotateRupiahPrices(localReply));
 
   await appendWAChatLog({
     senderPhone,
