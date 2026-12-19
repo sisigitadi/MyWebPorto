@@ -468,7 +468,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                               </button>
                             )}
                             <Link href={productUrl} className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold inline-flex items-center justify-center gap-1 text-[var(--vt-ink)]">
-                              <span>{isEn ? "Detail" : "Detail"}</span><ArrowUpRight className="h-3 w-3" />
+                              <span>Detail</span><ArrowUpRight className="h-3 w-3" />
                             </Link>
                           </div>
                         </td>
@@ -573,7 +573,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                             </button>
                           )}
                           <Link href={productUrl} className="vt-btn vt-btn-chrome px-2 py-2 min-h-[44px] sm:min-h-0 text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1 shrink-0 text-[var(--vt-ink)] whitespace-nowrap">
-                            <span>{isEn ? "Detail" : "Detail"}</span><ArrowUpRight className="h-4 w-4" />
+                            <span>Detail</span><ArrowUpRight className="h-4 w-4" />
                           </Link>
                         </div>
                       </div>
