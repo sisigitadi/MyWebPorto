@@ -292,7 +292,7 @@ export function ProductDetailContent({
                         <ExternalLink className="h-4 w-4 shrink-0" />
                         <span>
                           {product.purchaseType === "affiliate"
-                            ? isEn ? "BUY NOW" : "BELI LANGSUNG"
+                            ? isEn ? "BUY" : "BELI"
                             : product.customButtonLabel ||
                             (product.purchaseType === "referral"
                               ? isEn
@@ -306,7 +306,7 @@ export function ProductDetailContent({
                       </a>
                     )}
                     <a href="#deskripsi-produk" className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2.5 px-4 text-xs font-bold font-mono text-[var(--vt-ink)] cursor-pointer flex min-h-[44px] sm:min-h-[36px]">
-                      <span>{isEn ? "View Description & Details" : "Lihat Deskripsi & Detail"}</span>
+                      <span>{isEn ? "Detail" : "Detail"}</span>
                     </a>
                   </>
                 ) : product.purchaseType === "freelanceops" ? (
@@ -578,7 +578,7 @@ export function ProductDetailContent({
             >
               <span className="whitespace-nowrap">
                 {product.purchaseType === "affiliate"
-                  ? isEn ? "BUY NOW" : "BELI LANGSUNG"
+                  ? isEn ? "BUY" : "BELI"
                   : product.customButtonLabel ||
                   (product.purchaseType === "referral"
                     ? isEn
