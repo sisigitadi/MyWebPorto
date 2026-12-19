@@ -353,14 +353,22 @@ export function OSCrtTerminal({
 
   useEffect(() => {
     let cancelled = false;
-    getCloudAIStatus()
-      .then((s) => {
-        if (!cancelled) {
+    // Dua percobaan: baca config bisa gagal sesaat saat DB lambat;
+    // status cloud tidak boleh terkunci mati hanya karena cek pertama.
+    (async () => {
+      for (let attempt = 0; attempt < 2 && !cancelled; attempt++) {
+        try {
+          const s = await getCloudAIStatus();
+          if (cancelled) return;
           setCloudOn(s.enabled);
           setCloudProviderLabel(getProviderShortLabel(s.provider));
+          if (s.enabled) return;
+        } catch {
+          /* coba lagi sekali di bawah */
         }
-      })
-      .catch(() => {});
+        if (attempt === 0) await new Promise((r) => setTimeout(r, 3000));
+      }
+    })();
     return () => {
       cancelled = true;
     };
@@ -387,7 +395,7 @@ export function OSCrtTerminal({
         return null;
       };
 
-      const clean = cleanTextForTTS(text);
+      const clean = cleanTextForTTS(text, detected);
       if (!clean) return;
 
       const chunks = (clean.match(/[^.!?]+[.!?]?/g) ?? [clean])
