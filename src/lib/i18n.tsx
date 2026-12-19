@@ -351,6 +351,7 @@ export interface Translations {
   retrobot_placeholder: string;
   retrobot_send: string;
   retrobot_thinking: string;
+  retrobot_searching: string;
   retrobot_quick_1: string;
   retrobot_quick_2: string;
   retrobot_quick_3: string;

@@ -49,9 +49,13 @@ async function timeoutValue<T>(p: Promise<T>, ms: number, fallback: T): Promise<
 }
 
 async function freshOrCached<T>(fresh: Promise<T>, cached: () => Promise<T>, fallback: T): Promise<T> {
-  const value = await timeoutValue(fresh, 4000, fallback);
+  // Anggaran latensi bot maks ~3 detik: fresh dibatasi 1,8 dtk (data-cache
+  // sendiri membatasi baca segar 1,5 dtk lalu jatuh ke last-good), jalur
+  // cache 0,9 dtk. Jawaban katalog deterministik tidak boleh menggantung
+  // menunggu DB lambat.
+  const value = await timeoutValue(fresh, 1800, fallback);
   const empty = Array.isArray(value) ? value.length === 0 : !value;
-  return empty ? timeoutValue(cached(), 4000, fallback) : value;
+  return empty ? timeoutValue(cached(), 900, fallback) : value;
 }
 
 function appContextLine(app: string, lang: "id" | "en"): string {
@@ -86,7 +90,7 @@ export async function POST(req: NextRequest) {
   // widget client sudah di-return null (spec §5: client gate saja tidak
   // cukup). Diletakkan paling atas (sebelum parsing body & rate-limit) agar
   // penolakan murah dan cepat.
-  const features = await timeoutValue(resolveFeatures(), 3000, { enable_terminal: true } as Awaited<ReturnType<typeof resolveFeatures>>);
+  const features = await timeoutValue(resolveFeatures(), 1200, { enable_terminal: true } as Awaited<ReturnType<typeof resolveFeatures>>);
   if (!features.enable_terminal) {
     return NextResponse.json(
       { error: "Fitur terminal sedang dinonaktifkan." },
@@ -183,10 +187,13 @@ export async function POST(req: NextRequest) {
   // Dahulukan config cloud sebelum query invoice/FAQ/katalog fresh:
   // query settings yang antre di belakang katalog adalah penyebab
   // config_timeout. Dengan cache instance, await ini biasanya instan.
-  const cloudCfgResult = await cloudCfgPromise;
+  // Anggaran maks 1,2 dtk di titik ini: jawaban deterministik lokal tidak
+  // boleh menunggu config cloud sampai 8 dtk; sisa resolve hanya ditunggu
+  // penuh bila pertanyaan memang akan dieskalasi ke cloud (di bawah).
+  let cloudCfgResult = await timeoutValue(cloudCfgPromise, 1200, null);
 
   // 1. Cek Deteksi Nomor Invoice / Lacak Pesanan Langsung
-  const invoiceReply = await timeoutValue(detectAndLookupInvoice(text), 3000, null);
+  const invoiceReply = await timeoutValue(detectAndLookupInvoice(text), 1500, null);
   if (invoiceReply) {
     const encoder = new TextEncoder();
     const stream = new ReadableStream<Uint8Array>({
@@ -213,7 +220,7 @@ export async function POST(req: NextRequest) {
   }
 
   // 2. Cek Jawaban Instan dari FAQ Kustom Admin
-  const faqs = await timeoutValue(getWhatsAppBotFaqs(), 3000, []);
+  const faqs = await timeoutValue(getWhatsAppBotFaqs(), 1200, []);
   if (faqs.length) {
     const directFAQ = findDirectFAQMatch(text, faqs);
     if (directFAQ) {
@@ -250,7 +257,7 @@ export async function POST(req: NextRequest) {
   let ctx: EngineContext;
   try {
     const [profile, services, projects, articles, products, certificates, testimonials, storeConfig] = await Promise.all([
-      timeoutValue(getProfile({ fresh: true }), 4000, { name: "Sigit Adi Irianto", headline: "Artificial Intelligence | Cybersecurity", bio: "", location: "Jakarta, Indonesia", email: "x@sigitadi.id", availableForHire: true, skills: [] } as unknown as Awaited<ReturnType<typeof getProfile>>),
+      timeoutValue(getProfile({ fresh: true }), 1800, { name: "Sigit Adi Irianto", headline: "Artificial Intelligence | Cybersecurity", bio: "", location: "Jakarta, Indonesia", email: "x@sigitadi.id", availableForHire: true, skills: [] } as unknown as Awaited<ReturnType<typeof getProfile>>),
       freshOrCached(getServices({ fresh: true }), () => getServices(), []),
       freshOrCached(getProjects({ fresh: true }), () => getProjects(), []),
       freshOrCached(getArticles({ fresh: true }), () => getArticles(), []),
@@ -338,6 +345,12 @@ export async function POST(req: NextRequest) {
   // Config efektif (pengaturan admin menimpa env) dari promise paralel di
   // atas — satu resolve untuk cek enabled DAN panggilan cloud, agar
   // key/model konsisten dan tidak ada resolve kedua yang timeout sendiri.
+  const deterministicEarly = ["out_of_scope","fuzzy_catalog","products_store","catalog_item","articles_blog","article_detail"].includes(local.intent) || /\b(berapa|harga|price|cost)\b/i.test(text);
+  if (!cloudCfgResult) {
+    cloudCfgResult = deterministicEarly
+      ? await timeoutValue(cloudCfgPromise, 300, { cfg: { provider: "off" } as Awaited<ReturnType<typeof resolveCloudAIConfig>>, timedOut: true })
+      : await cloudCfgPromise;
+  }
   const { cfg: cloudCfg, timedOut: cloudConfigTimedOut } = cloudCfgResult;
   const cloudConfigured = cloudCfg.provider !== "off" && !isPlaceholderKey(cloudCfg.apiKey);
   const cloudReason = cloudConfigTimedOut
@@ -347,7 +360,7 @@ export async function POST(req: NextRequest) {
       : !cloudConfigured
         ? "key_missing"
         : "";
-  const deterministic = ["out_of_scope","fuzzy_catalog","products_store","catalog_item","articles_blog","article_detail"].includes(local.intent) || /\b(berapa|harga|price|cost)\b/i.test(text);
+  const deterministic = deterministicEarly;
   const cloudEnabled = !deterministic && cloudConfigured;
 
   // Saat Cloud AI aktif, SELALU eskalasi ke model cloud — mesin lokal (TF-IDF)
