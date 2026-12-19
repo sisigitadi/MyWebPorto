@@ -717,7 +717,7 @@ export function queryAIEngine(
     };
   }
 
-  const fuzzy = fuzzyCatalogEntry(cleanInput, ctx);
+  const fuzzy = matchedCatalogEntry(cleanInput, ctx) ? null : fuzzyCatalogEntry(cleanInput, ctx);
   if (fuzzy) {
     const detail = fuzzy.entry.detail ? ` Harganya ${fuzzy.entry.detail}.` : "";
     return {
