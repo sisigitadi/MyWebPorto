@@ -208,7 +208,7 @@ export async function POST(req: NextRequest) {
   let ctx: EngineContext;
   try {
     const [profile, services, projects, articles, products, certificates, testimonials, storeConfig] = await Promise.all([
-      timeoutValue(getProfile({ fresh: true }), 4000, { name: "Sigit Adi Irianto", headline: "Artificial Intelligence | Cybersecurity", bio: "", location: "Jakarta, Indonesia", email: "x@sigitadi.id", availableForHire: true, skills: [] } as Awaited<ReturnType<typeof getProfile>>),
+      timeoutValue(getProfile({ fresh: true }), 4000, { name: "Sigit Adi Irianto", headline: "Artificial Intelligence | Cybersecurity", bio: "", location: "Jakarta, Indonesia", email: "x@sigitadi.id", availableForHire: true, skills: [] } as unknown as Awaited<ReturnType<typeof getProfile>>),
       timeoutValue(getServices({ fresh: true }), 4000, []),
       timeoutValue(getProjects({ fresh: true }), 4000, []),
       timeoutValue(getArticles({ fresh: true }), 4000, []),
