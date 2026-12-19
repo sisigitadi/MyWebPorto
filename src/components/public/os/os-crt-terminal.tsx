@@ -21,11 +21,12 @@ import { askSigitBot, getCloudAIStatus } from "@/lib/actions";
 import { getProviderShortLabel } from "@/lib/ai-providers";
 import { useOSTheme, OSTheme } from "./theme-context";
 import { playOS } from "@/lib/os-sound";
-import { ProfileData, ServiceData, ProjectData, ArticleData, CertificateData } from "@/lib/dummy-data";
+import { ProfileData, ServiceData, ProjectData, ArticleData, CertificateData, ProductData, TestimonialData } from "@/lib/dummy-data";
 import { buildSocialLinks } from "@/components/public/social-icons";
 import { MiniMarkdownInline } from "@/components/public/mini-markdown";
 import { cleanTextForTTS } from "@/lib/tts-sanitizer";
 import { PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
+import { answerFromSnapshot, refreshBotSnapshot, saveBotSnapshot } from "@/lib/bot-snapshot";
 
 interface OSCrtTerminalProps {
   ownerName: string;
@@ -34,6 +35,8 @@ interface OSCrtTerminalProps {
   projects: ProjectData[];
   articles: ArticleData[];
   certificates?: CertificateData[];
+  products?: ProductData[];
+  testimonials?: TestimonialData[];
   /**
    * Mode layar penuh: terminal memenuhi seluruh area jendela OS tanpa
    * chrome (titlebar/padding/bottom nav). Area log meregang memakai sisa
@@ -196,6 +199,8 @@ export function OSCrtTerminal({
   projects,
   articles,
   certificates = [],
+  products = [],
+  testimonials = [],
   fullscreen = false,
 }: OSCrtTerminalProps) {
   const { t, language, setLanguage } = useTranslation();
@@ -325,10 +330,13 @@ export function OSCrtTerminal({
           issuedDate: c.issuedDate,
           topic: language === "en" ? c.topicEn || c.topic : c.topic,
         })),
+      products: products.filter((p) => p.published).slice(0, PUBLIC_AI_CONTEXT_LIMIT).map((p) => ({ title: p.title, titleEn: p.titleEn || undefined, priceIdr: typeof p.priceAmount === "number" && p.priceAmount > 0 ? p.priceAmount : undefined, slug: p.slug || undefined })),
+      testimonials: testimonials.filter((t) => t.published).slice(0, PUBLIC_AI_CONTEXT_LIMIT).map((t) => ({ clientName: t.clientName, clientRole: t.clientRole, content: t.content, rating: t.rating })),
     }),
-    [profile, services, projects, articles, certificates, language],
+    [profile, services, projects, articles, certificates, products, testimonials, language],
   );
 
+  useEffect(() => { saveBotSnapshot(aiContext); void refreshBotSnapshot(); const onOnline = () => void refreshBotSnapshot(); window.addEventListener("online", onOnline); const id = window.setInterval(() => void refreshBotSnapshot(), 5 * 60_000); return () => { window.removeEventListener("online", onOnline); window.clearInterval(id); }; }, [aiContext]);
   const querySeqRef = useRef(0);
   const inferOwnerRef = useRef(0);
   const inferTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1160,14 +1168,15 @@ export function OSCrtTerminal({
         }
       }
       if (!isCurrent()) return done();
-      const outputLines = result.text.split("\n");
+      const offlineText = answerFromSnapshot(raw, currentLang, aiContext) || result.text;
+      const outputLines = offlineText.split("\n");
       setLogs((prev) => [
         ...prev.filter((l) => !isPlaceholderLine(l)),
         `[Sigit_Bot.ai | Confidence: ${(result.confidence * 100).toFixed(0)}% | Intent: ${result.intent}]`,
         ...outputLines,
       ]);
       playOS("notify");
-      if (ttsOn) speak(result.text);
+      if (ttsOn) speak(offlineText);
       done();
     }, 280);
 
