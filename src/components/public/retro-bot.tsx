@@ -506,6 +506,7 @@ export function RetroBot() {
 
       const controller = new AbortController();
       abortRef.current = controller;
+      const timeoutId = window.setTimeout(() => controller.abort(), 18_000);
 
       try {
         const res = await fetch("/api/retrobot", {
@@ -649,6 +650,7 @@ export function RetroBot() {
         setMood("idle");
         playOS("error");
       } finally {
+        window.clearTimeout(timeoutId);
         setIsStreaming(false);
         abortRef.current = null;
       }

@@ -43,6 +43,10 @@ interface ChatTurn {
  * pengunjung. Membantu jawaban tetap relevan dengan apa yang dilihatnya.
  * String pendek (satu baris) agar tidak boros token.
  */
+async function timeoutValue<T>(p: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return Promise.race([p.catch(() => fallback), new Promise<T>((r) => setTimeout(() => r(fallback), ms))]);
+}
+
 function appContextLine(app: string, lang: "id" | "en"): string {
   const known: Record<string, string> = {
     profil: lang === "en" ? "Profile" : "Profil",
@@ -75,7 +79,7 @@ export async function POST(req: NextRequest) {
   // widget client sudah di-return null (spec §5: client gate saja tidak
   // cukup). Diletakkan paling atas (sebelum parsing body & rate-limit) agar
   // penolakan murah dan cepat.
-  const features = await resolveFeatures();
+  const features = await timeoutValue(resolveFeatures(), 3000, { enable_terminal: true } as Awaited<ReturnType<typeof resolveFeatures>>);
   if (!features.enable_terminal) {
     return NextResponse.json(
       { error: "Fitur terminal sedang dinonaktifkan." },
@@ -140,7 +144,7 @@ export async function POST(req: NextRequest) {
   }
 
   // 1. Cek Deteksi Nomor Invoice / Lacak Pesanan Langsung
-  const invoiceReply = await detectAndLookupInvoice(text);
+  const invoiceReply = await timeoutValue(detectAndLookupInvoice(text), 3000, null);
   if (invoiceReply) {
     const encoder = new TextEncoder();
     const stream = new ReadableStream<Uint8Array>({
@@ -167,7 +171,7 @@ export async function POST(req: NextRequest) {
   }
 
   // 2. Cek Jawaban Instan dari FAQ Kustom Admin
-  const faqs = await getWhatsAppBotFaqs().catch(() => []);
+  const faqs = await timeoutValue(getWhatsAppBotFaqs(), 3000, []);
   if (faqs.length) {
     const directFAQ = findDirectFAQMatch(text, faqs);
     if (directFAQ) {
@@ -204,14 +208,14 @@ export async function POST(req: NextRequest) {
   let ctx: EngineContext;
   try {
     const [profile, services, projects, articles, products, certificates, testimonials, storeConfig] = await Promise.all([
-      getProfile({ fresh: true }),
-      getServices({ fresh: true }),
-      getProjects({ fresh: true }),
-      getArticles({ fresh: true }),
-      getProducts({ fresh: true }).catch(() => []),
-      getCertificates({ fresh: true }).catch(() => []),
-      getTestimonials({ fresh: true }).catch(() => []),
-      getStoreConfig({ fresh: true }).catch(() => null),
+      timeoutValue(getProfile({ fresh: true }), 4000, { name: "Sigit Adi Irianto", headline: "Artificial Intelligence | Cybersecurity", bio: "", location: "Jakarta, Indonesia", email: "x@sigitadi.id", availableForHire: true, skills: [] } as Awaited<ReturnType<typeof getProfile>>),
+      timeoutValue(getServices({ fresh: true }), 4000, []),
+      timeoutValue(getProjects({ fresh: true }), 4000, []),
+      timeoutValue(getArticles({ fresh: true }), 4000, []),
+      timeoutValue(getProducts({ fresh: true }), 4000, []).catch(() => []),
+      timeoutValue(getCertificates({ fresh: true }), 4000, []).catch(() => []),
+      timeoutValue(getTestimonials({ fresh: true }), 4000, []).catch(() => []),
+      timeoutValue(getStoreConfig({ fresh: true }), 4000, null),
     ]);
     ctx = {
       ownerName: profile.name,
@@ -287,8 +291,9 @@ export async function POST(req: NextRequest) {
   const local = queryAIEngine(text, ctx, effectiveLang);
   // Config efektif (pengaturan admin menimpa env) — di-resolve sekali di luar
   // stream agar key/model konsisten untuk seluruh permintaan ini.
-  const cloudCfg = await resolveCloudAIConfig();
-  const cloudEnabled = local.intent !== "out_of_scope" && local.intent !== "fuzzy_catalog" && (await isCloudAIConfigEnabled());
+  const cloudCfg = await timeoutValue(resolveCloudAIConfig(), 3000, { provider: "off" } as Awaited<ReturnType<typeof resolveCloudAIConfig>>);
+  const deterministic = ["out_of_scope","fuzzy_catalog","products_store"].includes(local.intent) || /\b(berapa|harga|price|cost)\b/i.test(text);
+  const cloudEnabled = !deterministic && (await timeoutValue(isCloudAIConfigEnabled(), 3000, false));
 
   // Saat Cloud AI aktif, SELALU eskalasi ke model cloud — mesin lokal (TF-IDF)
   // hanya dipakai sebagai fallback bila cloud gagal (ditangsi di catch bawah).
