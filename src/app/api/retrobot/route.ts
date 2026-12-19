@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+
+export const maxDuration = 60;
 import { getProfile, getServices, getProjects, getArticles, getProducts, getCertificates, getTestimonials } from "@/lib/actions";
 import { getStoreConfig } from "@/lib/order-actions";
 import { annotateRupiahPrices } from "@/lib/price-words";
@@ -14,7 +16,7 @@ import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
 import { extractClientIp } from "@/lib/client-ip";
 import { isPublished, PUBLIC_AI_CONTEXT_LIMIT } from "@/lib/public-catalog";
 import {
-  buildWhatsAppBotKnowledge,
+  getWhatsAppBotFaqs,
   detectAndLookupInvoice,
   findDirectFAQMatch,
 } from "@/lib/whatsapp-bot/wa-knowledge";
@@ -165,9 +167,9 @@ export async function POST(req: NextRequest) {
   }
 
   // 2. Cek Jawaban Instan dari FAQ Kustom Admin
-  const waKnowledge = await buildWhatsAppBotKnowledge().catch(() => null);
-  if (waKnowledge) {
-    const directFAQ = findDirectFAQMatch(text, waKnowledge.config.faqs);
+  const faqs = await getWhatsAppBotFaqs().catch(() => []);
+  if (faqs.length) {
+    const directFAQ = findDirectFAQMatch(text, faqs);
     if (directFAQ) {
       const encoder = new TextEncoder();
       const stream = new ReadableStream<Uint8Array>({

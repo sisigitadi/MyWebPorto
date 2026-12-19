@@ -134,7 +134,7 @@ export async function getCachedSiteData<T>(
 
   if (options.fresh) {
     try {
-      const value = await withTimeout(loadStrict(), timeoutMs, name);
+      const value = await withTimeout(loadStrict(), Math.min(timeoutMs, 2_500), name);
       rememberLastGood(key, value);
       return value;
     } catch (err) {

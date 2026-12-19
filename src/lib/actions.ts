@@ -2633,10 +2633,10 @@ export async function askSigitBot(
 
   // 2. Cek Jawaban Instan dari FAQ Kustom Admin
   try {
-    const { buildWhatsAppBotKnowledge, findDirectFAQMatch } = await import("@/lib/whatsapp-bot/wa-knowledge");
-    const waKnowledge = await buildWhatsAppBotKnowledge().catch(() => null);
-    if (waKnowledge) {
-      const directFAQ = findDirectFAQMatch(cleanInput, waKnowledge.config.faqs);
+    const { getWhatsAppBotFaqs, findDirectFAQMatch } = await import("@/lib/whatsapp-bot/wa-knowledge");
+    const faqs = await getWhatsAppBotFaqs().catch(() => []);
+    if (faqs.length) {
+      const directFAQ = findDirectFAQMatch(cleanInput, faqs);
       if (directFAQ) {
         return {
           text: annotateRupiahPrices(directFAQ),
