@@ -51,7 +51,7 @@ import { catalogUrl, detailUrl, getIndexNowBaseUrl, submitUrlsToIndexNow } from 
 import { isLivePublished, normalizePublishAt } from "@/lib/publish";
 import { extractClientIp } from "@/lib/client-ip";
 import { isPlaceholderKey } from "@/lib/env";
-import { queryAIEngine, detectLanguage, type EngineContext } from "@/lib/ai-engine";
+import { queryAIEngine, appendPortfolioLink, detectLanguage, type EngineContext } from "@/lib/ai-engine";
 import { annotateRupiahPrices } from "@/lib/price-words";
 import {
   resolveCloudAIConfig,
@@ -2741,7 +2741,7 @@ export async function askSigitBot(
   }
 
   const local = queryAIEngine(cleanInput, ctx, lang);
-  if (local.intent === "out_of_scope") return { ...local, source: "local" };
+  if (local.intent === "out_of_scope" || local.intent === "fuzzy_catalog") return { ...local, source: "local" };
   // Config efektif (pengaturan admin > env) — resolve sekali untuk kedua cek.
   const cloudCfg = await resolveCloudAIConfig();
   if (cloudCfg.provider === "off" || isPlaceholderKey(cloudCfg.apiKey)) {
@@ -2751,7 +2751,7 @@ export async function askSigitBot(
   try {
     const cloud = await submitToSigitBotCloud(cleanInput, ctx, lang);
     if (cloud.success) {
-      return { text: annotateRupiahPrices(cloud.text), intent: local.intent, confidence: local.confidence, source: "cloud" };
+      return { text: appendPortfolioLink(annotateRupiahPrices(cloud.text), cleanInput, ctx, lang, local.intent), intent: local.intent, confidence: local.confidence, source: "cloud" };
     }
   } catch (err) {
     console.error("askSigitBot cloud fallback gagal:", err instanceof Error ? err.message.slice(0, 200) : err);

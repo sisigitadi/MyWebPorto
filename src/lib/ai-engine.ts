@@ -508,14 +508,15 @@ function normalizeScopeText(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 
-interface CatalogEntry { label: string; path: string; tokens: Set<string> }
+interface CatalogEntry { label: string; path: string; tokens: Set<string>; detail?: string }
 
 function catalogEntries(ctx: EngineContext): CatalogEntry[] {
   const stop = new Set(["dan","yang","untuk","dengan","dari","pada","the","and","for","with","from","cara","ai"]);
-  const make = (label: string, path: string): CatalogEntry => ({
+  const make = (label: string, path: string, detail?: string): CatalogEntry => ({
     label,
     path,
     tokens: new Set(normalizeScopeText(label).split(" ").filter((t) => t.length >= 4 && !stop.has(t))),
+    detail,
   });
   return [
     ...ctx.skills.map((x) => make(x, "/#profil")),
@@ -523,10 +524,49 @@ function catalogEntries(ctx: EngineContext): CatalogEntry[] {
     ...(ctx.servicesEn || []).map((x) => make(x, "/#layanan")),
     ...ctx.projects.map((x) => make(x.title, x.slug ? `/proyek/${x.slug}` : "/#proyek")),
     ...ctx.articles.map((x) => make(x.title, x.slug ? `/artikel/${x.slug}` : "/#artikel")),
-    ...(ctx.products || []).map((x) => make(x.title, x.slug ? `/toko/${x.slug}` : "/#toko")),
+    ...(ctx.products || []).map((x) => make(x.title, x.slug ? `/toko/${x.slug}` : "/#toko", x.priceIdr ? formatRupiahWithWords(x.priceIdr) : undefined)),
     ...(ctx.certificates || []).map((x) => make(x.title, "/#sertifikat")),
     ...(ctx.testimonials || []).map((x) => make(x.clientName, "/#testimoni")),
   ].filter((x) => x.label.trim());
+}
+
+function editDistance(a: string, b: string): number {
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    dp[i][j] = Math.min(dp[i-1][j] + 1, dp[i][j-1] + 1, dp[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  }
+  return dp[a.length][b.length];
+}
+
+export function fuzzyCatalogEntry(input: string, ctx: EngineContext): { entry: CatalogEntry; typed: string } | null {
+  const words = normalizeScopeText(input).split(" ").filter((w) => w.length >= 4);
+  const common = new Set(["berapa","harga","produk","layanan","artikel","proyek","sertifikat","testimoni","tolong","maksud","tentang","website","kontak","profil","jelaskan","contoh","dengan","untuk","yang","dari","hooks","react","kode","cara","apa","saja","tersedia","terbaru","dijual","toko","store","please","explain","example","what","which","latest","available"]);
+  let best: { entry: CatalogEntry; typed: string; score: number } | null = null;
+  for (const entry of catalogEntries(ctx)) {
+    const labelNorm = normalizeScopeText(entry.label);
+    if (normalizeScopeText(input).includes(labelNorm)) continue;
+    for (const word of words) {
+      if (common.has(word)) continue;
+      for (const token of entry.tokens) {
+        if (word === token) continue;
+        const dist = editDistance(word, token);
+        const allowed = token.length >= 8 ? 2 : 1;
+        const prefix = word.length >= 5 && (token.startsWith(word) || word.startsWith(token));
+        if (dist <= allowed || prefix) {
+          const score = dist - (prefix ? 0.5 : 0);
+          if (!best || score < best.score) best = { entry, typed: word, score };
+        }
+      }
+      // Nama brand satu kata yang digabung, mis. visulads -> VisualAds AI.
+      const compact = labelNorm.replace(/ /g, "");
+      if (compact.length >= 5 && word.length >= 5 && editDistance(word, compact) <= 2) {
+        const score = editDistance(word, compact);
+        if (!best || score < best.score) best = { entry, typed: word, score };
+      }
+    }
+  }
+  return best ? { entry: best.entry, typed: best.typed } : null;
 }
 
 function matchedCatalogEntry(input: string, ctx: EngineContext): CatalogEntry | null {
@@ -547,6 +587,7 @@ export function isPortfolioQuestion(input: string, ctx: EngineContext): boolean 
   if (PORTFOLIO_SCOPE_PATTERNS.some((p) => p.test(text))) return true;
   const entry = matchedCatalogEntry(text, ctx);
   if (/\b(berapa|harga|price|cost)\b/i.test(text) && entry) return true;
+  if (fuzzyCatalogEntry(text, ctx)) return true;
   if (!entry) return false;
   // Judul katalog persis adalah pertanyaan tentang isi web ini.
   return normalizeScopeText(text).includes(normalizeScopeText(entry.label));
@@ -619,6 +660,33 @@ export function detectLanguage(text: string, defaultLang: "id" | "en" = "id"): "
   return defaultLang;
 }
 
+export function portfolioLinkForQuery(input: string, ctx: EngineContext, intent = ""): string {
+  const fuzzy = fuzzyCatalogEntry(input, ctx);
+  if (fuzzy) return `https://sigitadi.id${fuzzy.entry.path}`;
+  const entry = matchedCatalogEntry(input, ctx);
+  if (entry && normalizeScopeText(input).includes(normalizeScopeText(entry.label))) return `https://sigitadi.id${entry.path}`;
+  const text = input.toLowerCase();
+  const section: Array<[RegExp, string]> = [
+    [/toko|produk|store|product|vps|infory|visualads/, "/toko"],
+    [/artikel|article|blog/, "/#artikel"],
+    [/sertifikat|certificate/, "/#sertifikat"],
+    [/testimoni|testimonial|ulasan|review/, "/#testimoni"],
+    [/layanan|jasa|service|hire/, "/#layanan"],
+    [/proyek|project|karya|portfolio/, "/#proyek"],
+    [/kontak|contact|email|whatsapp/, "/#kontak"],
+    [/profil|profile|keahlian|skill|pengalaman|experience/, "/#profil"],
+  ];
+  for (const [re, path] of section) if (re.test(text)) return `https://sigitadi.id${path}`;
+  const byIntent: Record<string,string> = { products_store:"/toko", services_hire:"/#layanan", projects_portfolio:"/#proyek", articles_blog:"/#artikel", certificates:"/#sertifikat", testimonials:"/#testimoni", contact_info:"/#kontak", profile_identity:"/#profil", skills_tech:"/#profil" };
+  return `https://sigitadi.id${byIntent[intent] || "/#profil"}`;
+}
+
+export function appendPortfolioLink(text: string, input: string, ctx: EngineContext, lang: "id"|"en", intent = ""): string {
+  const link = portfolioLinkForQuery(input, ctx, intent);
+  if (text.includes(link)) return text;
+  return `${text.trim()}\n\n${lang === "en" ? "Direct link" : "Lihat langsung"}: ${link}`;
+}
+
 // Primary Inference Function
 export function queryAIEngine(
   userInput: string,
@@ -643,9 +711,21 @@ export function queryAIEngine(
 
   if (!isPortfolioQuestion(cleanInput, ctx)) {
     return {
-      text: portfolioScopeRedirect(cleanInput, ctx, lang),
+      text: appendPortfolioLink(portfolioScopeRedirect(cleanInput, ctx, lang), cleanInput, ctx, lang),
       intent: "out_of_scope",
       confidence: 1,
+    };
+  }
+
+  const fuzzy = fuzzyCatalogEntry(cleanInput, ctx);
+  if (fuzzy) {
+    const detail = fuzzy.entry.detail ? ` Harganya ${fuzzy.entry.detail}.` : "";
+    return {
+      text: lang === "en"
+        ? `Did you mean “${fuzzy.entry.label}”?${detail} Here is the closest published item: https://sigitadi.id${fuzzy.entry.path}. If that is not it, tell me the section you meant.`
+        : `Maksudnya “${fuzzy.entry.label}”?${detail} Ini item terdekat yang tampil di web: https://sigitadi.id${fuzzy.entry.path}. Kalau bukan itu, sebutkan bagian yang dimaksud ya.`,
+      intent: "fuzzy_catalog",
+      confidence: 0.9,
     };
   }
 
@@ -665,7 +745,7 @@ export function queryAIEngine(
     const responses = bestMatch.build(ctx, lang);
     const randomIdx = Math.floor(Math.random() * responses.length);
     return {
-      text: annotateRupiahPrices(responses[randomIdx]),
+      text: appendPortfolioLink(annotateRupiahPrices(responses[randomIdx]), cleanInput, ctx, lang, bestMatch.intent),
       intent: bestMatch.intent,
       confidence: Math.min(1, bestScore / 4),
     };
@@ -674,7 +754,7 @@ export function queryAIEngine(
   // Dalam scope tetapi tidak ada intent lokal yang cukup: cloud boleh
   // menjawab dari katalog; bila cloud mati, arahkan ke bagian web yang ada.
   return {
-    text: portfolioScopeRedirect(cleanInput, ctx, lang),
+    text: appendPortfolioLink(portfolioScopeRedirect(cleanInput, ctx, lang), cleanInput, ctx, lang),
     intent: "portfolio_redirect",
     confidence: 0.5,
   };

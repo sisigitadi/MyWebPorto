@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getProfile, getServices, getProjects, getArticles, getProducts, getCertificates, getTestimonials } from "@/lib/actions";
 import { getStoreConfig } from "@/lib/order-actions";
 import { annotateRupiahPrices } from "@/lib/price-words";
-import { queryAIEngine, detectLanguage, type EngineContext } from "@/lib/ai-engine";
+import { queryAIEngine,
+  appendPortfolioLink, detectLanguage, type EngineContext } from "@/lib/ai-engine";
 import { buildCloudMessages, getGeminiFallbackModels, submitToGeminiMessages } from "@/lib/ai-provider";
 import { submitToOpenAIStream } from "@/lib/ai-openai";
 import { submitToAnthropic } from "@/lib/ai-anthropic";
@@ -285,7 +286,7 @@ export async function POST(req: NextRequest) {
   // Config efektif (pengaturan admin menimpa env) — di-resolve sekali di luar
   // stream agar key/model konsisten untuk seluruh permintaan ini.
   const cloudCfg = await resolveCloudAIConfig();
-  const cloudEnabled = local.intent !== "out_of_scope" && (await isCloudAIConfigEnabled());
+  const cloudEnabled = local.intent !== "out_of_scope" && local.intent !== "fuzzy_catalog" && (await isCloudAIConfigEnabled());
 
   // Saat Cloud AI aktif, SELALU eskalasi ke model cloud — mesin lokal (TF-IDF)
   // hanya dipakai sebagai fallback bila cloud gagal (ditangsi di catch bawah).
@@ -405,7 +406,7 @@ export async function POST(req: NextRequest) {
           // memotong Rp6.000.000 di tengah dan model sering menghilangkan
           // bacaan katanya. Emit sesudah annotate agar selalu benar.
           sentAny = true;
-          for (const w of annotateRupiahPrices(cloudText).split(/(\s+)/)) emit("delta", { t: w });
+          for (const w of appendPortfolioLink(annotateRupiahPrices(cloudText), text, ctx, effectiveLang, local.intent).split(/(\s+)/)) emit("delta", { t: w });
         } else {
           // Gemini & Anthropic tidak menyediakan SSE OpenAI-compatible:
           // panggilan non-streaming, hasil dipecah per kata untuk efek ketik
@@ -464,7 +465,7 @@ export async function POST(req: NextRequest) {
             });
           }
           sentAny = true;
-          for (const w of annotateRupiahPrices(answer.text).split(/(\s+)/)) emit("delta", { t: w });
+          for (const w of appendPortfolioLink(annotateRupiahPrices(answer.text), text, ctx, effectiveLang, local.intent).split(/(\s+)/)) emit("delta", { t: w });
         }
         emit("done", {});
       } catch {

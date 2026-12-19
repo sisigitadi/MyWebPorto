@@ -208,6 +208,16 @@ describe("queryAIEngine", () => {
     expect(res.text).toContain("Sigit Adi");
   });
 
+  it("mengonfirmasi typo nama katalog dan tetap memberi info terdekat", () => {
+    const ctx = { ...CTX, products: [
+      { title: "Infory", priceIdr: 97_000, slug: "infory" },
+      { title: "VisualAds AI", priceIdr: 97_000, slug: "visualads-ai" },
+    ]};
+    expect(queryAIEngine("berapa harga infori?", ctx).text).toContain("https://sigitadi.id/toko/infory");
+    expect(queryAIEngine("visulads itu apa?", ctx).text).toContain("VisualAds AI");
+    expect(queryAIEngine("artikel arsitektur nextjs", ctx).intent).not.toBe("out_of_scope");
+  });
+
   it("membaca harga rupiah dengan kata Bahasa Indonesia yang benar", () => {
     expect(indonesianNumberWords(6_000_000)).toBe("enam juta");
     expect(indonesianNumberWords(97_000)).toBe("sembilan puluh tujuh ribu");
