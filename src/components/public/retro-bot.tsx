@@ -40,6 +40,7 @@ import { RetroBotAvatar, type RetroBotMood } from "./retro-bot-avatar";
 import { MiniMarkdown } from "./mini-markdown";
 import { detectLanguage } from "@/lib/ai-engine";
 import { answerFromSnapshot, refreshBotSnapshot } from "@/lib/bot-snapshot";
+import { getCloudAIStatus } from "@/lib/actions";
 
 type Source = "local" | "cloud" | null;
 
@@ -204,6 +205,10 @@ export function RetroBot() {
   const [input, setInput] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
   const [source, setSource] = useState<Source>(null);
+  // Kesiapan cloud terpisah dari sumber jawaban terakhir: jawaban harga/
+  // katalog memang lokal deterministik walau cloud aktif, jadi badge
+  // tidak boleh selalu terbaca LOKAL. null = status belum diketahui.
+  const [cloudReady, setCloudReady] = useState<boolean | null>(null);
   // Alasan kegagalan cloud dari meta SSE kedua (fallback:true + fallbackReason,
   // mis. "model_not_found"/"status_429") — ditampilkan sebagai badge kecil agar
   // admin tahu kenapa jawaban jatuh ke lokal tanpa membuka devtools.
@@ -254,6 +259,20 @@ export function RetroBot() {
     };
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    getCloudAIStatus()
+      .then((status) => {
+        if (!cancelled) setCloudReady(status.enabled);
+      })
+      .catch(() => {
+        if (!cancelled) setCloudReady(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const stopSpeaking = useCallback(() => {
     try {
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -290,7 +309,7 @@ export function RetroBot() {
           return null;
         };
 
-        const clean = cleanTextForTTS(text);
+        const clean = cleanTextForTTS(text, detected);
         if (!clean) return;
 
         const chunks = (clean.match(/[^.!?]+[.!?]?/g) ?? [clean])
@@ -574,6 +593,9 @@ export function RetroBot() {
             }
             if (eventName === "meta") {
               setSource(payload.source === "cloud" ? "cloud" : "local");
+              if (typeof payload.cloudEnabled === "boolean") {
+                setCloudReady(payload.cloudEnabled);
+              }
               setMood("talking");
               if (
                 payload.fallback === true &&
@@ -603,7 +625,9 @@ export function RetroBot() {
               // Ledakan partikel: rayakan jawaban yang tiba (sekali per jawaban).
               setBurstId((n) => n + 1);
               window.setTimeout(() => setBurstId(0), 800);
-              speakBot(buffer);
+              // Suara hanya sekali setelah stream selesai (di bawah),
+              // bukan di sini juga — dua kali speak membuat bacaan
+              // harga terputus lalu mengulang dari awal.
             }
           }
         }
@@ -1060,7 +1084,15 @@ export function RetroBot() {
                   : "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40"
                   }`}
               >
-                {source === "cloud" ? t.retrobot_source_cloud : t.retrobot_source_local}
+                {source === "cloud" || (source === null && cloudReady)
+                  ? t.retrobot_source_cloud
+                  : source === "local" && cloudReady
+                    ? `${t.retrobot_source_local} • ${isEn ? "CLOUD READY" : "CLOUD SIAP"}`
+                    : source === null && cloudReady === null
+                      ? isEn
+                        ? "CHECKING"
+                        : "MEMERIKSA"
+                      : t.retrobot_source_local}
               </span>
               {fallbackNote && (
                 <span

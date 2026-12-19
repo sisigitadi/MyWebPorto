@@ -2615,6 +2615,13 @@ export async function askSigitBot(
     };
   }
 
+  // Config cloud di-resolve paralel sejak awal (bukan setelah invoice/
+  // FAQ/katalog fresh) agar tidak kalah antre pool DB dan bot Terminal
+  // tidak selalu jatuh ke lokal walau cloud terkonfigurasi.
+  const cloudCfgPromise = resolveCloudAIConfig().catch(
+    () => ({ provider: "off" }) as Awaited<ReturnType<typeof resolveCloudAIConfig>>
+  );
+
   // 1. Deteksi Nomor Invoice / Lacak Pesanan Langsung di Terminal
   try {
     const { detectAndLookupInvoice } = await import("@/lib/whatsapp-bot/wa-knowledge");
@@ -2742,8 +2749,8 @@ export async function askSigitBot(
 
   const local = queryAIEngine(cleanInput, ctx, lang);
   if (local.intent === "out_of_scope" || local.intent === "fuzzy_catalog" || local.intent === "catalog_item" || local.intent === "products_store") return { ...local, source: "local" };
-  // Config efektif (pengaturan admin > env) — resolve sekali untuk kedua cek.
-  const cloudCfg = await resolveCloudAIConfig();
+  // Config efektif (pengaturan admin > env) dari promise paralel di atas.
+  const cloudCfg = await cloudCfgPromise;
   if (cloudCfg.provider === "off" || isPlaceholderKey(cloudCfg.apiKey)) {
     return { ...local, source: "local" };
   }

@@ -9,7 +9,8 @@ import { queryAIEngine,
 import { buildCloudMessages, getGeminiFallbackModels, submitToGeminiMessages } from "@/lib/ai-provider";
 import { submitToOpenAIStream } from "@/lib/ai-openai";
 import { submitToAnthropic } from "@/lib/ai-anthropic";
-import { resolveCloudAIConfig, isCloudAIConfigEnabled, getAnswerStyleBudget } from "@/lib/cloud-ai-config";
+import { resolveCloudAIConfig, getAnswerStyleBudget } from "@/lib/cloud-ai-config";
+import { isPlaceholderKey } from "@/lib/env";
 import { getApiStyle } from "@/lib/ai-providers";
 import { resolveFeatures } from "@/lib/features-config";
 import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
@@ -148,6 +149,36 @@ export async function POST(req: NextRequest) {
   if (!text) {
     return NextResponse.json({ error: "empty_input" }, { status: 400 });
   }
+
+  // Resolve config cloud SEKALI dan mulai SEKARANG, paralel dengan
+  // invoice/FAQ/katalog fresh di bawah. Cara lama — resolve berurutan
+  // SETELAH 8 query katalog fresh, lalu isCloudAIConfigEnabled()
+  // me-resolve ulang, masing-masing timeout 3 detik — membuat config
+  // kalah antre pool DB (max 2) dan bot selalu jatuh ke lokal walau
+  // cloud sebenarnya terkonfigurasi. Timeout 8 detik di sini tumpang
+  // tindih dengan pemuatan konteks, bukan menambah latensi berurutan.
+  const cloudCfgPromise: Promise<{
+    cfg: Awaited<ReturnType<typeof resolveCloudAIConfig>>;
+    timedOut: boolean;
+  }> = Promise.race([
+    resolveCloudAIConfig()
+      .then((cfg) => ({ cfg, timedOut: false }))
+      .catch(() => ({
+        cfg: { provider: "off" } as Awaited<ReturnType<typeof resolveCloudAIConfig>>,
+        timedOut: false,
+      })),
+    new Promise<{ cfg: Awaited<ReturnType<typeof resolveCloudAIConfig>>; timedOut: boolean }>(
+      (resolve) =>
+        setTimeout(
+          () =>
+            resolve({
+              cfg: { provider: "off" } as Awaited<ReturnType<typeof resolveCloudAIConfig>>,
+              timedOut: true,
+            }),
+          8000
+        )
+    ),
+  ]);
 
   // 1. Cek Deteksi Nomor Invoice / Lacak Pesanan Langsung
   const invoiceReply = await timeoutValue(detectAndLookupInvoice(text), 3000, null);
@@ -295,11 +326,20 @@ export async function POST(req: NextRequest) {
   }
 
   const local = queryAIEngine(text, ctx, effectiveLang);
-  // Config efektif (pengaturan admin menimpa env) — di-resolve sekali di luar
-  // stream agar key/model konsisten untuk seluruh permintaan ini.
-  const cloudCfg = await timeoutValue(resolveCloudAIConfig(), 3000, { provider: "off" } as Awaited<ReturnType<typeof resolveCloudAIConfig>>);
+  // Config efektif (pengaturan admin menimpa env) dari promise paralel di
+  // atas — satu resolve untuk cek enabled DAN panggilan cloud, agar
+  // key/model konsisten dan tidak ada resolve kedua yang timeout sendiri.
+  const { cfg: cloudCfg, timedOut: cloudConfigTimedOut } = await cloudCfgPromise;
+  const cloudConfigured = cloudCfg.provider !== "off" && !isPlaceholderKey(cloudCfg.apiKey);
+  const cloudReason = cloudConfigTimedOut
+    ? "config_timeout"
+    : cloudCfg.provider === "off"
+      ? "provider_off"
+      : !cloudConfigured
+        ? "key_missing"
+        : "";
   const deterministic = ["out_of_scope","fuzzy_catalog","products_store","catalog_item"].includes(local.intent) || /\b(berapa|harga|price|cost)\b/i.test(text);
-  const cloudEnabled = !deterministic && (await timeoutValue(isCloudAIConfigEnabled(), 3000, false));
+  const cloudEnabled = !deterministic && cloudConfigured;
 
   // Saat Cloud AI aktif, SELALU eskalasi ke model cloud — mesin lokal (TF-IDF)
   // hanya dipakai sebagai fallback bila cloud gagal (ditangsi di catch bawah).
@@ -324,6 +364,14 @@ export async function POST(req: NextRequest) {
           model: "tfidf-local",
           intent: local.intent,
           confidence: local.confidence,
+          // Bedakan "jawaban lokal deterministik, cloud siap" dari
+          // "cloud memang mati/timeout" agar badge status tidak selalu
+          // terbaca LOKAL seolah cloud tidak pernah aktif.
+          cloudEnabled: cloudConfigured,
+          cloudProvider: cloudCfg.provider,
+          deterministic,
+          fallback: !deterministic && !cloudConfigured,
+          fallbackReason: !deterministic && !cloudConfigured ? cloudReason : undefined,
         });
         const words = local.text.split(/(\s+)/);
         for (const w of words) {
@@ -337,6 +385,7 @@ export async function POST(req: NextRequest) {
       // Eskalasi cloud (streaming) untuk pertanyaan bebas di luar intent utama.
       emit("meta", {
         source: "cloud",
+        cloudEnabled: true,
         model: cloudCfg.model,
         provider: cloudCfg.provider,
         intent: local.intent,
@@ -471,6 +520,7 @@ export async function POST(req: NextRequest) {
           if (retriedModel && retriedModel !== cloudCfg.model) {
             emit("meta", {
               source: "cloud",
+              cloudEnabled: true,
               model: retriedModel,
               provider: cloudCfg.provider,
               intent: local.intent,
@@ -490,6 +540,7 @@ export async function POST(req: NextRequest) {
           // Belum ada output cloud sama sekali → ganti meta ke local.
           emit("meta", {
             source: "local",
+            cloudEnabled: true,
             model: "tfidf-local",
             intent: local.intent,
             confidence: local.confidence,

@@ -129,4 +129,11 @@ expand this scope. Lock changes in `src/lib/ai-engine.ts`,
 Bot answers must read the latest published catalog on each answer (fresh
 getter path, not the 300-second public cache or stale Terminal props).
 Rupiah prices are written with grouped digits plus correct Indonesian
-words, e.g. Rp6.000.000 (enam juta rupiah).
+words, e.g. Rp6.000.000 (enam juta rupiah). Spoken/TTS text must contain
+the words only ("enam juta rupiah") with no price digits at all — never
+send the written form to speechSynthesis, where thousand separators get
+split and read digit by digit (locked in `src/lib/price-words.ts`
+`spokenPrices`, `src/lib/tts-sanitizer.ts`, and their tests). The bot
+status badge distinguishes cloud readiness from the last answer's source:
+deterministic local price/catalog answers show local plus cloud-ready,
+never plain local when cloud is configured.
