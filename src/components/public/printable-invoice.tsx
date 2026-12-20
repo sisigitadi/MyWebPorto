@@ -184,7 +184,7 @@ export function PrintableInvoice({
                 <span className="block text-emerald-700 font-mono font-black text-sm tracking-widest uppercase">
                   ✓ LUNAS
                 </span>
-                <span className="block text-emerald-600 font-sans font-bold text-[9px] tracking-tight uppercase">
+                <span className="block text-emerald-700 font-sans font-bold text-[9px] tracking-tight uppercase">
                   VERIFIED BY SIGITOS
                 </span>
               </div>

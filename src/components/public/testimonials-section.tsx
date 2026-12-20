@@ -109,12 +109,12 @@ export function TestimonialsSection({ testimonials: propTestimonials, compact = 
                 >
                   {/* Rating Stars */}
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1 text-[#ffd400]">
+                    <div className="flex items-center gap-1 text-[#b45309] dark:text-[#ffd400]">
                       {Array.from({ length: 5 }).map((_, i) => (
                         <Star
                           key={i}
                           className={`h-4 w-4 ${
-                            i < testi.rating ? "fill-[#ffd400]" : "text-muted opacity-30"
+                            i < testi.rating ? "fill-[#b45309] dark:fill-[#ffd400]" : "text-muted opacity-30"
                           }`}
                         />
                       ))}

@@ -394,7 +394,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                                 className="h-8 w-8 rounded-xs object-cover border border-border shrink-0 bg-muted"
                               />
                             ) : (
-                              <Package className="h-5 w-5 text-[#ffd400] shrink-0" />
+                              <Package className="h-5 w-5 text-[#7a5f00] dark:text-[#ffd400] shrink-0" />
                             )}
                             <div className="min-w-0">
                               <span className="font-bold font-display line-clamp-2 text-xs sm:text-sm break-words">
@@ -696,7 +696,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                   onClick={() => setVisibleCount((prev) => prev + 6)}
                   className="vt-btn vt-btn-chrome px-3.5 py-1.5 text-xs font-bold text-foreground flex items-center gap-1.5 cursor-pointer hover:border-[var(--vt-pink)] shadow-xs min-h-[44px] sm:min-h-0"
                 >
-                  <span className="text-[var(--vt-pink)] font-extrabold">+</span>
+                  <span className="text-[#a4135c] dark:text-[var(--vt-pink)] font-extrabold">+</span>
                   <span>
                     {language === "en"
                       ? `Load ${Math.min(6, filteredProducts.length - visibleCount)} More (${filteredProducts.length - visibleCount} remaining)`

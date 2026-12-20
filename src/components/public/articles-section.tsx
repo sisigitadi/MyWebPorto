@@ -157,7 +157,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
         {/* Section Header */}
         <div className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 ${compact ? "mb-3 sm:mb-4" : "mb-8"}`}>
           <div>
-            <div className="flex items-center gap-2 mb-2 font-pixel text-xs text-[var(--vt-amber)]">
+            <div className="flex items-center gap-2 mb-2 font-pixel text-xs text-[#7a5f00] dark:text-[var(--vt-amber)]">
               <span className="h-2 w-2 rounded-full bg-[var(--vt-amber)] animate-pulse" />
               <span>{t.articles_badge}</span>
             </div>
@@ -304,7 +304,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                             href={`/artikel/${article.slug}`}
                             className="flex items-start gap-2 group-hover:text-[var(--vt-blue)] transition-colors"
                           >
-                            <FileText className="h-4 w-4 shrink-0 text-[var(--vt-amber)] mt-0.5" />
+                            <FileText className="h-4 w-4 shrink-0 text-[#7a5f00] dark:text-[var(--vt-amber)] mt-0.5" />
                             <div className="min-w-0">
                               <span className="font-bold font-heading line-clamp-2 text-sm sm:text-base leading-snug break-words">
                                 {title}
@@ -492,7 +492,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                   onClick={() => setVisibleCount((prev) => prev + 6)}
                   className="vt-btn vt-btn-chrome px-3.5 py-1.5 text-xs font-bold text-[var(--vt-ink)] flex items-center gap-1.5 cursor-pointer hover:border-[var(--vt-amber)] shadow-xs min-h-[44px] sm:min-h-0"
                 >
-                  <span className="text-[var(--vt-amber)] font-extrabold">+</span>
+                  <span className="text-[#665200] dark:text-[var(--vt-amber)] font-extrabold">+</span>
                   <span>
                     {language === "en"
                       ? `Load ${Math.min(6, filteredArticles.length - visibleCount)} More (${filteredArticles.length - visibleCount} remaining)`
