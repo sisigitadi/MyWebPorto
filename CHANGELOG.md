@@ -4,6 +4,13 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: Badge Afiliasi EN di Kartu Toko & Aria-Label Deskriptif
+
+- **Badge afiliasi mode Inggris di kartu hub/homepage/modal**: baris produk DB tidak menyimpan `badgeEn` dan menang atas produk kode, sehingga kartu `/toko?lang=en` masih menampilkan badge Indonesia. `mergeCodeProducts` kini melengkapi `badgeEn` dari produk kode ber-slug sama (atau padanan Inggris badge afiliasi standar) tanpa mengubah isi/harga/klaim.
+- **Tombol Beli/Buy ber-aria-label nama produk** di hub toko (grid+list), section homepage, dan detail produk; teks terlihat tetap "Beli"/"Buy" sesuai aturan toko.
+- **Aria-label grup filter sertifikat** mengikuti bahasa ("Certificate category filter" di mode EN).
+- Teruji tambahan di `tests/en-cleanup-labels.test.ts`.
+
 ### Fixed: Mode Inggris Bersih, Parameter Bahasa, Artikel Terbaru Homepage & Label Deskriptif
 
 - **?lang=id bekerja lagi**: proxy tetap me-308 ?lang=id ke URL kanonik bersih, tetapi kini menempel cookie bahasa pada redirect; client meresolusi bahasa URL > cookie > localStorage (`src/lib/lang-cookie.ts`) dan toggle menulis cookie juga. Sebelumnya parameter terbuang sebelum dibaca client sehingga bahasa Inggris tersimpan selalu menang.
