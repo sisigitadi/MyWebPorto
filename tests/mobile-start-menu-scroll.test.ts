@@ -170,3 +170,35 @@ describe("refresh kembali ke bagian terakhir dibaca", () => {
     expect(done).toBe(1);
   });
 });
+
+describe("refresh #artikel di HP tidak balik ke Profil (regresi PR #302)", () => {
+  const src = read("src/components/public/os/os-desktop-manager.tsx");
+
+  it("deep-link mobile menunggu mounted, bukan jalan di kerangka netral", () => {
+    // Render pertama !mounted = kerangka netral, section belum ada.
+    expect(src).toContain("if (!mounted) {");
+    // Effect deep-link digerbang mounted dan bergantung padanya, jadi
+    // ia jalan lagi sesudah section mobile benar-benar ter-render.
+    expect(src).toContain('if (!mounted || viewMode !== "mobile") return;');
+    expect(src).toContain("}, [mounted, viewMode, scrollToSection]);");
+  });
+
+  it("percobaan scroll diulang sampai ref siap, tidak gagal diam-diam", () => {
+    // scrollToSection melaporkan kegagalan ref kosong ke pemanggil.
+    expect(src).toContain("if (!el || !root) return false;");
+    expect(src).toContain("if (scrollToSection(id, restoreOffset)) return;");
+    expect(src).toContain("if (attempts < 120) raf = requestAnimationFrame(attempt);");
+  });
+
+  it("ketukan biasa tidak membatalkan pendaratan / menimpa hash", () => {
+    // Hanya geseran (touchmove) dan roda yang dianggap scroll manual.
+    expect(src).not.toContain('addEventListener("touchstart"');
+    expect(src).toContain('root.addEventListener("touchmove", markUserScroll');
+    expect(src).toContain('root.addEventListener("touchmove", interrupt');
+  });
+
+  it("tanpa hash tetap profil dan start menu tetap satu jalur", () => {
+    expect(src).toContain('if (!id || id === "profil") return;');
+    expect(src).toContain("onScrollTo(app.id)");
+  });
+});

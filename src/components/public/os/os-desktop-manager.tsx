@@ -536,13 +536,16 @@ export function OSDesktopManager({
       userScrolledRef.current = true;
     };
     root.addEventListener("scroll", onScroll, { passive: true });
-    root.addEventListener("touchstart", markUserScroll, { passive: true });
+    // touchmove, BUKAN touchstart: ketukan biasa (mis. menyentuh layar
+    // sesaat sesudah refresh) bukan scroll manual dan tidak boleh
+    // membuka gerbang sinkron hash yang menimpa deep-link ke Profil.
+    root.addEventListener("touchmove", markUserScroll, { passive: true });
     root.addEventListener("wheel", markUserScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       clearTimeout(initialTimer);
       root.removeEventListener("scroll", onScroll);
-      root.removeEventListener("touchstart", markUserScroll);
+      root.removeEventListener("touchmove", markUserScroll);
       root.removeEventListener("wheel", markUserScroll);
       window.removeEventListener("resize", onScroll);
       if (rafId) cancelAnimationFrame(rafId);
@@ -563,11 +566,14 @@ export function OSDesktopManager({
   // pendaratan meleset ke section sebelumnya (Artikel -> Proyek).
   // scrollToSectionWithCorrection mengukur ulang & mengoreksi sampai
   // section tujuan benar-benar sejajar di atas container.
-  const scrollToSection = React.useCallback((id: AppId, restoreOffset = 0) => {
-    if (viewMode !== "mobile") return;
+  // Mengembalikan false bila section/container belum ter-render, agar
+  // pemanggil deep-link bisa mencoba lagi di frame berikutnya alih-alih
+  // gagal diam-diam (akar bug refresh #artikel balik ke Profil di HP).
+  const scrollToSection = React.useCallback((id: AppId, restoreOffset = 0): boolean => {
+    if (viewMode !== "mobile") return false;
     const el = sectionRefs.current[id];
     const root = mobileScrollRef.current;
-    if (!el || !root) return;
+    if (!el || !root) return false;
     playOS("nav");
     setActiveApp(id);
     // Hash mengikuti section tujuan, sama seperti switchApp desktop.
@@ -601,23 +607,32 @@ export function OSDesktopManager({
         if (restoreOffset > 4) root.scrollTop += restoreOffset;
       },
     });
-    // Sentuhan/roda pengguna membatalkan koreksi: jangan melawan
-    // scroll manual setelah memilih dari menu.
+    // Geseran/roda pengguna membatalkan koreksi: jangan melawan
+    // scroll manual setelah memilih dari menu. touchmove, bukan
+    // touchstart — ketukan biasa tidak boleh membatalkan pendaratan.
     const interrupt = () => cancel();
-    root.addEventListener("touchstart", interrupt, { passive: true, once: true });
+    root.addEventListener("touchmove", interrupt, { passive: true, once: true });
     root.addEventListener("wheel", interrupt, { passive: true, once: true });
     cancelSectionScrollRef.current = () => {
       cancel();
-      root.removeEventListener("touchstart", interrupt);
+      root.removeEventListener("touchmove", interrupt);
       root.removeEventListener("wheel", interrupt);
     };
+    return true;
   }, [viewMode]);
 
   // Deep-link hash di mobile: switchApp saja tidak menggeser scroller
   // dalam, jadi /#layanan (tombol Kembali ke Semua Layanan) dan anchor
   // lain harus scroll eksplisit ke section-nya setelah mount/hash berubah.
   useEffect(() => {
-    if (viewMode !== "mobile") return;
+    // WAJIB menunggu mounted: render pertama masih kerangka netral
+    // (!mounted), section mobile belum ada di DOM dan ref-nya kosong.
+    // Tanpa gerbang ini effect berjalan sekali di mount awal, scroll
+    // gagal karena ref kosong, lalu tidak pernah jalan lagi karena
+    // viewMode tidak berubah di HP — refresh /#artikel berhenti di
+    // Profil (laporan Sigit 20 Des 2026 malam; desktop lulus karena
+    // switchApp tidak butuh ref section).
+    if (!mounted || viewMode !== "mobile") return;
     const alias: Record<string, AppId> = {
       layanan: "layanan", services: "layanan",
       proyek: "proyek", projects: "proyek",
@@ -647,9 +662,18 @@ export function OSDesktopManager({
       } catch {
         // Storage diblokir/rusak: cukup section-nya yang benar.
       }
-      // Koreksi pendaratan menangani content-visibility; tidak perlu
-      // menunggu lama. rAF memastikan ref section sudah terpasang.
-      raf = requestAnimationFrame(() => scrollToSection(id, restoreOffset));
+      // Koreksi pendaratan menangani content-visibility. Satu rAF saja
+      // tidak cukup di HP: render section yang berat bisa kalah balapan
+      // dari frame pertama, ref masih kosong, dan percobaan tunggal itu
+      // hilang. Coba lagi tiap frame sampai section/container siap
+      // (batas ~2 detik) — sesudah berhasil, koreksi yang mengambil alih.
+      let attempts = 0;
+      const attempt = () => {
+        if (scrollToSection(id, restoreOffset)) return;
+        attempts += 1;
+        if (attempts < 120) raf = requestAnimationFrame(attempt);
+      };
+      raf = requestAnimationFrame(attempt);
     };
     go();
     window.addEventListener("hashchange", go);
@@ -657,7 +681,7 @@ export function OSDesktopManager({
       cancelAnimationFrame(raf);
       window.removeEventListener("hashchange", go);
     };
-  }, [viewMode, scrollToSection]);
+  }, [mounted, viewMode, scrollToSection]);
 
   // Membuka Terminal. Di desktop = jendela biasa (switchApp). Di mobile =
   // scroll ke section Terminal (sama seperti section lain). TIDAK boleh memaksa
