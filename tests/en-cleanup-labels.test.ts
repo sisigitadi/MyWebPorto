@@ -108,6 +108,27 @@ describe("sisa verifikasi PR #294", () => {
     expect(catalog).toContain('{isEn ? "Buy" : "Beli"}');
   });
 
+  it("teks TERLIHAT tombol beli afiliasi Buy di EN dan Beli di ID di semua permukaan", () => {
+    // Katalog /toko (grid + list): teks terlihat kondisional bahasa.
+    const catalog = read("src/components/public/products-catalog-content.tsx");
+    expect(catalog).toContain('<span className="whitespace-nowrap">{isEn ? "Buy" : "Beli"}</span>');
+    expect(catalog).toContain('<span>{isEn ? "Details" : "Detail"}</span>');
+    // Homepage bagian toko: list kondisional; grid afiliasi harus menang
+    // atas customButtonLabel tersimpan ("Beli") agar EN terlihat "Buy".
+    const section = read("src/components/public/products-section.tsx");
+    expect(section).toContain('<span>{language === "en" ? "Buy" : "Beli"}</span>');
+    expect(section).toContain("product.purchaseType === 'affiliate'");
+    expect(section).toContain('language === "en" ? "Buy" : "Beli"');
+    expect(section).not.toContain(
+      "product.customButtonLabel ||\n                                    (product.purchaseType === 'referral'",
+    );
+    expect(section).toContain('<span>{language === "en" ? "Details" : "Detail"}</span>');
+    // Detail produk (utama + dock mobile): afiliasi BUY/BELI + Details/Detail.
+    const detail = read("src/components/public/product-detail-content.tsx");
+    expect(detail).toContain('isEn ? "BUY" : "BELI"');
+    expect(detail).toContain('<span>{isEn ? "Details" : "Detail"}</span>');
+  });
+
   it("aria-label filter sertifikat mengikuti bahasa", () => {
     const src = read("src/components/public/certificates-section.tsx");
     expect(src).toContain(
