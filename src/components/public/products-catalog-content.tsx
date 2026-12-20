@@ -408,7 +408,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                                 className="h-8 w-8 rounded-xs object-cover border border-border shrink-0 bg-muted"
                               />
                             ) : (
-                              <Package className="h-5 w-5 text-[#ffd400] shrink-0" />
+                              <Package className="h-5 w-5 text-[#7a5f00] dark:text-[#ffd400] shrink-0" />
                             )}
                             <div className="min-w-0">
                               <span className="font-bold font-heading line-clamp-2 text-xs sm:text-sm break-words">

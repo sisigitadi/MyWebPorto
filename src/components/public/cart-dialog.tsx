@@ -438,7 +438,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                         <button
                           type="button"
                           onClick={() => setShowTrackInput(true)}
-                          className="text-[11px] font-bold text-[var(--vt-cyan)] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                          className="text-[11px] font-bold text-[#155e75] dark:text-[var(--vt-cyan)] hover:underline inline-flex items-center gap-1 cursor-pointer"
                         >
                           <Receipt className="h-3 w-3" />
                           <span>{isEn ? "Track existing invoice here" : "Lacak status invoice Anda di sini"}</span>
@@ -583,7 +583,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                           <button
                             type="button"
                             onClick={() => setShowTrackInput(true)}
-                            className="text-[11px] text-muted-foreground hover:text-[var(--vt-cyan)] transition-colors inline-flex items-center gap-1 cursor-pointer"
+                            className="text-[11px] text-muted-foreground hover:text-[#155e75] dark:hover:text-[var(--vt-cyan)] transition-colors inline-flex items-center gap-1 cursor-pointer"
                           >
                             <Receipt className="h-3 w-3" />
                             <span>{isEn ? "Have an existing invoice? Track status" : "Punya invoice sebelumnya? Lacak status"}</span>

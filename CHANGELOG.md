@@ -4,6 +4,19 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: Start Menu Mobile Mendarat di Section yang Benar
+
+- Pilih Artikel dari start menu mobile sebelumnya mendarat di bagian Proyek: section mobile memakai `content-visibility:auto` ber-placeholder 1400px, jadi satu kali `scrollTo(offsetTop)` hanya menebak posisi tujuan, lalu section di antaranya ter-render dengan tinggi asli dan mendorong tujuan ke bawah.
+- `scrollToSection` (satu jalur untuk start menu, taskbar, command palette, deep-link hash, dan event bot) kini memakai `scrollToSectionWithCorrection` (`src/lib/mobile-section-scroll.ts`): scroll halus, tunggu berhenti, ukur ulang dan koreksi sampai section tujuan sejajar; sentuhan pengguna membatalkan koreksi. Hash URL mengikuti section tujuan seperti mode desktop.
+- Teruji `tests/mobile-start-menu-scroll.test.ts` (simulasi layout bergeser konvergen ke artikel + pemetaan item menu ke section).
+- Refresh kembali ke bagian terakhir dibaca: hash section valid mendarat di section itu (mobile + desktop), pilihan start menu/scroll manual memperbarui hash, posisi di dalam section dipulihkan dari sessionStorage; tanpa hash kunjungan baru tetap mulai di Profil. Efek resize tidak lagi menimpa deep-link di mount awal.
+
+### Fixed: Kontras Teks Aksen Terang di Latar Terang
+
+- Badge "KUMPULAN ARTIKEL"/"ARTICLE LOG" di section artikel homepage memakai kuning `--vt-amber` #ffd400 di atas kertas terang (kontras 1,28:1, tidak terbaca); kini amber tua #7a5f00 (5,41:1) sama dengan katalog `/artikel`, kuning hanya di tema gelap (`dark:`).
+- Audit pola sama: glyph "+" tombol muat-lagi artikel/toko, tautan cyan kecil keranjang, bintang rating testimoni, subteks stempel lunas invoice, dan ikon fallback daftar artikel/toko di latar terang digelapkan ke varian aksen tua; teks terang di latar gelap (terminal, boot, titlebar, overlay stok) tidak diubah.
+- Teruji `tests/contrast-accent-text.test.ts`.
+
 ### Fixed: Konsistensi Permukaan Ganda Homepage vs Halaman Khusus
 
 - Audit 20 Des 2026 (`#toko` vs `/toko` dan pasangan lain): badge "FEATURED" hardcode di katalog/detail artikel dan katalog proyek kini dwibahasa "UNGGULAN/FEATURED" sama dengan homepage; tanggal artikel memakai `publishAt` di strip, section, katalog, dan detail; fallback ringkasan EN proyek disamakan; tombol proyek katalog menjadi "Detail/Details" sama dengan homepage; tag artikel homepage 3 + "+N" sama katalog; chip tech stack homepage diberi indikator "+N".
