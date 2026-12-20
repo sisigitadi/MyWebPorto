@@ -460,11 +460,11 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                               </button>
                             )}
                             {product.ctaUrl && (product.purchaseType === "affiliate" || product.purchaseType === "external" || product.purchaseType === "referral") ? (
-                              <a href={product.ctaUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" className="vt-btn vt-btn-pink min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold cursor-pointer inline-flex items-center text-white">
+                              <a href={product.ctaUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" aria-label={`${isEn ? "Buy" : "Beli"} ${title}`} className="vt-btn vt-btn-pink min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold cursor-pointer inline-flex items-center text-white">
                                 <span className="whitespace-nowrap">{isEn ? "Buy" : "Beli"}</span>
                               </a>
                             ) : (
-                              <button type="button" onClick={() => buyNow(product)} disabled={isOutOfStock} className="vt-btn vt-btn-pink min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold cursor-pointer disabled:opacity-40 inline-flex items-center">
+                              <button type="button" onClick={() => buyNow(product)} disabled={isOutOfStock} aria-label={`${isEn ? "Buy" : "Beli"} ${title}`} className="vt-btn vt-btn-pink min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold cursor-pointer disabled:opacity-40 inline-flex items-center">
                                 <span>{isEn ? "Buy" : "Beli"}</span>
                               </button>
                             )}
@@ -548,12 +548,12 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
 
                         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                           {product.ctaUrl && (product.purchaseType === "affiliate" || product.purchaseType === "external" || product.purchaseType === "referral") ? (
-                            <a href={product.ctaUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" className="flex-1 min-w-0 vt-btn vt-btn-pink py-2 min-h-[44px] sm:min-h-0 px-2 text-[11px] sm:text-xs font-bold text-white justify-center items-center gap-1.5 cursor-pointer inline-flex whitespace-nowrap">
+                            <a href={product.ctaUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" aria-label={`${isEn ? "Buy" : "Beli"} ${title}`} className="flex-1 min-w-0 vt-btn vt-btn-pink py-2 min-h-[44px] sm:min-h-0 px-2 text-[11px] sm:text-xs font-bold text-white justify-center items-center gap-1.5 cursor-pointer inline-flex whitespace-nowrap">
                               <Zap className="h-3.5 w-3.5 shrink-0" />
                               <span className="whitespace-nowrap">{isEn ? "Buy" : "Beli"}</span>
                             </a>
                           ) : (
-                            <button type="button" onClick={() => buyNow(product)} disabled={isOutOfStock} className="flex-1 min-w-0 vt-btn vt-btn-pink py-2 min-h-[44px] sm:min-h-0 px-2 text-[11px] sm:text-xs font-bold text-white justify-center items-center gap-1.5 cursor-pointer disabled:opacity-40 whitespace-nowrap">
+                            <button type="button" onClick={() => buyNow(product)} disabled={isOutOfStock} aria-label={`${isEn ? "Buy" : "Beli"} ${title}`} className="flex-1 min-w-0 vt-btn vt-btn-pink py-2 min-h-[44px] sm:min-h-0 px-2 text-[11px] sm:text-xs font-bold text-white justify-center items-center gap-1.5 cursor-pointer disabled:opacity-40 whitespace-nowrap">
                               <Zap className="h-3.5 w-3.5 shrink-0" />
                               <span className="whitespace-nowrap">{isEn ? "Buy" : "Beli"}</span>
                             </button>

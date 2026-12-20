@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { CODE_PRODUCTS } from "@/lib/code-products";
+import { CODE_PRODUCTS, mergeCodeProducts } from "@/lib/code-products";
 import { LANDING_PAGES } from "@/lib/landing-pages";
 
 const read = (p: string) => readFileSync(p, "utf8");
@@ -67,5 +67,52 @@ describe("label tombol hub deskriptif per item", () => {
     const bot = read("src/components/public/retro-bot.tsx");
     expect(bot).toContain('window.location.pathname === "/"');
     expect(bot).toContain("localStorage?.setItem(STORAGE_DISMISSED");
+  });
+});
+
+describe("sisa verifikasi PR #294", () => {
+  it("baris DB tanpa badgeEn dilengkapi badge Inggris dari produk kode", () => {
+    const code = CODE_PRODUCTS.find((p) => p.slug === "vps-nextgen-2gb-singapura-onenesia")!;
+    const dbRow = { ...code, badgeEn: null, title: "VPS dari DB" };
+    const merged = mergeCodeProducts([dbRow]);
+    const row = merged.find((p) => p.slug === code.slug)!;
+    expect(row.title).toBe("VPS dari DB");
+    expect(row.badgeEn).toBe("Affiliate recommendation — not tested by me yet");
+  });
+
+  it("badge afiliasi Indonesia tanpa padanan kode tetap dapat badgeEn", () => {
+    const dbRow = {
+      ...CODE_PRODUCTS[0],
+      id: "db-only",
+      slug: "produk-db-saja",
+      badgeEn: null,
+    };
+    const merged = mergeCodeProducts([dbRow]);
+    expect(merged.find((p) => p.slug === "produk-db-saja")?.badgeEn).toBe(
+      "Affiliate recommendation — not tested by me yet",
+    );
+  });
+
+  it("tombol Beli/Buy ber-aria-label nama produk di hub, homepage, detail", () => {
+    for (const file of [
+      "src/components/public/products-catalog-content.tsx",
+      "src/components/public/product-detail-content.tsx",
+    ]) {
+      const src = read(file);
+      expect(src, file).toContain('aria-label={`${isEn ? "Buy" : "Beli"} ${title}`}');
+    }
+    const section = read("src/components/public/products-section.tsx");
+    expect(section).toContain('aria-label={`${language === "en" ? "Buy" : "Beli"} ${title}`}');
+    // teks terlihat tetap pendek sesuai aturan toko
+    const catalog = read("src/components/public/products-catalog-content.tsx");
+    expect(catalog).toContain('{isEn ? "Buy" : "Beli"}');
+  });
+
+  it("aria-label filter sertifikat mengikuti bahasa", () => {
+    const src = read("src/components/public/certificates-section.tsx");
+    expect(src).toContain(
+      'aria-label={isEn ? "Certificate category filter" : "Filter kategori sertifikat"}',
+    );
+    expect(src).not.toContain('aria-label="Filter kategori sertifikat"');
   });
 });

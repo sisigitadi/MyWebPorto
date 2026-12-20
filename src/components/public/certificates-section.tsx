@@ -374,7 +374,7 @@ export function CertificatesSection({
                 </h3>
 
                 {/* Category Filter Tabs (Min 44px touch target) */}
-                <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter kategori sertifikat">
+                <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={isEn ? "Certificate category filter" : "Filter kategori sertifikat"}>
                   {(["all", "speaker", "competency", "award", "training"] as CategoryFilter[]).map((cat) => {
                     const count = categoryCounts[cat] || 0;
                     if (cat !== "all" && count === 0) return null;

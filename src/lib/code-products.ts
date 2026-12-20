@@ -260,10 +260,23 @@ export const CODE_PRODUCTS: ProductData[] = [
   },
 ];
 
-/** Produk kode melengkapi katalog DB; baris DB dengan slug sama selalu menang. */
+const AFFILIATE_BADGE_ID = "Rekomendasi afiliasi — belum saya uji sendiri";
+const AFFILIATE_BADGE_EN = "Affiliate recommendation — not tested by me yet";
+
+/**
+ * Produk kode melengkapi katalog DB; baris DB dengan slug sama selalu menang
+ * untuk isi, tetapi badgeEn dilengkapi dari produk kode ber-slug sama (baris
+ * DB tidak menyimpan badgeEn) agar kartu hub/homepage/modal tidak jatuh ke
+ * badge Indonesia di mode Inggris.
+ */
 export function mergeCodeProducts(products: ProductData[]): ProductData[] {
+  const codeBySlug = new Map(CODE_PRODUCTS.filter((p) => p.slug).map((p) => [p.slug, p]));
   const normalized = products.map((p) => ({
     ...p,
+    badgeEn:
+      p.badgeEn ||
+      (p.slug ? codeBySlug.get(p.slug)?.badgeEn : null) ||
+      (p.badge === AFFILIATE_BADGE_ID ? AFFILIATE_BADGE_EN : null),
     category:
       p.category === "VPS dan Infrastruktur Server" || p.category === "VPS & Server"
         ? "Server"
