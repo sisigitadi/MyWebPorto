@@ -4,6 +4,12 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: Tautan Demo SCOPS dan A.R.Y.A. Sesuai Demo Terverifikasi
+
+- Demo SCOPS dan A.R.Y.A. diverifikasi langsung 20 Des 2026 malam. `demoUrl` SCOPS kini `https://socops.sigitadi.id/#/demo` (sebelumnya demo lama `sisigitadi.github.io/scops`), terbuka sebagai pengguna demo tanpa login; deskripsi ID/EN menyebut ruang yang terbukti ada (dashboard Pusat Komando Operasional, register notifikasi, ruang kerja triage, matriks MITRE ATT&CK, pusat laporan, false positive, otomasi SOAR, log forensik) dengan catatan jujur angka dashboard adalah data contoh dan halaman MITRE menampilkan 0 alert terpetakan.
+- `demoUrl` A.R.Y.A. ditegaskan `https://arya-soc.streamlit.app/`; deskripsi ID/EN dan FAQ menyebut unggah log CSV/JSON/TXT/LOG/XLSX maksimal 200MB lalu "Analisa Log", tanpa data contoh bawaan sehingga pengunjung perlu berkas log sendiri. Tombol demo dwibahasa ("Lihat Demo Live"/"View Live Demo", `rel="nofollow noopener noreferrer"`) dan CTA email tetap; tanpa WhatsApp.
+- Teruji `tests/code-projects.test.ts` (URL demo baru, catatan data contoh/MITRE 0, batas 200MB dan tanpa data contoh).
+
 ### Added: Empat Proyek Portofolio (SCOPS, A.R.Y.A., SmartExpenseML, Job Hunter Pro)
 
 - Empat proyek terkurasi di kode (`src/lib/code-projects.ts`, order 10–13, tidak featured) melengkapi katalog `/proyek`: SCOPS (otomasi triage alert Tier-1 Wazuh SIEM, Mar–Okt 2025), A.R.Y.A. (dashboard analitik SOC & threat hunting, normalisasi log JSON/XML/CSV), SmartExpenseML (klasifikasi pengeluaran Naive Bayes 100% client-side), dan Job Hunter Pro (final project Coding Studio, nilai 85/B+, tiga agen AI + orkestrator RemoteOK). Baris database ber-slug sama tetap menang; admin/DB tidak disentuh.

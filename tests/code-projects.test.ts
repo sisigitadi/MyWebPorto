@@ -63,8 +63,8 @@ describe("Training WBK", () => { it("terbit dengan demo portal pelatihan", () =>
 
 describe("empat proyek portofolio tambahan (SCOPS, A.R.Y.A., SmartExpenseML, Job Hunter Pro)", () => {
   const cases = [
-    { p: SCOPS_PROJECT, slug: "scops", cover: "/proyek/scops.svg", demo: "https://sisigitadi.github.io/scops", order: 10, links: ["/konsultan-wazuh-siem", "/keamanan-siber-umkm"] },
-    { p: ARYA_PROJECT, slug: "arya", cover: "/proyek/arya.svg", demo: "https://arya-soc.streamlit.app", order: 11, links: ["/konsultan-wazuh-siem", "/audit-keamanan-website"] },
+    { p: SCOPS_PROJECT, slug: "scops", cover: "/proyek/scops.svg", demo: "https://socops.sigitadi.id/#/demo", order: 10, links: ["/konsultan-wazuh-siem", "/keamanan-siber-umkm"] },
+    { p: ARYA_PROJECT, slug: "arya", cover: "/proyek/arya.svg", demo: "https://arya-soc.streamlit.app/", order: 11, links: ["/konsultan-wazuh-siem", "/audit-keamanan-website"] },
     { p: SMARTEXPENSEML_PROJECT, slug: "smartexpense-ml", cover: "/proyek/smartexpense-ml.svg", demo: "https://sisigitadi.github.io/smartexpenseML", order: 12, links: ["/integrasi-ai", "/pembuatan-web-app"] },
     { p: JOB_HUNTER_PRO_PROJECT, slug: "job-hunter-pro", cover: "/proyek/job-hunter-pro.svg", demo: undefined, order: 13, links: ["/otomasi-workflow-ai", "/pelatihan-prompt-engineering"] },
   ] as const;
@@ -105,7 +105,19 @@ describe("empat proyek portofolio tambahan (SCOPS, A.R.Y.A., SmartExpenseML, Job
   it("fakta kunci tidak dikarang: periode SCOPS, format A.R.Y.A., client-side SmartExpenseML, nilai+agen Job Hunter Pro", () => {
     expect(SCOPS_PROJECT.description).toContain("Mar–Okt 2025");
     expect(SCOPS_PROJECT.techStack).toEqual(["Wazuh SIEM", "Otomasi Triage Alert"]);
+    // Demo terverifikasi 20 Des 2026 malam: tanpa login, data contoh, MITRE 0 terpetakan.
+    expect(SCOPS_PROJECT.description).toContain("https://socops.sigitadi.id/#/demo");
+    expect(SCOPS_PROJECT.description).toContain("data contoh");
+    expect(SCOPS_PROJECT.description).toContain("0 alert terpetakan");
+    expect(SCOPS_PROJECT.descriptionEn).toContain("https://socops.sigitadi.id/#/demo");
+    expect(SCOPS_PROJECT.descriptionEn).toContain("0 mapped alerts");
+    expect(`${SCOPS_PROJECT.description} ${SCOPS_PROJECT.descriptionEn}`).not.toContain("sisigitadi.github.io/scops");
     expect(ARYA_PROJECT.description).toContain("JSON, XML, dan CSV");
+    // Demo terverifikasi 20 Des 2026 malam: unggah log maks 200MB, tanpa data contoh bawaan.
+    expect(ARYA_PROJECT.description).toContain("https://arya-soc.streamlit.app/");
+    expect(ARYA_PROJECT.description).toContain("200MB");
+    expect(ARYA_PROJECT.description).toContain("tidak membawa data contoh");
+    expect(ARYA_PROJECT.descriptionEn).toContain("no sample data");
     expect(SMARTEXPENSEML_PROJECT.description).toContain("100% di sisi klien");
     expect(SMARTEXPENSEML_PROJECT.description).toContain("Naive Bayes");
     expect(JOB_HUNTER_PRO_PROJECT.description).toContain("85 (B+)");

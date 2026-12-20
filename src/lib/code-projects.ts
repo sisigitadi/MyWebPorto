@@ -298,7 +298,7 @@ export const SCOPS_PROJECT: ProjectData = {
     "A security operations automation platform I worked on from Mar–Oct 2025 to help triage Tier-1 alerts from Wazuh SIEM telemetry, so analysts start from context instead of a pile of raw alerts.",
   description: `Alert yang masuk ke SOC itu jarang kurang; yang kurang biasanya waktu untuk memilah mana yang penting. SCOPS (Security Operations Automation Platform) saya kerjakan pada periode Mar–Okt 2025 dengan fokus sempit itu: membantu triase alert Tier-1 dari telemetri Wazuh SIEM.
 
-Demo publiknya ada di [sisigitadi.github.io/scops](https://sisigitadi.github.io/scops). Halaman ini saya tulis dari ruang lingkup pekerjaannya, bukan dari janji hasil: tidak ada angka penghematan waktu atau persentase yang saya klaim di sini.
+Demo publiknya bisa langsung dicoba di [socops.sigitadi.id/#/demo](https://socops.sigitadi.id/#/demo), terbuka sebagai pengguna demo tanpa perlu login. Di dalamnya ada dashboard Pusat Komando Operasional, register notifikasi, ruang kerja triage, matriks MITRE ATT&CK, pusat laporan, penandaan false positive, otomasi SOAR, dan log forensik. Catatan jujurnya: angka di dashboard demo itu data contoh, dan halaman MITRE-nya saat ini menampilkan 0 alert terpetakan, jadi matriksnya bisa dinavigasi tetapi belum terisi pemetaan data. Halaman ini saya tulis dari ruang lingkup pekerjaannya, bukan dari janji hasil: tidak ada angka penghematan waktu atau persentase yang saya klaim di sini.
 
 ## Masalah yang saya sasar
 
@@ -316,7 +316,7 @@ Pengalaman di balik proyek ini yang saya bawa ke layanan [konsultan Wazuh SIEM](
 
 ### SCOPS ini produk atau proyek portofolio?
 
-Proyek portofolio dari pekerjaan operasi keamanan pada Mar–Okt 2025, dengan demo publik di sisigitadi.github.io/scops. Saya tidak menjualnya sebagai paket siap pasang.
+Proyek portofolio dari pekerjaan operasi keamanan pada Mar–Okt 2025, dengan demo publik di socops.sigitadi.id/#/demo yang bisa dibuka tanpa login sebagai pengguna demo. Saya tidak menjualnya sebagai paket siap pasang.
 
 ### Apakah otomasi triase menggantikan analis SOC?
 
@@ -327,7 +327,7 @@ Tidak. Otomasi membantu penyaringan awal alert Tier-1 supaya analis membaca kont
 Bisa dibahas, dengan catatan hasilnya bergantung pada telemetri dan aturan deteksi yang sudah ada. Lihat halaman [konsultan Wazuh SIEM](/konsultan-wazuh-siem) atau email x@sigitadi.id.`,
   descriptionEn: `A SOC rarely suffers from too few alerts; what runs short is the time to sort out which ones matter. I worked on SCOPS (Security Operations Automation Platform) from Mar–Oct 2025 with that narrow focus: helping triage Tier-1 alerts from Wazuh SIEM telemetry.
 
-Its public demo lives at [sisigitadi.github.io/scops](https://sisigitadi.github.io/scops). I write this page from the scope of the work, not from promised outcomes: there are no time-saving figures or percentages claimed here.
+Its public demo can be tried right away at [socops.sigitadi.id/#/demo](https://socops.sigitadi.id/#/demo), opening as a demo user with no login needed. Inside are an operational command centre dashboard, a notification register, a triage workspace, a MITRE ATT&CK matrix, a report centre, false positive marking, SOAR automation, and forensic logs. The honest note: the dashboard figures in the demo are sample data, and its MITRE page currently shows 0 mapped alerts, so the matrix can be navigated but is not yet populated with mapped data. I write this page from the scope of the work, not from promised outcomes: there are no time-saving figures or percentages claimed here.
 
 ## The problem I aimed at
 
@@ -345,7 +345,7 @@ The experience behind this project is what I bring to my [Wazuh SIEM consultant]
 
 ### Is SCOPS a product or a portfolio project?
 
-A portfolio project from security operations work in Mar–Oct 2025, with a public demo at sisigitadi.github.io/scops. I do not sell it as a ready-to-install package.
+A portfolio project from security operations work in Mar–Oct 2025, with a public demo at socops.sigitadi.id/#/demo that opens without a login as a demo user. I do not sell it as a ready-to-install package.
 
 ### Does triage automation replace SOC analysts?
 
@@ -356,12 +356,12 @@ No. Automation helps with the initial Tier-1 filtering so analysts read context 
 It can be discussed, with the caveat that results depend on the telemetry and detection rules already in place. See the [Wazuh SIEM consultant](/konsultan-wazuh-siem) page or email x@sigitadi.id.`,
   thumbnailUrl: "/proyek/scops.svg",
   techStack: ["Wazuh SIEM", "Otomasi Triage Alert"],
-  demoUrl: "https://sisigitadi.github.io/scops",
+  demoUrl: "https://socops.sigitadi.id/#/demo",
   featured: false,
   published: true,
   order: 10,
   createdAt: "2025-03-01",
-  updatedAt: "2026-12-20T16:10:00.000Z",
+  updatedAt: "2026-12-20T16:35:00.000Z",
 };
 
 export const ARYA_PROJECT: ProjectData = {
@@ -375,7 +375,7 @@ export const ARYA_PROJECT: ProjectData = {
     "A SOC analytics and threat hunting dashboard I built to normalise JSON, XML, and CSV logs, so logs from different sources can be analysed in one uniform shape.",
   description: `Log dari tiga sistem berbeda hampir pasti datang dalam tiga bentuk berbeda pula. A.R.Y.A. saya bangun untuk pekerjaan yang membosankan tapi menentukan itu: menormalisasi log berformat JSON, XML, dan CSV menjadi satu bentuk yang seragam, lalu menyajikannya untuk analisis SOC dan threat hunting.
 
-Demonya berjalan di [arya-soc.streamlit.app](https://arya-soc.streamlit.app). Saya tidak menuliskan daftar fitur demo yang tidak bisa saya buktikan dari sini; yang saya jelaskan di halaman ini adalah tujuan dan cara kerja proyeknya.
+Demonya berjalan di [arya-soc.streamlit.app](https://arya-soc.streamlit.app/) dan bisa dibuka tanpa login: unggah berkas log CSV, JSON, TXT, LOG, atau XLSX (maksimal 200MB), lalu jalankan "Analisa Log". Satu hal yang perlu diketahui sebelum mencoba: demo ini tidak membawa data contoh, jadi siapkan berkas log Anda sendiri untuk melihat hasil analisisnya.
 
 ## Kenapa normalisasi dulu
 
@@ -393,7 +393,7 @@ Pekerjaan merapikan telemetri seperti ini nyambung dengan layanan [konsultan Waz
 
 ### Format log apa saja yang dinormalisasi A.R.Y.A.?
 
-JSON, XML, dan CSV — tiga format yang paling sering saya temui datang dari sumber log yang berbeda-beda.
+JSON, XML, dan CSV — tiga format yang paling sering saya temui datang dari sumber log yang berbeda-beda. Untuk demo publiknya, berkas yang bisa diunggah adalah CSV, JSON, TXT, LOG, atau XLSX maksimal 200MB, dan Anda perlu berkas log sendiri karena tidak ada data contoh bawaan.
 
 ### Apakah A.R.Y.A. menggantikan SIEM?
 
@@ -404,7 +404,7 @@ Tidak. A.R.Y.A. adalah dashboard analitik dan threat hunting di atas log yang di
 Bisa dibahas, terutama bila sumber lognya beragam format. Lihat halaman [konsultan Wazuh SIEM](/konsultan-wazuh-siem) atau email x@sigitadi.id.`,
   descriptionEn: `Logs from three different systems almost always arrive in three different shapes. I built A.R.Y.A. for that boring but decisive work: normalising JSON, XML, and CSV logs into one uniform shape, then presenting them for SOC analysis and threat hunting.
 
-The demo runs at [arya-soc.streamlit.app](https://arya-soc.streamlit.app). I am not listing demo features I cannot verify from here; what this page explains is the project's purpose and how it works.
+The demo runs at [arya-soc.streamlit.app](https://arya-soc.streamlit.app/) and opens without a login: upload a CSV, JSON, TXT, LOG, or XLSX log file (200MB maximum), then run "Analisa Log". One thing to know before trying it: this demo carries no sample data, so bring a log file of your own to see the analysis results.
 
 ## Why normalise first
 
@@ -422,7 +422,7 @@ Tidying telemetry like this connects to the [Wazuh SIEM consultant](/konsultan-w
 
 ### Which log formats does A.R.Y.A. normalise?
 
-JSON, XML, and CSV — the three formats I most often see arriving from different log sources.
+JSON, XML, and CSV — the three formats I most often see arriving from different log sources. For the public demo, uploadable files are CSV, JSON, TXT, LOG, or XLSX up to 200MB, and you will need a log file of your own because there is no built-in sample data.
 
 ### Does A.R.Y.A. replace a SIEM?
 
@@ -433,12 +433,12 @@ No. A.R.Y.A. is an analytics and threat hunting dashboard over normalised logs; 
 It can be discussed, especially when log sources come in mixed formats. See the [Wazuh SIEM consultant](/konsultan-wazuh-siem) page or email x@sigitadi.id.`,
   thumbnailUrl: "/proyek/arya.svg",
   techStack: ["Streamlit", "Analisis Log", "Threat Hunting"],
-  demoUrl: "https://arya-soc.streamlit.app",
+  demoUrl: "https://arya-soc.streamlit.app/",
   featured: false,
   published: true,
   order: 11,
   createdAt: "2026-12-13",
-  updatedAt: "2026-12-20T16:10:00.000Z",
+  updatedAt: "2026-12-20T16:35:00.000Z",
 };
 
 export const SMARTEXPENSEML_PROJECT: ProjectData = {
