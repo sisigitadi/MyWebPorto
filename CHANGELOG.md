@@ -4,6 +4,12 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: Start Menu Mobile Mendarat di Section yang Benar
+
+- Pilih Artikel dari start menu mobile sebelumnya mendarat di bagian Proyek: section mobile memakai `content-visibility:auto` ber-placeholder 1400px, jadi satu kali `scrollTo(offsetTop)` hanya menebak posisi tujuan, lalu section di antaranya ter-render dengan tinggi asli dan mendorong tujuan ke bawah.
+- `scrollToSection` (satu jalur untuk start menu, taskbar, command palette, deep-link hash, dan event bot) kini memakai `scrollToSectionWithCorrection` (`src/lib/mobile-section-scroll.ts`): scroll halus, tunggu berhenti, ukur ulang dan koreksi sampai section tujuan sejajar; sentuhan pengguna membatalkan koreksi. Hash URL mengikuti section tujuan seperti mode desktop.
+- Teruji `tests/mobile-start-menu-scroll.test.ts` (simulasi layout bergeser konvergen ke artikel + pemetaan item menu ke section).
+
 ### Fixed: Kontras Teks Aksen Terang di Latar Terang
 
 - Badge "KUMPULAN ARTIKEL"/"ARTICLE LOG" di section artikel homepage memakai kuning `--vt-amber` #ffd400 di atas kertas terang (kontras 1,28:1, tidak terbaca); kini amber tua #7a5f00 (5,41:1) sama dengan katalog `/artikel`, kuning hanya di tema gelap (`dark:`).

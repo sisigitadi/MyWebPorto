@@ -37,6 +37,7 @@ import { ContentShareModal } from "@/components/public/content-share-modal";
 import { useOSTheme, OSTheme } from "./theme-context";
 import { useFeature } from "@/lib/features-context";
 import { playOS } from "@/lib/os-sound";
+import { scrollToSectionWithCorrection } from "@/lib/mobile-section-scroll";
 import { toast } from "sonner";
 import { HeroSection } from "@/components/public/hero-section";
 import { ServicesSection } from "@/components/public/services-section";
@@ -503,7 +504,20 @@ export function OSDesktopManager({
     };
   }, [viewMode, mounted, scrollSections]);
 
-  // Scroll ke section tertentu (mode mobile) — dipakai taskbar & event bot.
+  // Pembatal koreksi pendaratan scroll mobile yang sedang berjalan.
+  const cancelSectionScrollRef = useRef<(() => void) | null>(null);
+
+  // Scroll ke section tertentu (mode mobile) — dipakai start menu,
+  // taskbar, command palette, deep-link hash, dan event bot. Semua
+  // jalur bermuara ke sini agar pemetaan item -> section satu sumber.
+  //
+  // TIDAK boleh satu kali scrollTo(offsetTop): section memakai
+  // content-visibility:auto + tinggi placeholder 1400px, jadi posisi
+  // tujuan sebelum scroll hanya tebakan. Saat section di antaranya
+  // ter-render dengan tinggi asli, tujuan terdorong ke bawah dan
+  // pendaratan meleset ke section sebelumnya (Artikel -> Proyek).
+  // scrollToSectionWithCorrection mengukur ulang & mengoreksi sampai
+  // section tujuan benar-benar sejajar di atas container.
   const scrollToSection = React.useCallback((id: AppId) => {
     if (viewMode !== "mobile") return;
     const el = sectionRefs.current[id];
@@ -511,7 +525,41 @@ export function OSDesktopManager({
     if (!el || !root) return;
     playOS("nav");
     setActiveApp(id);
-    root.scrollTo({ top: el.offsetTop - 4, behavior: "smooth" });
+    // Hash mengikuti section tujuan, sama seperti switchApp desktop.
+    // replaceState tidak memicu hashchange, jadi tidak ada scroll ganda.
+    if (typeof window !== "undefined") {
+      const hash = id === "profil" ? "" : "#" + id;
+      if (window.location.hash !== hash) {
+        window.history.replaceState(
+          null,
+          "",
+          window.location.pathname + window.location.search + hash
+        );
+      }
+    }
+    cancelSectionScrollRef.current?.();
+    const cancel = scrollToSectionWithCorrection({
+      getScrollTop: () => root.scrollTop,
+      scrollTo: (top, behavior) => root.scrollTo({ top, behavior }),
+      measureDelta: () => {
+        if (!el.isConnected || !root.isConnected) return null;
+        return el.getBoundingClientRect().top - root.getBoundingClientRect().top - 4;
+      },
+      schedule: (fn, ms) => {
+        const timer = window.setTimeout(fn, ms);
+        return () => window.clearTimeout(timer);
+      },
+    });
+    // Sentuhan/roda pengguna membatalkan koreksi: jangan melawan
+    // scroll manual setelah memilih dari menu.
+    const interrupt = () => cancel();
+    root.addEventListener("touchstart", interrupt, { passive: true, once: true });
+    root.addEventListener("wheel", interrupt, { passive: true, once: true });
+    cancelSectionScrollRef.current = () => {
+      cancel();
+      root.removeEventListener("touchstart", interrupt);
+      root.removeEventListener("wheel", interrupt);
+    };
   }, [viewMode]);
 
   // Deep-link hash di mobile: switchApp saja tidak menggeser scroller
@@ -645,13 +693,11 @@ export function OSDesktopManager({
   useEffect(() => {
     if (viewMode !== "mobile") return;
     const id = lastDesktopAppRef.current;
-    const raf = requestAnimationFrame(() => {
-      const el = sectionRefs.current[id];
-      const root = mobileScrollRef.current;
-      if (el && root) root.scrollTop = el.offsetTop - 4;
-    });
+    const raf = requestAnimationFrame(() => scrollToSection(id));
     return () => cancelAnimationFrame(raf);
-  }, [viewMode]);
+    // scrollToSection berubah hanya saat viewMode berubah; memasukkannya
+    // sebagai dep tidak menambah pemicuan di luar pergantian mode.
+  }, [viewMode, scrollToSection]);
 
   const paletteActions: PaletteAction[] = React.useMemo(
     () => [
