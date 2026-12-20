@@ -164,7 +164,7 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
             type="button"
             onClick={onClose}
             className="h-9 w-9 min-h-[44px] min-w-[44px] sm:min-h-[32px] sm:min-w-[32px] rounded-xs bg-muted/60 flex items-center justify-center hover:bg-muted cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
-            aria-label="Tutup"
+            aria-label={isEn ? "Close" : "Tutup"}
           >
             <X className="h-4 w-4" />
           </button>
@@ -193,7 +193,7 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
               </p>
               {product.badge && (
                 <span className="text-[11px] leading-snug bg-primary/10 text-primary px-2 py-1 rounded-xs font-heading font-semibold min-w-0">
-                  {product.badge}
+                  {isEn && product.badgeEn ? product.badgeEn : product.badge}
                 </span>
               )}
             </div>

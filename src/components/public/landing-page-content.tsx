@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Award, Globe, Mail, MonitorSmartphone, Users } from "lucide-react";
-import { useTranslation } from "@/lib/i18n";
+import { useDocumentTitle, useTranslation } from "@/lib/i18n";
 import { OSWindow } from "@/components/public/os/os-window";
 import { DetailBackNav } from "@/components/public/detail-back-nav";
 import {
@@ -16,8 +16,9 @@ import {
 export function LandingPageContent({ page }: { page: LandingPage }) {
   const { language } = useTranslation();
   const isEn = language === "en";
+  useDocumentTitle(page.metaTitle, page.metaTitleEn);
   const mailSubject = encodeURIComponent(
-    isEn ? `Inquiry: ${page.serviceName}` : `Pertanyaan: ${page.serviceName}`
+    isEn ? `Inquiry: ${page.serviceNameEn}` : `Pertanyaan: ${page.serviceName}`
   );
   const mailHref = `mailto:${LANDING_CONTACT_EMAIL}?subject=${mailSubject}`;
   const related = SERVICE_LINKS.filter((l) => l.href !== page.path);
@@ -38,7 +39,7 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
               {" / "}
               <Link href="/#layanan" className="hover:underline font-bold inline-flex items-center min-h-[44px] sm:min-h-0">{isEn ? "Services" : "Layanan"}</Link>
               {" / "}
-              <span aria-current="page">{page.serviceName}</span>
+              <span aria-current="page">{isEn ? page.serviceNameEn : page.serviceName}</span>
             </nav>
             <section className="space-y-3">
               <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary">

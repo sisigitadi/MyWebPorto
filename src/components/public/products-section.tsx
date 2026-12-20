@@ -385,7 +385,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                               // eslint-disable-next-line @next/next/no-img-element
                               <img
                                 src={product.thumbnailUrl ? (product.thumbnailUrl.includes("images.unsplash.com") ? `${product.thumbnailUrl.split("?")[0]}?w=100&q=75&auto=format&fit=crop` : product.thumbnailUrl) : ""}
-                                alt={`${title} — ${product.category || "produk digital"}`}
+                                alt={`${title} — ${product.category || (language === "en" ? "digital product" : "produk digital")}`}
                                 loading="lazy"
                                 decoding="async"
                                 width={32}
@@ -436,7 +436,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                               aria-label={`${language === "en" ? "View details for" : "Lihat detail"} ${title}`}
                               className="vt-btn vt-btn-chrome px-2.5 py-1 text-[11px] font-bold inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-[var(--vt-ink)]"
                             >
-                              <span>Detail</span><ArrowUpRight className="h-3 w-3" />
+                              <span>{language === "en" ? "Details" : "Detail"}</span><ArrowUpRight className="h-3 w-3" />
                             </Link>
                           </div>
                         </td>
@@ -492,7 +492,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                         {product.badge && (
                           <div className="absolute bottom-2 left-2 right-2 sm:right-auto sm:max-w-[85%] px-2 py-1 bg-amber-500 text-black text-[11px] leading-snug font-heading font-semibold shadow-md flex items-start gap-1 rounded-xs min-w-0">
                             <Sparkles className="h-2.5 w-2.5 shrink-0" />
-                            <span className="min-w-0">{product.badge}</span>
+                            <span className="min-w-0">{language === "en" && product.badgeEn ? product.badgeEn : product.badge}</span>
                           </div>
                         )}
 
@@ -509,7 +509,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                             </span>
                           )}
                           <div className="vt-btn vt-btn-pink px-2.5 py-1 text-sm font-heading font-bold shadow-md min-w-0">
-                            <span className="truncate">{product.priceFormatted}</span>
+                            <span className="truncate">{language === "en" && product.priceLabelEn ? product.priceLabelEn : product.priceFormatted}</span>
                           </div>
                         </div>
 
@@ -664,7 +664,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                           aria-label={`${language === "en" ? "View full details for" : "Lihat spesifikasi & detail"} ${title}`}
                           className="w-full vt-btn vt-btn-chrome py-1.5 px-3 text-xs font-bold text-[var(--vt-ink)] justify-between items-center group flex min-h-[44px] sm:min-h-0"
                         >
-                          <span>Detail</span>
+                          <span>{language === "en" ? "Details" : "Detail"}</span>
                           <ArrowUpRight className="h-3 w-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                         </Link>
                       </div>

@@ -507,7 +507,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                               type="button"
                               onClick={() => removeItem(product.id)}
                               className="text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 p-2 sm:p-1 rounded-xs transition-colors cursor-pointer flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vt-cyan)]"
-                              aria-label="Hapus item"
+                              aria-label={language === "en" ? "Remove item" : "Hapus item"}
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -1100,7 +1100,7 @@ export function CartDialog({ profile, initialStoreConfig }: CartDialogProps) {
                 type="button"
                 onClick={() => setQrisZoomOpen(false)}
                 className="min-h-[44px] min-w-[44px] sm:min-h-[32px] sm:min-w-[32px] rounded-full bg-muted flex items-center justify-center text-black hover:bg-muted/80 cursor-pointer"
-                aria-label="Tutup"
+                aria-label={language === "en" ? "Close" : "Tutup"}
               >
                 <X className="h-4 w-4" />
               </button>

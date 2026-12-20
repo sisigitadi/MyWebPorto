@@ -4,6 +4,15 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: Mode Inggris Bersih, Parameter Bahasa, Artikel Terbaru Homepage & Label Deskriptif
+
+- **?lang=id bekerja lagi**: proxy tetap me-308 ?lang=id ke URL kanonik bersih, tetapi kini menempel cookie bahasa pada redirect; client meresolusi bahasa URL > cookie > localStorage (`src/lib/lang-cookie.ts`) dan toggle menulis cookie juga. Sebelumnya parameter terbuang sebelum dibaca client sehingga bahasa Inggris tersimpan selalu menang.
+- **Sisa bahasa Indonesia di mode Inggris dibersihkan**: judul tab mengikuti bahasa UI di halaman layanan/hub/detail/narasumber (`useDocumentTitle`), breadcrumb layanan memakai `serviceNameEn`, badge afiliasi dan akhiran harga produk punya `badgeEn`/`priceLabelEn`, badge share Artikel/Proyek, judul tombol jendela OS, salin kode, tutup/hapus keranjang, tanggal menubar, dan label tautan terminal/bot.
+- **Gelembung sapaan Sigit_Bot** hanya auto-muncul di homepage, penutupannya diingat permanen (localStorage), dan hilang sendiri sesudah 12 detik — tidak lagi melayang menutupi judul halaman layanan/artikel.
+- **Artikel terbaru yang terlihat di homepage**: strip kecil di jendela profil menampilkan 3 artikel published paling baru dari data (anchor judul deskriptif + tanggal, ID/EN), bukan blok sitemap tersembunyi dan bukan slug hardcode.
+- **Label tombol hub deskriptif**: tombol Buka (proyek), Buka Dokumen (artikel), dan Detail (toko, teks EN "Details") kini ber-aria-label nama item; target sentuh 44px dipertahankan.
+- Teruji `tests/lang-cookie.test.ts` dan `tests/en-cleanup-labels.test.ts`.
+
 ### Changed: Internal Link Kontekstual & Konten Terkait Berbasis Relevansi
 
 - **Audit internal link 20 Des 2026**: lima URL yang sudah di-crawl Google tetapi belum terindeks (AryaMarket, Training WBK, artikel n8n, VPS NextGen 2 GB, artikel AI Agent) ternyata nol tautan kontekstual di dalam isi; semua inbound hanya kartu hub/terkait dan blok sitemap beranda.

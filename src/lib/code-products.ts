@@ -15,8 +15,10 @@ export const CODE_PRODUCTS: ProductData[] = [
     descriptionEn:
       "Turn a content idea into an infographic, poster, quote, or visual story without starting from a blank page. Infory prepares the content structure, templates, visual styles, and platform-ready captions in one flow. Its hybrid mode combines AI imagery with text overlays for cleaner, typo-resistant visuals, then exports a PNG for social media, blogs, presentations, or education. AI output still needs human review before posting. Affiliate link — I have not tested this myself and may earn a commission at no extra cost to you.",
     priceFormatted: "Rp97.000 sekali bayar",
+    priceLabelEn: "Rp97,000 one-time payment",
     priceAmount: 97000,
     badge: "Rekomendasi afiliasi — belum saya uji sendiri",
+    badgeEn: "Affiliate recommendation — not tested by me yet",
     category: "AI Tools",
     stock: null,
     gallery: [],
@@ -75,8 +77,10 @@ export const CODE_PRODUCTS: ProductData[] = [
     descriptionEn:
       "Build the creative side of a promo from product information or photos: angles, hooks, ad copy, banner concepts, short-video scripts, storyboards, and ready-to-run image and video prompts. Its six modules work on phone or laptop, including an ad studio for planning scenes and visual models. Final images and videos are still made with your chosen tools, and every result should be checked before an ad goes live. Affiliate link — I have not tested this myself and may earn a commission at no extra cost to you.",
     priceFormatted: "Rp97.000 sekali bayar",
+    priceLabelEn: "Rp97,000 one-time payment",
     priceAmount: 97000,
     badge: "Rekomendasi afiliasi — belum saya uji sendiri",
+    badgeEn: "Affiliate recommendation — not tested by me yet",
     category: "AI Tools",
     stock: null,
     gallery: [],
@@ -137,8 +141,10 @@ export const CODE_PRODUCTS: ProductData[] = [
     descriptionEn:
       "Need your own server for a website, API, bot, or automation when shared hosting feels too small? The VPS NextGen 4 GB Singapura via Onenesia provides 4 GB of DDR4 RAM, an AMD EPYC Milan Zen 3 processor, and NVMe storage in Singapore, a useful regional location for Indonesian users. Root access lets you choose the operating system and run a panel, Docker, databases, workers, or background services. The partner also lists snapshots, automatic backups, dual-stack IPv4/IPv6, and regional DDoS protection. Features, final price, warranty, refunds, and service terms follow the partner page; ask Onenesia support about anything not stated there before buying. Affiliate link — I have not tested this myself and may earn a commission at no extra cost to you.",
     priceFormatted: "Rp6.000.000 sekali bayar",
+    priceLabelEn: "Rp6,000,000 one-time payment",
     priceAmount: 6000000,
     badge: "Rekomendasi afiliasi — belum saya uji sendiri",
+    badgeEn: "Affiliate recommendation — not tested by me yet",
     category: "Server",
     stock: null,
     gallery: [],
@@ -199,8 +205,10 @@ export const CODE_PRODUCTS: ProductData[] = [
     descriptionEn:
       "Not every project needs a large server. A business website, a landing page with a light backend, a bot, or scheduled automation can run well on a 2 GB VPS when the stack stays lean. The VPS NextGen 2 GB Singapura via Onenesia provides 2 GB of DDR4 RAM, 1 AMD EPYC Milan Zen 3 core, 10 GB of NVMe storage, and a Singapore location that is regionally close for Indonesian users. Root access lets you choose the operating system and arrange your own web server, runtime, worker, or scheduler, and the partner provides setup guide videos, 1 TB of bandwidth, and regional DDoS protection. Package specifications, features, final price, warranty, refunds, and service terms follow the partner page; ask Onenesia support about anything not stated there before buying. Affiliate link — I have not tested this myself and may earn a commission at no extra cost to you.",
     priceFormatted: "Rp4.000.000 sekali bayar",
+    priceLabelEn: "Rp4,000,000 one-time payment",
     priceAmount: 4000000,
     badge: "Rekomendasi afiliasi — belum saya uji sendiri",
+    badgeEn: "Affiliate recommendation — not tested by me yet",
     category: "Server",
     stock: null,
     gallery: [],

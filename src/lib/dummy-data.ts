@@ -95,6 +95,7 @@ export interface ProductData {
   comparePriceLabel?: string | null;
   priceAmount?: number | null;
   badge?: string | null;
+  badgeEn?: string | null;
   category?: string | null;
   stock?: number | null;
   gallery?: string[];

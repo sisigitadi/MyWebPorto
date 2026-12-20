@@ -53,6 +53,7 @@ export interface LandingPage {
   agencySlug?: string;
   path: string;
   metaTitle: string;
+  metaTitleEn: string;
   metaDescription: string;
   keywords: string[];
   ogTitle: string;
@@ -81,6 +82,7 @@ export interface LandingPage {
   ctaHeadingId: string;
   ctaHeadingEn: string;
   serviceName: string;
+  serviceNameEn: string;
   serviceType: string;
   jobTitle: string;
   llmsLine: string;
@@ -108,6 +110,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "audit-keamanan-website",
     path: "/audit-keamanan-website",
     metaTitle: "Jasa Audit Keamanan Website & Hardening Server",
+    metaTitleEn: "Website Security Audit & Server Hardening Services",
     metaDescription:
       "Audit keamanan website dan hardening server oleh Sigit Adi Irianto, SOC Analyst berpengalaman di kementerian dan swasta. Jakarta, Tangerang, dan remote Indonesia.",
     keywords: ["jasa audit keamanan website", "audit keamanan web", "hardening server Linux", "SOC analyst freelance", "pentest website Indonesia"],
@@ -153,6 +156,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ctaHeadingId: "Minta Audit Keamanan",
     ctaHeadingEn: "Request a Security Audit",
     serviceName: "Audit Keamanan Website & Hardening Server",
+    serviceNameEn: "Website Security Audit & Server Hardening",
     serviceType: "Audit keamanan website dan hardening server",
     jobTitle: "SOC Analyst, AI Trainer & LLM Evaluator",
     llmsLine: "Audit keamanan website dan hardening server; bukti: SOC Analyst Prospera dan koordinator incident handling Kemendagri.",
@@ -161,6 +165,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "ai-trainer",
     path: "/ai-trainer",
     metaTitle: "AI Trainer & LLM Evaluator Indonesia",
+    metaTitleEn: "AI Trainer & LLM Evaluator in Indonesia",
     metaDescription:
       "Sigit Adi Irianto, AI Trainer & LLM Evaluator sejak Juni 2024 dengan 1.000+ pasangan prompt-respons dievaluasi: evaluasi LLM bahasa Indonesia, prompt engineering, dan pelatihan AI tools.",
     keywords: ["AI trainer Indonesia", "LLM evaluator Indonesia", "jasa evaluasi LLM bahasa Indonesia", "prompt engineering", "Indonesian LLM evaluator", "RLHF evaluator"],
@@ -206,6 +211,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ctaHeadingId: "Diskusikan Kebutuhan AI Anda",
     ctaHeadingEn: "Discuss Your AI Needs",
     serviceName: "AI Trainer & LLM Evaluator",
+    serviceNameEn: "AI Trainer & LLM Evaluator",
     serviceType: "Evaluasi LLM bahasa Indonesia, prompt engineering, pelatihan AI tools",
     jobTitle: "AI Trainer & LLM Evaluator, SOC Analyst",
     llmsLine: "AI Trainer & LLM Evaluator sejak Jun 2024, 1.000+ pasangan prompt-respons; evaluasi LLM bahasa Indonesia dan prompt engineering.",
@@ -214,6 +220,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "integrasi-ai",
     path: "/integrasi-ai",
     metaTitle: "Jasa Integrasi AI & Bot Otomasi untuk Bisnis",
+    metaTitleEn: "AI Integration & Automation Bot Services for Business",
     metaDescription:
       "Integrasi AI ke proses bisnis: bot otomasi, sistem WhatsApp untuk bisnis, dan workflow LLM yang aman oleh Sigit Adi Irianto. Untuk UMKM dan institusi di Indonesia.",
     keywords: ["jasa integrasi AI", "bot otomasi bisnis", "chatbot WhatsApp AI", "sistem WhatsApp bisnis", "otomasi workflow AI", "integrasi LLM"],
@@ -259,6 +266,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ctaHeadingId: "Mulai Integrasi AI",
     ctaHeadingEn: "Start an AI Integration",
     serviceName: "Integrasi AI & Bot Otomasi Bisnis",
+    serviceNameEn: "AI Integration & Business Automation Bots",
     serviceType: "Integrasi AI, bot otomasi, sistem WhatsApp untuk bisnis, workflow LLM",
     jobTitle: "AI Trainer & LLM Evaluator, SOC Analyst",
     llmsLine: "Integrasi AI, bot otomasi, dan sistem WhatsApp untuk bisnis dengan perhatian keamanan data.",
@@ -268,6 +276,7 @@ export const LANDING_PAGES: LandingPage[] = [
     agencySlug: "pembuatan-aplikasi-web",
     path: "/pembuatan-web-app",
     metaTitle: "Jasa Pembuatan Aplikasi Web",
+    metaTitleEn: "Web Application Development Services",
     metaDescription:
       "Jasa pembuatan aplikasi web oleh Sigit Adi Irianto, teknologi disesuaikan kebutuhan proyek: sistem login, peran pengguna, data, dashboard, dan laporan untuk UMKM dan institusi. Paket MVP, Standar, atau Lengkap.",
     keywords: ["jasa pembuatan aplikasi web", "pembuatan aplikasi web Indonesia", "aplikasi web dashboard", "sistem dashboard bisnis", "pengembangan SaaS kustom", "aplikasi web untuk UMKM"],
@@ -314,6 +323,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ctaHeadingId: "Mulai Proyek Aplikasi Web",
     ctaHeadingEn: "Start a Web Application Project",
     serviceName: "Pembuatan Aplikasi Web",
+    serviceNameEn: "Web Application Development",
     serviceType: "Pembuatan aplikasi web, teknologi disesuaikan kebutuhan: login, peran pengguna, data, dashboard, laporan, SaaS kustom, integrasi AI; paket MVP, Standar, Lengkap",
     jobTitle: "AI Trainer & LLM Evaluator, SOC Analyst",
     llmsLine: "Pembuatan aplikasi web untuk UMKM dan institusi, teknologi disesuaikan kebutuhan proyek: login, peran, data, dashboard, laporan; paket MVP/Standar/Lengkap, integrasi AI dan keamanan sejak awal.",
@@ -323,6 +333,7 @@ export const LANDING_PAGES: LandingPage[] = [
     agencySlug: "pembuatan-website",
     path: "/pembuatan-website",
     metaTitle: "Jasa Pembuatan Website untuk UMKM & Bisnis",
+    metaTitleEn: "Website Development Services for Small Businesses",
     metaDescription:
       "Pembuatan website profil perusahaan, landing page, portofolio, dan toko online oleh Sigit Adi Irianto: halaman rapi, konten bisa dikelola sendiri lewat CMS, cepat dan aman. Jakarta, Tangerang, remote Indonesia.",
     keywords: ["jasa pembuatan website", "pembuatan website UMKM", "website profil perusahaan", "jasa landing page", "toko online", "website portofolio"],
@@ -369,6 +380,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ctaHeadingId: "Mulai Proyek Website",
     ctaHeadingEn: "Start a Website Project",
     serviceName: "Pembuatan Website untuk UMKM & Bisnis",
+    serviceNameEn: "Website Development for Small Businesses",
     serviceType: "Pembuatan website profil perusahaan, landing page, portofolio, toko online dan katalog dengan CMS kelola sendiri",
     jobTitle: "AI Trainer & LLM Evaluator, SOC Analyst",
     llmsLine: "Pembuatan website profil perusahaan, landing page, portofolio, dan toko online untuk UMKM dan bisnis, dengan CMS kelola sendiri, cepat dan aman.",
@@ -377,6 +389,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "konsultan-wazuh-siem",
     path: "/konsultan-wazuh-siem",
     metaTitle: "Konsultan Wazuh SIEM & Monitoring SOC Indonesia",
+    metaTitleEn: "Wazuh SIEM Consultant & SOC Monitoring in Indonesia",
     metaDescription:
       "Konsultasi dan implementasi Wazuh SIEM oleh Sigit Adi Irianto: pemasangan agen, aturan deteksi, triage alert, dan playbook incident response. Pengalaman SOC di kementerian dan swasta, Jakarta/Tangerang dan remote Indonesia.",
     keywords: ["konsultan Wazuh SIEM Indonesia", "jasa implementasi Wazuh", "monitoring SOC", "SIEM open source", "freelance SOC analyst Wazuh", "deteksi serangan server"],
@@ -422,6 +435,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ctaHeadingId: "Mulai Monitoring Wazuh",
     ctaHeadingEn: "Start Wazuh Monitoring",
     serviceName: "Konsultan Wazuh SIEM & Monitoring SOC",
+    serviceNameEn: "Wazuh SIEM Consulting & SOC Monitoring",
     serviceType: "Konsultasi dan implementasi Wazuh SIEM, aturan deteksi, playbook triage dan incident response",
     jobTitle: "SOC Analyst, AI Trainer & LLM Evaluator",
     llmsLine: "Konsultasi & implementasi Wazuh SIEM: agen, aturan deteksi, triage alert, playbook incident response; bukti: incident handling Kemendagri dan SOC Analyst Prospera.",
@@ -430,6 +444,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "pelatihan-prompt-engineering",
     path: "/pelatihan-prompt-engineering",
     metaTitle: "Pelatihan Prompt Engineering & AI Tools untuk Perusahaan",
+    metaTitleEn: "Prompt Engineering & AI Tools Training for Teams",
     metaDescription:
       "Training prompt engineering dan AI tools untuk karyawan dan tim oleh Sigit Adi Irianto, narasumber bimtek resmi dan AI Trainer & LLM Evaluator sejak 2024. Onsite Jakarta/Tangerang dan online via Zoom.",
     keywords: ["pelatihan prompt engineering perusahaan", "training AI tools karyawan", "bimtek AI tools", "workshop prompt engineering", "trainer prompt engineering Indonesia", "pelatihan ChatGPT untuk perusahaan"],
@@ -475,6 +490,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ctaHeadingId: "Jadwalkan Pelatihan Tim",
     ctaHeadingEn: "Schedule Team Training",
     serviceName: "Pelatihan Prompt Engineering & AI Tools",
+    serviceNameEn: "Prompt Engineering & AI Tools Training",
     serviceType: "Training prompt engineering dan AI tools untuk karyawan, perusahaan, dan instansi",
     jobTitle: "AI Trainer & LLM Evaluator, SOC Analyst",
     llmsLine: "Pelatihan prompt engineering & AI tools untuk perusahaan/instansi; bukti: narasumber bimtek PLATINDO 2025 dan AI Trainer & LLM Evaluator sejak 2024.",
@@ -484,6 +500,7 @@ export const LANDING_PAGES: LandingPage[] = [
     agencySlug: "chatbot",
     path: "/chatbot-whatsapp-ai",
     metaTitle: "Jasa Chatbot WhatsApp AI untuk UMKM & Bisnis",
+    metaTitleEn: "WhatsApp AI Chatbot Services for Small Businesses",
     metaDescription:
       "Pembuatan chatbot WhatsApp berbasis AI untuk UMKM dan bisnis oleh Sigit Adi Irianto: menjawab pelanggan dari data bisnis Anda, dengan serah-terima ke admin manusia dan keamanan data. Indonesia, remote.",
     keywords: ["jasa chatbot WhatsApp AI", "chatbot WhatsApp untuk UMKM", "bot WhatsApp bisnis", "AI customer service WhatsApp", "otomasi WhatsApp bisnis", "chatbot AI Indonesia"],
@@ -529,6 +546,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ctaHeadingId: "Buat Chatbot WhatsApp Bisnis Anda",
     ctaHeadingEn: "Build Your Business WhatsApp Chatbot",
     serviceName: "Chatbot WhatsApp AI untuk UMKM & Bisnis",
+    serviceNameEn: "WhatsApp AI Chatbot for Small Businesses",
     serviceType: "Pembuatan chatbot WhatsApp berbasis AI untuk UMKM dan bisnis, dengan serah-terima ke admin manusia",
     jobTitle: "AI Trainer & LLM Evaluator, SOC Analyst",
     llmsLine: "Jasa chatbot WhatsApp AI untuk UMKM/bisnis: menjawab dari data bisnis, serah-terima ke admin manusia, keamanan data pelanggan.",
@@ -537,6 +555,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "keamanan-siber-umkm",
     path: "/keamanan-siber-umkm",
     metaTitle: "Keamanan Siber untuk UMKM: Audit, Awareness & Monitoring",
+    metaTitleEn: "Cybersecurity for Small Businesses: Audit, Awareness & Monitoring",
     metaDescription:
       "Paket keamanan siber untuk UMKM oleh Sigit Adi Irianto: audit website, pelatihan security awareness karyawan, dan monitoring Wazuh yang ramping. Pengalaman SOC kementerian & swasta, Jakarta/Tangerang dan remote Indonesia.",
     keywords: ["keamanan siber UMKM", "cybersecurity untuk UMKM", "pelatihan security awareness karyawan", "audit keamanan UMKM", "perlindungan data UMKM", "keamanan website bisnis kecil"],
@@ -582,6 +601,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ctaHeadingId: "Amankan Usaha Anda",
     ctaHeadingEn: "Secure Your Business",
     serviceName: "Keamanan Siber untuk UMKM",
+    serviceNameEn: "Cybersecurity for Small Businesses",
     serviceType: "Audit keamanan, pelatihan security awareness, dan monitoring ramping untuk UMKM",
     jobTitle: "SOC Analyst, AI Trainer & LLM Evaluator",
     llmsLine: "Keamanan siber untuk UMKM: audit website/akun, pelatihan security awareness karyawan, monitoring Wazuh ramping; bukti: narasumber IT security awareness Sainstara 2026 dan pengalaman SOC.",
@@ -590,6 +610,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "otomasi-workflow-ai",
     path: "/otomasi-workflow-ai",
     metaTitle: "Otomasi Workflow AI untuk Bisnis & Tim Operasional",
+    metaTitleEn: "AI Workflow Automation for Business & Operations Teams",
     metaDescription:
       "Otomasi workflow berbasis AI oleh Sigit Adi Irianto, pemegang sertifikat AI Workflow Automation: alur kerja dokumen, laporan, dan data yang berulang diotomasi dengan validasi manusia. Untuk UMKM dan institusi Indonesia.",
     keywords: ["otomasi workflow AI", "AI workflow automation Indonesia", "otomasi proses bisnis AI", "otomasi dokumen AI", "workflow automation n8n", "efisiensi operasional AI"],
@@ -635,6 +656,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ctaHeadingId: "Otomasi Workflow Tim Anda",
     ctaHeadingEn: "Automate Your Team's Workflows",
     serviceName: "Otomasi Workflow AI",
+    serviceNameEn: "AI Workflow Automation",
     serviceType: "Otomasi workflow bisnis berbasis AI: dokumen, laporan, pindah data, klasifikasi, dengan validasi manusia",
     jobTitle: "AI Trainer & LLM Evaluator, SOC Analyst",
     llmsLine: "Otomasi workflow AI untuk bisnis/institusi: dokumen, laporan, pindah data, klasifikasi dengan validasi manusia; bukti: sertifikat AI Workflow Automation Coding Studio 2026.",
@@ -643,6 +665,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "jasa-evaluasi-llm",
     path: "/jasa-evaluasi-llm",
     metaTitle: "Jasa Evaluasi LLM & RLHF Bahasa Indonesia",
+    metaTitleEn: "Indonesian LLM Evaluation & RLHF Services",
     metaDescription:
       "Jasa evaluasi LLM dan data RLHF bahasa Indonesia oleh Sigit Adi Irianto: penilaian faktualitas, kepatuhan instruksi, keamanan, dan kualitas anotasi untuk platform AI dan tim produk. Remote, sejak 2024.",
     keywords: ["jasa evaluasi LLM", "RLHF bahasa Indonesia", "evaluasi model AI Indonesia", "data anotasi LLM", "LLM evaluation services Indonesian", "quality assurance AI bahasa Indonesia"],
@@ -688,6 +711,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ctaHeadingId: "Diskusikan Evaluasi LLM Anda",
     ctaHeadingEn: "Discuss Your LLM Evaluation",
     serviceName: "Jasa Evaluasi LLM & RLHF Bahasa Indonesia",
+    serviceNameEn: "Indonesian LLM Evaluation & RLHF Services",
     serviceType: "Evaluasi LLM, pekerjaan gaya RLHF, dan pemeriksaan kualitas anotasi bahasa Indonesia",
     jobTitle: "AI Trainer & LLM Evaluator, SOC Analyst",
     llmsLine: "Jasa evaluasi LLM & RLHF bahasa Indonesia: faktualitas, instruksi, keamanan, kualitas anotasi; 1.000+ pasangan prompt-respons sejak Jun 2024.",

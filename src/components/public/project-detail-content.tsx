@@ -6,7 +6,7 @@ import { ExternalLink, Calendar, Mail, Terminal, FileText } from "lucide-react";
 import { DetailBackNav } from "@/components/public/detail-back-nav";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { useTranslation } from "@/lib/i18n";
+import { useDocumentTitle, useTranslation } from "@/lib/i18n";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { OSWindow } from "@/components/public/os/os-window";
@@ -82,6 +82,7 @@ export function ProjectDetailContent({
   relatedArticles = [],
 }: ProjectDetailContentProps) {
   const { t, language } = useTranslation();
+  useDocumentTitle(project.title, project.titleEn);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const title = language === "en" && project.titleEn ? project.titleEn : project.title;
@@ -249,7 +250,7 @@ export function ProjectDetailContent({
                   url={`/proyek/${project.slug}`}
                   summary={summary}
                   thumbnailUrl={project.thumbnailUrl}
-                  badge="Proyek"
+                  badge={language === "en" ? "Project" : "Proyek"}
                   buttonText={language === "en" ? "Share" : "Bagikan"}
                   size="default"
                   className="min-h-[44px] px-3.5 py-2 text-xs font-mono font-bold uppercase gap-1.5 vt-btn vt-btn-chrome"

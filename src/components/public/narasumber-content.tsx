@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Award, Globe, Mail, Mic, MonitorSmartphone, Users } from "lucide-react";
-import { useTranslation } from "@/lib/i18n";
+import { useDocumentTitle, useTranslation } from "@/lib/i18n";
 import { OSWindow } from "@/components/public/os/os-window";
 import { DetailBackNav } from "@/components/public/detail-back-nav";
 import { SERVICE_LINKS } from "@/lib/landing-pages";
@@ -21,6 +21,7 @@ import {
 
 export function NarasumberContent() {
   const { language } = useTranslation();
+  useDocumentTitle("Narasumber AI & Cybersecurity Jakarta", "AI & Cybersecurity Speaker in Jakarta");
   const isEn = language === "en";
   const mailHref = `mailto:${NARASUMBER_EMAIL}?subject=${encodeURIComponent(
     isEn ? "Speaker invitation inquiry" : "Pertanyaan undangan narasumber"

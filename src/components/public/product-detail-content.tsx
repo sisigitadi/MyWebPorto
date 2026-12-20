@@ -20,7 +20,7 @@ import {
   Zap,
 } from "lucide-react";
 import type { ProductData, ProfileData } from "@/lib/dummy-data";
-import { useTranslation } from "@/lib/i18n";
+import { useDocumentTitle, useTranslation } from "@/lib/i18n";
 import { useFeature } from "@/lib/features-context";
 import { Button } from "@/components/ui/button";
 import { OSWindow } from "@/components/public/os/os-window";
@@ -59,6 +59,7 @@ export function ProductDetailContent({
   const title = isEn && product.titleEn ? product.titleEn : product.title;
   const description = isEn && product.descriptionEn ? product.descriptionEn : product.description;
   const seo = product.seoContent;
+  useDocumentTitle(seo?.metaTitle || product.title, seo?.headlineEn || product.titleEn);
   const headline = seo ? (isEn ? seo.headlineEn : seo.headline) : title;
   const imageAlt = seo ? (isEn ? seo.imageAltEn : seo.imageAlt) : `${title} — ${product.category || "produk digital"}`;
 
@@ -181,7 +182,7 @@ export function ProductDetailContent({
                 {product.badge && (
                   <div className="absolute bottom-2 left-2 right-2 sm:right-auto sm:max-w-[85%] px-2.5 py-1 bg-amber-500 text-black text-xs leading-snug font-heading font-semibold shadow-md flex items-start gap-1 rounded-xs">
                     <Sparkles className="h-3 w-3 shrink-0" />
-                    <span className="min-w-0">{product.badge}</span>
+                    <span className="min-w-0">{isEn && product.badgeEn ? product.badgeEn : product.badge}</span>
                   </div>
                 )}
 
@@ -305,8 +306,8 @@ export function ProductDetailContent({
                         <ArrowUpRight className="h-4 w-4" />
                       </a>
                     )}
-                    <a href="#deskripsi-produk" className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2.5 px-4 text-xs font-bold font-mono text-[var(--vt-ink)] cursor-pointer flex min-h-[44px] sm:min-h-[36px]">
-                      <span>Detail</span>
+                    <a href="#deskripsi-produk" aria-label={`${isEn ? "View details for" : "Lihat detail"} ${title}`} className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2.5 px-4 text-xs font-bold font-mono text-[var(--vt-ink)] cursor-pointer flex min-h-[44px] sm:min-h-[36px]">
+                      <span>{isEn ? "Details" : "Detail"}</span>
                     </a>
                   </>
                 ) : product.purchaseType === "freelanceops" ? (

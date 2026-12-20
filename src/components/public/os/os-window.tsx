@@ -4,6 +4,7 @@ import React, { useState, useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Minus, Square, X, LucideIcon } from "lucide-react";
 import { playOS } from "@/lib/os-sound";
+import { useTranslation } from "@/lib/i18n";
 
 interface OSWindowProps {
   id?: string;
@@ -37,6 +38,8 @@ export function OSWindow({
   const [isMinimized, setIsMinimized] = useState(initialMinimized);
   const [isMaximized, setIsMaximized] = useState(false);
   const isMounted = useSyncExternalStore(subscribeNoop, getClientTrue, getClientFalse);
+  const { language } = useTranslation();
+  const isEn = language === "en";
 
   const renderIcon = () => {
     if (!icon) return null;
@@ -128,7 +131,7 @@ export function OSWindow({
                       setIsMaximized(false);
                     }}
                     className="vt-titlebar-btn"
-                    title="Kembalikan Ukuran Semula (Esc)"
+                    title={isEn ? "Restore Down (Esc)" : "Kembalikan Ukuran Semula (Esc)"}
                     aria-label="Restore down window"
                   >
                     <svg
@@ -152,7 +155,7 @@ export function OSWindow({
                       if (onClose) onClose();
                     }}
                     className="vt-titlebar-btn hover:bg-[#e81123] hover:text-white active:bg-[#f1707a] transition-colors"
-                    title="Tutup (Esc)"
+                    title={isEn ? "Close (Esc)" : "Tutup (Esc)"}
                     aria-label="Close window"
                   >
                     <X className="h-2.5 w-2.5" />
@@ -199,7 +202,7 @@ export function OSWindow({
           setIsMinimized(false);
           setIsMaximized(true);
         }}
-        title="Klik 2x untuk perbesar penuh"
+        title={isEn ? "Double-click to maximize" : "Klik 2x untuk perbesar penuh"}
       >
         <div className="flex items-center gap-2 min-w-0">
           {icon && (
@@ -222,7 +225,7 @@ export function OSWindow({
               setIsMinimized(!isMinimized);
             }}
             className="vt-titlebar-btn"
-            title={isMinimized ? "Kembalikan" : "Perkecil"}
+            title={isMinimized ? (isEn ? "Restore" : "Kembalikan") : (isEn ? "Minimize" : "Perkecil")}
             aria-label={isMinimized ? "Restore window" : "Minimize window"}
           >
             <Minus className="h-2.5 w-2.5" />
@@ -237,7 +240,7 @@ export function OSWindow({
               setIsMaximized(true);
             }}
             className="vt-titlebar-btn"
-            title="Perbesar Penuh"
+            title={isEn ? "Maximize" : "Perbesar Penuh"}
             aria-label="Maximize window"
           >
             <Square className="h-2.5 w-2.5" />
@@ -252,7 +255,7 @@ export function OSWindow({
               else setIsMinimized(true);
             }}
             className="vt-titlebar-btn hover:bg-[#e81123] hover:text-white active:bg-[#f1707a] transition-colors"
-            title="Tutup"
+            title={isEn ? "Close" : "Tutup"}
             aria-label="Close window"
           >
             <X className="h-2.5 w-2.5" />

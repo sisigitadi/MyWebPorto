@@ -11,7 +11,7 @@ import {
   User,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useTranslation } from "@/lib/i18n";
+import { useDocumentTitle, useTranslation } from "@/lib/i18n";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { OSWindow } from "@/components/public/os/os-window";
@@ -43,6 +43,7 @@ export function ArticleDetailContent({
   relatedArticles = [],
 }: ArticleDetailContentProps) {
   const { t, language } = useTranslation();
+  useDocumentTitle(article.title, article.titleEn);
   const containerRef = useRef<HTMLDivElement>(null);
   const [readProgress, setReadProgress] = useState(0);
 
@@ -167,7 +168,7 @@ export function ArticleDetailContent({
                   url={`/artikel/${article.slug}`}
                   summary={summary || undefined}
                   thumbnailUrl={article.imageUrl || undefined}
-                  badge="Artikel"
+                  badge={isEn ? "Article" : "Artikel"}
                   buttonText={isEn ? "Share Article" : "Bagikan Artikel"}
                   size="default"
                   className="min-h-[44px] px-3 py-2 text-xs font-mono font-bold vt-btn vt-btn-chrome"

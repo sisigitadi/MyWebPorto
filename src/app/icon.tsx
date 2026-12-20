@@ -30,7 +30,6 @@ export default async function Icon() {
               overflow: "hidden",
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={base64} width={64} height={64} style={{ objectFit: "cover" }} alt="SA" />
           </div>
         ),

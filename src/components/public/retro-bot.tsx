@@ -339,14 +339,27 @@ export function RetroBot() {
   // sessionStorage di tab yang sama tanpa memicu 'storage' event — butuh custom
   // store event; migrasi store flag/tema/cart/i18n ini adalah utang terpisah.
   useEffect(() => {
+    // Gelembung sapaan hanya auto-muncul di homepage: di halaman layanan/
+    // artikel ia melayang di atas konten dan sempat menutupi ujung H1.
+    // Penutupan diingat permanen (localStorage), bukan per sesi, dan
+    // gelembung hilang sendiri sesudah 12 detik bila dibiarkan.
+    let timer: number | undefined;
     try {
-      if (window.sessionStorage?.getItem(STORAGE_DISMISSED) !== "1") {
+      const dismissed =
+        window.localStorage?.getItem(STORAGE_DISMISSED) === "1" ||
+        window.sessionStorage?.getItem(STORAGE_DISMISSED) === "1";
+      if (!dismissed && window.location.pathname === "/") {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setShowGreeting(true);
+        timer = window.setTimeout(() => setShowGreeting(false), 12000);
       }
     } catch {
-      // Storage diblokir — tampilkan greeting saja (default aman).
+      // Storage diblokir — jangan auto-munculkan greeting (default aman
+      // untuk konten); avatar tetap bisa diklik kapan pun.
     }
+    return () => {
+      if (timer) window.clearTimeout(timer);
+    };
   }, []);
 
   // Scroll ke bawah saat pesan/streaming berubah.
@@ -406,6 +419,7 @@ export function RetroBot() {
   const dismissGreeting = useCallback(() => {
     setShowGreeting(false);
     try {
+      window.localStorage?.setItem(STORAGE_DISMISSED, "1");
       window.sessionStorage?.setItem(STORAGE_DISMISSED, "1");
     } catch {
       /* Storage diblokir — tidak fatal, greeting akan tampil lagi nanti */
@@ -1014,7 +1028,7 @@ export function RetroBot() {
                       <span className="rb-cursor inline-block w-1.5 h-3 ml-0.5 bg-current align-middle" />
                     )}
                     {m.role === "assistant" && !m.streaming && [...new Set(m.text.match(/https:\/\/sigitadi\.id[^\s)]*/g) || [])].map((url) => (
-                      <a key={url} href={url} target="_blank" rel="noreferrer" className="mt-1.5 mr-1 vt-btn vt-btn-chrome px-2 py-0.5 text-[9px] font-bold inline-flex items-center gap-1 min-h-[44px] sm:min-h-[32px]">Buka: {url.replace("https://sigitadi.id", "") || "Beranda"}</a>
+                      <a key={url} href={url} target="_blank" rel="noreferrer" className="mt-1.5 mr-1 vt-btn vt-btn-chrome px-2 py-0.5 text-[9px] font-bold inline-flex items-center gap-1 min-h-[44px] sm:min-h-[32px]">{isEn ? "Open:" : "Buka:"} {url.replace("https://sigitadi.id", "") || (isEn ? "Home" : "Beranda")}</a>
                     ))}
                     {m.navTo && (
                       <button

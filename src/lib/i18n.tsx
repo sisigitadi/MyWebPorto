@@ -11,6 +11,13 @@ import React, {
 import { translations } from "@/lib/translations";
 import type { UIStringsOverlay } from "@/lib/ui-strings-meta";
 import { EDITABLE_KEYS } from "@/lib/ui-strings-meta";
+import {
+  LANG_STORAGE_KEY,
+  langCookieValue,
+  parseLanguage,
+  readLangCookie,
+  resolveLanguage,
+} from "@/lib/lang-cookie";
 
 export type Language = "id" | "en";
 
@@ -385,7 +392,7 @@ export interface Translations {
   footer_back_to_top: string;
 }
 
-const STORAGE_KEY = "sigit_portfolio_lang";
+const STORAGE_KEY = LANG_STORAGE_KEY;
 // Locale dibawa di URL supaya link bisa dibagikan dalam bahasa yang dipilih
 // dan Google bisa menemukan varian EN (lihat alternates.languages di metadata).
 const URL_PARAM = "lang";
@@ -453,37 +460,26 @@ export function LanguageProvider({
 }) {
   const [language, setLanguageState] = useState<Language>("id");
 
-  // Deteksi bahasa pasca-mount (URL ?lang= > localStorage > default ID): initializer
-  // di useState → hydration mismatch.
+  // Deteksi bahasa pasca-mount (URL ?lang= > cookie > localStorage >
+  // default ID): initializer di useState → hydration mismatch. Cookie
+  // wajib dibaca karena ?lang=id di-redirect proxy ke URL bersih dan
+  // parameternya hilang; cookie dari redirect itulah sinyalnya.
   useEffect(() => {
     try {
-      const urlLang = readUrlLang();
-      if (urlLang) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setLanguageState(urlLang);
-        if (typeof document !== "undefined") {
-          document.documentElement.lang = urlLang;
-        }
-        // Persist supaya navigasi ke halaman tanpa ?lang= tetap konsisten.
-        try {
-          localStorage.setItem(STORAGE_KEY, urlLang);
-        } catch {}
-        return;
-      }
-
-      const stored = localStorage.getItem(STORAGE_KEY) as Language | null;
-      if (stored === "id" || stored === "en") {
-        setLanguageState(stored);
-        if (typeof document !== "undefined") {
-          document.documentElement.lang = stored;
-        }
-        return;
-      }
-
-      // Default adalah ID untuk domain .id dan rute kanonik.
-      if (typeof document !== "undefined") {
-        document.documentElement.lang = "id";
-      }
+      const resolved = resolveLanguage({
+        urlParam: readUrlLang(),
+        cookie: readLangCookie(document.cookie),
+        stored: parseLanguage(localStorage.getItem(STORAGE_KEY)),
+      });
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setLanguageState(resolved);
+      document.documentElement.lang = resolved;
+      // Samakan semua lapis persistensi dengan hasil resolusi supaya
+      // navigasi berikutnya konsisten ke mana pun pengunjung pergi.
+      try {
+        localStorage.setItem(STORAGE_KEY, resolved);
+      } catch {}
+      document.cookie = langCookieValue(resolved);
     } catch {
       // Ignore storage errors in restricted contexts
     }
@@ -511,6 +507,7 @@ export function LanguageProvider({
     } catch {}
     if (typeof document !== "undefined") {
       document.documentElement.lang = newLang;
+      document.cookie = langCookieValue(newLang);
     }
     writeUrlLang(newLang);
   }, []);
@@ -537,4 +534,20 @@ export function useLanguage() {
 export function useTranslation() {
   const { t, language, setLanguage } = useContext(LanguageContext);
   return { t, language, setLanguage };
+}
+
+/**
+ * Judul tab mengikuti bahasa UI. Metadata server tetap Indonesia
+ * (kanonikal), jadi komponen halaman memanggil hook ini dengan judul
+ * ID/EN-nya; saat bahasa Inggris aktif judul tab ikut Inggris, dan
+ * sebaliknya. Suffix nama mengikuti template metadata root.
+ */
+export function useDocumentTitle(titleId: string, titleEn?: string | null) {
+  const { language } = useContext(LanguageContext);
+  useEffect(() => {
+    const base = language === "en" && titleEn?.trim() ? titleEn : titleId;
+    document.title = base.includes("Sigit Adi Irianto")
+      ? base
+      : `${base} | Sigit Adi Irianto`;
+  }, [language, titleId, titleEn]);
 }

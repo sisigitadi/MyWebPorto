@@ -114,7 +114,7 @@ export function OSMenubar() {
           {/* Digital Date (dd/mm/yyyy) */}
           <div
             className="group vt-card-inset px-1.5 sm:px-3 py-0.5 sm:py-1 bg-[var(--vt-paper)] font-mono text-[11px] sm:text-[13px] tracking-wider text-[var(--vt-ink)] font-bold hidden sm:flex items-center gap-1 sm:gap-1.5 shadow-inner shrink-0 hover:bg-emerald-50 transition-colors dark:hover:bg-emerald-950/30 cursor-default"
-            title="Tanggal Hari Ini"
+            title={language === "en" ? "Today's Date" : "Tanggal Hari Ini"}
           >
             <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-primary group-hover:scale-110 group-hover:text-emerald-500 transition-all" />
             {/* Tanggal hanya diisi setelah mount (useEffect di atas). */}
