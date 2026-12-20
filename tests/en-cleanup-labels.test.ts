@@ -38,9 +38,9 @@ describe("mode Inggris bersih", () => {
 });
 
 describe("label tombol hub deskriptif per item", () => {
-  it("hub proyek: tombol Buka ber-aria-label nama proyek", () => {
+  it("hub proyek: tombol Detail ber-aria-label nama proyek, sama dengan homepage", () => {
     const src = read("src/components/public/projects-catalog-content.tsx");
-    expect(src).toContain('aria-label={`${isEn ? "Open" : "Buka"} ${title}`}');
+    expect(src).toContain('aria-label={`${isEn ? "Details" : "Detail"} ${title}`}');
   });
 
   it("hub artikel: tombol Buka Dokumen ber-aria-label judul artikel", () => {

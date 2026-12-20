@@ -293,7 +293,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                 <tbody className="divide-y divide-[var(--vt-edge-hi-2)] bg-[var(--vt-paper)] text-[var(--vt-ink)]">
                   {displayedArticles.map((article) => {
                     const title = language === "en" && article.titleEn ? article.titleEn : article.title;
-                    const readTimeMin = Math.max(1, Math.ceil((article.content || "").split(/\s+/).length / 180));
+                    const readTimeMin = Math.max(1, Math.ceil((article.content || "").split(/\s+/).filter(Boolean).length / 180));
                     return (
                       <tr
                         key={article.id}
@@ -310,7 +310,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                                 {title}
                               </span>
                               <span className="text-[10px] text-[var(--vt-ink-mute)] block sm:hidden">
-                                {new Date(article.createdAt).toLocaleDateString(language === "en" ? "en-US" : "id-ID", { month: "short", day: "numeric", year: "numeric" })}
+                                {new Date(article.publishAt || article.createdAt).toLocaleDateString(language === "en" ? "en-US" : "id-ID", { month: "short", day: "numeric", year: "numeric" })}
                               </span>
                             </div>
                           </Link>
@@ -328,7 +328,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                           </div>
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap text-[11px] text-[var(--vt-ink-mute)] hidden sm:table-cell">
-                          {new Date(article.createdAt).toLocaleDateString(
+                          {new Date(article.publishAt || article.createdAt).toLocaleDateString(
                             language === "en" ? "en-US" : "id-ID",
                             { month: "short", day: "numeric", year: "numeric" }
                           )}
@@ -368,7 +368,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                   : (article.summary || article.content.slice(0, 150) + "...");
               const readTimeMin = Math.max(
                 1,
-                Math.ceil((article.content || "").split(/\s+/).length / 180)
+                Math.ceil((article.content || "").split(/\s+/).filter(Boolean).length / 180)
               );
 
               return (
@@ -408,7 +408,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                         <div className="flex items-center gap-3 text-[10px] font-mono text-[var(--vt-ink-mute)] mb-2 border-b border-[var(--vt-edge-hi-2)] pb-1.5">
                           <span className="flex items-center gap-1">
                             <Calendar className="h-3 w-3" />
-                            {new Date(article.createdAt).toLocaleDateString(
+                            {new Date(article.publishAt || article.createdAt).toLocaleDateString(
                               language === "en" ? "en-US" : "id-ID",
                               { month: "short", day: "numeric", year: "numeric" }
                             )}
@@ -438,7 +438,7 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                       <div>
                         {/* Tags */}
                         <div className="flex flex-wrap gap-1 mb-4">
-                          {article.tags.map((tg, i) => (
+                          {article.tags.slice(0, 3).map((tg, i) => (
                             <span
                               key={i}
                               className="text-[9px] font-mono px-1.5 py-0.2 bg-[var(--vt-card)] border border-[var(--vt-edge-lo-2)] text-[var(--vt-ink)]"
@@ -446,6 +446,9 @@ export function ArticlesSection({ articles: propArticles, compact = false }: Art
                               {formatHashtag(tg)}
                             </span>
                           ))}
+                          {article.tags.length > 3 && (
+                            <span className="text-[9px] font-mono px-1.5 py-0.2 opacity-70">+{article.tags.length - 3}</span>
+                          )}
                         </div>
 
                         {/* Read Full Article Button */}

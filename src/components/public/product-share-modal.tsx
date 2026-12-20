@@ -25,6 +25,8 @@ import {
   buildFacebookShareUrl,
 } from "@/lib/whatsapp-order";
 import { InstagramIcon } from "@/components/public/social-icons";
+import { PriceStack } from "@/components/public/price-stack";
+import { priceLabelFor } from "@/lib/price-label";
 import { toast } from "sonner";
 
 const emptySubscribe = () => () => { };
@@ -200,9 +202,9 @@ export function ProductShareModal({ product, isOpen, onClose, isEn = false }: Pr
             <p className="font-bold text-xs sm:text-sm text-[var(--vt-ink)] line-clamp-2 leading-snug">
               {isEn && product.titleEn ? product.titleEn : product.title}
             </p>
-            <p className="text-xs text-muted-foreground font-heading font-bold">
-              {isEn ? product.priceLabelEn || product.priceFormatted : product.priceFormatted}
-            </p>
+            <div className="text-sm text-[var(--vt-ink)] font-heading font-bold">
+              <PriceStack label={priceLabelFor(product, isEn, isEn ? "Free / Consult" : "Gratis / Diskusi")} periodClassName="text-[11px] font-medium leading-tight text-[var(--vt-ink)]" />
+            </div>
           </div>
         </div>
 

@@ -27,7 +27,8 @@ import { ShareButton } from "@/components/public/share-button";
 import { OrderTrackerModal } from "@/components/public/order-tracker-modal";
 import { useCart } from "@/lib/cart-context";
 import { getStoreConfig, type StoreConfig } from "@/lib/order-actions";
-import { formatIdr } from "@/lib/whatsapp-order";
+import { PriceStack } from "@/components/public/price-stack";
+import { priceLabelFor } from "@/lib/price-label";
 import { isPublished } from "@/lib/public-catalog";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -424,8 +425,8 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                             {product.category || "General"}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 whitespace-nowrap font-heading font-bold text-sm text-primary">
-                          {formatIdr(product.priceAmount || 0)}
+                        <td className="py-2.5 px-3 font-heading font-bold text-sm text-primary">
+                          <PriceStack label={priceLabelFor(product, isEn, isEn ? "Free / Consult" : "Gratis / Diskusi")} periodClassName="text-[11px] font-medium leading-tight text-[var(--vt-ink)]" reservePeriodLine />
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap text-[10px] hidden md:table-cell">
                           {isOutOfStock ? (
@@ -534,9 +535,9 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                       </div>
 
                       <div className="space-y-3 pt-2 border-t border-border/80">
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-start justify-between gap-2">
                           <span className="text-base font-bold font-heading text-primary">
-                            {formatIdr(product.priceAmount || 0)}
+                            <PriceStack label={priceLabelFor(product, isEn, isEn ? "Free / Consult" : "Gratis / Diskusi")} periodClassName="text-[11px] font-medium leading-tight text-[var(--vt-ink)]" reservePeriodLine />
                           </span>
                           <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-2xs border ${isOutOfStock
                             ? "text-red-700 dark:text-red-300 border-red-500/40 bg-red-500/10"

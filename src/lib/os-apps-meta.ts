@@ -171,8 +171,8 @@ export function getAppShareMeta(
           : `Toko Digital & Tools Developer: ${ownerName}`,
         url: "/toko",
         summary: isEn
-          ? "Browse high-quality digital products, Next.js boilerplates, ready-to-use source code, SaaS templates, and developer tools curated by Sigit Adi Irianto."
-          : "Dapatkan produk digital berkualitas, boilerplates Next.js, source code siap pakai, template SaaS, dan tools developer praktis untuk mempercepat pengembangan aplikasi.",
+          ? "Curated digital products and AI tools with honest notes on who they suit, their limits, and one-time prices, plus server options for websites and light bots."
+          : "Pilihan produk digital dan tools AI dengan catatan jujur soal cocok untuk siapa, batasannya, dan harga sekali bayar, plus opsi server untuk website dan bot ringan.",
         badge: isEn ? "STORE" : "TOKO",
         ogImageUrl: "/toko/opengraph-image",
       };
