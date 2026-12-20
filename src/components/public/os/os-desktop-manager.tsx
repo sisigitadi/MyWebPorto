@@ -446,6 +446,9 @@ export function OSDesktopManager({
   const mobileScrollRef = useRef<HTMLDivElement>(null);
   // Section ID -> sectionRef untuk scroll-to via taskbar/bot.
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
+  // Gerbang sinkron hash/posisi: hanya sesudah scroll manual pengguna.
+  const userScrolledRef = useRef(false);
+  const lastPosSaveRef = useRef(0);
 
   // Scroll-spy mobile: tandai section yang paling terlihat sebagai app
   // aktif. Memakai scroll listener + hitung posisi (bukan IntersectionObserver
@@ -483,7 +486,42 @@ export function OSDesktopManager({
           }
         }
       }
-      if (current) setActiveApp(current);
+      if (current) {
+        setActiveApp(current);
+        // Refresh kembali ke bagian terakhir dibaca: hash + posisi
+        // di dalam section disimpan, TAPI hanya sesudah pengguna
+        // benar-benar scroll manual. Tanpa gerbang ini, scroll-spy
+        // di mount awal (masih di atas) menghapus hash deep-link
+        // sebelum pendaratan selesai.
+        if (userScrolledRef.current) {
+          const hash = current === "profil" ? "" : "#" + current;
+          if (window.location.hash !== hash) {
+            window.history.replaceState(
+              null,
+              "",
+              window.location.pathname + window.location.search + hash
+            );
+          }
+          const now = Date.now();
+          if (now - lastPosSaveRef.current > 250) {
+            lastPosSaveRef.current = now;
+            const el = children[current];
+            try {
+              window.sessionStorage.setItem(
+                "sigitos_mobile_pos",
+                JSON.stringify({
+                  id: current,
+                  offset: el
+                    ? Math.max(0, rootTop - el.getBoundingClientRect().top)
+                    : 0,
+                })
+              );
+            } catch {
+              // Storage diblokir: hash saja sudah memulihkan section.
+            }
+          }
+        }
+      }
     };
 
     const onScroll = () => {
@@ -494,11 +532,18 @@ export function OSDesktopManager({
     const initialTimer = setTimeout(() => {
       rafId = requestAnimationFrame(update);
     }, 100);
+    const markUserScroll = () => {
+      userScrolledRef.current = true;
+    };
     root.addEventListener("scroll", onScroll, { passive: true });
+    root.addEventListener("touchstart", markUserScroll, { passive: true });
+    root.addEventListener("wheel", markUserScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       clearTimeout(initialTimer);
       root.removeEventListener("scroll", onScroll);
+      root.removeEventListener("touchstart", markUserScroll);
+      root.removeEventListener("wheel", markUserScroll);
       window.removeEventListener("resize", onScroll);
       if (rafId) cancelAnimationFrame(rafId);
     };
@@ -518,7 +563,7 @@ export function OSDesktopManager({
   // pendaratan meleset ke section sebelumnya (Artikel -> Proyek).
   // scrollToSectionWithCorrection mengukur ulang & mengoreksi sampai
   // section tujuan benar-benar sejajar di atas container.
-  const scrollToSection = React.useCallback((id: AppId) => {
+  const scrollToSection = React.useCallback((id: AppId, restoreOffset = 0) => {
     if (viewMode !== "mobile") return;
     const el = sectionRefs.current[id];
     const root = mobileScrollRef.current;
@@ -549,6 +594,12 @@ export function OSDesktopManager({
         const timer = window.setTimeout(fn, ms);
         return () => window.clearTimeout(timer);
       },
+    }, {
+      // Refresh: sesudah section tujuan sejajar, pulihkan posisi
+      // baca di dalam section itu (sessionStorage) sekali saja.
+      onDone: () => {
+        if (restoreOffset > 4) root.scrollTop += restoreOffset;
+      },
     });
     // Sentuhan/roda pengguna membatalkan koreksi: jangan melawan
     // scroll manual setelah memilih dari menu.
@@ -577,18 +628,33 @@ export function OSDesktopManager({
       kontak: "kontak", contact: "kontak",
       terminal: "terminal", profil: "profil", profile: "profil",
     };
-    let timer = 0;
+    let raf = 0;
     const go = () => {
       const hash = window.location.hash.replace("#", "").toLowerCase();
       const id = alias[hash];
+      // Tanpa hash valid = kunjungan baru: tetap di Profil (state awal),
+      // pengunjung tidak dilempar ke tengah situs.
       if (!id || id === "profil") return;
-      // Tunggu section ter-render (content-visibility) sebelum menggeser.
-      timer = window.setTimeout(() => scrollToSection(id), 350);
+      // Posisi baca terakhir di section ini (refresh di tengah baca).
+      let restoreOffset = 0;
+      try {
+        const saved = JSON.parse(
+          window.sessionStorage.getItem("sigitos_mobile_pos") || "null"
+        ) as { id?: string; offset?: number } | null;
+        if (saved?.id === id && typeof saved.offset === "number") {
+          restoreOffset = Math.max(0, Math.min(saved.offset, 20000));
+        }
+      } catch {
+        // Storage diblokir/rusak: cukup section-nya yang benar.
+      }
+      // Koreksi pendaratan menangani content-visibility; tidak perlu
+      // menunggu lama. rAF memastikan ref section sudah terpasang.
+      raf = requestAnimationFrame(() => scrollToSection(id, restoreOffset));
     };
     go();
     window.addEventListener("hashchange", go);
     return () => {
-      window.clearTimeout(timer);
+      cancelAnimationFrame(raf);
       window.removeEventListener("hashchange", go);
     };
   }, [viewMode, scrollToSection]);
@@ -690,13 +756,17 @@ export function OSDesktopManager({
     if (activeApp !== "terminal") lastDesktopAppRef.current = activeApp;
   }, [activeApp]);
 
+  const prevViewModeRef = useRef<"mobile" | "desktop" | null>(null);
   useEffect(() => {
-    if (viewMode !== "mobile") return;
+    const prev = prevViewModeRef.current;
+    prevViewModeRef.current = viewMode;
+    // Hanya transisi desktop -> mobile. Di mount awal JANGAN memaksa
+    // section terakhir desktop (profil): itu menimpa deep-link hash
+    // dan membuat refresh selalu kembali ke Profil.
+    if (viewMode !== "mobile" || prev !== "desktop") return;
     const id = lastDesktopAppRef.current;
     const raf = requestAnimationFrame(() => scrollToSection(id));
     return () => cancelAnimationFrame(raf);
-    // scrollToSection berubah hanya saat viewMode berubah; memasukkannya
-    // sebagai dep tidak menambah pemicuan di luar pergantian mode.
   }, [viewMode, scrollToSection]);
 
   const paletteActions: PaletteAction[] = React.useMemo(

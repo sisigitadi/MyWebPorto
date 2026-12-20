@@ -9,6 +9,7 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 - Pilih Artikel dari start menu mobile sebelumnya mendarat di bagian Proyek: section mobile memakai `content-visibility:auto` ber-placeholder 1400px, jadi satu kali `scrollTo(offsetTop)` hanya menebak posisi tujuan, lalu section di antaranya ter-render dengan tinggi asli dan mendorong tujuan ke bawah.
 - `scrollToSection` (satu jalur untuk start menu, taskbar, command palette, deep-link hash, dan event bot) kini memakai `scrollToSectionWithCorrection` (`src/lib/mobile-section-scroll.ts`): scroll halus, tunggu berhenti, ukur ulang dan koreksi sampai section tujuan sejajar; sentuhan pengguna membatalkan koreksi. Hash URL mengikuti section tujuan seperti mode desktop.
 - Teruji `tests/mobile-start-menu-scroll.test.ts` (simulasi layout bergeser konvergen ke artikel + pemetaan item menu ke section).
+- Refresh kembali ke bagian terakhir dibaca: hash section valid mendarat di section itu (mobile + desktop), pilihan start menu/scroll manual memperbarui hash, posisi di dalam section dipulihkan dari sessionStorage; tanpa hash kunjungan baru tetap mulai di Profil. Efek resize tidak lagi menimpa deep-link di mount awal.
 
 ### Fixed: Kontras Teks Aksen Terang di Latar Terang
 

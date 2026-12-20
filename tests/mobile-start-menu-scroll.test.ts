@@ -120,3 +120,53 @@ describe("scroll section mobile dengan koreksi pendaratan", () => {
     expect(src).not.toContain("root.scrollTop = el.offsetTop - 4");
   });
 });
+
+describe("refresh kembali ke bagian terakhir dibaca", () => {
+  const src = read("src/components/public/os/os-desktop-manager.tsx");
+
+  it("hash valid mendarat di section itu; tanpa hash tetap profil", () => {
+    // State awal profil untuk kunjungan baru tanpa hash.
+    expect(src).toContain('useState<AppId>("profil")');
+    // Deep-link mobile: hash -> section + pulihkan offset baca.
+    expect(src).toContain("scrollToSection(id, restoreOffset)");
+    expect(src).toContain('window.sessionStorage.getItem("sigitos_mobile_pos")');
+    // Tanpa hash valid tidak ada scroll paksa.
+    expect(src).toContain('if (!id || id === "profil") return;');
+  });
+
+  it("pilihan start menu memperbarui hash ke section tujuan", () => {
+    expect(src).toContain('const hash = id === "profil" ? "" : "#" + id;');
+    expect(src).toContain("window.history.replaceState(");
+  });
+
+  it("mount awal tidak menimpa deep-link dengan profil", () => {
+    // Efek resize hanya transisi desktop -> mobile, bukan mount awal.
+    expect(src).toContain('if (viewMode !== "mobile" || prev !== "desktop") return;');
+    // Sinkron hash scroll-spy digerbang scroll manual pengguna.
+    expect(src).toContain("if (userScrolledRef.current) {");
+    expect(src).toContain('window.sessionStorage.setItem(\n                "sigitos_mobile_pos"');
+  });
+
+  it("onDone terpanggil sekali saat pendaratan sejajar", () => {
+    let scrollTop = 0;
+    let done = 0;
+    const queue: Array<() => void> = [];
+    scrollToSectionWithCorrection(
+      {
+        getScrollTop: () => scrollTop,
+        scrollTo: (top) => {
+          scrollTop = top;
+        },
+        measureDelta: () => 3000 - scrollTop,
+        schedule: (fn) => {
+          queue.push(fn);
+          return () => {};
+        },
+      },
+      { onDone: () => { done += 1; } }
+    );
+    for (let i = 0; i < 50 && queue.length; i++) queue.shift()!();
+    expect(scrollTop).toBe(3000);
+    expect(done).toBe(1);
+  });
+});

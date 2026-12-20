@@ -40,6 +40,8 @@ export interface SectionScrollOptions {
   maxCorrections?: number;
   /** Toleransi selisih akhir (px). */
   tolerancePx?: number;
+  /** Dipanggil sekali saat pendaratan selesai (sejajar/batas koreksi). */
+  onDone?: () => void;
 }
 
 /**
@@ -65,7 +67,10 @@ export function scrollToSectionWithCorrection(
 
   const initialDelta = env.measureDelta();
   if (initialDelta === null) return cancel;
-  if (Math.abs(initialDelta) <= tolerancePx) return cancel;
+  if (Math.abs(initialDelta) <= tolerancePx) {
+    options.onDone?.();
+    return cancel;
+  }
   env.scrollTo(env.getScrollTop() + initialDelta, "smooth");
 
   let waitedMs = 0;
@@ -91,8 +96,11 @@ export function scrollToSectionWithCorrection(
     }
 
     const delta = env.measureDelta();
-    if (delta === null || Math.abs(delta) <= tolerancePx) return;
-    if (corrections >= maxCorrections) return;
+    if (delta === null) return;
+    if (Math.abs(delta) <= tolerancePx || corrections >= maxCorrections) {
+      options.onDone?.();
+      return;
+    }
     corrections += 1;
     // Koreksi seketika: layout baru saja bergeser karena section di
     // antaranya ter-render; animasi halus lagi hanya mengulang tebakan.
