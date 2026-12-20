@@ -4,6 +4,12 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: Refresh `/#artikel` di HP Tetap Balik ke Profil
+
+- Sisa bug sesudah PR #302: di HP asli refresh `https://sigitadi.id/#artikel` tetap berhenti di Profil (desktop lulus). Penyebabnya effect deep-link mobile berjalan sekali di mount awal saat render masih kerangka netral (`mounted=false`), section belum ada di DOM dan ref kosong, percobaan scroll tunggal lewat satu `requestAnimationFrame` gagal diam-diam dan tidak pernah diulang karena `viewMode` tidak berubah di HP.
+- Effect deep-link kini digerbang + bergantung `mounted`, `scrollToSection` melaporkan kegagalan ref kosong, dan percobaan diulang tiap frame (batas ~2 detik) sampai section/container siap. Ketukan biasa (`touchstart`) tidak lagi membatalkan koreksi pendaratan maupun membuka gerbang sinkron hash — hanya geseran (`touchmove`) dan roda yang dianggap scroll manual. Tanpa hash tetap Profil; start menu Artikel tetap satu jalur koreksi.
+- Service worker diperiksa: navigasi network-first dan HTML/JS tidak di-cache, jadi bukan cache basi. Teruji `tests/mobile-start-menu-scroll.test.ts`.
+
 ### Fixed: Start Menu Mobile Mendarat di Section yang Benar
 
 - Pilih Artikel dari start menu mobile sebelumnya mendarat di bagian Proyek: section mobile memakai `content-visibility:auto` ber-placeholder 1400px, jadi satu kali `scrollTo(offsetTop)` hanya menebak posisi tujuan, lalu section di antaranya ter-render dengan tinggi asli dan mendorong tujuan ke bawah.
