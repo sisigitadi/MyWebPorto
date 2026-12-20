@@ -4,6 +4,18 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: Konsistensi Permukaan Ganda Homepage vs Halaman Khusus
+
+- Audit 20 Des 2026 (`#toko` vs `/toko` dan pasangan lain): badge "FEATURED" hardcode di katalog/detail artikel dan katalog proyek kini dwibahasa "UNGGULAN/FEATURED" sama dengan homepage; tanggal artikel memakai `publishAt` di strip, section, katalog, dan detail; fallback ringkasan EN proyek disamakan; tombol proyek katalog menjadi "Detail/Details" sama dengan homepage; tag artikel homepage 3 + "+N" sama katalog; chip tech stack homepage diberi indikator "+N".
+- Meta bagikan toko tidak lagi menjanjikan boilerplate/source code/template SaaS yang tidak dijual; meta bagikan section homepage tetap path polos bersih tanpa `#` yang redirect ke anchor (disengaja untuk copas).
+- Teruji `tests/surface-consistency.test.ts`.
+
+### Fixed: Harga + Periode Bayar Toko Konsisten, Tidak Terpotong
+
+- **Satu pola harga di semua permukaan toko** (homepage `#toko` grid+list, katalog `/toko` grid+list, detail produk, dock mobile, produk terkait, modal bagikan): angka harga utuh satu baris tidak terpotong, keterangan periode bayar ("sekali bayar" / "one-time payment", persis dari data produk) sebagai baris kecil terpisah tepat di bawah harga.
+- Sebelumnya badge harga grid homepage menggabung harga+periode dalam `truncate` sehingga terpotong, sedangkan katalog dan list hanya menampilkan angka tanpa periode. Komponen bersama `PriceStack` + `splitPriceLabel` (`src/lib/price-label.ts`) mengunci pola ini; periode tidak pernah dikarang untuk label tanpa periode.
+- Teruji `tests/price-stack.test.ts`.
+
 ### Fixed: Badge Afiliasi EN di Kartu Toko & Aria-Label Deskriptif
 
 - **Badge afiliasi mode Inggris di kartu hub/homepage/modal**: baris produk DB tidak menyimpan `badgeEn` dan menang atas produk kode, sehingga kartu `/toko?lang=en` masih menampilkan badge Indonesia. `mergeCodeProducts` kini melengkapi `badgeEn` dari produk kode ber-slug sama (atau padanan Inggris badge afiliasi standar) tanpa mengubah isi/harga/klaim.

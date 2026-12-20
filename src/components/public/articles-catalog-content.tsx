@@ -152,7 +152,7 @@ export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps
                         />
                         {showFeaturedBadge && article.featured && (
                           <span className="absolute top-2 left-2 bg-[var(--vt-amber)] text-black text-[9px] font-pixel font-bold px-1.5 py-0.5 border border-black shadow">
-                            FEATURED
+                            {isEn ? "FEATURED" : "UNGGULAN"}
                           </span>
                         )}
                       </div>
@@ -164,7 +164,7 @@ export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps
                         <div className="flex items-center gap-3 text-[10px] font-mono text-muted-foreground border-b border-border/60 pb-1.5">
                           <span className="flex items-center gap-1">
                             <Calendar className="h-3 w-3" />
-                            {new Date(article.createdAt).toLocaleDateString(t.date_locale || "id-ID", {
+                            {new Date(article.publishAt || article.createdAt).toLocaleDateString(t.date_locale || "id-ID", {
                               month: "short",
                               day: "numeric",
                               year: "numeric",

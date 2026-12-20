@@ -29,6 +29,7 @@ import { buildAgencyHubBriefWhatsAppUrl } from "@/lib/whatsapp-order";
 import { storeName, platformLabelFromUrl } from "@/lib/store";
 import { getProductSlug } from "@/lib/product-link";
 import { ProductShareModal } from "@/components/public/product-share-modal";
+import { PriceStack } from "@/components/public/price-stack";
 import { DetailBackNav } from "@/components/public/detail-back-nav";
 import { getStoreConfig, StoreConfig } from "@/lib/order-actions";
 import { toast } from "sonner";
@@ -193,8 +194,8 @@ export function ProductDetailContent({
                       {product.comparePriceLabel}
                     </span>
                   )}
-                  <div className="vt-btn vt-btn-pink px-3 py-1 text-sm font-heading font-bold shadow-md min-h-[44px] sm:min-h-[32px]">
-                    <span>{displayPrice}</span>
+                  <div className="vt-btn vt-btn-pink px-3 py-1 text-sm font-heading font-bold shadow-md min-h-[44px]">
+                    <PriceStack label={displayPrice} align="right" periodClassName="text-[11px] font-medium leading-tight text-white/95" />
                   </div>
                 </div>
               </div>
@@ -544,8 +545,10 @@ export function ProductDetailContent({
                         {relDesc}
                       </p>
                     </div>
-                    <div className="pt-2 mt-2 border-t border-border/40 flex items-center justify-between text-xs font-heading font-bold">
-                      <span className="text-[var(--vt-ink)]">{relPrice}</span>
+                    <div className="pt-2 mt-2 border-t border-border/40 flex items-start justify-between gap-2 text-xs font-heading font-bold">
+                      <span className="text-[var(--vt-ink)]">
+                        <PriceStack label={relPrice} periodClassName="text-[11px] font-medium leading-tight text-[var(--vt-ink)]" reservePeriodLine />
+                      </span>
                       <span className="text-[var(--vt-blue)] font-bold group-hover:translate-x-0.5 transition-transform">→</span>
                     </div>
                   </Link>
@@ -562,8 +565,8 @@ export function ProductDetailContent({
           <span className="text-[10px] font-mono font-bold text-muted-foreground uppercase truncate">
             {title}
           </span>
-          <span className="text-sm font-heading font-bold text-primary truncate">
-            {displayPrice}
+          <span className="text-sm font-heading font-bold text-primary">
+            <PriceStack label={displayPrice} periodClassName="text-[11px] font-medium leading-tight text-[var(--vt-ink)]" />
           </span>
         </div>
 

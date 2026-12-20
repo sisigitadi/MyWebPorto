@@ -146,12 +146,12 @@ export function ArticleDetailContent({
                 <div className="flex flex-wrap items-center gap-2">
                   {article.featured && (
                     <span className="bg-amber-400 text-black text-[10px] font-bold px-2 py-0.5 rounded font-mono uppercase">
-                      FEATURED
+                      {isEn ? "FEATURED" : "UNGGULAN"}
                     </span>
                   )}
                   <span className="text-xs font-mono text-muted-foreground inline-flex items-center gap-1">
                     <Calendar className="h-3 w-3 text-primary" />
-                    {new Date(article.createdAt).toLocaleDateString(t.date_locale || "id-ID", {
+                    {new Date(article.publishAt || article.createdAt).toLocaleDateString(t.date_locale || "id-ID", {
                       year: "numeric",
                       month: "long",
                       day: "numeric",

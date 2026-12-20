@@ -176,7 +176,7 @@ export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps
                       <span className="truncate">ITEM_{String(idx + 1).padStart(2, "0")}.DAT</span>
                       {project.featured && (
                         <span className="bg-amber-400 text-black text-[10px] font-bold px-1.5 py-0.2 rounded font-mono uppercase">
-                          FEATURED
+                          {isEn ? "FEATURED" : "UNGGULAN"}
                         </span>
                       )}
                     </div>
@@ -232,8 +232,8 @@ export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps
                             size="sm"
                             className="vt-btn-pink min-h-[44px] sm:min-h-0 sm:h-7 px-3 sm:px-2.5 text-[11px] font-mono uppercase font-bold"
                           >
-                            <Link href={`/proyek/${project.slug}`} aria-label={`${isEn ? "Open" : "Buka"} ${title}`}>
-                              <span>{isEn ? "Open" : "Buka"}</span>
+                            <Link href={`/proyek/${project.slug}`} aria-label={`${isEn ? "Details" : "Detail"} ${title}`}>
+                              <span>{isEn ? "Details" : "Detail"}</span>
                               <ArrowRight className="h-3 w-3 ml-1" />
                             </Link>
                           </Button>

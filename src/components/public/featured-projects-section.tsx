@@ -114,9 +114,12 @@ export function FeaturedProjectsSection({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {visibleProjects.map((project, index) => {
             const title = (language === "en" && project.titleEn) ? project.titleEn : project.title;
-            const summary = (language === "en" && project.summaryEn)
-              ? project.summaryEn
-              : project.summary;
+            const summary =
+              language === "en" && project.summaryEn
+                ? project.summaryEn
+                : language === "en" && project.descriptionEn
+                  ? project.descriptionEn
+                  : project.summary;
 
             return (
               <div key={project.id} className="sigit-project-card flex flex-col h-full">
@@ -168,6 +171,11 @@ export function FeaturedProjectsSection({
                           {tech}
                         </span>
                       ))}
+                      {(project.techStack || []).length > 4 && (
+                        <span className="px-2.5 py-0.5 font-mono text-xs font-bold text-[var(--vt-ink)] opacity-70">
+                          +{(project.techStack || []).length - 4}
+                        </span>
+                      )}
                     </div>
                   </div>
 

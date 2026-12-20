@@ -30,7 +30,8 @@ import { ShareButton } from "@/components/public/share-button";
 import { OrderTrackerModal } from "@/components/public/order-tracker-modal";
 import { useCart, buildSingleProductWhatsAppUrl } from "@/lib/cart-context";
 import { getStoreConfig, type StoreConfig } from "@/lib/order-actions";
-import { formatIdr } from "@/lib/whatsapp-order";
+import { PriceStack } from "@/components/public/price-stack";
+import { priceLabelFor } from "@/lib/price-label";
 import { isPublished } from "@/lib/public-catalog";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -410,8 +411,8 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                             {product.category || "General"}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 whitespace-nowrap font-heading font-bold text-sm text-primary">
-                          {formatIdr(product.priceAmount || 0)}
+                        <td className="py-2.5 px-3 font-heading font-bold text-sm text-primary">
+                          <PriceStack label={priceLabelFor(product, language === "en", language === "en" ? "Free / Consult" : "Gratis / Diskusi")} periodClassName="text-[11px] font-medium leading-tight text-[var(--vt-ink)]" reservePeriodLine />
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap text-[10px] hidden md:table-cell">
                           {isOutOfStock ? (
@@ -508,8 +509,8 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                               {product.comparePriceLabel}
                             </span>
                           )}
-                          <div className="vt-btn vt-btn-pink px-2.5 py-1 text-sm font-heading font-bold shadow-md min-w-0">
-                            <span className="truncate">{language === "en" && product.priceLabelEn ? product.priceLabelEn : product.priceFormatted}</span>
+                          <div className="vt-btn vt-btn-pink px-2.5 py-1 text-sm font-heading font-bold shadow-md shrink-0">
+                            <PriceStack label={priceLabelFor(product, language === "en", language === "en" ? "Free / Consult" : "Gratis / Diskusi")} align="right" periodClassName="text-[11px] font-medium leading-tight text-white/95" />
                           </div>
                         </div>
 
