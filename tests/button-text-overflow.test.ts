@@ -38,6 +38,28 @@ describe("teks tombol tidak keluar kotak", () => {
     expect(src).toContain("[overflow-wrap:anywhere]");
   });
 
+  // Regresi 20 Des 2026: label CTA hero "PORTOFOLIO" patah tengah kata
+  // ke baris bawah di jendela profil sempit karena overflow-wrap:anywhere
+  // global + flex-basis 45%. Label CTA pendek dikunci satu baris;
+  // tombolnya yang membesar/pindah baris.
+  it("label CTA hero satu baris, tidak patah tengah kata", () => {
+    const hero = read("src/components/public/hero-section.tsx");
+    for (const key of [
+      "hero_cta_request_project",
+      "hero_cta_portfolio",
+      "hero_cta_contact",
+    ]) {
+      expect(hero).toContain(
+        `<span className="vt-btn-label-single-line">{t.${key}}</span>`
+      );
+    }
+    const css = read("src/app/globals.css");
+    expect(css).toContain(".vt-btn > span.vt-btn-label-single-line");
+    expect(css).toMatch(
+      /\.vt-btn > span\.vt-btn-label-single-line \{[^}]*white-space: nowrap;[^}]*overflow-wrap: normal;/
+    );
+  });
+
   it("tombol sertifikat dan label ikon desktop tidak nowrap", () => {
     expect(read("src/components/public/certificates-section.tsx")).not.toContain(
       "whitespace-nowrap"

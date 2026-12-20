@@ -161,10 +161,10 @@ export function HeroSection({ profile, profileCards, certificates = [], latestAr
           href="https://agency.sigitadi.id/"
           target="_blank"
           rel="noopener noreferrer"
-          className="vt-btn vt-btn-pink vt-btn-sweep px-4 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider font-mono text-center flex-[1_1_45%] sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-1.5"
+          className="vt-btn vt-btn-pink vt-btn-sweep px-3 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wide sm:tracking-wider font-mono text-center flex-[1_1_45%] sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-1.5"
         >
           <Rocket className="h-3.5 w-3.5" />
-          <span>{t.hero_cta_request_project}</span>
+          <span className="vt-btn-label-single-line">{t.hero_cta_request_project}</span>
         </a>
 
         <Link
@@ -173,9 +173,9 @@ export function HeroSection({ profile, profileCards, certificates = [], latestAr
             const event = new CustomEvent("switch-os-app", { detail: "proyek" });
             window.dispatchEvent(event);
           }}
-          className="vt-btn vt-btn-chrome px-4 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider font-mono text-center flex-[1_1_45%] sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-1"
+          className="vt-btn vt-btn-chrome px-3 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wide sm:tracking-wider font-mono text-center flex-[1_1_45%] sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-1"
         >
-          <span>{t.hero_cta_portfolio}</span>
+          <span className="vt-btn-label-single-line">{t.hero_cta_portfolio}</span>
           <ArrowRight className="h-3.5 w-3.5 ml-1 inline" />
         </Link>
 
@@ -189,10 +189,10 @@ export function HeroSection({ profile, profileCards, certificates = [], latestAr
               window.dispatchEvent(event);
             }
           }}
-          className="vt-btn vt-btn-chrome px-4 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider font-mono text-center flex-[1_1_45%] sm:flex-initial min-h-[44px] flex items-center justify-center gap-1.5 cursor-pointer"
+          className="vt-btn vt-btn-chrome px-3 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wide sm:tracking-wider font-mono text-center flex-[1_1_45%] sm:flex-initial min-h-[44px] flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <Mail className="h-3.5 w-3.5 text-primary" />
-          <span>{t.hero_cta_contact}</span>
+          <span className="vt-btn-label-single-line">{t.hero_cta_contact}</span>
         </button>
 
         <span className="text-[11px] sm:text-xs font-mono font-bold text-[var(--vt-ink)] w-full sm:w-auto sm:ml-auto flex items-center justify-center sm:justify-start gap-1 pt-1 sm:pt-0">
