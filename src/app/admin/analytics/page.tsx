@@ -3,12 +3,10 @@ import {
   Activity,
   ArrowUpRight,
   Bot,
-  Calendar,
   Compass,
   Eye,
   Globe2,
   RefreshCw,
-  ShieldCheck,
   Users,
   Wifi,
   MapPin,
@@ -24,7 +22,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   getVisitorAnalytics,
+  type AnalyticsClassFilter,
   type AnalyticsRange,
+  type VisitorClass,
 } from "@/lib/visitor-analytics";
 
 export const dynamic = "force-dynamic";
@@ -34,6 +34,7 @@ interface PageProps {
   searchParams: Promise<{
     range?: string;
     bots?: string;
+    class?: string;
   }>;
 }
 
@@ -45,9 +46,30 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
       ? rawRange
       : "30d";
 
-  const includeBots = params.bots === "1";
+  // Filter kelas kunjungan; tautan lama ?bots=1/0 dipetakan ke sistem baru.
+  const classFilter: AnalyticsClassFilter =
+    params.class === "human" || params.class === "automation" || params.class === "unknown" || params.class === "all"
+      ? params.class
+      : params.bots === "1"
+        ? "all"
+        : "human";
 
-  const data = await getVisitorAnalytics(range, includeBots);
+  const data = await getVisitorAnalytics(range, classFilter);
+
+  const classLabels: Record<AnalyticsClassFilter, string> = {
+    human: "Manusia",
+    automation: "Otomasi",
+    unknown: "Belum Jelas",
+    all: "Semua",
+  };
+  const dataSinceLabel = data.dataSince
+    ? new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Jakarta",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(new Date(data.dataSince))
+    : null;
 
   const rangeLabels: Record<AnalyticsRange, string> = {
     today: "Hari Ini",
@@ -68,7 +90,8 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
             </Badge>
           </h1>
           <p className="text-sm text-muted-foreground mt-0.5">
-            Data analitik kunjungan mandiri tersimpan di database PostgreSQL (Supabase) · Nol cookie · UU PDP Friendly.
+            Tayangan dipisah Manusia / Otomasi / Belum Jelas dari sinyal jaringan, kota datacenter, dan User-Agent.
+            {dataSinceLabel ? ` Data tercatat sejak ${dataSinceLabel}.` : ""} Kunjungan perangkat yang pernah membuka admin tidak dicatat.
           </p>
         </div>
 
@@ -80,7 +103,7 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
               return (
                 <Link
                   key={r}
-                  href={`/admin/analytics?range=${r}&bots=${includeBots ? "1" : "0"}`}
+                  href={`/admin/analytics?range=${r}&class=${classFilter}`}
                   className={`px-2.5 py-1.5 rounded-sm font-medium transition-colors ${
                     active
                       ? "bg-background text-foreground shadow-xs font-bold"
@@ -93,23 +116,28 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
             })}
           </div>
 
-          {/* Toggle Bots */}
-          <Button asChild variant="outline" size="sm" className="h-8 text-xs gap-1.5">
-            <Link
-              href={`/admin/analytics?range=${range}&bots=${includeBots ? "0" : "1"}`}
-            >
-              <Bot className="h-3.5 w-3.5 text-muted-foreground" />
-              <span>{includeBots ? "Sembunyikan Bot" : "Tampilkan Bot"}</span>
-              {includeBots && (
-                <Badge variant="secondary" className="text-[10px] h-4 px-1 ml-1 bg-amber-500/20 text-amber-800 dark:text-amber-300">
-                  Aktif
-                </Badge>
-              )}
-            </Link>
-          </Button>
+          {/* Filter kelas kunjungan */}
+          <div className="inline-flex rounded-md shadow-xs bg-muted p-0.5 text-xs" aria-label="Filter kelas kunjungan">
+            {(["human", "automation", "unknown", "all"] as AnalyticsClassFilter[]).map((c) => {
+              const active = classFilter === c;
+              return (
+                <Link
+                  key={c}
+                  href={`/admin/analytics?range=${range}&class=${c}`}
+                  className={`px-2.5 py-1.5 rounded-sm font-medium transition-colors ${
+                    active
+                      ? "bg-background text-foreground shadow-xs font-bold"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {classLabels[c]}
+                </Link>
+              );
+            })}
+          </div>
 
           <Button asChild variant="outline" size="sm" className="h-8 text-xs gap-1.5">
-            <Link href={`/admin/analytics?range=${range}&bots=${includeBots ? "1" : "0"}`}>
+            <Link href={`/admin/analytics?range=${range}&class=${classFilter}`}>
               <RefreshCw className="h-3.5 w-3.5" />
               <span>Segarkan</span>
             </Link>
@@ -117,72 +145,56 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
         </div>
       </div>
 
-      {/* Summary KPI Cards */}
+      {/* Kartu per kelas: angka manusia tidak lagi tercampur otomasi */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {(
+          [
+            { key: "human", label: "Manusia", icon: Users, color: "text-emerald-800 dark:text-emerald-300", note: "Jaringan residensial / Indonesia / referrer pencarian-sosial" },
+            { key: "automation", label: "Otomasi", icon: Bot, color: "text-amber-800 dark:text-amber-300", note: "Bot berlabel, ASN/kota datacenter, cloud" },
+            { key: "unknown", label: "Belum Jelas", icon: Compass, color: "text-muted-foreground", note: "Sinyal tidak cukup kuat, tidak dipaksa" },
+          ] as { key: VisitorClass; label: string; icon: typeof Users; color: string; note: string }[]
+        ).map(({ key, label, icon: Icon, color, note }) => {
+          const stat = data.classBreakdown[key];
+          return (
+            <Card key={key} className="hover:border-foreground/30 transition-all">
+              <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
+                <CardTitle className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                  {label} ({rangeLabels[range]})
+                </CardTitle>
+                <Icon className={`h-4 w-4 ${color}`} />
+              </CardHeader>
+              <CardContent>
+                <div className={`text-2xl font-bold font-mono ${color}`}>
+                  {stat.hits.toLocaleString("id-ID")}
+                  <span className="text-xs font-sans font-medium text-muted-foreground"> tayangan</span>
+                </div>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {stat.unique.toLocaleString("id-ID")} pengunjung unik · hari ini {stat.todayHits.toLocaleString("id-ID")} tayangan / {stat.todayUnique.toLocaleString("id-ID")} unik
+                </p>
+                <p className="text-[11px] text-muted-foreground/80 mt-1">{note}</p>
+              </CardContent>
+            </Card>
+          );
+        })}
+
         <Card className="hover:border-foreground/30 transition-all">
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <CardTitle className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-              Total Tayangan ({rangeLabels[range]})
+              Rincian: {classLabels[classFilter]}
             </CardTitle>
             <Eye className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold font-mono text-[var(--vt-ink)]">
               {data.totalHits.toLocaleString("id-ID")}
+              <span className="text-xs font-sans font-medium text-muted-foreground"> tayangan</span>
             </div>
             <p className="text-xs text-muted-foreground mt-1">
-              Seluruh akumulasi hit halaman
+              {data.uniqueVisitors.toLocaleString("id-ID")} pengunjung unik ({rangeLabels[range]})
+              {dataSinceLabel ? ` · data sejak ${dataSinceLabel}` : ""}
             </p>
-          </CardContent>
-        </Card>
-
-        <Card className="hover:border-foreground/30 transition-all">
-          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-            <CardTitle className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-              Pengunjung Unik ({rangeLabels[range]})
-            </CardTitle>
-            <Users className="h-4 w-4 text-[var(--vt-blue)]" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold font-mono text-[var(--vt-blue)]">
-              {data.uniqueVisitors.toLocaleString("id-ID")}
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Berdasarkan salted SHA-256 hash
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="hover:border-foreground/30 transition-all">
-          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-            <CardTitle className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-              Tayangan Hari Ini (WIB)
-            </CardTitle>
-            <Calendar className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold font-mono text-emerald-800 dark:text-emerald-300">
-              {data.todayHits.toLocaleString("id-ID")}
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Sejak 00:00 WIB (Asia/Jakarta) hari ini
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="hover:border-foreground/30 transition-all">
-          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-            <CardTitle className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-              Unik Hari Ini (WIB)
-            </CardTitle>
-            <ShieldCheck className="h-4 w-4 text-purple-600" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold font-mono text-purple-600">
-              {data.todayUniq.toLocaleString("id-ID")}
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Pengunjung unik sejak 00:00 WIB hari ini
+            <p className="text-[11px] text-muted-foreground/80 mt-1">
+              Semua rincian di bawah mengikuti filter kelas ini. Tayangan bukan jumlah orang.
             </p>
           </CardContent>
         </Card>
@@ -399,7 +411,7 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
               <Wifi className="h-4 w-4 text-cyan-600" /> Penyedia Jaringan & ISP (Network)
             </CardTitle>
             <CardDescription>
-              Operator jaringan, organisasi ASN, atau jenis koneksi visitor ({rangeLabels[range]}).
+              Operator jaringan / organisasi ASN visitor ({rangeLabels[range]}). Tipe koneksi seluler bukan penyedia.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex-1">
@@ -432,6 +444,14 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
                   </div>
                 ))}
               </div>
+            )}
+            {data.connectionBreakdown.length > 0 && (
+              <p className="text-[11px] text-muted-foreground mt-3">
+                Tipe koneksi tercatat (data lama):{" "}
+                {data.connectionBreakdown
+                  .map((c) => `${c.name} ${c.count.toLocaleString("id-ID")} (${c.percentage}%)`)
+                  .join(" · ")}
+              </p>
             )}
           </CardContent>
         </Card>
@@ -510,15 +530,19 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
                         )}
                       </td>
                       <td className="py-2.5 px-3 whitespace-nowrap">
-                        {visit.isBot ? (
-                          <Badge variant="outline" className="text-[10px] h-4 px-1.5 text-amber-800 dark:text-amber-300 border-amber-500/40 font-mono">
-                            BOT
-                          </Badge>
-                        ) : (
-                          <Badge variant="outline" className="text-[10px] h-4 px-1.5 text-emerald-800 dark:text-emerald-300 border-emerald-500/40 font-mono">
-                            Pengunjung
-                          </Badge>
-                        )}
+                        <Badge
+                          variant="outline"
+                          title={visit.classReason}
+                          className={`text-[10px] h-4 px-1.5 font-mono ${
+                            visit.visitorClass === "automation"
+                              ? "text-amber-800 dark:text-amber-300 border-amber-500/40"
+                              : visit.visitorClass === "human"
+                                ? "text-emerald-800 dark:text-emerald-300 border-emerald-500/40"
+                                : "text-muted-foreground border-border"
+                          }`}
+                        >
+                          {visit.visitorClass === "automation" ? "Otomasi" : visit.visitorClass === "human" ? "Manusia" : "Belum Jelas"}
+                        </Badge>
                       </td>
                       <td className="py-2.5 px-3 max-w-[140px] truncate text-muted-foreground text-[11px]" title={visit.referrer || "Direct"}>
                         {visit.referrer || "Direct"}

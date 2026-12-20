@@ -32,7 +32,7 @@ Tampilan publik memakai konsep retro desktop "SigitOS" dengan window manager int
 - Proteksi rute `/admin/*` memakai Clerk middleware dan `ADMIN_CLERK_ID` (single-owner; non-admin mendapat 404, fail-closed di produksi).
 - Dashboard ringkasan konten, metrik performa, dan pengelolaan entitas portofolio.
 - **Pengurutan Posisi Konten Realtime (Drag & Drop Reordering)**: posisi urutan pada proyek, layanan, artikel, testimoni, dan produk di admin dapat digeser posisinya secara langsung dan seketika berubah di tampilan publik.
-- **Visitor Analytics Internal** di `/admin/analytics`: analitik kunjungan mandiri ramah privasi UU PDP (salted SHA-256, nol cookie pelacak), identifikasi operator jaringan/ISP ramah manusia berbasis kamus ASN (seperti Telkomsel, IndiHome, Biznet, First Media, Cloudflare, Google), zona waktu **WIB (Asia/Jakarta / UTC+7)** untuk batas harian & log kunjungan, sebaran lokasi edge (negara, kota, provinsi), dan breakdown teknologi pengunjung.
+- **Visitor Analytics Internal** di `/admin/analytics`: analitik kunjungan mandiri ramah privasi UU PDP (salted SHA-256, nol cookie pelacak), klasifikasi Manusia / Otomasi / Belum Jelas per kunjungan (sinyal ASN/kota datacenter, jaringan residensial Indonesia, referrer; berlaku surut tanpa migrasi), identifikasi operator jaringan/ISP ramah manusia berbasis kamus ASN (seperti Telkomsel, IndiHome, Biznet, First Media, Cloudflare, Google), penanda opt-out perangkat admin agar kunjungan pemeriksaan sendiri tidak terhitung, zona waktu **WIB (Asia/Jakarta / UTC+7)** untuk batas harian & log kunjungan, sebaran lokasi edge (negara, kota, provinsi), dan breakdown teknologi pengunjung.
 - **Identitas Branding Baru (Cyber-Shield SA Monogram)**: favicon multi-resolusi (16/32/48 ICO & PNG), app icon (192/512/maskable/Apple Touch Icon), Next.js icon route dinamis, menubar retro SigitOS, dan header sidebar admin terintegrasi dengan lambang perisai futuristik SA.
 - CRUD profil, proyek, layanan, produk, testimoni, dan artikel.
 - **Manajemen Pesanan Toko** di `/admin/orders`: pantau pesanan masuk, filter status transaksi (menunggu, dibayar, diproses, selesai, dibatalkan), quick action "Verifikasi & Tandai Lunas" 1-klik, perbarui tautan pengiriman/workspace, catatan admin, pratinjau bukti transfer, toggle kontrol storage upload bukti transfer mandiri, dan integrasi WhatsApp follow-up.
@@ -208,7 +208,7 @@ src/
 
 # Di luar src/:
 drizzle/                   # Migrasi SQL 0000–0014 + meta snapshot
-tests/                     # Unit test Vitest (79 file, 852 test)
+tests/                     # Unit test Vitest (79 file, 857 test)
 e2e/                       # E2E Playwright area publik
 scripts/                   # seed.mjs, package-deploy.mjs, dll
 data/                      # Local store: local-store.json, local-settings.json
@@ -355,7 +355,7 @@ npm run lint            # ESLint (flat config)
 npm run docs:check      # cek dokumentasi vs kode (angka README & daftar env var)
 ```
 
-Unit test Vitest mencakup **79 file / 852 test** (`npx vitest run`): AI engine (TF-IDF), provider & config Cloud AI, daftar model & quota Gemini, validasi env, IndexNow, helper slug & host produk, logika publish/schedule, validasi storage & audit URL media, stok keranjang, builder pesan WhatsApp, unsaved-changes guard, analyzer & remediator SEO/GEO, redaksi-draft & otomasi Redaksi, serta config God Mode (`settings.os_apps`, `ui_strings`, `features`, `settings_history`). Test yang butuh `DATABASE_URL` (audit URL media) otomatis di-skip tanpa DB, jadi CI tanpa DB tetap hijau; test metadata OG sengaja hermetik (fetch di-stub) sehingga tidak menyentuh jaringan. E2E `test:e2e:godmode` memverifikasi utas penuh config → props → DOM. CI (`.github/workflows/ci.yml`) menjalankan **lint + typecheck + unit test + build** otomatis di setiap PR ke `main` — jadikan *required status check* sebelum merge.
+Unit test Vitest mencakup **79 file / 857 test** (`npx vitest run`): AI engine (TF-IDF), provider & config Cloud AI, daftar model & quota Gemini, validasi env, IndexNow, helper slug & host produk, logika publish/schedule, validasi storage & audit URL media, stok keranjang, builder pesan WhatsApp, unsaved-changes guard, analyzer & remediator SEO/GEO, redaksi-draft & otomasi Redaksi, serta config God Mode (`settings.os_apps`, `ui_strings`, `features`, `settings_history`). Test yang butuh `DATABASE_URL` (audit URL media) otomatis di-skip tanpa DB, jadi CI tanpa DB tetap hijau; test metadata OG sengaja hermetik (fetch di-stub) sehingga tidak menyentuh jaringan. E2E `test:e2e:godmode` memverifikasi utas penuh config → props → DOM. CI (`.github/workflows/ci.yml`) menjalankan **lint + typecheck + unit test + build** otomatis di setiap PR ke `main` — jadikan *required status check* sebelum merge.
 
 ### Penjaga drift dokumentasi
 

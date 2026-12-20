@@ -230,3 +230,58 @@ describe("Visitor Analytics — formatReadableNetwork", () => {
   });
 });
 
+
+describe("Visitor Analytics — klasifikasi manusia vs otomasi", () => {
+  it("ASN/kota datacenter AS dan UA bot menjadi otomasi", async () => {
+    const { classifyVisitor } = await import("@/lib/visitor-analytics");
+    expect(classifyVisitor({ asn: "15169", country: "US", city: "San Jose" }).visitorClass).toBe("automation");
+    expect(classifyVisitor({ asn: "AS8075", country: "US" }).visitorClass).toBe("automation");
+    expect(classifyVisitor({ country: "US", city: "Des%20Moines" }).visitorClass).toBe("automation");
+    expect(classifyVisitor({ country: "US", city: "Ashburn", network: "4g" }).visitorClass).toBe("automation");
+    expect(
+      classifyVisitor({ userAgent: "Mozilla/5.0 (compatible; GPTBot/1.0)", country: "US" }).visitorClass
+    ).toBe("automation");
+    expect(classifyVisitor({ network: "Google LLC", country: "US" }).visitorClass).toBe("automation");
+  });
+
+  it("jaringan residensial Indonesia dan referrer pencarian menjadi manusia", async () => {
+    const { classifyVisitor } = await import("@/lib/visitor-analytics");
+    expect(classifyVisitor({ asn: "17974", country: "ID", city: "Indramayu" }).visitorClass).toBe("human");
+    expect(classifyVisitor({ network: "Biznet Networks (PT Supra Primatama Nusantara)", country: "ID" }).visitorClass).toBe("human");
+    expect(classifyVisitor({ country: "ID", city: "Jakarta", network: "4g" }).visitorClass).toBe("human");
+    expect(
+      classifyVisitor({ country: "SG", referrer: "https://www.google.com/search?q=sigit" }).visitorClass
+    ).toBe("human");
+  });
+
+  it("sinyal lemah jujur belum jelas, tidak dipaksa", async () => {
+    const { classifyVisitor } = await import("@/lib/visitor-analytics");
+    expect(classifyVisitor({ country: "US", city: "Chicago", network: "4g" }).visitorClass).toBe("unknown");
+    expect(classifyVisitor({ country: "CN", network: "China Unicom" }).visitorClass).toBe("unknown");
+    expect(classifyVisitor({}).visitorClass).toBe("unknown");
+  });
+
+  it("tipe koneksi tidak pernah tampil sebagai penyedia jaringan", async () => {
+    const { connectionTypeOf, networkProviderName } = await import("@/lib/visitor-analytics");
+    expect(connectionTypeOf("4g")).toBe("4G");
+    expect(connectionTypeOf("Cellular / 5g")).toBe("5G");
+    expect(networkProviderName("4g", null)).toBe("Penyedia tidak diketahui");
+    expect(networkProviderName("4g", "17974")).toContain("Telkomsel");
+    expect(networkProviderName(null, "15169")).toContain("Google");
+  });
+
+  it("penanda opt-out perangkat admin dihormati", async () => {
+    const { hasAnalyticsOptOut } = await import("@/lib/analytics-optout");
+    expect(hasAnalyticsOptOut("1", null)).toBe(true);
+    expect(hasAnalyticsOptOut(null, "foo=bar; sigitos_no_track=1; x=y")).toBe(true);
+    expect(hasAnalyticsOptOut(null, "foo=bar")).toBe(false);
+    expect(hasAnalyticsOptOut(null, null)).toBe(false);
+
+    const { recordVisitorHit } = await import("@/lib/visitor-analytics");
+    const res = await recordVisitorHit(
+      new Headers({ cookie: "sigitos_no_track=1", "user-agent": "Mozilla/5.0 Chrome/130" }),
+      { path: "/" }
+    );
+    expect(res.optedOut).toBe(true);
+  });
+});

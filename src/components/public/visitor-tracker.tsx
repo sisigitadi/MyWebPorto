@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { ANALYTICS_OPTOUT_KEY, hasAnalyticsOptOut } from "@/lib/analytics-optout";
 
 /**
  * Pelacak kunjungan publik yang hemat resource (UU PDP Friendly, tanpa cookies).
@@ -15,6 +16,20 @@ export default function VisitorTracker() {
     // Lewati pelacakan pada rute internal admin atau api
     if (!pathname || pathname.startsWith("/admin") || pathname.startsWith("/api")) {
       return;
+    }
+
+    // Perangkat pemilik/admin (pernah membuka /admin): jangan catat.
+    try {
+      if (
+        hasAnalyticsOptOut(
+          window.localStorage.getItem(ANALYTICS_OPTOUT_KEY),
+          document.cookie
+        )
+      ) {
+        return;
+      }
+    } catch {
+      // storage nonaktif: lanjut seperti pengunjung biasa
     }
 
     // Deduplikasi per sesi browser (10 menit per path)
