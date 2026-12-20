@@ -6,6 +6,7 @@ import { isProduction, hasClerkPublishableKey } from "@/lib/env";
 import { ClerkProvider } from "@clerk/nextjs";
 import { db, isDbConnected } from "@/db";
 import { AdminLayoutShell } from "@/components/admin/admin-layout-shell";
+import AnalyticsOptOutMarker from "@/components/admin/analytics-optout-marker";
 import { ThemeProvider } from "@/components/public/os/theme-context";
 import { getProfile } from "@/lib/actions";
 import { withTimeout } from "@/lib/data-cache";
@@ -76,6 +77,7 @@ export default async function AdminLayout({
 
   const content = (
     <ThemeProvider>
+      <AnalyticsOptOutMarker />
       <AdminLayoutShell
         profileAvatar={profile.avatarUrl}
         profileName={profile.name}

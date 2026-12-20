@@ -4,6 +4,14 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: Visitor Analytics Memisahkan Manusia vs Otomasi
+
+- Angka analytics sebelumnya tercampur: 3.759 tayangan sejak tabel dibuat 17 Des 2026 (label "30 hari") mayoritas otomasi ber-User-Agent Chrome dari datacenter AS yang lolos saringan bot berbasis kata UA, termasuk kunjungan pemeriksaan sendiri.
+- Setiap hit kini terklasifikasi Manusia / Otomasi / Belum Jelas dari sinyal tersimpan (UA bot, ASN/organisasi datacenter-cloud, kota datacenter dikenal, jaringan residensial Indonesia, negara Indonesia, referrer pencarian/sosial), diturunkan saat query sehingga data lama ikut terpisah tanpa migrasi; sinyal lemah jujur "Belum Jelas". Dashboard menampilkan kartu per kelas (tayangan + unik + hari ini), filter kelas untuk semua rincian, dan tanggal mulai data sebenarnya; toggle bot lama diganti filter kelas (tautan `?bots=` lama dipetakan).
+- Kolom jaringan tidak lagi menampilkan tipe koneksi ("4g"/"3g" dari `navigator.connection`) sebagai penyedia: penyedia dari ASN/organisasi edge, tipe koneksi data lama tampil sebagai dimensi terpisah. Nomor ASN polos dari header edge kini dinormalisasi ke kamus operator.
+- Perangkat yang pernah membuka `/admin` memasang penanda opt-out (`sigitos_no_track`, localStorage + cookie) yang dihormati tracker publik dan endpoint hit, jadi kunjungan pemilik/cloud browser verifikasi tidak lagi mengotori angka; perangkat yang belum pernah membuka admin tetap terhitung. Crawler AI/Google tidak diblokir, ini perbaikan pengukuran.
+- Teruji `tests/visitor-analytics.test.ts` (klasifikasi datacenter/residensial/belum jelas, jaringan bukan 4g, opt-out).
+
 ### Fixed: Refresh `/#artikel` di HP Tetap Balik ke Profil
 
 - Sisa bug sesudah PR #302: di HP asli refresh `https://sigitadi.id/#artikel` tetap berhenti di Profil (desktop lulus). Penyebabnya effect deep-link mobile berjalan sekali di mount awal saat render masih kerangka netral (`mounted=false`), section belum ada di DOM dan ref kosong, percobaan scroll tunggal lewat satu `requestAnimationFrame` gagal diam-diam dan tidak pernah diulang karena `viewMode` tidak berubah di HP.

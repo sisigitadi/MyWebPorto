@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { sql, desc, eq, and, gte } from "drizzle-orm";
+import { sql, desc, and, gte } from "drizzle-orm";
 import { db, isDbConnected } from "@/db";
 import { visitorHits } from "@/db/schema";
 import { extractClientIp, getVisitorSalt } from "@/lib/client-ip";
@@ -177,13 +177,16 @@ export function formatReadableNetwork(
   network: string | null | undefined,
   asn?: string | null | undefined
 ): string {
-  const candidateAsn = (
+  const rawCandidate =
     asn ||
     (typeof network === "string" && /^AS\d+/i.test(network.trim())
       ? network.trim().match(/^AS\d+/i)?.[0]
       : null) ||
-    ""
-  ).toUpperCase().trim();
+    "";
+  // Header edge memberi nomor polos ("17974"), kamus memakai "AS17974".
+  const candidateAsn = /^\d+$/.test(String(rawCandidate).trim())
+    ? `AS${String(rawCandidate).trim()}`
+    : String(rawCandidate).toUpperCase().trim();
 
   // 1. Jika cocok dengan kamus ASN yang terdaftar
   if (candidateAsn && ASN_REGISTRY[candidateAsn]) {
@@ -230,6 +233,133 @@ export function formatReadableNetwork(
   return trimmed;
 }
 
+/**
+ * Klasifikasi kunjungan: manusia / otomasi / belum jelas.
+ *
+ * Sinyal kuat otomasi: User-Agent bot, ASN/organisasi datacenter-cloud,
+ * kota datacenter yang dikenal. Sinyal manusia: jaringan residensial
+ * Indonesia, negara Indonesia di luar datacenter, referrer pencarian/sosial.
+ * Sisanya jujur "belum jelas" — otomasi ber-UA Chrome dari IP residensial
+ * atau VPN tidak bisa dibedakan dari manusia, dan manusia di luar negeri
+ * tanpa referrer tidak dipaksa jadi otomasi.
+ */
+export type VisitorClass = "human" | "automation" | "unknown";
+export type AnalyticsClassFilter = VisitorClass | "all";
+
+export const DATACENTER_ASNS = new Set([
+  "AS13335", "AS209242", // Cloudflare
+  "AS15169", "AS396982", // Google / Google Cloud
+  "AS16509", "AS14618", // Amazon / AWS
+  "AS8075", // Microsoft
+  "AS32934", // Meta
+  "AS14061", // DigitalOcean
+  "AS63949", // Linode / Akamai Cloud
+  "AS20473", // Vultr
+  "AS54113", // Fastly
+  "AS20940", // Akamai
+  "AS16276", // OVHcloud
+  "AS24940", "AS46484", // Hetzner
+  "AS132203", // Tencent Cloud
+  "AS37963", "AS45102", // Alibaba Cloud
+]);
+
+export const RESIDENTIAL_ID_ASNS = new Set([
+  "AS7713", "AS17974", "AS24203", "AS4761", "AS23693", "AS23947",
+  "AS24521", "AS136052", "AS24213", "AS9341", "AS55688", "AS45727",
+  "AS58395", "AS131759", "AS55685", "AS132061", "AS55699", "AS45729",
+  "AS134704", "AS133036", "AS136034", "AS138977", "AS45778", "AS17642",
+  "AS18004",
+]);
+
+/** Kota yang praktis hanya berisi datacenter besar (Google/Microsoft/AWS). */
+export const DATACENTER_CITIES = new Set([
+  "des moines", "council bluffs", "papillion", "altoona", "boydton",
+  "boardman", "ashburn", "moses lake", "dulles", "dulles town center",
+  "forest city", "lenoir", "moncks corner", "the dalles", "prineville",
+  "quincy", "cheyenne", "northlake", "eagle mountain", "midlothian",
+]);
+
+const DATACENTER_ORG_PATTERN =
+  /google|microsoft|amazon|cloudflare|digitalocean|meta platforms|facebook|linode|vultr|fastly|akamai|ovh|hetzner|tencent cloud|alibaba cloud|oracle cloud|hosting|datacenter|data center/i;
+const RESIDENTIAL_ID_ORG_PATTERN =
+  /telkom|telkomsel|indihome|indosat|biznet|xl axiata|xlsmart|smartfren|first media|myrepublic|mnc play|cbn|moratel|oxygen|fiberstar|balifiber|citranet|nusanet|lintasarta|pgncom|icon plus|transvision|artha telekomindo|matrix/i;
+const HUMAN_REFERRER_PATTERN =
+  /google\.|bing\.|duckduckgo|linkedin\.com|facebook\.com|instagram\.com|whatsapp\.|t\.co|twitter\.com|x\.com|github\.com|medium\.com/i;
+
+export interface VisitorClassInput {
+  isBot?: boolean | null;
+  userAgent?: string | null;
+  asn?: string | null;
+  network?: string | null;
+  country?: string | null;
+  city?: string | null;
+  referrer?: string | null;
+}
+
+export function normalizeAsn(asn: string | null | undefined): string {
+  if (!asn) return "";
+  const digits = String(asn).replace(/^AS/i, "").trim();
+  return /^\d+$/.test(digits) ? `AS${digits}` : "";
+}
+
+export function classifyVisitor(input: VisitorClassInput): { visitorClass: VisitorClass; reason: string } {
+  const asn = normalizeAsn(input.asn);
+  const network = (input.network || "").trim();
+  const country = (input.country || "").toUpperCase().trim();
+  const city = decodeURIComponent(input.city || "").toLowerCase().trim();
+
+  if (input.isBot || (input.userAgent && BOT_REGEX.test(input.userAgent))) {
+    return { visitorClass: "automation", reason: "User-Agent bot/crawler" };
+  }
+  if (asn && DATACENTER_ASNS.has(asn)) {
+    return { visitorClass: "automation", reason: `ASN datacenter/cloud (${asn})` };
+  }
+  if (network && DATACENTER_ORG_PATTERN.test(network)) {
+    return { visitorClass: "automation", reason: `Organisasi datacenter/cloud (${network})` };
+  }
+  if (country === "US" && DATACENTER_CITIES.has(city)) {
+    return { visitorClass: "automation", reason: `Kota datacenter (${input.city})` };
+  }
+  if (asn && RESIDENTIAL_ID_ASNS.has(asn)) {
+    return { visitorClass: "human", reason: `Jaringan residensial Indonesia (${asn})` };
+  }
+  if (network && RESIDENTIAL_ID_ORG_PATTERN.test(network)) {
+    return { visitorClass: "human", reason: `Operator Indonesia (${network})` };
+  }
+  if (country === "ID") {
+    return { visitorClass: "human", reason: "Negara Indonesia di luar datacenter dikenal" };
+  }
+  if (input.referrer && HUMAN_REFERRER_PATTERN.test(input.referrer)) {
+    return { visitorClass: "human", reason: "Referrer pencarian/sosial" };
+  }
+  return { visitorClass: "unknown", reason: "Sinyal tidak cukup kuat" };
+}
+
+/** Tipe koneksi ("4g" dsb) bukan penyedia jaringan; pisahkan dari nama ISP. */
+export function connectionTypeOf(network: string | null | undefined): string | null {
+  if (!network) return null;
+  const trimmed = network.trim();
+  const cellular = trimmed.match(/^Cellular\s*\/\s*(.+)$/i);
+  const raw = (cellular ? cellular[1] : trimmed).trim().toLowerCase();
+  if (["slow-2g", "2g", "3g", "4g", "5g"].includes(raw)) return raw.toUpperCase();
+  return null;
+}
+
+/** Nama penyedia jaringan sebenarnya; tipe koneksi tidak pernah jadi penyedia. */
+export function networkProviderName(
+  network: string | null | undefined,
+  asn?: string | null | undefined
+): string {
+  if (connectionTypeOf(network) && !normalizeAsn(asn)) {
+    return "Penyedia tidak diketahui";
+  }
+  const name = formatReadableNetwork(
+    connectionTypeOf(network) ? null : network,
+    asn
+  );
+  return connectionTypeOf(name) ? "Penyedia tidak diketahui" : name;
+}
+
 // Global in-memory cache untuk debouncing hit burst dari ip+path yang sama (< 2.5s)
 const recentHitsCache = new Map<string, number>();
 
@@ -252,8 +382,14 @@ export const VISITOR_ANALYTICS_ENABLED = true;
 export async function recordVisitorHit(
   headers?: Headers,
   payload: VisitorHitPayload = {}
-): Promise<{ ok: boolean; rateLimited?: boolean; disabled?: boolean }> {
+): Promise<{ ok: boolean; rateLimited?: boolean; disabled?: boolean; optedOut?: boolean }> {
   try {
+    // Penanda opt-out perangkat pemilik/admin (dipasang saat membuka /admin):
+    // kunjungan pemeriksaan sendiri tidak dicatat sama sekali.
+    const cookieHeader = headers?.get("cookie") || "";
+    if (/(?:^|;\s*)sigitos_no_track=1(?:;|$)/.test(cookieHeader)) {
+      return { ok: true, optedOut: true };
+    }
     const rawPath = typeof payload?.path === "string" ? payload.path.trim() : "/";
     const path = rawPath.startsWith("/") ? rawPath.slice(0, 500) : `/${rawPath.slice(0, 499)}`;
 
@@ -301,8 +437,9 @@ export async function recordVisitorHit(
     const city = payload.city || headers?.get("x-vercel-ip-city") || headers?.get("cf-ipcity") || null;
     const region = payload.region || headers?.get("x-vercel-ip-country-region") || headers?.get("cf-region") || null;
     const asn = headers?.get("x-vercel-ip-as-number") || headers?.get("cf-as-number") || null;
-    const network = payload.connection || (asn ? `AS${asn}` : null);
-    const readableNetwork = formatReadableNetwork(network, asn);
+    // Penyedia jaringan dari ASN/organisasi edge, BUKAN tipe koneksi klien
+    // ("4g" dari navigator.connection dulu tercemar jadi nama penyedia).
+    const readableNetwork = asn ? networkProviderName(null, asn) : null;
 
     const rawTimezone =
       typeof payload.timezone === "string" && payload.timezone.trim()
@@ -415,8 +552,17 @@ export interface RecentVisitLog {
   asn: string | null;
   network: string | null;
   isBot: boolean;
+  visitorClass: VisitorClass;
+  classReason: string;
   createdAt: Date;
   ipHashShort: string;
+}
+
+export interface ClassStat {
+  hits: number;
+  unique: number;
+  todayHits: number;
+  todayUnique: number;
 }
 
 export interface VisitorAnalyticsSummary {
@@ -424,6 +570,11 @@ export interface VisitorAnalyticsSummary {
   uniqueVisitors: number;
   todayHits: number;
   todayUniq: number;
+  /** Rincian per kelas pada rentang terpilih (semua kelas, bukan filter aktif). */
+  classBreakdown: Record<VisitorClass, ClassStat>;
+  /** Hit pertama yang pernah tercatat; label rentang tidak boleh mengarang. */
+  dataSince: string | null;
+  connectionBreakdown: DimensionStat[];
   topPages: PageStat[];
   topReferrers: ReferrerStat[];
   deviceBreakdown: DimensionStat[];
@@ -506,13 +657,37 @@ export function extractReferrerDomain(rawReferrer: string | null | undefined): s
 const analyticsCache = new Map<string, { data: VisitorAnalyticsSummary; expiresAt: number }>();
 
 /**
+ * Ekspresi SQL klasifikasi, diturunkan dari konstanta yang sama dengan
+ * classifyVisitor agar data lama ikut terklasifikasi tanpa migrasi.
+ */
+function visitorClassSql() {
+  const asnExpr = sql`'AS' || regexp_replace(coalesce(asn, ''), '^AS', '', 'i')`;
+  const dcAsns = sql.join([...DATACENTER_ASNS].map((a) => sql`${a}`), sql`, `);
+  const resAsns = sql.join([...RESIDENTIAL_ID_ASNS].map((a) => sql`${a}`), sql`, `);
+  const dcCities = sql.join([...DATACENTER_CITIES].map((c) => sql`${c}`), sql`, `);
+  return sql`CASE
+    WHEN is_bot = true THEN 'automation'
+    WHEN ${asnExpr} IN (${dcAsns}) THEN 'automation'
+    WHEN coalesce(network, '') ~* ${DATACENTER_ORG_PATTERN.source} THEN 'automation'
+    WHEN upper(coalesce(country, '')) = 'US'
+      AND replace(lower(coalesce(city, '')), '%20', ' ') IN (${dcCities}) THEN 'automation'
+    WHEN ${asnExpr} IN (${resAsns}) THEN 'human'
+    WHEN coalesce(network, '') ~* ${RESIDENTIAL_ID_ORG_PATTERN.source} THEN 'human'
+    WHEN upper(coalesce(country, '')) = 'ID' THEN 'human'
+    WHEN coalesce(referrer, '') ~* ${HUMAN_REFERRER_PATTERN.source} THEN 'human'
+    ELSE 'unknown'
+  END`;
+}
+
+/**
  * Ambil analitik lengkap dari database PostgreSQL.
+ * classFilter menyaring breakdown; kartu per kelas selalu semua kelas.
  */
 export async function getVisitorAnalytics(
   range: AnalyticsRange = "30d",
-  includeBots: boolean = false
+  classFilter: AnalyticsClassFilter = "all"
 ): Promise<VisitorAnalyticsSummary> {
-  const cacheKey = `${range}:${includeBots ? "1" : "0"}`;
+  const cacheKey = `${range}:${classFilter}`;
   const nowMs = Date.now();
   const cached = analyticsCache.get(cacheKey);
   if (cached && nowMs < cached.expiresAt) {
@@ -524,6 +699,13 @@ export async function getVisitorAnalytics(
     uniqueVisitors: 0,
     todayHits: 0,
     todayUniq: 0,
+    classBreakdown: {
+      human: { hits: 0, unique: 0, todayHits: 0, todayUnique: 0 },
+      automation: { hits: 0, unique: 0, todayHits: 0, todayUnique: 0 },
+      unknown: { hits: 0, unique: 0, todayHits: 0, todayUnique: 0 },
+    },
+    dataSince: null,
+    connectionBreakdown: [],
     topPages: [],
     topReferrers: [],
     deviceBreakdown: [],
@@ -566,8 +748,10 @@ export async function getVisitorAnalytics(
     const sinceIso = since ? since.toISOString() : null;
     const startOfTodayJakartaIso = startOfTodayJakarta.toISOString();
 
-    // Filter kondisi query
-    const botCondition = includeBots ? sql`1=1` : sql`is_bot = false`;
+    // Filter kondisi query: kelas kunjungan terpilih
+    const classExpr = visitorClassSql();
+    const botCondition =
+      classFilter === "all" ? sql`1=1` : sql`(${classExpr}) = ${classFilter}`;
     const rangeCondition = sinceIso ? sql`created_at >= ${sinceIso}::timestamptz` : sql`1=1`;
 
     // 1. Overall stats
@@ -599,6 +783,50 @@ export async function getVisitorAnalytics(
     const uniqueVisitors = Number(totalRows[0]?.unique_visitors || 0);
     const todayHits = Number(todayRows[0]?.today_hits || 0);
     const todayUniq = Number(todayRows[0]?.today_uniq || 0);
+
+    // 1b. Rincian per kelas (semua kelas, rentang terpilih + hari ini)
+    const classQuery = await db.execute<{
+      visitor_class: VisitorClass;
+      hits: number;
+      unique: number;
+      today_hits: number;
+      today_unique: number;
+    }>(sql`
+      SELECT
+        (${classExpr}) AS visitor_class,
+        COUNT(*) FILTER (WHERE ${rangeCondition})::int AS hits,
+        COUNT(DISTINCT ip_hash) FILTER (WHERE ${rangeCondition})::int AS unique,
+        COUNT(*) FILTER (WHERE created_at >= ${startOfTodayJakartaIso}::timestamptz)::int AS today_hits,
+        COUNT(DISTINCT ip_hash) FILTER (WHERE created_at >= ${startOfTodayJakartaIso}::timestamptz)::int AS today_unique
+      FROM visitor_hits
+      GROUP BY visitor_class
+    `);
+    const classBreakdown: Record<VisitorClass, ClassStat> = {
+      human: { hits: 0, unique: 0, todayHits: 0, todayUnique: 0 },
+      automation: { hits: 0, unique: 0, todayHits: 0, todayUnique: 0 },
+      unknown: { hits: 0, unique: 0, todayHits: 0, todayUnique: 0 },
+    };
+    for (const r of toRows<{
+      visitor_class: VisitorClass;
+      hits: number;
+      unique: number;
+      today_hits: number;
+      today_unique: number;
+    }>(classQuery)) {
+      if (r.visitor_class in classBreakdown) {
+        classBreakdown[r.visitor_class] = {
+          hits: Number(r.hits),
+          unique: Number(r.unique),
+          todayHits: Number(r.today_hits),
+          todayUnique: Number(r.today_unique),
+        };
+      }
+    }
+
+    const sinceQuery = await db.execute<{ data_since: string | null }>(sql`
+      SELECT MIN(created_at)::text AS data_since FROM visitor_hits
+    `);
+    const dataSince = toRows<{ data_since: string | null }>(sinceQuery)[0]?.data_since || null;
 
     // 2. Top Pages
     const pagesQuery = await db.execute<{
@@ -787,9 +1015,24 @@ export async function getVisitorAnalytics(
     // Agregasi nama jaringan manusiawi yang rapi dan terstandardisasi
     const networkMap = new Map<string, number>();
     for (const r of toRows<{ network: string | null; asn: string | null; count: number }>(networksQuery)) {
-      const cleanName = formatReadableNetwork(r.network, r.asn);
+      const cleanName = networkProviderName(r.network, r.asn);
       networkMap.set(cleanName, (networkMap.get(cleanName) || 0) + Number(r.count));
     }
+    // Tipe koneksi dari data lama ("4g" tersimpan di kolom network) tampil
+    // sebagai dimensi sendiri, tidak lagi menyamar jadi penyedia.
+    const connectionMap = new Map<string, number>();
+    for (const r of toRows<{ network: string | null; asn: string | null; count: number }>(networksQuery)) {
+      const ct = connectionTypeOf(r.network);
+      if (ct) connectionMap.set(ct, (connectionMap.get(ct) || 0) + Number(r.count));
+    }
+    const connectionBreakdown: DimensionStat[] = Array.from(connectionMap.entries())
+      .map(([name, count]) => ({
+        name,
+        count,
+        percentage: totalHits > 0 ? Math.round((count / totalHits) * 100) : 0,
+      }))
+      .sort((a, b) => b.count - a.count);
+
     const networkBreakdown: NetworkStat[] = Array.from(networkMap.entries())
       .map(([network, count]) => ({
         network,
@@ -847,9 +1090,11 @@ export async function getVisitorAnalytics(
       unique: Number(r.unique),
     }));
 
-    // 5. Recent Visits Log (respecting includeBots + date range)
+    // 5. Recent Visits Log (mengikuti filter kelas + rentang)
     const recentConditions = [];
-    if (!includeBots) recentConditions.push(eq(visitorHits.isBot, false));
+    if (classFilter !== "all") {
+      recentConditions.push(sql`(${visitorClassSql()}) = ${classFilter}`);
+    }
     if (since) recentConditions.push(gte(visitorHits.createdAt, since));
     const recentWhere = recentConditions.length > 0 ? and(...recentConditions) : undefined;
 
@@ -883,8 +1128,12 @@ export async function getVisitorAnalytics(
         fullLocation,
         timezone: r.timezone,
         asn: r.asn,
-        network: formatReadableNetwork(r.network, r.asn),
+        network: networkProviderName(r.network, r.asn),
         isBot: r.isBot,
+        ...(() => {
+          const c = classifyVisitor(r);
+          return { visitorClass: c.visitorClass, classReason: c.reason };
+        })(),
         createdAt: r.createdAt,
         ipHashShort: r.ipHash.slice(0, 8),
       };
@@ -895,6 +1144,9 @@ export async function getVisitorAnalytics(
       uniqueVisitors,
       todayHits,
       todayUniq,
+      classBreakdown,
+      dataSince,
+      connectionBreakdown,
       topPages,
       topReferrers,
       deviceBreakdown,
