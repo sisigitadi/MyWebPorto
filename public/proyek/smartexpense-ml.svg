@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="SmartExpenseML: klasifikasi pengeluaran ML di browser">
+  <rect width="1200" height="630" fill="#f7f3ea"/>
+  <g fill="#ddd3bd"><circle cx="90" cy="80" r="4"/><circle cx="150" cy="80" r="4"/><circle cx="210" cy="80" r="4"/><circle cx="90" cy="140" r="4"/><circle cx="150" cy="140" r="4"/><circle cx="210" cy="140" r="4"/></g>
+  <rect x="86" y="160" width="54" height="8" rx="4" fill="#2e7d4f"/>
+  <text x="86" y="252" font-family="'Space Grotesk',Verdana,sans-serif" font-size="62" font-weight="700" fill="#22302a">SmartExpenseML</text>
+  <text x="90" y="316" font-family="Verdana,sans-serif" font-size="34" fill="#47564d">Klasifikasi pengeluaran dengan ML</text>
+  <text x="90" y="364" font-family="Verdana,sans-serif" font-size="34" fill="#47564d">yang berjalan di browser Anda</text>
+  <text x="90" y="452" font-family="Verdana,sans-serif" font-size="22" letter-spacing="3" fill="#2e7d4f">NAIVE BAYES · NLP · TANPA API KEY</text>
+  <g font-family="Verdana,sans-serif" font-size="27">
+    <rect x="720" y="150" width="390" height="84" rx="20" fill="#ffffff" stroke="#cbbf9f" stroke-width="3"/>
+    <text x="752" y="203" fill="#33413a">“kopi susu 25rb”</text>
+    <path d="M915 234 L915 286" stroke="#2e7d4f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M898 268 L915 290 L932 268" stroke="#2e7d4f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="720" y="300" width="180" height="72" rx="36" fill="#e2efe4" stroke="#2e7d4f" stroke-width="4"/>
+    <text x="810" y="347" text-anchor="middle" fill="#1f5c39">Makanan</text>
+    <rect x="930" y="300" width="180" height="72" rx="36" fill="#f3e9d8" stroke="#b07d2b" stroke-width="4"/>
+    <text x="1020" y="347" text-anchor="middle" fill="#7a5514">Rp25.000</text>
+    <rect x="720" y="420" width="390" height="64" rx="16" fill="none" stroke="#b9c9bd" stroke-width="3" stroke-dasharray="10 8"/>
+    <text x="915" y="462" text-anchor="middle" font-size="24" fill="#5c6d62">data tetap di perangkat</text>
+  </g>
+</svg>
