@@ -45,6 +45,7 @@ import { CertificatesSection } from "@/components/public/certificates-section";
 import { ProductsSection } from "@/components/public/products-section";
 import { TestimonialsSection } from "@/components/public/testimonials-section";
 import { ArticlesSection } from "@/components/public/articles-section";
+import { isPublished } from "@/lib/public-catalog";
 import { ContactSection } from "@/components/public/contact-section";
 import { OSCrtTerminal } from "@/components/public/os/os-crt-terminal";
 import { OSCommandPalette, PaletteAction, PaletteContentItem } from "@/components/public/os/os-command-palette";
@@ -237,6 +238,22 @@ export function OSDesktopManager({
   // (titik-titik lain digate di task masing-masing).
   const enableTerminal = useFeature("enable_terminal");
   const enableArticles = useFeature("enable_articles");
+  // Strip "Artikel terbaru" homepage: 3 artikel published paling baru
+  // (publishAt, fallback createdAt) — otomatis mengikuti data, bukan slug
+  // yang di-hardcode.
+  const [mountedAt] = useState(() => Date.now());
+  const latestArticles = [...articles]
+    .filter(
+      (a) =>
+        isPublished(a) &&
+        (!a.publishAt || new Date(a.publishAt).getTime() <= mountedAt)
+    )
+    .sort(
+      (a, b) =>
+        new Date(b.publishAt || b.createdAt).getTime() -
+        new Date(a.publishAt || a.createdAt).getTime()
+    )
+    .slice(0, 3);
   const enableCertificates = useFeature("enable_certificates");
 
   // App yang BENAR-BENAR ditampilkan: filter feature flag + filter enabled +
@@ -704,7 +721,7 @@ export function OSDesktopManager({
                 }}
                 className={`scroll-mt-1 ${idx > 0 ? "[content-visibility:auto] [contain-intrinsic-size:auto_1400px]" : ""}`}
               >
-                {id === "profil" && <HeroSection profile={profile} profileCards={profileCards} certificates={enableCertificates ? certificates : []} />}
+                {id === "profil" && <HeroSection profile={profile} profileCards={profileCards} certificates={enableCertificates ? certificates : []} latestArticles={enableArticles ? latestArticles : []} />}
                 {id === "layanan" && <ServicesSection services={services} profile={profile} />}
                 {id === "proyek" && <FeaturedProjectsSection projects={projects} />}
                 {id === "sertifikat" && <CertificatesSection certificates={certificates} />}
@@ -1166,7 +1183,7 @@ export function OSDesktopManager({
                     data-gsap-scroller="desktop"
                     className="flex-1 overflow-y-auto vt-scrollbar bg-[var(--vt-paper)] text-[var(--vt-ink)] p-2 sm:p-3 md:p-6"
                   >
-                    {activeApp === "profil" && <HeroSection profile={profile} profileCards={profileCards} certificates={enableCertificates ? certificates : []} bare />}
+                    {activeApp === "profil" && <HeroSection profile={profile} profileCards={profileCards} certificates={enableCertificates ? certificates : []} latestArticles={enableArticles ? latestArticles : []} bare />}
                     {activeApp === "layanan" && (
                       <ServicesSection services={services} profile={profile} compact />
                     )}

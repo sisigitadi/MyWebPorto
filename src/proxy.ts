@@ -4,6 +4,7 @@ import { hasClerkPublishableKey, isProduction } from "@/lib/env";
 import { isAdminOwnerConfigured } from "@/lib/admin-auth";
 import { resolveSectionRedirect } from "@/lib/section-redirects";
 import { resolveHostRedirectUrl } from "@/lib/canonical-host";
+import { langCookieValue, parseLanguage } from "@/lib/lang-cookie";
 
 // Next.js 16: middleware.ts di-rename menjadi proxy.ts (logika gate identik,
 // hanya nama file yang berubah — lihat docs Next 16 + clerkMiddleware Clerk).
@@ -12,6 +13,17 @@ import { resolveHostRedirectUrl } from "@/lib/canonical-host";
 const isAdminRoute = (req: NextRequest): boolean =>
   req.nextUrl.pathname.startsWith("/admin") ||
   req.nextUrl.pathname.startsWith("/api/admin");
+
+/**
+ * Tempel cookie bahasa pada respons. Wajib untuk ?lang=id: parameternya
+ * dibuang redirect kanonikal di bawah, jadi cookie inilah satu-satunya
+ * sinyal yang sampai ke client bahwa pengunjung minta Indonesia — tanpa
+ * ini localStorage "en" lama menang dan ?lang=id tidak pernah bekerja.
+ */
+function withLangCookie(res: NextResponse, lang: "id" | "en"): NextResponse {
+  res.headers.append("set-cookie", langCookieValue(lang));
+  return res;
+}
 
 /**
  * Konsolidasi varian URL pre-fill form kontak ke URL kanonik.
@@ -41,7 +53,8 @@ export function consolidateContactPrefill(req: NextRequest): NextResponse | null
   // varian lama tetap scroll ke form, seperti perilaku tombol aslinya. Query
   // lain (mis. ?lang=en) dipertahankan.
   url.hash = "kontak";
-  return NextResponse.redirect(url, 308);
+  const res = NextResponse.redirect(url, 308);
+  return searchParams.get("lang") === "id" ? withLangCookie(res, "id") : res;
 }
 
 /**
@@ -58,7 +71,7 @@ export function consolidateLangQuery(req: NextRequest): NextResponse | null {
   if (searchParams.get("lang") === "id") {
     const url = req.nextUrl.clone();
     url.searchParams.delete("lang");
-    return NextResponse.redirect(url, 308);
+    return withLangCookie(NextResponse.redirect(url, 308), "id");
   }
   return null;
 }
@@ -91,7 +104,8 @@ export function consolidateSectionPaths(req: NextRequest): NextResponse | null {
   // di header Location. Query lain (mis. ?lang=en) dipertahankan — toggle
   // bahasa client-side tetap bekerja.
   url.hash = anchor.slice(1);
-  return NextResponse.redirect(url, 308);
+  const res = NextResponse.redirect(url, 308);
+  return req.nextUrl.searchParams.get("lang") === "id" ? withLangCookie(res, "id") : res;
 }
 
 /**
@@ -137,7 +151,8 @@ function proxyWithoutClerk(req: NextRequest): NextResponse {
   }
   const res = NextResponse.next();
   res.headers.set("x-request-id", crypto.randomUUID());
-  return res;
+  const urlLang = parseLanguage(req.nextUrl.searchParams.get("lang"));
+  return urlLang ? withLangCookie(res, urlLang) : res;
 }
 
 const clerkProxy = clerkMiddleware(async (auth, req) => {
@@ -171,7 +186,8 @@ const clerkProxy = clerkMiddleware(async (auth, req) => {
   // Tambahkan header request-id untuk korelasi log (tanpa expose internal)
   const res = NextResponse.next();
   res.headers.set("x-request-id", crypto.randomUUID());
-  return res;
+  const urlLang = parseLanguage(req.nextUrl.searchParams.get("lang"));
+  return urlLang ? withLangCookie(res, urlLang) : res;
 });
 
 export default hasClerkPublishableKey() ? clerkProxy : proxyWithoutClerk;

@@ -17,7 +17,7 @@ import {
   ShoppingCart,
   Zap,
 } from "lucide-react";
-import { useTranslation } from "@/lib/i18n";
+import { useDocumentTitle, useTranslation } from "@/lib/i18n";
 import { toast } from "sonner";
 import { ProductData, ProfileData } from "@/lib/dummy-data";
 import { getProductSlug } from "@/lib/product-link";
@@ -44,6 +44,7 @@ interface ProductsCatalogContentProps {
 
 export function ProductsCatalogContent({ products: propProducts, profile }: ProductsCatalogContentProps) {
   const { t, language } = useTranslation();
+  useDocumentTitle("Katalog Produk & Source Code: Toko", "Product & Source Code Catalog: Store");
   const { addItem, buyNow, totalCount, setIsOpen } = useCart();
   const [storeConfig, setStoreConfig] = useState<StoreConfig | null>(null);
 
@@ -467,8 +468,8 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                                 <span>{isEn ? "Buy" : "Beli"}</span>
                               </button>
                             )}
-                            <Link href={productUrl} className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold inline-flex items-center justify-center gap-1 text-[var(--vt-ink)]">
-                              <span>Detail</span><ArrowUpRight className="h-3 w-3" />
+                            <Link href={productUrl} aria-label={`${isEn ? "View details for" : "Lihat detail"} ${title}`} className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold inline-flex items-center justify-center gap-1 text-[var(--vt-ink)]">
+                              <span>{isEn ? "Details" : "Detail"}</span><ArrowUpRight className="h-3 w-3" />
                             </Link>
                           </div>
                         </td>
@@ -514,7 +515,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                             />
                             {product.badge && (
                               <span className="absolute bottom-2 left-2 right-2 sm:right-auto sm:max-w-[85%] bg-[#ffd400] text-black text-[11px] leading-snug font-heading font-semibold px-2 py-1 border border-black shadow">
-                                {product.badge}
+                                {isEn && product.badgeEn ? product.badgeEn : product.badge}
                               </span>
                             )}
                           </div>
@@ -572,8 +573,8 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                               )}
                             </button>
                           )}
-                          <Link href={productUrl} className="vt-btn vt-btn-chrome px-2 py-2 min-h-[44px] sm:min-h-0 text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1 shrink-0 text-[var(--vt-ink)] whitespace-nowrap">
-                            <span>Detail</span><ArrowUpRight className="h-4 w-4" />
+                          <Link href={productUrl} aria-label={`${isEn ? "View details for" : "Lihat detail"} ${title}`} className="vt-btn vt-btn-chrome px-2 py-2 min-h-[44px] sm:min-h-0 text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1 shrink-0 text-[var(--vt-ink)] whitespace-nowrap">
+                            <span>{isEn ? "Details" : "Detail"}</span><ArrowUpRight className="h-4 w-4" />
                           </Link>
                         </div>
                       </div>

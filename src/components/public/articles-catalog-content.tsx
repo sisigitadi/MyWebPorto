@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Calendar, Clock, ArrowRight, Folder, Monitor, Globe, Copy, Check, FileText } from "lucide-react";
-import { useTranslation } from "@/lib/i18n";
+import { useDocumentTitle, useTranslation } from "@/lib/i18n";
 import { ArticleData } from "@/lib/dummy-data";
 import { OSWindow } from "@/components/public/os/os-window";
 import { ShareButton } from "@/components/public/share-button";
@@ -16,6 +16,7 @@ interface ArticlesCatalogContentProps {
 
 export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps) {
   const { t, language } = useTranslation();
+  useDocumentTitle("Artikel & Wawasan Teknologi", "Articles & Technology Insights");
   const [copied, setCopied] = useState(false);
   const isEn = language === "en";
   const pageAddress = "https://sigitadi.id/artikel";
@@ -209,6 +210,7 @@ export function ArticlesCatalogContent({ articles }: ArticlesCatalogContentProps
                         </span>
                         <Link
                           href={`/artikel/${article.slug}`}
+                          aria-label={`${t.articles_read_more}: ${title}`}
                           className="vt-btn vt-btn-pink px-3 py-1.5 sm:py-1 min-h-[44px] sm:min-h-0 text-[11px] font-bold inline-flex items-center gap-1 text-white shadow-sm"
                         >
                           <span>{t.articles_read_more}</span>

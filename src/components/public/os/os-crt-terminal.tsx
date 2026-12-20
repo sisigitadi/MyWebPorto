@@ -1454,7 +1454,7 @@ export function OSCrtTerminal({
             <span className="break-words whitespace-pre-wrap">
               <MiniMarkdownInline text={log} />
               {[...new Set(log.match(/https:\/\/sigitadi\.id[^\s)]*/g) || [])].map((url) => (
-                <a key={url} href={url} target="_blank" rel="noreferrer" className="ml-2 inline-flex min-h-[32px] items-center border border-[#37ff9b]/50 px-2 py-0.5 font-bold text-[#37ff9b] hover:bg-[#37ff9b]/15">Buka {url.replace("https://sigitadi.id", "") || "Beranda"}</a>
+                <a key={url} href={url} target="_blank" rel="noreferrer" className="ml-2 inline-flex min-h-[32px] items-center border border-[#37ff9b]/50 px-2 py-0.5 font-bold text-[#37ff9b] hover:bg-[#37ff9b]/15">{language === "en" ? "Open" : "Buka"} {url.replace("https://sigitadi.id", "") || (language === "en" ? "Home" : "Beranda")}</a>
               ))}
             </span>
           </div>

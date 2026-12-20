@@ -3,7 +3,7 @@
 import React, { useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, MapPin, User, Mail, Rocket } from "lucide-react";
-import { CertificateData, ProfileData } from "@/lib/dummy-data";
+import { ArticleData, CertificateData, ProfileData } from "@/lib/dummy-data";
 import { ProfileCardsConfig, DEFAULT_PROFILE_CARDS } from "@/lib/profile-cards-meta";
 import { ProfileTabs } from "@/components/public/profile/profile-tabs";
 import { useTranslation } from "@/lib/i18n";
@@ -15,12 +15,14 @@ interface HeroSectionProps {
   profile: ProfileData;
   profileCards?: ProfileCardsConfig;
   certificates?: CertificateData[];
+  /** Artikel published terbaru untuk strip "Artikel terbaru" yang terlihat. */
+  latestArticles?: ArticleData[];
   onOpenContact?: () => void;
   /** Bila true, render langsung tanpa wrapper OSWindow ganda (untuk tampilan di dalam OSDesktopManager). */
   bare?: boolean;
 }
 
-export function HeroSection({ profile, profileCards, certificates = [], onOpenContact, bare = false }: HeroSectionProps) {
+export function HeroSection({ profile, profileCards, certificates = [], latestArticles = [], onOpenContact, bare = false }: HeroSectionProps) {
   const { t, language } = useTranslation();
   const heroRef = useRef<HTMLElement>(null);
 
@@ -113,6 +115,44 @@ export function HeroSection({ profile, profileCards, certificates = [], onOpenCo
 
         {/* Unified Retro System Specification Card */}
         <ProfileTabs cards={profileCards || DEFAULT_PROFILE_CARDS} certificates={certificates} />
+
+        {/* Artikel terbaru yang TERLIHAT (bukan blok sitemap sr-only):
+            3 artikel published paling baru dari data, anchor judul
+            deskriptif, mengikuti bahasa UI. */}
+        {latestArticles.length > 0 && (
+          <nav
+            aria-label={language === "en" ? "Latest articles" : "Artikel terbaru"}
+            className="vt-card-inset bg-[var(--vt-chrome)] border border-[var(--vt-edge-lo)] rounded-xs px-3 py-2.5"
+          >
+            <p className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-primary mb-1.5">
+              {language === "en" ? "// Latest Articles" : "// Artikel Terbaru"}
+            </p>
+            <ul className="space-y-1">
+              {latestArticles.map((article) => {
+                const title =
+                  language === "en" && article.titleEn ? article.titleEn : article.title;
+                const date = new Date(article.publishAt || article.createdAt).toLocaleDateString(
+                  language === "en" ? "en-US" : "id-ID",
+                  { day: "numeric", month: "short", year: "numeric" }
+                );
+                return (
+                  <li key={article.id}>
+                    <Link
+                      href={`/artikel/${article.slug}`}
+                      className="group flex items-baseline gap-2 min-h-[44px] sm:min-h-0 py-1 text-xs sm:text-sm font-bold text-[var(--vt-ink)] hover:text-primary leading-snug"
+                    >
+                      <span className="text-primary" aria-hidden="true">&gt;</span>
+                      <span className="group-hover:underline underline-offset-2">{title}</span>
+                      <span className="ml-auto shrink-0 text-[10px] font-mono font-medium text-muted-foreground">
+                        {date}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        )}
       </div>
 
       {/* CTA & Location Footer */}

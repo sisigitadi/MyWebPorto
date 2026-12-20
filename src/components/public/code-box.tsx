@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Copy, Check, Terminal } from "lucide-react";
+import { useTranslation } from "@/lib/i18n";
 
 interface CodeBoxProps {
   code: string;
@@ -10,6 +11,8 @@ interface CodeBoxProps {
 
 export function CodeBox({ code, language = "terminal" }: CodeBoxProps) {
   const [copied, setCopied] = useState(false);
+  const { language: uiLanguage } = useTranslation();
+  const isEn = uiLanguage === "en";
 
   const cleanLang = (language || "terminal").trim().toLowerCase();
   const displayLang = cleanLang.toUpperCase();
@@ -45,18 +48,18 @@ export function CodeBox({ code, language = "terminal" }: CodeBoxProps) {
         <button
           type="button"
           onClick={handleCopy}
-          aria-label="Salin kode"
+          aria-label={isEn ? "Copy code" : "Salin kode"}
           className="flex items-center space-x-1.5 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded bg-[#21262d] hover:bg-[#30363d] text-gray-300 hover:text-white transition-colors text-[11px] font-mono border border-border/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           {copied ? (
             <>
               <Check className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="text-emerald-400 font-bold">Tersalin</span>
+              <span className="text-emerald-400 font-bold">{isEn ? "Copied" : "Tersalin"}</span>
             </>
           ) : (
             <>
               <Copy className="w-3.5 h-3.5 opacity-70" />
-              <span>Salin</span>
+              <span>{isEn ? "Copy" : "Salin"}</span>
             </>
           )}
         </button>

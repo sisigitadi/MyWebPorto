@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Calendar, Folder, Globe, Copy, Check, Terminal, Monitor } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useTranslation } from "@/lib/i18n";
+import { useDocumentTitle, useTranslation } from "@/lib/i18n";
 import { toast } from "sonner";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -37,6 +37,7 @@ interface ProjectsCatalogContentProps {
 
 export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps) {
   const { t, language } = useTranslation();
+  useDocumentTitle("Katalog Proyek & Portofolio", "Project Catalog & Portfolio");
   const containerRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
   const isEn = language === "en";
@@ -231,7 +232,7 @@ export function ProjectsCatalogContent({ projects }: ProjectsCatalogContentProps
                             size="sm"
                             className="vt-btn-pink min-h-[44px] sm:min-h-0 sm:h-7 px-3 sm:px-2.5 text-[11px] font-mono uppercase font-bold"
                           >
-                            <Link href={`/proyek/${project.slug}`}>
+                            <Link href={`/proyek/${project.slug}`} aria-label={`${isEn ? "Open" : "Buka"} ${title}`}>
                               <span>{isEn ? "Open" : "Buka"}</span>
                               <ArrowRight className="h-3 w-3 ml-1" />
                             </Link>

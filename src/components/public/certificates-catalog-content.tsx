@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Award, Check, Copy, Globe, Monitor } from "lucide-react";
 import { toast } from "sonner";
 import { CertificateData } from "@/lib/dummy-data";
-import { useTranslation } from "@/lib/i18n";
+import { useDocumentTitle, useTranslation } from "@/lib/i18n";
 import { OSWindow } from "@/components/public/os/os-window";
 import { ShareButton } from "@/components/public/share-button";
 import { CertificatesSection } from "@/components/public/certificates-section";
@@ -16,6 +16,7 @@ interface CertificatesCatalogContentProps {
 
 export function CertificatesCatalogContent({ certificates }: CertificatesCatalogContentProps) {
   const { t, language } = useTranslation();
+  useDocumentTitle("Sertifikat Narasumber & Kompetensi", "Speaking & Competency Certificates");
   const isEn = language === "en";
   const [copied, setCopied] = useState(false);
   const pageAddress = "https://sigitadi.id/sertifikat";
