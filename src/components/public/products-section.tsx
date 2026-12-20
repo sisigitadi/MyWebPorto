@@ -563,9 +563,10 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                               >
                                 <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                                 <span className="truncate max-w-[170px]">
-                                  {product.customButtonLabel ||
-                                    (product.purchaseType === 'referral' ? (language === "en" ? "OPEN REFERRAL" : "KODE REFERRAL") :
-                                      product.purchaseType === 'affiliate' ? (language === "en" ? "BUY" : "BELI") :
+                                  {product.purchaseType === 'affiliate'
+                                    ? language === "en" ? "Buy" : "Beli"
+                                    : product.customButtonLabel ||
+                                      (product.purchaseType === 'referral' ? (language === "en" ? "OPEN REFERRAL" : "KODE REFERRAL") :
                                         (language === "en" ? "BUY AT PARTNER" : "BELI DI TOKO RESMI"))}
                                 </span>
                               </a>
