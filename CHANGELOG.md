@@ -4,6 +4,13 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added: Empat Proyek Portofolio (SCOPS, A.R.Y.A., SmartExpenseML, Job Hunter Pro)
+
+- Empat proyek terkurasi di kode (`src/lib/code-projects.ts`, order 10–13, tidak featured) melengkapi katalog `/proyek`: SCOPS (otomasi triage alert Tier-1 Wazuh SIEM, Mar–Okt 2025), A.R.Y.A. (dashboard analitik SOC & threat hunting, normalisasi log JSON/XML/CSV), SmartExpenseML (klasifikasi pengeluaran Naive Bayes 100% client-side), dan Job Hunter Pro (final project Coding Studio, nilai 85/B+, tiga agen AI + orkestrator RemoteOK). Baris database ber-slug sama tetap menang; admin/DB tidak disentuh.
+- Konten dwibahasa POV orang pertama dengan batasan jujur, FAQ 3–4 untuk skema FAQPage, dua tautan internal kontekstual per proyek, CTA email, tanpa nomor WhatsApp dan tanpa klaim harga/hasil. Job Hunter Pro tanpa `demoUrl` (tidak ada demo publik).
+- Cover lokal 1200×630 di `public/proyek/`: SCOPS/A.R.Y.A./SmartExpenseML berupa SVG desain jujur (judul + ilustrasi geometris, bukan screenshot palsu); Job Hunter Pro memakai tangkapan layar log run asli (`job-hunter-pro-run-log.png`, 900×392) yang dibungkus latar kertas di `job-hunter-pro.svg` tanpa distorsi.
+- Teruji `tests/code-projects.test.ts` (slug, cover, demo, FAQ, tautan internal, tanpa WA/harga, merge 7 proyek kode).
+
 ### Fixed: Visitor Analytics Memisahkan Manusia vs Otomasi
 
 - Angka analytics sebelumnya tercampur: 3.759 tayangan sejak tabel dibuat 17 Des 2026 (label "30 hari") mayoritas otomasi ber-User-Agent Chrome dari datacenter AS yang lolos saringan bot berbasis kata UA, termasuk kunjungan pemeriksaan sendiri.

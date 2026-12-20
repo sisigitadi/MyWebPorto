@@ -231,7 +231,7 @@ Untuk sesi yang saya pandu, portal ini punya mode narasumber dengan mode proyekt
 
 Portal ini alat bantu belajar eksploratif, bukan ujian: tidak ada skor, sertifikat, atau penilaian kelulusan di dalamnya. Progres tersimpan lokal di browser masing-masing peserta. Simulasi membantu memahami pola serangan, tetapi tidak menggantikan kebijakan keamanan, kontrol teknis, dan latihan respons insiden di organisasi masing-masing.
 
-Portal seperti ini saya pakai dalam sesi [narasumber AI & cybersecurity](/narasumber), dan materinya bisa disesuaikan dengan konteks instansi atau perusahaan. Untuk kebutuhan memeriksa keamanan situsnya sendiri, ada halaman [audit keamanan website](/audit-keamanan-website). Mulai dari email x@sigitadi.id.
+Portal seperti ini saya pakai dalam sesi [narasumber AI & cybersecurity](/narasumber), dan materinya bisa disesuaikan dengan konteks instansi atau perusahaan. Untuk kebutuhan memeriksa keamanan situsnya sendiri, ada halaman [audit keamanan website](/audit-keamanan-website). Hubungi saya lewat email x@sigitadi.id.
 
 ## Pertanyaan Umum
 
@@ -262,7 +262,7 @@ For sessions I lead, the portal has an instructor mode with a projector view: la
 
 This portal is an exploratory learning aid, not an exam: there is no score, certificate, or pass assessment inside it. Progress is stored locally in each participant's browser. Simulations help people understand attack patterns, but they do not replace security policy, technical controls, and incident-response drills in their own organisation.
 
-I use portals like this in my [AI & cybersecurity speaker](/narasumber) sessions, and the material can be adapted to an institution's or company's context. To have your own site's security checked, see the [website security audit](/audit-keamanan-website) page. Start by emailing x@sigitadi.id.
+I use portals like this in my [AI & cybersecurity speaker](/narasumber) sessions, and the material can be adapted to an institution's or company's context. To have your own site's security checked, see the [website security audit](/audit-keamanan-website) page. Email me at x@sigitadi.id.
 
 ## Frequently Asked Questions
 
@@ -287,7 +287,342 @@ Yes. Modules, scenarios, and case examples are adapted to the audience through a
   updatedAt: "2026-12-17T09:40:00.000Z",
 };
 
-export const CODE_PROJECTS: ProjectData[] = [AGENCY_HUB_PROJECT, ARYAMARKET_PROJECT, TRAINING_WBK_PROJECT];
+export const SCOPS_PROJECT: ProjectData = {
+  id: "code-scops",
+  slug: "scops",
+  title: "SCOPS: Otomasi Triage Alert Keamanan",
+  titleEn: "SCOPS: Security Alert Triage Automation",
+  summary:
+    "Platform otomasi operasi keamanan yang saya kerjakan pada Mar–Okt 2025 untuk membantu triase alert Tier-1 dari telemetri Wazuh SIEM, supaya analis berangkat dari konteks, bukan dari tumpukan alert mentah.",
+  summaryEn:
+    "A security operations automation platform I worked on from Mar–Oct 2025 to help triage Tier-1 alerts from Wazuh SIEM telemetry, so analysts start from context instead of a pile of raw alerts.",
+  description: `Alert yang masuk ke SOC itu jarang kurang; yang kurang biasanya waktu untuk memilah mana yang penting. SCOPS (Security Operations Automation Platform) saya kerjakan pada periode Mar–Okt 2025 dengan fokus sempit itu: membantu triase alert Tier-1 dari telemetri Wazuh SIEM.
+
+Demo publiknya ada di [sisigitadi.github.io/scops](https://sisigitadi.github.io/scops). Halaman ini saya tulis dari ruang lingkup pekerjaannya, bukan dari janji hasil: tidak ada angka penghematan waktu atau persentase yang saya klaim di sini.
+
+## Masalah yang saya sasar
+
+Di level Tier-1, pekerjaan analis sebagian besar adalah penyaringan awal: membaca alert, memeriksa konteksnya, lalu memutuskan apakah alert itu diteruskan, ditutup, atau perlu dilihat lebih dalam. Kalau semua alert datang dengan bobot tampilan yang sama, alert yang benar-benar penting ikut tenggelam di antara yang rutin.
+
+Karena itu SCOPS saya arahkan ke otomasi triase: telemetri dari Wazuh SIEM diolah lebih dulu sebelum sampai ke analis, sehingga yang dibaca manusia adalah alert yang sudah punya konteks awal, bukan baris log mentah satu per satu.
+
+## Batasannya, saya tulis apa adanya
+
+Otomasi triase membantu penyaringan, bukan menggantikan penilaian analis. Keputusan akhir atas sebuah insiden tetap di manusia, dan kualitas hasilnya tetap bergantung pada kualitas telemetri serta aturan deteksi yang masuk ke SIEM. SCOPS juga bukan produk yang saya jual sebagai paket siap pasang; ini proyek portofolio dari pekerjaan operasi keamanan yang saya jalani.
+
+Pengalaman di balik proyek ini yang saya bawa ke layanan [konsultan Wazuh SIEM](/konsultan-wazuh-siem): memasang dan merapikan deteksi saja tidak cukup kalau alur triasenya tidak dipikirkan. Untuk organisasi yang lebih kecil, kebutuhan dasarnya saya bahas di halaman [keamanan siber untuk UMKM](/keamanan-siber-umkm). Kalau mau mendiskusikan alur triase di tempat Anda, email saya di x@sigitadi.id.
+
+## Pertanyaan Umum
+
+### SCOPS ini produk atau proyek portofolio?
+
+Proyek portofolio dari pekerjaan operasi keamanan pada Mar–Okt 2025, dengan demo publik di sisigitadi.github.io/scops. Saya tidak menjualnya sebagai paket siap pasang.
+
+### Apakah otomasi triase menggantikan analis SOC?
+
+Tidak. Otomasi membantu penyaringan awal alert Tier-1 supaya analis membaca konteks lebih dulu; penilaian dan keputusan insiden tetap di manusia.
+
+### Bisakah alur triase seperti ini diterapkan di SIEM kami?
+
+Bisa dibahas, dengan catatan hasilnya bergantung pada telemetri dan aturan deteksi yang sudah ada. Lihat halaman [konsultan Wazuh SIEM](/konsultan-wazuh-siem) atau email x@sigitadi.id.`,
+  descriptionEn: `A SOC rarely suffers from too few alerts; what runs short is the time to sort out which ones matter. I worked on SCOPS (Security Operations Automation Platform) from Mar–Oct 2025 with that narrow focus: helping triage Tier-1 alerts from Wazuh SIEM telemetry.
+
+Its public demo lives at [sisigitadi.github.io/scops](https://sisigitadi.github.io/scops). I write this page from the scope of the work, not from promised outcomes: there are no time-saving figures or percentages claimed here.
+
+## The problem I aimed at
+
+At Tier-1, most of an analyst's work is initial filtering: reading an alert, checking its context, then deciding whether it gets escalated, closed, or looked at more deeply. When every alert arrives with the same visual weight, the ones that truly matter sink among the routine ones.
+
+So I pointed SCOPS at triage automation: Wazuh SIEM telemetry is processed first, before it reaches the analyst, so what a human reads is an alert that already carries initial context rather than raw log lines one by one.
+
+## Its limits, stated plainly
+
+Triage automation helps with filtering; it does not replace analyst judgement. The final call on an incident stays with a human, and the quality of the result still depends on the telemetry and detection rules feeding the SIEM. SCOPS is also not a product I sell as a ready-to-install package; it is a portfolio project from security operations work I have done.
+
+The experience behind this project is what I bring to my [Wazuh SIEM consultant](/konsultan-wazuh-siem) work: installing and tidying detection is not enough if the triage flow is not thought through. For smaller organisations, I cover the basics on the [cybersecurity for SMEs](/keamanan-siber-umkm) page. To discuss the triage flow where you work, email me at x@sigitadi.id.
+
+## Frequently Asked Questions
+
+### Is SCOPS a product or a portfolio project?
+
+A portfolio project from security operations work in Mar–Oct 2025, with a public demo at sisigitadi.github.io/scops. I do not sell it as a ready-to-install package.
+
+### Does triage automation replace SOC analysts?
+
+No. Automation helps with the initial Tier-1 filtering so analysts read context first; judgement and incident decisions stay with humans.
+
+### Can a triage flow like this be applied to our SIEM?
+
+It can be discussed, with the caveat that results depend on the telemetry and detection rules already in place. See the [Wazuh SIEM consultant](/konsultan-wazuh-siem) page or email x@sigitadi.id.`,
+  thumbnailUrl: "/proyek/scops.svg",
+  techStack: ["Wazuh SIEM", "Otomasi Triage Alert"],
+  demoUrl: "https://sisigitadi.github.io/scops",
+  featured: false,
+  published: true,
+  order: 10,
+  createdAt: "2025-03-01",
+  updatedAt: "2026-12-20T16:10:00.000Z",
+};
+
+export const ARYA_PROJECT: ProjectData = {
+  id: "code-arya",
+  slug: "arya",
+  title: "A.R.Y.A.: Dashboard Analitik SOC & Threat Hunting",
+  titleEn: "A.R.Y.A.: SOC Analytics & Threat Hunting Dashboard",
+  summary:
+    "Dashboard analitik SOC dan threat hunting yang saya bangun untuk menormalisasi log berformat JSON, XML, dan CSV, supaya log dari sumber berbeda bisa dianalisis dalam satu bentuk yang seragam.",
+  summaryEn:
+    "A SOC analytics and threat hunting dashboard I built to normalise JSON, XML, and CSV logs, so logs from different sources can be analysed in one uniform shape.",
+  description: `Log dari tiga sistem berbeda hampir pasti datang dalam tiga bentuk berbeda pula. A.R.Y.A. saya bangun untuk pekerjaan yang membosankan tapi menentukan itu: menormalisasi log berformat JSON, XML, dan CSV menjadi satu bentuk yang seragam, lalu menyajikannya untuk analisis SOC dan threat hunting.
+
+Demonya berjalan di [arya-soc.streamlit.app](https://arya-soc.streamlit.app). Saya tidak menuliskan daftar fitur demo yang tidak bisa saya buktikan dari sini; yang saya jelaskan di halaman ini adalah tujuan dan cara kerja proyeknya.
+
+## Kenapa normalisasi dulu
+
+Threat hunting yang baik berangkat dari data yang bisa dibandingkan. Kalau satu sumber menulis waktu dengan format berbeda, sumber lain menamai field yang sama dengan istilah lain, dan sumber ketiga menyelipkan kolom tambahan, analis menghabiskan waktu untuk merapikan data sebelum sempat berburu.
+
+Di A.R.Y.A., log JSON, XML, dan CSV dinormalisasi ke struktur yang sama lebih dulu. Setelah bentuknya seragam, analisisnya jadi masuk akal: menyaring, mengelompokkan, dan menelusuri pola dari sumber yang berbeda tanpa menulis ulang penangan untuk tiap format.
+
+## Batasannya, saya tulis apa adanya
+
+Normalisasi membuat log bisa dianalisis bersama, tetapi tidak membuat datanya otomatis benar. Log yang sejak sumbernya tidak lengkap tetap tidak lengkap sesudah dirapikan, dan temuan threat hunting tetap perlu diverifikasi analis sebelum disebut insiden. Dashboard ini alat bantu analisis, bukan pengganti SIEM dan bukan pula vonis otomatis.
+
+Pekerjaan merapikan telemetri seperti ini nyambung dengan layanan [konsultan Wazuh SIEM](/konsultan-wazuh-siem) yang saya tawarkan, karena deteksi yang baik butuh data yang rapi sejak awal. Untuk memeriksa permukaan serangan situs Anda sendiri, ada halaman [audit keamanan website](/audit-keamanan-website). Diskusi lewat email x@sigitadi.id.
+
+## Pertanyaan Umum
+
+### Format log apa saja yang dinormalisasi A.R.Y.A.?
+
+JSON, XML, dan CSV — tiga format yang paling sering saya temui datang dari sumber log yang berbeda-beda.
+
+### Apakah A.R.Y.A. menggantikan SIEM?
+
+Tidak. A.R.Y.A. adalah dashboard analitik dan threat hunting di atas log yang dinormalisasi; pengumpulan dan korelasi alert tetap pekerjaan SIEM.
+
+### Bisakah pendekatan ini dipakai untuk log di tempat kami?
+
+Bisa dibahas, terutama bila sumber lognya beragam format. Lihat halaman [konsultan Wazuh SIEM](/konsultan-wazuh-siem) atau email x@sigitadi.id.`,
+  descriptionEn: `Logs from three different systems almost always arrive in three different shapes. I built A.R.Y.A. for that boring but decisive work: normalising JSON, XML, and CSV logs into one uniform shape, then presenting them for SOC analysis and threat hunting.
+
+The demo runs at [arya-soc.streamlit.app](https://arya-soc.streamlit.app). I am not listing demo features I cannot verify from here; what this page explains is the project's purpose and how it works.
+
+## Why normalise first
+
+Good threat hunting starts from data that can be compared. If one source writes timestamps in a different format, another names the same field differently, and a third slips in extra columns, the analyst spends their time tidying data before they ever get to hunt.
+
+In A.R.Y.A., JSON, XML, and CSV logs are normalised into the same structure first. Once the shape is uniform, analysis becomes sensible: filtering, grouping, and tracing patterns across sources without rewriting a handler for every format.
+
+## Its limits, stated plainly
+
+Normalisation makes logs analysable together; it does not make the data automatically correct. A log that was incomplete at the source stays incomplete after tidying, and threat hunting findings still need analyst verification before they are called incidents. This dashboard is an analysis aid, not a SIEM replacement and not an automatic verdict.
+
+Tidying telemetry like this connects to the [Wazuh SIEM consultant](/konsultan-wazuh-siem) work I offer, because good detection needs tidy data from the start. To check your own site's attack surface, see the [website security audit](/audit-keamanan-website) page. Start a discussion by emailing x@sigitadi.id.
+
+## Frequently Asked Questions
+
+### Which log formats does A.R.Y.A. normalise?
+
+JSON, XML, and CSV — the three formats I most often see arriving from different log sources.
+
+### Does A.R.Y.A. replace a SIEM?
+
+No. A.R.Y.A. is an analytics and threat hunting dashboard over normalised logs; collecting and correlating alerts remains the SIEM's job.
+
+### Can this approach be used for our logs?
+
+It can be discussed, especially when log sources come in mixed formats. See the [Wazuh SIEM consultant](/konsultan-wazuh-siem) page or email x@sigitadi.id.`,
+  thumbnailUrl: "/proyek/arya.svg",
+  techStack: ["Streamlit", "Analisis Log", "Threat Hunting"],
+  demoUrl: "https://arya-soc.streamlit.app",
+  featured: false,
+  published: true,
+  order: 11,
+  createdAt: "2026-12-13",
+  updatedAt: "2026-12-20T16:10:00.000Z",
+};
+
+export const SMARTEXPENSEML_PROJECT: ProjectData = {
+  id: "code-smartexpense-ml",
+  slug: "smartexpense-ml",
+  title: "SmartExpenseML: Klasifikasi Pengeluaran ML di Browser",
+  titleEn: "SmartExpenseML: In-Browser ML Expense Classification",
+  summary:
+    "Pencatat pengeluaran yang saya bangun dengan machine learning yang berjalan 100% di sisi klien: tulis transaksi dengan kalimat bebas atau suara, nominal dan kategorinya terdeteksi otomatis, tanpa API key dan tanpa data keluar dari perangkat.",
+  summaryEn:
+    "An expense tracker I built with machine learning running 100% client-side: record a transaction in a free-form sentence or by voice, and the amount and category are detected automatically, with no API key and no data leaving the device.",
+  description: `Mencatat pengeluaran biasanya gagal bukan karena niatnya kurang, tapi karena formulirnya ribet: pilih kategori, ketik nominal, simpan, ulangi. SmartExpenseML saya bangun untuk memotong langkah itu — Anda menulis satu kalimat bebas, misalnya menyebut belanja dan nominalnya sekaligus, lalu aplikasi yang memilah mana nominal dan mana kategorinya.
+
+Coba langsung di [sisigitadi.github.io/smartexpenseML](https://sisigitadi.github.io/smartexpenseML). Seluruh machine learning-nya berjalan 100% di sisi klien, di browser Anda sendiri.
+
+## Cara kerjanya
+
+Klasifikasinya memakai Naive Bayes untuk pemrosesan bahasa alami (NLP), dilatih dari dataset berisi 1.000+ kata. Parser nominalnya memahami cara orang Indonesia menulis angka secara informal, seperti "25rb" atau "5,5jt", jadi Anda tidak perlu menulis nominal dalam format kaku. Transaksi juga bisa dicatat lewat suara, bukan hanya ketikan.
+
+Kalau kategorinya meleset, Anda bisa mengoreksinya — dan modelnya belajar dari koreksi itu, sehingga tebakan berikutnya untuk pola kata yang sama jadi lebih tepat. Karena semua berjalan di perangkat, tidak ada API key yang perlu dibuat dan data pengeluaran Anda tidak dikirim ke server mana pun. Privat secara bawaan, bukan karena janji kebijakan.
+
+## Batasannya, saya tulis apa adanya
+
+Naive Bayes itu ringan dan cepat, tetapi bukan model bahasa besar: kalimat yang sangat ambigu tetap bisa salah kategori, dan di situlah koreksi manual berperan. Dataset awalnya juga terbatas pada pola kata yang saya siapkan, jadi kosakata yang jauh di luar itu butuh beberapa koreksi dulu sebelum tebakannya stabil.
+
+Pendekatan ML ringan di sisi klien seperti ini adalah salah satu pola yang saya tawarkan di [integrasi AI](/integrasi-ai), terutama saat privasi data lebih penting daripada kecanggihan model. Kalau kebutuhannya aplikasi web yang lebih besar, lihat halaman [pembuatan aplikasi web](/pembuatan-web-app). Hubungi saya lewat email x@sigitadi.id.
+
+## Pertanyaan Umum
+
+### Apakah data pengeluaran saya dikirim ke server?
+
+Tidak. Klasifikasinya berjalan 100% di sisi klien di browser Anda, tanpa API key, jadi data transaksi tidak keluar dari perangkat.
+
+### Format nominal apa saja yang dipahami?
+
+Selain angka biasa, parsernya memahami penulisan informal Indonesia seperti "25rb" dan "5,5jt", dan transaksi bisa dicatat dengan kalimat bebas atau suara.
+
+### Bagaimana kalau kategorinya salah tebak?
+
+Koreksi saja kategorinya. Model Naive Bayes-nya belajar dari koreksi Anda, jadi pola kata yang sama akan ditebak lebih tepat berikutnya.
+
+### Bisakah pola ML di browser ini dipakai untuk kebutuhan lain?
+
+Bisa, selama tugas klasifikasinya terdefinisi jelas dan datanya sensitif untuk dikirim keluar. Contoh penerapannya saya jelaskan di halaman [integrasi AI](/integrasi-ai); untuk mulai, email x@sigitadi.id.`,
+  descriptionEn: `Expense tracking usually fails not for lack of intention, but because the form is a chore: pick a category, type the amount, save, repeat. I built SmartExpenseML to cut those steps — you write one free-form sentence, mentioning the purchase and its amount together, and the app sorts out which part is the amount and which is the category.
+
+Try it directly at [sisigitadi.github.io/smartexpenseML](https://sisigitadi.github.io/smartexpenseML). All of its machine learning runs 100% client-side, in your own browser.
+
+## How it works
+
+Classification uses Naive Bayes for natural language processing (NLP), trained on a dataset of 1,000+ words. Its amount parser understands how Indonesians write numbers informally, such as "25rb" or "5,5jt", so you never have to write amounts in a rigid format. Transactions can also be recorded by voice, not only by typing.
+
+When a category guess misses, you can correct it — and the model learns from that correction, so its next guess for the same word pattern lands better. Because everything runs on the device, there is no API key to create and your expense data is never sent to any server. Private by construction, not by policy promise.
+
+## Its limits, stated plainly
+
+Naive Bayes is light and fast, but it is not a large language model: a very ambiguous sentence can still land in the wrong category, and that is where manual correction comes in. The initial dataset is also limited to the word patterns I prepared, so vocabulary far outside it needs a few corrections before guesses stabilise.
+
+This kind of lightweight client-side ML is one of the patterns I offer in [AI integration](/integrasi-ai), especially when data privacy matters more than model sophistication. For a larger web application, see the [web application development](/pembuatan-web-app) page. Email me at x@sigitadi.id.
+
+## Frequently Asked Questions
+
+### Is my expense data sent to a server?
+
+No. Classification runs 100% client-side in your browser, with no API key, so transaction data never leaves the device.
+
+### Which amount formats does it understand?
+
+Besides plain numbers, the parser understands informal Indonesian writing such as "25rb" and "5,5jt", and transactions can be recorded in a free-form sentence or by voice.
+
+### What if it guesses the category wrong?
+
+Just correct the category. The Naive Bayes model learns from your correction, so the same word pattern will be guessed better next time.
+
+### Can this in-browser ML pattern be used for other needs?
+
+Yes, as long as the classification task is well defined and the data is too sensitive to send out. I describe that offering on the [AI integration](/integrasi-ai) page; to start, email x@sigitadi.id.`,
+  thumbnailUrl: "/proyek/smartexpense-ml.svg",
+  techStack: ["JavaScript", "Naive Bayes", "NLP", "Client-Side ML"],
+  demoUrl: "https://sisigitadi.github.io/smartexpenseML",
+  featured: false,
+  published: true,
+  order: 12,
+  createdAt: "2026-03-01",
+  updatedAt: "2026-12-20T16:10:00.000Z",
+};
+
+export const JOB_HUNTER_PRO_PROJECT: ProjectData = {
+  id: "code-job-hunter-pro",
+  slug: "job-hunter-pro",
+  title: "Job Hunter Pro: Tiga Agen AI untuk Melamar Kerja",
+  titleEn: "Job Hunter Pro: Three AI Agents for Job Hunting",
+  summary:
+    "Final project saya di Coding Studio (AI Workflow Automation Mastery From 0, nilai 85/B+, 9 Des 2026): tiga agen AI plus orkestrator yang mencari lowongan RemoteOK, menilai CV terhadap kata kunci ATS, dan menyusun draf cover letter untuk lima lowongan teratas.",
+  summaryEn:
+    "My Coding Studio final project (AI Workflow Automation Mastery From 0, grade 85/B+, 9 Dec 2026): three AI agents plus an orchestrator that search RemoteOK listings, score a CV against ATS keywords, and draft cover letters for the top five listings.",
+  description: `Melamar kerja itu pekerjaan berulang yang menyita waktu: cari lowongan, cocokkan dengan CV, tulis cover letter, ulangi. Job Hunter Pro adalah final project saya di program Coding Studio AI Workflow Automation Mastery From 0, selesai 9 Des 2026 dengan nilai 85 (B+). Saya membagi pekerjaan berulang itu ke tiga agen AI yang dikoordinasikan satu orkestrator.
+
+Sampul proyek ini adalah tangkapan layar log run aslinya: orkestrator menjalankan ketiga agen berurutan dan selesai dengan 15 lowongan nyata yang ditemukan, dinilai, dan lima draf cover letter yang tersusun.
+
+## Tiga agen, satu orkestrator
+
+1. **Agen Riset** mencari lowongan lewat RemoteOK public API dan menyimpannya sebagai daftar terstruktur.
+2. **Agen Data** menilai CV terhadap tiap lowongan dengan skor ATS berbasis kata kunci, lalu menyaring mana yang layak dilamar.
+3. **Agen Eksekusi** menyusun draf cover letter untuk lima lowongan teratas hasil penilaian.
+
+Orkestrator mengatur serah terima antaragen — log run-nya menunjukkan tiap handoff selesai sebelum agen berikutnya mulai, jadi alurnya bisa ditelusuri langkah demi langkah, bukan kotak hitam. Kode agennya saya tulis dengan Python.
+
+## Batasannya, saya tulis apa adanya
+
+Skor ATS-nya berbasis kata kunci, bukan pemahaman semantik: lowongan yang relevan tetapi memakai istilah berbeda dari CV bisa dinilai lebih rendah dari seharusnya. Sumber lowongannya hanya RemoteOK, jadi cakupannya sebatas papan lowongan itu. Cover letter yang dihasilkan adalah draf untuk saya periksa dan sesuaikan, tidak pernah terkirim otomatis. Dan CV yang dipakai selama pengembangan adalah CV contoh, yang diganti CV asli saat dipakai sungguhan.
+
+Pola multi-agen dengan orkestrator seperti ini yang saya tawarkan di [otomasi workflow AI](/otomasi-workflow-ai): pekerjaan berulang dipecah ke agen-agen kecil yang jelas tugasnya, manusia tetap memegang keputusan akhir. Untuk tim yang ingin memahami cara menyusun instruksi agennya, ada [pelatihan prompt engineering](/pelatihan-prompt-engineering). Hubungi saya lewat email x@sigitadi.id.
+
+## Pertanyaan Umum
+
+### Apakah Job Hunter Pro melamar secara otomatis?
+
+Tidak. Agen Eksekusi hanya menyusun draf cover letter untuk lima lowongan teratas; memeriksa, menyesuaikan, dan mengirim lamaran tetap saya lakukan sendiri.
+
+### Dari mana lowongannya diambil?
+
+Dari RemoteOK public API. Itu satu-satunya sumber di proyek ini, jadi cakupannya sebatas lowongan yang ada di sana.
+
+### Seberapa akurat skor ATS-nya?
+
+Skornya berbasis pencocokan kata kunci antara CV dan lowongan, bukan pemahaman semantik. Berguna untuk penyaringan awal, tetapi lowongan relevan dengan istilah berbeda bisa terlewat.
+
+### Bisakah pola tiga agen ini dipakai untuk proses lain?
+
+Bisa, selama prosesnya bisa dipecah jadi tahap-tahap jelas dengan serah terima yang terdefinisi. Contoh penerapannya saya jelaskan di halaman [otomasi workflow AI](/otomasi-workflow-ai); untuk mulai, email x@sigitadi.id.`,
+  descriptionEn: `Job hunting is repetitive work that eats time: find listings, match them against your CV, write a cover letter, repeat. Job Hunter Pro is my final project in Coding Studio's AI Workflow Automation Mastery From 0 program, completed on 9 Dec 2026 with a grade of 85 (B+). I split that repetitive work across three AI agents coordinated by one orchestrator.
+
+This project's cover is a screenshot of its actual run log: the orchestrator runs the three agents in sequence and finishes with 15 real listings found, scored, and five cover letter drafts composed.
+
+## Three agents, one orchestrator
+
+1. **Research Agent** searches listings through the RemoteOK public API and stores them as a structured list.
+2. **Data Agent** scores the CV against each listing with keyword-based ATS scoring, then filters which ones are worth applying to.
+3. **Execution Agent** drafts cover letters for the top five listings from that scoring.
+
+The orchestrator manages the handoffs between agents — the run log shows each handoff completing before the next agent starts, so the flow can be traced step by step rather than being a black box. I wrote the agent code in Python.
+
+## Its limits, stated plainly
+
+The ATS score is keyword-based, not semantic: a relevant listing that uses different terms from the CV can score lower than it should. Listings come only from RemoteOK, so coverage is limited to that board. The cover letters produced are drafts for me to review and adjust, never sent automatically. And the CV used during development was a sample CV, replaced with the real one for actual use.
+
+This multi-agent-with-orchestrator pattern is what I offer in [AI workflow automation](/otomasi-workflow-ai): repetitive work split into small agents with clear jobs, while a human keeps the final decision. For teams that want to understand how to write the agents' instructions, there is [prompt engineering training](/pelatihan-prompt-engineering). Email me at x@sigitadi.id.
+
+## Frequently Asked Questions
+
+### Does Job Hunter Pro apply automatically?
+
+No. The Execution Agent only drafts cover letters for the top five listings; reviewing, adjusting, and sending applications is still done by me.
+
+### Where do the listings come from?
+
+From the RemoteOK public API. That is the only source in this project, so coverage is limited to listings posted there.
+
+### How accurate is the ATS score?
+
+It is based on keyword matching between the CV and the listing, not semantic understanding. Useful for initial filtering, but a relevant listing using different terms can be missed.
+
+### Can this three-agent pattern be used for other processes?
+
+Yes, as long as the process can be split into clear stages with defined handoffs. I describe that offering on the [AI workflow automation](/otomasi-workflow-ai) page; to start, email x@sigitadi.id.`,
+  thumbnailUrl: "/proyek/job-hunter-pro.svg",
+  techStack: ["Python", "RemoteOK API", "AI Agents", "ATS Scoring"],
+  featured: false,
+  published: true,
+  order: 13,
+  createdAt: "2026-12-09",
+  updatedAt: "2026-12-20T16:10:00.000Z",
+};
+
+export const CODE_PROJECTS: ProjectData[] = [
+  AGENCY_HUB_PROJECT,
+  ARYAMARKET_PROJECT,
+  TRAINING_WBK_PROJECT,
+  SCOPS_PROJECT,
+  ARYA_PROJECT,
+  SMARTEXPENSEML_PROJECT,
+  JOB_HUNTER_PRO_PROJECT,
+];
 
 /**
  * Gabungkan proyek kode ke daftar publik: slug yang sudah ada di
