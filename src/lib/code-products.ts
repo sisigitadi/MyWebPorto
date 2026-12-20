@@ -258,6 +258,134 @@ export const CODE_PRODUCTS: ProductData[] = [
     published: true,
     order: 104,
   },
+  {
+    id: "affiliate-voicelab",
+    slug: "voicelab-voice-over-ai",
+    title: "VoiceLab",
+    titleEn: "VoiceLab",
+    description:
+      "Video produk dan konten edukasi sering berhenti di satu pekerjaan yang terasa sepele: suara. Merekam voice-over sendiri butuh waktu, ruangan yang cukup senyap, dan pengulangan setiap kali skrip berubah. VoiceLab membantu membuat narasi dari teks, dengan pilihan suara dan logat Indonesia, gaya bicara, sampai tag ekspresi untuk jeda dan penekanan, sehingga draf suara bisa disiapkan tanpa studio rekaman.\n\nSelain teks, materi yang sudah Anda punya bisa jadi bahan narasi: deskripsi produk, gambar, artikel dari link, atau file PDF, DOCX, dan TXT. Ada juga dialog dua orang untuk format podcast, pengubah karakter suara dari rekaman, dan transkripsi audio menjadi teks plus file subtitle. Cocok untuk seller, kreator, dan pendidik yang rutin membuat video pendek atau materi belajar; hasil suara tetap perlu didengar ulang, dan lisensi serta ketentuan komersialnya mengikuti halaman penjual." +
+      DISCLOSURE,
+    descriptionEn:
+      "Product videos and educational content often stall on one small job: the voice. Recording your own voice-over takes time, a quiet room, and a retake every time the script changes. VoiceLab helps turn text into narration with Indonesian voices and accents, speaking styles, and expression tags for pauses and emphasis, so a voice draft can be prepared without a recording studio. Product descriptions, images, article links, and PDF, DOCX, or TXT files can also become narration, alongside two-person podcast dialogues, voice character conversion, and audio transcription with subtitle files. Listen to every result before publishing, and check the seller page for licensing and commercial-use terms. Affiliate link — I have not tested this myself and may earn a commission at no extra cost to you.",
+    priceFormatted: "Rp97.000 sekali bayar",
+    priceLabelEn: "Rp97,000 one-time payment",
+    priceAmount: 97000,
+    badge: "Rekomendasi afiliasi — belum saya uji sendiri",
+    badgeEn: "Affiliate recommendation — not tested by me yet",
+    category: "AI Tools",
+    stock: null,
+    gallery: [],
+    thumbnailUrl:
+      "https://tautinaja.id/uploads/block_images/39143cf81bb147be3bfde90ca202fa96.jpeg",
+    ctaUrl: "https://member.affiliateaja.com/aff/70741/12559/",
+    purchaseType: "affiliate",
+    customButtonLabel: "Beli",
+    seoContent: {
+      headline: "VoiceLab: Buat Voice-Over dan Narasi Bahasa Indonesia dari Teks",
+      headlineEn: "VoiceLab: Create Indonesian Voice-Overs and Narration from Text",
+      metaTitle: "VoiceLab — Tools AI Voice-Over Bahasa Indonesia untuk Kreator",
+      metaDescription: "VoiceLab membantu seller dan kreator membuat voice-over dari teks, produk, gambar, dan file, lengkap dengan dialog podcast dan subtitle otomatis.",
+      imageAlt: "Tampilan VoiceLab, tools AI untuk membuat voice-over dan narasi bahasa Indonesia",
+      imageAltEn: "VoiceLab AI tool for creating Indonesian voice-overs and narration",
+      intro: [
+        "Banyak video bagus kehilangan penonton bukan karena gambarnya, melainkan karena suaranya tidak jelas, datar, atau tidak ada sama sekali. Sementara itu, menyewa pengisi suara untuk setiap revisi kecil terasa berat untuk toko dan kreator yang mengunggah konten hampir setiap hari. VoiceLab berada di celah itu: skrip yang sudah Anda tulis diubah menjadi narasi yang bisa langsung dipasang ke video.",
+        "Nilai praktisnya ada pada variasi bahan masukannya. Satu deskripsi produk bisa menjadi narasi video jualan, satu artikel bisa menjadi versi audio, dan satu rekaman wawancara bisa ditranskripsikan menjadi teks plus subtitle. Dengan begitu, pekerjaan suara, teks, dan subtitle yang biasanya terpisah bisa disiapkan dalam satu alur, lalu Anda tinggal memeriksa hasil akhirnya sebelum tayang."
+      ],
+      introEn: [
+        "Many good videos lose viewers because the voice is unclear, flat, or missing entirely, while hiring a voice actor for every small revision is heavy for sellers and creators who publish almost daily. VoiceLab fills that gap by turning a written script into narration ready to place on a video.",
+        "Its practical value is the range of inputs. A product description can become sales-video narration, an article can become an audio version, and an interview recording can be transcribed into text plus subtitles, so voice, text, and subtitle work can be prepared in one flow before a final human check."
+      ],
+      useCases: ["Seller yang membuat video produk dan live-shopping tanpa rekaman suara sendiri", "Kreator video pendek yang sering mengganti skrip dan butuh narasi cepat", "Pendidik dan trainer yang mengubah materi tertulis menjadi audio belajar", "Podcaster pemula yang menyiapkan dialog dua orang dari skrip"],
+      useCasesEn: ["Sellers making product videos without recording their own voice", "Short-video creators who revise scripts often and need fast narration", "Educators turning written material into learning audio", "Beginner podcasters preparing two-person dialogues from a script"],
+      features: ["Text to Speech dengan pilihan suara dan logat Indonesia serta gaya bicara", "Tag ekspresi untuk jeda dan penekanan, skrip panjang digabung menjadi satu MP3", "Narasi dari deskripsi produk, gambar, link artikel, dan file PDF/DOCX/TXT", "Dialog podcast dua orang dan pengubah karakter suara dari rekaman", "Transkripsi audio menjadi teks dan file subtitle SRT, VTT, dan JSON", "Unduh MP3/WAV dan kamus pelafalan untuk nama brand dan singkatan"],
+      featuresEn: ["Text to speech with Indonesian voices, accents, and speaking styles", "Expression tags for pauses and emphasis, long scripts merged into one MP3", "Narration from product descriptions, images, article links, and PDF/DOCX/TXT files", "Two-person podcast dialogues and voice character conversion from recordings", "Audio transcription into text and SRT, VTT, and JSON subtitle files", "MP3/WAV downloads and a pronunciation dictionary for brand names"],
+      limitations: ["Saya belum menguji VoiceLab sendiri; halaman ini rekomendasi afiliasi, bukan review hasil pemakaian", "Pelafalan nama, angka, dan istilah khusus tetap harus didengar ulang sebelum video tayang", "Lisensi suara dan ketentuan penggunaan komersial mengikuti halaman penjual, baca sebelum memakai untuk iklan", "Harga, fitur, akses, dan refund mengikuti halaman resmi penjual partner"],
+      limitationsEn: ["I have not tested VoiceLab myself; this is an affiliate recommendation, not a hands-on review", "Listen again for names, numbers, and special terms before the video goes live", "Voice licensing and commercial-use terms follow the seller page; read them before advertising use", "Price, features, access, and refunds follow the partner seller"],
+      faqs: [
+        { q: "VoiceLab cocok untuk siapa?", a: "Seller, kreator, pendidik, dan podcaster pemula yang butuh narasi dari teks atau materi yang sudah ada, tanpa merekam suara sendiri setiap kali skrip berubah." },
+        { q: "Bahan apa saja yang bisa jadi narasi?", a: "Menurut penjual: teks, deskripsi produk, gambar, link artikel atau website, dan file PDF, DOCX, atau TXT. Audio juga bisa ditranskripsikan menjadi teks dan subtitle." },
+        { q: "Apakah suara hasilnya boleh untuk keperluan komersial?", a: "Penjual menyatakan penggunaan komersial output tunduk pada ketentuan layanannya. Baca ketentuan itu di halaman penjual sebelum memakai hasilnya untuk iklan atau produk berbayar." },
+        { q: "Apakah ini produk Sigit?", a: "Bukan. VoiceLab dibuat dan didukung penjual partner; tombol beli membuka toko online partner melalui link afiliasi." }
+      ],
+      faqsEn: [
+        { q: "Who is VoiceLab for?", a: "Sellers, creators, educators, and beginner podcasters who need narration from text or existing material without recording their own voice for every script change." },
+        { q: "What material can become narration?", a: "According to the seller: text, product descriptions, images, article or website links, and PDF, DOCX, or TXT files. Audio can also be transcribed into text and subtitles." },
+        { q: "Can the voice output be used commercially?", a: "The seller states commercial use of output is subject to its service terms. Read those terms on the seller page before using results in ads or paid products." },
+        { q: "Is this Sigit's product?", a: "No. VoiceLab is made and supported by the partner seller, and the buy button opens the partner store through an affiliate link." }
+      ],
+      internalLinks: [
+        { href: "/integrasi-ai", label: "integrasi AI ke alur kerja konten dan bisnis", labelEn: "AI integration for content and business workflows" },
+        { href: "/artikel/ai-agent-untuk-digital-entrepreneur", label: "AI agent untuk digital entrepreneur pemula", labelEn: "AI agents for beginner digital entrepreneurs" }
+      ],
+    },
+    published: true,
+    order: 105,
+  },
+  {
+    id: "affiliate-photolab-ai",
+    slug: "photolab-ai-foto-produk",
+    title: "PhotoLab AI",
+    titleEn: "PhotoLab AI",
+    description:
+      "Foto produk yang diambil seadanya sering membuat katalog terlihat kurang meyakinkan, padahal produknya sendiri bagus. Menyewa fotografer dan model untuk setiap varian juga tidak selalu masuk akal untuk toko kecil. PhotoLab AI membantu mengolah foto yang sudah ada menjadi visual promosi yang lebih rapi: mengganti latar dan pose, menghapus objek pengganggu, sampai menyiapkan gambar model dan poster dari foto produk.\n\nAlurnya berbasis web dari HP, tablet, atau laptop: unggah foto, pilih gaya, lalu generate. Selain foto produk, ada restorasi foto lama yang buram atau rusak, penggabungan beberapa foto, stiker dari foto, dan variasi logo. Cocok untuk seller dan UMKM yang rutin memperbarui materi promosi; hasil AI tetap bergantung pada foto awal dan layanan pihak ketiga, jadi periksa detail produk sebelum gambar dipakai berjualan." +
+      DISCLOSURE,
+    descriptionEn:
+      "Casual product photos can make a catalog look unconvincing even when the product itself is good, and hiring a photographer and model for every variant rarely makes sense for a small store. PhotoLab AI helps turn existing photos into tidier promotional visuals: changing backgrounds and poses, removing distracting objects, and preparing model and poster images from a product photo. It runs on the web from a phone, tablet, or laptop: upload a photo, choose a style, then generate. It also covers restoring old or damaged photos, merging several photos, stickers from photos, and logo variations. Results still depend on the source photo and third-party AI services, so check product details before using an image to sell. Affiliate link — I have not tested this myself and may earn a commission at no extra cost to you.",
+    priceFormatted: "Rp99.000 sekali bayar",
+    priceLabelEn: "Rp99,000 one-time payment",
+    priceAmount: 99000,
+    badge: "Rekomendasi afiliasi — belum saya uji sendiri",
+    badgeEn: "Affiliate recommendation — not tested by me yet",
+    category: "AI Tools",
+    stock: null,
+    gallery: [],
+    thumbnailUrl:
+      "https://affiliateaja.com/wp-content/uploads/2025/11/Desain-tanpa-judul-6-1-scaled.png",
+    ctaUrl: "https://member.affiliateaja.com/aff/70741/12642/",
+    purchaseType: "affiliate",
+    customButtonLabel: "Beli",
+    seoContent: {
+      headline: "PhotoLab AI: Ubah Foto Produk Biasa Menjadi Visual Promosi yang Rapi",
+      headlineEn: "PhotoLab AI: Turn Ordinary Product Photos into Tidy Promo Visuals",
+      metaTitle: "PhotoLab AI — Tools AI Edit Foto Produk untuk UMKM dan Seller",
+      metaDescription: "PhotoLab AI membantu UMKM dan seller mengolah foto produk menjadi visual promosi, poster, dan gambar model, plus restorasi foto lama dari browser.",
+      imageAlt: "Tampilan PhotoLab AI, tools AI untuk mengedit foto produk dan visual promosi UMKM",
+      imageAltEn: "PhotoLab AI tool for editing product photos and small-business promo visuals",
+      intro: [
+        "Di marketplace dan media sosial, pembeli menilai produk dari fotonya lebih dulu. Latar yang berantakan, cahaya yang tidak rata, atau sudut yang kurang pas bisa membuat produk bagus terlihat biasa saja. PhotoLab AI ditujukan untuk pekerjaan perbaikan visual seperti itu tanpa harus mengulang sesi foto dari awal setiap kali materi promosi berubah.",
+        "Cara pakainya sederhana menurut penjual: unggah foto, pilih gaya atau jenis edit, lalu generate hasilnya di browser. Untuk seller, satu foto produk yang layak bisa dikembangkan menjadi beberapa kebutuhan sekaligus, misalnya visual katalog, poster promo, dan bahan konten, sambil tetap memeriksa apakah warna, bentuk, dan detail produknya masih jujur terhadap barang aslinya."
+      ],
+      introEn: [
+        "On marketplaces and social media, buyers judge a product by its photo first. A messy background, uneven light, or an awkward angle can make a good product look ordinary. PhotoLab AI targets that visual cleanup work without repeating a full photo session every time promo material changes.",
+        "According to the seller, the flow is simple: upload a photo, choose a style or edit type, then generate the result in the browser. One decent product photo can be developed into catalog visuals, promo posters, and content material, while you keep checking that color, shape, and product details stay honest to the real item."
+      ],
+      useCases: ["Seller marketplace yang memperbarui foto katalog tanpa sesi foto ulang", "UMKM yang butuh poster dan visual promo dari foto produk yang sudah ada", "Kreator yang membuat stiker, konten, dan variasi visual dari foto sendiri", "Keluarga atau arsip pribadi yang ingin merestorasi foto lama yang buram"],
+      useCasesEn: ["Marketplace sellers refreshing catalog photos without a new photo session", "Small businesses needing posters and promo visuals from existing product photos", "Creators making stickers, content, and visual variations from their own photos", "Families restoring old, blurry photos from a personal archive"],
+      features: ["Ganti latar, pose, ekspresi, dan sudut kamera dari foto yang diunggah", "Hapus objek pengganggu dan gabungkan beberapa foto menjadi satu gambar", "Gambar model dan virtual try-on untuk kebutuhan promosi fashion", "Poster dan visual produk dari foto plus deskripsi singkat, variasi logo", "Restorasi foto lama, buram, atau rusak dan stiker dari foto", "Berbasis web di HP, tablet, dan laptop tanpa instalasi menurut penjual"],
+      featuresEn: ["Change background, pose, expression, and camera angle from an uploaded photo", "Remove distracting objects and merge several photos into one image", "Model images and virtual try-on for fashion promotion", "Posters and product visuals from a photo plus a short description, logo variations", "Restore old, blurry, or damaged photos and make stickers from photos", "Web-based on phone, tablet, and laptop with no installation, per the seller"],
+      limitations: ["Saya belum menguji PhotoLab AI sendiri; halaman ini rekomendasi afiliasi, bukan review hasil pemakaian", "Hasil bergantung pada kualitas foto awal dan layanan AI pihak ketiga yang dipakai penjual", "Warna, bentuk, dan detail produk hasil edit wajib dibandingkan dengan barang asli agar tidak menyesatkan pembeli", "Harga, fitur, akses, dan refund mengikuti halaman resmi penjual partner"],
+      limitationsEn: ["I have not tested PhotoLab AI myself; this is an affiliate recommendation, not a hands-on review", "Results depend on the source photo quality and the third-party AI services the seller uses", "Compare edited color, shape, and product details against the real item so buyers are not misled", "Price, features, access, and refunds follow the partner seller"],
+      faqs: [
+        { q: "PhotoLab AI cocok untuk siapa?", a: "Seller dan UMKM yang punya foto produk tetapi butuh visual katalog dan promo yang lebih rapi, kreator yang membuat variasi visual, dan siapa pun yang ingin merestorasi foto lama." },
+        { q: "Apakah perlu menginstal aplikasi atau menyiapkan API key?", a: "Menurut penjual, PhotoLab AI berbasis web tanpa instalasi dan tanpa API key, memakai integrasi layanan AI pihak ketiga. Ketentuan aksesnya mengikuti halaman penjual." },
+        { q: "Apakah hasil editnya selalu sama persis dengan produk asli?", a: "Tidak bisa dijamin. Hasil AI bisa mengubah detail kecil, jadi bandingkan warna, bentuk, dan tulisan pada gambar dengan produk aslinya sebelum dipakai berjualan." },
+        { q: "Apakah ini produk Sigit?", a: "Bukan. PhotoLab AI dibuat dan didukung penjual partner; tombol beli membuka toko online partner melalui link afiliasi." }
+      ],
+      faqsEn: [
+        { q: "Who is PhotoLab AI for?", a: "Sellers and small businesses that have product photos but need tidier catalog and promo visuals, creators making visual variations, and anyone restoring old photos." },
+        { q: "Do I need to install an app or provide an API key?", a: "According to the seller, PhotoLab AI is web-based with no installation and no API key, using third-party AI service integration. Access terms follow the seller page." },
+        { q: "Will edited results always match the real product exactly?", a: "That cannot be guaranteed. AI results can change small details, so compare color, shape, and text in the image against the real product before using it to sell." },
+        { q: "Is this Sigit's product?", a: "No. PhotoLab AI is made and supported by the partner seller, and the buy button opens the partner store through an affiliate link." }
+      ],
+      internalLinks: [
+        { href: "/pembuatan-website", label: "pembuatan website bisnis dengan visual produk yang rapi", labelEn: "business website development with tidy product visuals" },
+        { href: "/artikel/membuat-gambar-di-gemini-panduan-teknis-integrasi-api", label: "panduan membuat gambar AI dengan Gemini", labelEn: "guide to creating AI images with Gemini" }
+      ],
+    },
+    published: true,
+    order: 106,
+  },
 ];
 
 const AFFILIATE_BADGE_ID = "Rekomendasi afiliasi — belum saya uji sendiri";
