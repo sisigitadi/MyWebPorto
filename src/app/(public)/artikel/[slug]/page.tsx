@@ -13,6 +13,7 @@ import {
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 import { toMetaDescription } from "@/lib/meta-description";
 import { ArticleDetailContent } from "@/components/public/article-detail-content";
+import { pickRelated } from "@/lib/related-content";
 
 interface ArticleDetailPageProps {
   params: Promise<{
@@ -100,30 +101,20 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
   }
 
   const pageUrl = `${baseUrl}/artikel/${article.slug}`;
-  // Terkait: skor = jumlah tag sama, lalu featured, lalu terbaru. Max 3.
-  const currentTags = new Set((article.tags || []).map((t) => t.toLowerCase()));
-  const relatedArticles = articles
-    .filter((a) => a.id !== article.id && a.published)
-    .map((a) => ({
-      article: a,
-      score: (a.tags || []).filter((t) => currentTags.has(t.toLowerCase())).length,
-    }))
-    .sort((x, y) => {
-      if (y.score !== x.score) return y.score - x.score;
-      if (Number(y.article.featured) !== Number(x.article.featured)) {
-        return Number(y.article.featured) - Number(x.article.featured);
-      }
-      return +new Date(y.article.createdAt) - +new Date(x.article.createdAt);
-    })
-    .slice(0, 3)
-    .map(({ article: rel }) => ({
+  // Terkait berbasis relevansi topik (tag + klaster subjek), bukan
+  // rotasi katalog. Lihat src/lib/related-content.ts.
+  const relatedArticles = pickRelated(
+    article,
+    articles.filter((a) => a.published),
+    3
+  ).map((rel) => ({
       id: rel.id,
       slug: rel.slug,
       title: rel.title,
       titleEn: rel.titleEn,
       summary: rel.summary,
-      summaryEn: rel.summaryEn,
-    }));
+    summaryEn: rel.summaryEn,
+  }));
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",

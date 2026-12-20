@@ -11,6 +11,7 @@ import {
 } from "@/lib/seo";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 import { ProjectDetailContent } from "@/components/public/project-detail-content";
+import { pickRelated } from "@/lib/related-content";
 
 interface ProjectDetailPageProps {
   params: Promise<{
@@ -86,54 +87,35 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
   const pageUrl = `${baseUrl}/proyek/${project.slug}`;
 
-  // Proyek terkait berdasarkan kesamaan tech stack & featured
-  const currentStack = new Set((project.techStack || []).map((s) => s.toLowerCase()));
-  const relatedProjects = projects
-    .filter((p) => p.id !== project.id && p.published)
-    .map((p) => {
-      let score = 0;
-      if (p.featured) score += 2;
-      for (const st of p.techStack || []) {
-        if (currentStack.has(st.toLowerCase())) score += 3;
-      }
-      return { p, score };
-    })
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
-    .map(({ p }) => ({
-      id: p.id,
-      slug: p.slug,
-      title: p.title,
-      titleEn: p.titleEn,
-      summary: p.summary,
-      summaryEn: p.summaryEn,
-      thumbnailUrl: p.thumbnailUrl,
-      techStack: p.techStack,
-    }));
+  // Terkait berbasis relevansi topik (subjek proyek/artikel), bukan
+  // kesamaan tech stack semata. Lihat src/lib/related-content.ts.
+  const relatedProjects = pickRelated(
+    project,
+    projects.filter((p) => p.published),
+    3
+  ).map((p) => ({
+    id: p.id,
+    slug: p.slug,
+    title: p.title,
+    titleEn: p.titleEn,
+    summary: p.summary,
+    summaryEn: p.summaryEn,
+    thumbnailUrl: p.thumbnailUrl,
+    techStack: p.techStack,
+  }));
 
-  // Artikel teknis terkait (cross-linking proyek -> artikel)
-  const relatedArticles = articles
-    .filter((a) => a.published)
-    .map((a) => {
-      let score = 0;
-      const aTags = (a.tags || []).map((t) => t.toLowerCase());
-      for (const t of aTags) {
-        if (currentStack.has(t)) score += 3;
-        if (project.title.toLowerCase().includes(t)) score += 2;
-      }
-      return { a, score };
-    })
-    .filter((item) => item.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 2)
-    .map(({ a }) => ({
-      id: a.id,
-      slug: a.slug,
-      title: a.title,
-      titleEn: a.titleEn,
-      summary: a.summary,
-      summaryEn: a.summaryEn,
-    }));
+  const relatedArticles = pickRelated(
+    project,
+    articles.filter((a) => a.published),
+    2
+  ).map((a) => ({
+    id: a.id,
+    slug: a.slug,
+    title: a.title,
+    titleEn: a.titleEn,
+    summary: a.summary,
+    summaryEn: a.summaryEn,
+  }));
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",

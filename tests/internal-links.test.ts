@@ -1,0 +1,117 @@
+import { describe, expect, it } from "vitest";
+import { CODE_ARTICLES } from "@/lib/code-articles";
+import { OLD_ARTICLES_FIXED } from "@/lib/old-articles-fixed";
+import { CODE_PRODUCTS } from "@/lib/code-products";
+import { LANDING_PAGES } from "@/lib/landing-pages";
+import { NARASUMBER_CONTEXTUAL_LINK } from "@/lib/narasumber-content";
+
+const articles = [...CODE_ARTICLES, ...OLD_ARTICLES_FIXED];
+const article = (slug: string) => articles.find((a) => a.slug === slug)!;
+
+/**
+ * Tautan kontekstual hasil audit internal link 20 Des 2026: lima URL
+ * yang sudah di-crawl Google tetapi belum terindeks harus punya tautan
+ * di dalam isi halaman yang nyambung topiknya, ID dan EN.
+ */
+describe("tautan kontekstual ke lima URL crawled-not-indexed", () => {
+  const cases: Array<[string, string, string]> = [
+    // [slug sumber, anchor ID, href target]
+    [
+      "checklist-audit-keamanan-website",
+      "mengelola API key dan secret di n8n",
+      "/artikel/n8n-self-host-aman-kredensial-api-key",
+    ],
+    [
+      "chatbot-whatsapp-ai-untuk-umkm-cara-kerja-batasan",
+      "peran AI agent untuk digital entrepreneur",
+      "/artikel/ai-agent-untuk-digital-entrepreneur",
+    ],
+    [
+      "linux-server-hardening-untuk-developer",
+      "VPS 2 GB Singapura untuk website dan bot ringan",
+      "/toko/vps-nextgen-2gb-singapura-onenesia",
+    ],
+    [
+      "panduan-ssh-untuk-mengamankan-akses-server",
+      "VPS NextGen 2 GB via Onenesia",
+      "/toko/vps-nextgen-2gb-singapura-onenesia",
+    ],
+    [
+      "memilih-narasumber-ai-cybersecurity-seminar",
+      "contoh portal simulasi training WBK",
+      "/proyek/training-wbk",
+    ],
+    [
+      "studi-kasus-sistem-kasir-umkm-offline-first",
+      "demo e-commerce fashion AryaMarket",
+      "/proyek/aryamarket",
+    ],
+    [
+      "tips-freelance-developer-pemula",
+      "demo toko online untuk portofolio",
+      "/proyek/aryamarket",
+    ],
+  ];
+
+  for (const [slug, anchor, href] of cases) {
+    it(`${slug} menaut kontekstual ke ${href}`, () => {
+      const source = article(slug);
+      expect(source.content).toContain(`[${anchor}](${href})`);
+      // Versi Inggris juga punya tautan ke target yang sama.
+      expect(source.contentEn ?? "").toContain(`](${href})`);
+    });
+  }
+
+  it("tautan ke produk afiliasi membawa label afiliasi di dekatnya", () => {
+    for (const slug of [
+      "linux-server-hardening-untuk-developer",
+      "panduan-ssh-untuk-mengamankan-akses-server",
+    ]) {
+      const source = article(slug);
+      expect(source.content).toContain("(tautan afiliasi)");
+      expect(source.contentEn ?? "").toContain("(affiliate link)");
+    }
+  });
+
+  it("halaman layanan otomasi dan integrasi AI punya tautan kontekstual", () => {
+    const otomasi = LANDING_PAGES.find((p) => p.slug === "otomasi-workflow-ai")!;
+    expect(otomasi.contextualLink?.href).toBe(
+      "/artikel/n8n-self-host-aman-kredensial-api-key"
+    );
+    expect(otomasi.contextualLink?.anchorId).toBe(
+      "menjaga kredensial n8n self-host"
+    );
+    expect(otomasi.contextualLink?.anchorEn.length).toBeGreaterThan(0);
+
+    const integrasi = LANDING_PAGES.find((p) => p.slug === "integrasi-ai")!;
+    expect(integrasi.contextualLink?.href).toBe(
+      "/artikel/ai-agent-untuk-digital-entrepreneur"
+    );
+    expect(integrasi.contextualLink?.anchorId).toBe(
+      "AI agent untuk membantu penjualan digital entrepreneur"
+    );
+    expect(integrasi.contextualLink?.anchorEn.length).toBeGreaterThan(0);
+  });
+
+  it("halaman narasumber menaut ke Training WBK dari bagian bukti", () => {
+    expect(NARASUMBER_CONTEXTUAL_LINK.href).toBe("/proyek/training-wbk");
+    expect(NARASUMBER_CONTEXTUAL_LINK.anchorId).toBe(
+      "portal simulasi IT security awareness yang saya gunakan saat training"
+    );
+    expect(NARASUMBER_CONTEXTUAL_LINK.anchorEn.length).toBeGreaterThan(0);
+  });
+
+  it("halaman VPS 2 GB menaut ke artikel n8n, tetap tepat 2 tautan internal", () => {
+    const vps = CODE_PRODUCTS.find(
+      (p) => p.slug === "vps-nextgen-2gb-singapura-onenesia"
+    )!;
+    const links = vps.seoContent!.internalLinks;
+    expect(links).toHaveLength(2);
+    expect(links).toContainEqual(
+      expect.objectContaining({
+        href: "/artikel/n8n-self-host-aman-kredensial-api-key",
+        label: "panduan keamanan kredensial n8n self-host",
+      })
+    );
+  });
+});

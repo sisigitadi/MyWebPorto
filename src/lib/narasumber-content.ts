@@ -89,6 +89,17 @@ export const NARASUMBER_PROCESS = [
   { titleId: "3. Sesi & tanya jawab", titleEn: "3. Session & Q&A", descId: "Penyampaian praktis dengan sesi tanya jawab; peserta pulang membawa langkah yang bisa langsung dipakai.", descEn: "Practical delivery with Q&A; participants leave with steps they can use immediately." },
 ];
 
+/** Tautan kontekstual di bagian bukti: media latihan yang benar-benar dipakai. */
+export const NARASUMBER_CONTEXTUAL_LINK = {
+  href: "/proyek/training-wbk",
+  beforeId: "Media latihannya bukan hanya slide: peserta berlatih langsung memakai ",
+  anchorId: "portal simulasi IT security awareness yang saya gunakan saat training",
+  afterId: ", dengan 10 modul dan 10 lab simulasi yang berjalan penuh di browser peserta.",
+  beforeEn: "The training media is not just slides: participants practise hands-on with ",
+  anchorEn: "the IT security awareness simulation portal I use when training",
+  afterEn: ", with 10 modules and 10 simulation labs running entirely in the participant's browser.",
+};
+
 export const NARASUMBER_RELATED = [
   { href: "/sertifikat", labelId: "Sertifikat narasumber & kredensial", labelEn: "Speaker certificates & credentials", descId: "Dua sertifikat narasumber resmi beserta kredensial lain.", descEn: "Two official speaker certificates plus other credentials." },
   { href: "/ai-trainer", labelId: "AI Trainer & LLM Evaluator", labelEn: "AI Trainer & LLM Evaluator", descId: "Pekerjaan harian di balik materi AI yang dibawakan.", descEn: "The daily work behind the AI material he teaches." },

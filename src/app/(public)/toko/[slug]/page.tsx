@@ -11,6 +11,7 @@ import { SITE_BRAND } from "@/lib/seo-config";
 import { STORE_NAME } from "@/lib/store";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
 import { toMetaDescription } from "@/lib/meta-description";
+import { pickRelated } from "@/lib/related-content";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -67,9 +68,15 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const baseUrl = canonicalBaseUrl();
   const pageUrl = `${baseUrl}/toko/${slug}`;
 
-  const otherProducts = products
-    .filter((p) => p.id !== product.id && isPublished(p))
-    .slice(0, 3);
+  // Produk terkait: kategori/subjek yang sama lebih dulu (mis. VPS
+  // 2 GB terkait ke VPS 4 GB), bukan tiga produk pertama katalog.
+  const otherProducts = pickRelated(
+    { ...product, slug: getProductSlug(product) },
+    products
+      .filter((p) => isPublished(p))
+      .map((p) => ({ ...p, slug: getProductSlug(p) })),
+    3
+  );
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
