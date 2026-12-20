@@ -244,7 +244,7 @@ export const CODE_PRODUCTS: ProductData[] = [
       ],
       internalLinks: [
         { href: "/pembuatan-website", label: "pembuatan website bisnis yang siap di-hosting", labelEn: "business website development ready for hosting" },
-        { href: "/otomasi-workflow-ai", label: "otomasi workflow AI yang berjalan terjadwal", labelEn: "scheduled AI workflow automation for business" }
+        { href: "/artikel/n8n-self-host-aman-kredensial-api-key", label: "panduan keamanan kredensial n8n self-host", labelEn: "guide to securing self-hosted n8n credentials" }
       ],
     },
     published: true,

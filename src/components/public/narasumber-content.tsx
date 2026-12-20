@@ -11,6 +11,7 @@ import {
   NARASUMBER_ANSWER_EN,
   NARASUMBER_ANSWER_ID,
   NARASUMBER_PROCESS,
+  NARASUMBER_CONTEXTUAL_LINK,
   NARASUMBER_RELATED,
   NARASUMBER_FAQ,
   NARASUMBER_PROOF,
@@ -128,6 +129,13 @@ export function NarasumberContent() {
                 <Link href="/sertifikat" className="font-bold text-primary hover:underline inline-flex items-center min-h-[44px] sm:min-h-0">
                   {isEn ? "Certificates & Credentials" : "Sertifikat & Kredensial"}
                 </Link>
+              </p>
+              <p className="text-sm leading-relaxed text-muted-foreground max-w-3xl">
+                {isEn ? NARASUMBER_CONTEXTUAL_LINK.beforeEn : NARASUMBER_CONTEXTUAL_LINK.beforeId}
+                <Link href={NARASUMBER_CONTEXTUAL_LINK.href} className="font-bold text-primary underline decoration-2 underline-offset-4 hover:brightness-125">
+                  {isEn ? NARASUMBER_CONTEXTUAL_LINK.anchorEn : NARASUMBER_CONTEXTUAL_LINK.anchorId}
+                </Link>
+                {isEn ? NARASUMBER_CONTEXTUAL_LINK.afterEn : NARASUMBER_CONTEXTUAL_LINK.afterId}
               </p>
             </section>
 

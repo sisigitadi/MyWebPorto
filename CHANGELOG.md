@@ -4,6 +4,13 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Internal Link Kontekstual & Konten Terkait Berbasis Relevansi
+
+- **Audit internal link 20 Des 2026**: lima URL yang sudah di-crawl Google tetapi belum terindeks (AryaMarket, Training WBK, artikel n8n, VPS NextGen 2 GB, artikel AI Agent) ternyata nol tautan kontekstual di dalam isi; semua inbound hanya kartu hub/terkait dan blok sitemap beranda.
+- **11 tautan kontekstual baru (ID+EN)** dari halaman yang nyambung topiknya: layanan otomasi workflow & checklist audit → artikel n8n; layanan integrasi AI & artikel chatbot WhatsApp → artikel AI Agent; artikel hardening Linux & panduan SSH → VPS 2 GB (label afiliasi ringkas di dekat tautan); halaman VPS 2 GB → artikel n8n (tetap tepat 2 tautan internal sesuai template toko); narasumber & artikel memilih narasumber → Training WBK; studi kasus kasir & tips freelance → AryaMarket.
+- **Logika terkait baru** (`src/lib/related-content.ts`): Artikel/Proyek/Produk Terkait kini diskoring dari tag spesifik, klaster topik serumpun, dan kata judul — bukan rotasi katalog atau kesamaan tech stack semata. Artikel AI Agent terkait ke otomasi workflow + chatbot WhatsApp (sebelumnya hack judol), Training WBK ke narasumber/security awareness (sebelumnya halaqah/kasir), VPS 2 GB ke VPS 4 GB. Kandidat di bawah ambang relevansi tidak ditampilkan; urutan deterministik dan teruji (`tests/related-content.test.ts`, `tests/internal-links.test.ts`).
+- Tag artikel AI Agent dilengkapi `otomasi workflow` + `AI untuk UMKM` agar artikel baru yang nyambung otomatis terhubung lewat skor relevansi.
+
 ### Security & Fixed: Audit Keamanan & QA Menyeluruh (`ACT-01`–`ACT-10`)
 
 - **Hardening Keamanan & Validasi URL (`src/lib/url-safety.ts`, `src/lib/validations.ts`, `src/lib/order-actions.ts`, `src/lib/mini-markdown.ts`, `src/components/public/`, `src/components/admin/orders/`)**:

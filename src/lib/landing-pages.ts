@@ -39,6 +39,12 @@ export interface LandingTopic { titleId: string; titleEn: string; descId: string
 export interface LandingProof { titleId: string; titleEn: string; issuer: string; detailId: string; detailEn: string }
 export interface LandingFaq { questionId: string; answerId: string; questionEn: string; answerEn: string }
 export interface LandingRelated { href: string; labelId: string; labelEn: string; descId: string; descEn: string }
+/** Tautan kontekstual di dalam isi halaman (bukan kartu terkait/CTA). */
+export interface LandingContextualLink {
+  href: string;
+  beforeId: string; anchorId: string; afterId: string;
+  beforeEn: string; anchorEn: string; afterEn: string;
+}
 export interface LandingStep { titleId: string; titleEn: string; descId: string; descEn: string }
 
 export interface LandingPage {
@@ -80,6 +86,7 @@ export interface LandingPage {
   llmsLine: string;
   process?: LandingStep[];
   related?: LandingRelated[];
+  contextualLink?: LandingContextualLink;
 }
 
 const contactFaq = (needId: string, needEn: string): LandingFaq => ({
@@ -689,7 +696,7 @@ export const LANDING_PAGES: LandingPage[] = [
 
 
 /** Jawaban langsung, proses, dan tautan terkait per halaman (SEO/GEO). */
-const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related">> = {
+const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related" | "contextualLink">> = {
   "audit-keamanan-website": {
     process: [
       { titleId: "1. Pemetaan aset & risiko", titleEn: "1. Asset & risk mapping", descId: "Menentukan website/server yang diaudit, data yang dilindungi, dan ancaman yang paling relevan.", descEn: "Defining the websites/servers in scope, the data to protect, and the most relevant threats." },
@@ -728,6 +735,15 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related">> =
       { href: "/chatbot-whatsapp-ai", labelId: "Chatbot WhatsApp AI", labelEn: "WhatsApp AI Chatbot", descId: "Bentuk integrasi AI paling terasa untuk bisnis: jawaban pelanggan otomatis di WhatsApp.", descEn: "The most tangible AI integration for business: automated customer answers on WhatsApp." },
       { href: "/pembuatan-web-app", labelId: "Pembuatan Aplikasi Web", labelEn: "Web application development", descId: "Butuh aplikasinya sekalian? Aplikasi web dengan AI di dalamnya.", descEn: "Need the app too? Web applications with AI inside." },
     ],
+    contextualLink: {
+      href: "/artikel/ai-agent-untuk-digital-entrepreneur",
+      beforeId: "Untuk pemilik usaha yang menjual lewat website, bentuk integrasi yang paling cepat terasa adalah ",
+      anchorId: "AI agent untuk membantu penjualan digital entrepreneur",
+      afterId: ": menjawab calon pembeli, membantu riset kata kunci, dan menyiapkan materi promosi, dengan keputusan harga dan janji tetap di tangan manusia.",
+      beforeEn: "For business owners selling through a website, the fastest integration to feel is an ",
+      anchorEn: "AI agent that helps digital entrepreneurs sell",
+      afterEn: ": answering prospective buyers, helping with keyword research, and preparing promotional material, while pricing and promises stay with humans.",
+    },
   },
   "pembuatan-web-app": {
     process: [
@@ -819,6 +835,15 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related">> =
       { href: "/pembuatan-web-app", labelId: "Pembuatan Aplikasi Web", labelEn: "Web application development", descId: "Butuh antarmuka untuk workflow-nya? Aplikasi web untuk tim Anda.", descEn: "Need an interface for the workflow? A web application for your team." },
       { href: "/artikel/integrasi-ai-generatif-aman-untuk-aplikasi-bisnis", labelId: "Artikel: Integrasi AI Generatif yang Aman", labelEn: "Article: Safe Generative AI Integration", descId: "Validasi hasil AI dan keamanan data dalam workflow.", descEn: "AI output validation and data safety in workflows." },
     ],
+    contextualLink: {
+      href: "/artikel/n8n-self-host-aman-kredensial-api-key",
+      beforeId: "Workflow self-host menyimpan kredensial ke sistem lain, jadi keamanannya tidak berhenti di alur kerja: ",
+      anchorId: "menjaga kredensial n8n self-host",
+      afterId: " — kunci enkripsi, API key, dan akses admin — adalah bagian dari pekerjaan otomasi itu sendiri, bukan tambahan belakangan.",
+      beforeEn: "Self-hosted workflows store credentials to other systems, so security does not stop at the flow itself: ",
+      anchorEn: "guarding self-hosted n8n credentials",
+      afterEn: " — the encryption key, API keys, and admin access — is part of the automation work itself, not an afterthought.",
+    },
   },
   "jasa-evaluasi-llm": {
     process: [
