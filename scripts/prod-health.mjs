@@ -138,9 +138,19 @@ try {
 try {
   const pages = ["/", "/artikel", "/proyek", "/toko"];
   const offenders = [];
+  // Hanya path LOKAL /uploads/ yang berbahaya. URL gambar eksternal produk
+  // afiliasi juga mengandung "/uploads/" (mis.
+  // affiliateaja.com/wp-content/uploads/... dan tautinaja.id/uploads/...)
+  // dan itu sah — regex polos /\/uploads\// membuat prod-health gagal
+  // palsu setiap 6 jam sejak produk afiliasi tayang (18-20 Des 2026),
+  // padahal 22/23 pemeriksaan lain hijau dan situsnya hidup. Jadi yang
+  // dihitung hanya /uploads/ yang berdiri sebagai path lokal (diawali
+  // kutip, =, (, spasi, dst.) atau URL absolut ke domain sendiri.
+  const localUploads =
+    /https?:\\?\/\\?\/(?:www\.)?sigitadi\.id\\?\/uploads\\?\/|(?<![A-Za-z0-9_.\\-])(?:(?:www\.)?sigitadi\.id)?\\?\/uploads\\?\//g;
   for (const p of pages) {
     const r = await grab(p);
-    const n = (r.body.match(/\/uploads\//g) || []).length;
+    const n = (r.body.match(localUploads) || []).length;
     if (n > 0) offenders.push(`${p} (${n}x)`);
   }
   check("tidak ada referensi /uploads/ di halaman publik", offenders.length === 0, offenders.join(", ") || "bersih");
