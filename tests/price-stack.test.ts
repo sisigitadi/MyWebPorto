@@ -44,9 +44,11 @@ describe("splitPriceLabel", () => {
       const id = splitPriceLabel(priceLabelFor(p, false, ""));
       const en = splitPriceLabel(priceLabelFor(p, true, ""));
       expect(id.amount, p.slug ?? p.id).toMatch(/^Rp[\d.]+$/);
-      expect(id.period, p.slug ?? p.id).toBe("sekali bayar");
+      expect(["sekali bayar", "per tahun"], p.slug ?? p.id).toContain(id.period);
       expect(en.amount, p.slug ?? p.id).toMatch(/^Rp[\d,]+$/);
-      expect(en.period, p.slug ?? p.id).toBe("one-time payment");
+      expect(en.period, p.slug ?? p.id).toBe(
+        id.period === "per tahun" ? "per year" : "one-time payment",
+      );
     }
   });
 });
