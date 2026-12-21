@@ -386,6 +386,132 @@ export const CODE_PRODUCTS: ProductData[] = [
     published: true,
     order: 106,
   },
+  {
+    id: "affiliate-storyframe-ai",
+    slug: "storyframe-ai-video-narasi",
+    title: "StoryFrame AI",
+    titleEn: "StoryFrame AI",
+    description:
+      "Ide video narasi sering berhenti di tengah jalan: topiknya ada, tetapi skrip, pembagian scene, gambar tiap adegan, voice-over, dan caption harus disiapkan satu per satu. StoryFrame AI merapikan pekerjaan itu dalam satu alur berbasis web. Dari ide dan pilihan gaya bahasa serta visual, AI menyusun skrip dan scene terstruktur, membuat gambar per scene dan voice-over, lalu me-render video narasi Full HD 1080p dengan caption animasi, gerakan kamera, transisi, efek suara, dan musik latar.\n\nSelain mode narator, ada mode dialog untuk cerita dua karakter: skrip dialog, Character Bible agar wajah dan pakaian karakter konsisten, serta paket prompt produksi (gambar, video, motion, dan arahan kamera) disiapkan untuk dieksekusi di tools video AI pilihan Anda seperti Veo atau Kling. Cocok untuk kreator cerita, pendidik, dan seller yang rutin membuat video narasi pendek dari HP atau laptop; hasil skrip, fakta, dan suara tetap perlu diperiksa sebelum video tayang." +
+      DISCLOSURE,
+    descriptionEn:
+      "Narrated-video ideas often stall halfway: the topic is there, but the script, scene breakdown, per-scene images, voice-over, and captions each need separate work. StoryFrame AI tidies that into one web-based flow. From an idea plus language and visual style choices, it builds a structured script and scenes, generates per-scene images and voice-over, then renders a Full HD 1080p narrator video with animated captions, camera movement, transitions, sound effects, and background music. A dialogue mode prepares two-character story scripts, a Character Bible for consistent faces and outfits, and a production prompt package to execute in your chosen AI video tool such as Veo or Kling. Check the script, facts, and voice before publishing. Affiliate link — I have not tested this myself and may earn a commission at no extra cost to you.",
+    priceFormatted: "Rp119.000 sekali bayar",
+    priceLabelEn: "Rp119,000 one-time payment",
+    priceAmount: 119000,
+    badge: "Rekomendasi afiliasi — belum saya uji sendiri",
+    badgeEn: "Affiliate recommendation — not tested by me yet",
+    category: "AI Tools",
+    stock: null,
+    gallery: [],
+    thumbnailUrl: "https://affiliateaja.biz.id/storyframe-ai/storyframe-mockup.png",
+    ctaUrl: "https://member.affiliateaja.com/aff/70741/14220/",
+    purchaseType: "affiliate",
+    customButtonLabel: "Beli",
+    seoContent: {
+      headline: "StoryFrame AI: Ubah Ide Menjadi Video Narasi dan Dialog Sinematik",
+      headlineEn: "StoryFrame AI: Turn Ideas into Narrated and Cinematic Dialogue Videos",
+      metaTitle: "StoryFrame AI — Tools AI Video Narasi untuk Kreator Konten",
+      metaDescription: "StoryFrame AI membantu kreator mengubah ide menjadi video narasi 1080p lengkap dengan skrip, scene, voice-over, caption, dan paket prompt dialog.",
+      imageAlt: "Tampilan StoryFrame AI, tools AI untuk membuat video narasi dan dialog sinematik",
+      imageAltEn: "StoryFrame AI tool for creating narrated and cinematic dialogue videos",
+      intro: [
+        "Video narasi yang enak ditonton jarang lahir dari satu klik. Ada hook yang harus berhenti di mata penonton, skrip yang mengalir, scene yang berganti pada ritme yang pas, suara yang konsisten, dan caption yang membantu penonton yang menonton tanpa suara. StoryFrame AI menyatukan tahapan itu: Anda masukkan ide, pilih mode narator atau dialog, topik, durasi, gaya bahasa, dan gaya visual, lalu AI menyusun skrip beserta scene terstrukturnya.",
+        "Nilai praktisnya terasa pada konsistensi. Karakter atau maskot bisa dikunci agar tampil sama di banyak video, dengan 37 gaya visual dari stickman dan doodle explainer sampai anime dan claymation. Untuk cerita dialog dengan karakter berjalan dan lip-sync, StoryFrame menyiapkan skrip, Character Bible, dan prompt siap pakai untuk tools video AI eksternal, jadi Anda tidak menulis ulang arahan produksi dari nol untuk setiap adegan."
+      ],
+      introEn: [
+        "A watchable narrated video rarely comes from one click. It needs a hook, a flowing script, scenes cut on the right rhythm, a consistent voice, and captions for silent viewers. StoryFrame AI combines those stages: enter an idea, choose narrator or dialogue mode, topic, duration, language style, and visual style, and it builds the script with structured scenes.",
+        "Its practical value is consistency. A character or mascot can be locked to look the same across videos, with 37 visual styles from stickman and doodle explainer to anime and claymation. For dialogue stories with walking, lip-synced characters, it prepares the script, Character Bible, and ready-to-use prompts for external AI video tools."
+      ],
+      useCases: ["Kreator cerita dan fakta pendek yang mengunggah video narasi secara rutin", "Pendidik yang mengubah materi menjadi video penjelasan bergaya doodle atau animasi", "Seller yang membuat video cerita produk dengan maskot yang konsisten", "Kreator dialog dua karakter yang butuh skrip dan prompt produksi terstruktur"],
+      useCasesEn: ["Story and short-fact creators publishing narrated videos regularly", "Educators turning material into doodle or animated explainer videos", "Sellers making product-story videos with a consistent mascot", "Two-character dialogue creators who need structured scripts and production prompts"],
+      features: ["Mode narator: riset topik, generator niche dan hook-angle dari ide awal", "Breakdown scene otomatis dengan prompt dan gambar per scene", "Voice-over konsisten dan render video Full HD 1080p langsung di aplikasi", "Caption animasi, gerakan kamera dinamis, transisi, efek suara, dan musik latar", "Karakter atau maskot terkunci dan 37 gaya visual, dari stickman sampai anime", "Mode dialog: skrip dialog, Character Bible, dan paket prompt gambar-video-motion"],
+      featuresEn: ["Narrator mode: topic research, niche and hook-angle generator from an idea", "Automatic scene breakdown with prompts and per-scene images", "Consistent voice-over and Full HD 1080p rendering in the app", "Animated captions, dynamic camera movement, transitions, sound effects, and music", "Locked character or mascot and 37 visual styles, from stickman to anime", "Dialogue mode: dialogue scripts, Character Bible, and image-video-motion prompt package"],
+      limitations: ["Saya belum menguji StoryFrame AI sendiri; halaman ini rekomendasi afiliasi, bukan review hasil pemakaian", "Render langsung di aplikasi berlaku untuk mode narator dari gambar diam dengan gerakan kamera, caption, dan voice-over", "Mode dialog menyiapkan skrip dan prompt; video karakter berjalan dengan lip-sync dieksekusi di tools AI eksternal pilihan Anda, aksesnya terpisah", "Fakta, nama, dan angka pada skrip serta hasil suara tetap wajib diperiksa sebelum tayang; harga, fitur, akses, dan refund mengikuti halaman resmi penjual partner"],
+      limitationsEn: ["I have not tested StoryFrame AI myself; this is an affiliate recommendation, not a hands-on review", "In-app rendering applies to narrator mode, assembling still images with camera movement, captions, and voice-over", "Dialogue mode prepares scripts and prompts; walking lip-synced character video runs in your chosen external AI tool, with separate access", "Check facts, names, and numbers in the script and voice before publishing; price, features, access, and refunds follow the partner seller"],
+      faqs: [
+        { q: "StoryFrame AI menghasilkan video final atau hanya prompt?", a: "Dua-duanya, tergantung mode. Mode narator me-render video MP4 Full HD 1080p langsung di aplikasi. Mode dialog menyiapkan skrip, Character Bible, dan paket prompt untuk dieksekusi di tools video AI pilihan Anda." },
+        { q: "Apakah perlu menginstal aplikasi?", a: "Menurut penjual, StoryFrame AI 100% berbasis web dan bisa dipakai dari HP maupun laptop tanpa instalasi. Akses digitalnya melalui member area AffiliateAja setelah checkout." },
+        { q: "Apakah karakter bisa tampil konsisten di banyak video?", a: "Penjual menyebut karakter atau maskot bisa dikunci, termasuk memakai foto sendiri, dan Character Bible menjaga wajah, usia, pakaian, dan kepribadian karakter pada mode dialog." },
+        { q: "Apakah ini produk Sigit?", a: "Bukan. StoryFrame AI dibuat dan didukung penjual partner; tombol beli membuka toko online partner melalui link afiliasi." }
+      ],
+      faqsEn: [
+        { q: "Does StoryFrame AI produce a final video or only prompts?", a: "Both, depending on the mode. Narrator mode renders a Full HD 1080p MP4 directly in the app. Dialogue mode prepares the script, Character Bible, and prompt package to execute in your chosen AI video tool." },
+        { q: "Do I need to install an app?", a: "According to the seller, StoryFrame AI is fully web-based and works on phone or laptop without installation. Digital access is through the AffiliateAja member area after checkout." },
+        { q: "Can a character stay consistent across videos?", a: "The seller says a character or mascot can be locked, including using your own photo, and the Character Bible keeps face, age, outfit, and personality consistent in dialogue mode." },
+        { q: "Is this Sigit's product?", a: "No. StoryFrame AI is made and supported by the partner seller, and the buy button opens the partner store through an affiliate link." }
+      ],
+      internalLinks: [
+        { href: "/pelatihan-prompt-engineering", label: "pelatihan prompt engineering untuk tim dan kreator", labelEn: "prompt engineering training for teams and creators" },
+        { href: "/artikel/membuat-video-di-chatgpt", label: "panduan membuat video AI dengan ChatGPT", labelEn: "guide to making AI videos with ChatGPT" }
+      ],
+    },
+    published: true,
+    order: 107,
+  },
+  {
+    id: "affiliate-tautinaja",
+    slug: "tautinaja-platform-toko-online",
+    title: "TautinAja",
+    titleEn: "TautinAja",
+    description:
+      "Banyak usaha kecil mulai jualan online dengan alat yang terpisah-pisah: satu untuk biolink, satu untuk katalog, satu lagi untuk formulir dan statistik. TautinAja menyatukan kebutuhan dasar itu dalam satu dashboard berbasis web tanpa coding. Dari sana Anda bisa membuat website sederhana, biolink, landing page promosi, shortlink, QR Code, formulir, dan toko online untuk produk fisik, digital, e-course, maupun katalog affiliate.\n\nPaket Startup yang ditampilkan di halaman ini aktif satu tahun, mendukung satu custom domain, maksimal sepuluh produk per kategori, dan seratus kredit email per bulan. Ada juga statistik kunjungan, tracking pixel, serta akses layanan pembayaran dan pengiriman sesuai ketentuan mitra. Cocok untuk UMKM, kreator, dan penjual jasa yang ingin etalase online rapi sebelum berinvestasi ke website custom; batas paket dan biaya layanan pihak ketiga tetap perlu dibaca sebelum membeli." +
+      DISCLOSURE,
+    descriptionEn:
+      "Many small businesses start selling online with scattered tools: one for a bio link, another for a catalog, and more for forms and statistics. TautinAja brings those basics into one web dashboard without coding, covering simple websites, bio links, promo landing pages, short links, QR codes, forms, and an online store for physical, digital, course, and affiliate products. The Startup plan shown here runs for one year with one custom domain, up to ten products per category, and one hundred email credits per month. It also includes visit statistics, tracking pixels, and access to payment and shipping services under partner terms. Check plan limits and third-party service fees before buying. Affiliate link — I have not tested this myself and may earn a commission at no extra cost to you.",
+    priceFormatted: "Rp149.000 per tahun",
+    priceLabelEn: "Rp149,000 per year",
+    priceAmount: 149000,
+    badge: "Rekomendasi afiliasi — belum saya uji sendiri",
+    badgeEn: "Affiliate recommendation — not tested by me yet",
+    category: "Website",
+    stock: null,
+    gallery: [],
+    thumbnailUrl: "https://tautinaja.id/uploads/whitelabel/df18959e037fd687ff0089bffc912d75.png",
+    ctaUrl: "https://member.affiliateaja.com/aff/70741/14800/",
+    purchaseType: "affiliate",
+    customButtonLabel: "Beli",
+    seoContent: {
+      headline: "TautinAja: Platform Biolink, Landing Page, dan Toko Online untuk UMKM",
+      headlineEn: "TautinAja: Bio Link, Landing Page, and Online Store Platform for Small Businesses",
+      metaTitle: "TautinAja — Platform Toko Online dan Biolink untuk UMKM",
+      metaDescription: "TautinAja membantu UMKM membuat biolink, landing page, katalog, dan toko online tanpa coding, dengan paket Startup satu tahun dan custom domain.",
+      imageAlt: "Logo TautinAja, platform biolink landing page dan toko online untuk UMKM",
+      imageAltEn: "TautinAja logo, bio link landing page and online store platform",
+      intro: [
+        "Etalase online yang rapi tidak selalu harus dimulai dari website custom. Untuk usaha yang baru memvalidasi produk, kebutuhan paling mendesak biasanya sederhana: satu tautan yang bisa dibagikan, katalog yang mudah dibuka dari HP, halaman promosi untuk penawaran tertentu, dan cara mencatat kunjungan. TautinAja menggabungkan kebutuhan itu dalam satu dashboard agar pemilik usaha tidak berpindah-pindah alat.",
+        "Paket Startup memberi ruang mulai yang jelas: masa aktif satu tahun, satu custom domain, sepuluh produk per kategori, dan kredit email bulanan. Batas itu penting dibaca sejak awal. Jika katalog Anda cepat membesar, butuh beberapa domain, atau email marketing menjadi kanal utama, paket yang lebih tinggi mungkin lebih masuk akal daripada memaksakan paket awal."
+      ],
+      introEn: [
+        "A tidy online storefront does not always need to start with a custom website. Early-stage sellers usually need one shareable link, a mobile-friendly catalog, promo pages for specific offers, and basic visit tracking. TautinAja combines those needs in one dashboard.",
+        "The Startup plan sets clear starting limits: one year of access, one custom domain, ten products per category, and monthly email credits. If your catalog grows quickly or email becomes a main channel, a higher plan may fit better than forcing the entry plan."
+      ],
+      useCases: ["UMKM yang butuh katalog dan toko online sederhana tanpa coding", "Kreator yang menyatukan biolink, produk digital, dan halaman promosi", "Penjual jasa yang memakai landing page dan formulir pendaftaran", "Affiliate marketer yang merapikan katalog rekomendasi dan shortlink"],
+      useCasesEn: ["Small businesses needing a simple catalog and online store without coding", "Creators combining bio links, digital products, and promo pages", "Service sellers using landing pages and signup forms", "Affiliate marketers organizing recommendation catalogs and short links"],
+      features: ["Website sederhana, biolink, dan landing page tanpa coding", "Toko online untuk produk fisik, digital, e-course, dan affiliate", "Shortlink, QR Code, formulir, dan halaman donasi", "Satu custom domain pada paket Startup", "Statistik kunjungan dan tracking pixel untuk evaluasi promosi", "Seratus kredit Email Sender per bulan pada paket Startup"],
+      featuresEn: ["Simple websites, bio links, and landing pages without coding", "Online store for physical, digital, course, and affiliate products", "Short links, QR codes, forms, and donation pages", "One custom domain on the Startup plan", "Visit statistics and tracking pixels for promo evaluation", "One hundred Email Sender credits per month on Startup"],
+      limitations: ["Saya belum menguji TautinAja sendiri; halaman ini rekomendasi afiliasi, bukan review hasil pemakaian", "Paket Startup dibatasi satu custom domain, sepuluh produk per kategori, dan seratus kredit email per bulan", "Saldo, biaya transaksi, ongkir, cashback, dan metode pembayaran mengikuti ketentuan layanan atau mitra terkait", "Add-on promosi otomatis dan WhatsApp Sender berbayar terpisah dan tidak termasuk paket; harga, fitur, akses, dan refund mengikuti halaman resmi penjual partner"],
+      limitationsEn: ["I have not tested TautinAja myself; this is an affiliate recommendation, not a hands-on review", "Startup is limited to one custom domain, ten products per category, and one hundred email credits monthly", "Balances, transaction fees, shipping, cashback, and payment methods follow the related service or partner terms", "Automation and WhatsApp Sender add-ons cost extra and are not included; price, features, access, and refunds follow the partner seller"],
+      faqs: [
+        { q: "TautinAja cocok untuk siapa?", a: "UMKM, kreator, penjual jasa, dan affiliate marketer yang ingin biolink, katalog, landing page, dan toko online sederhana dalam satu dashboard tanpa coding." },
+        { q: "Berapa lama paket Startup aktif?", a: "Menurut halaman penjual, paket Startup aktif satu tahun dengan satu custom domain, maksimal sepuluh produk per kategori, dan seratus kredit email per bulan." },
+        { q: "Apakah semua fitur promosi sudah termasuk?", a: "Tidak. Promosi Otomatis dan WhatsApp Sender adalah add-on berbayar terpisah. Baca batas paket dan ketentuan mitra pembayaran atau pengiriman sebelum membeli." },
+        { q: "Apakah ini produk Sigit?", a: "Bukan. TautinAja dibuat dan didukung penjual partner; tombol beli membuka toko online partner melalui link afiliasi." }
+      ],
+      faqsEn: [
+        { q: "Who is TautinAja for?", a: "Small businesses, creators, service sellers, and affiliate marketers who want bio links, catalogs, landing pages, and a simple online store in one dashboard without coding." },
+        { q: "How long does the Startup plan last?", a: "According to the seller, Startup runs for one year with one custom domain, up to ten products per category, and one hundred email credits per month." },
+        { q: "Are all promotion features included?", a: "No. Automation and WhatsApp Sender are separate paid add-ons. Read plan limits and payment or shipping partner terms before buying." },
+        { q: "Is this Sigit's product?", a: "No. TautinAja is made and supported by the partner seller, and the buy button opens the partner store through an affiliate link." }
+      ],
+      internalLinks: [
+        { href: "/pembuatan-website", label: "pembuatan website bisnis custom untuk kebutuhan yang lebih spesifik", labelEn: "custom business website development for more specific needs" },
+        { href: "/artikel/ai-agent-untuk-digital-entrepreneur", label: "AI agent untuk digital entrepreneur pemula", labelEn: "AI agents for beginner digital entrepreneurs" }
+      ],
+    },
+    published: true,
+    order: 108,
+  },
 ];
 
 const AFFILIATE_BADGE_ID = "Rekomendasi afiliasi — belum saya uji sendiri";
