@@ -461,15 +461,15 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                               </button>
                             )}
                             {product.ctaUrl && (product.purchaseType === "affiliate" || product.purchaseType === "external" || product.purchaseType === "referral") ? (
-                              <a href={product.ctaUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" aria-label={`${isEn ? "Buy" : "Beli"} ${title}`} className="vt-btn vt-btn-pink min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold cursor-pointer inline-flex items-center text-white">
+                              <a href={product.ctaUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" aria-label={`${isEn ? "Buy" : "Beli"} ${title}`} data-analytics-event="buy_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title} className="vt-btn vt-btn-pink min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold cursor-pointer inline-flex items-center text-white">
                                 <span className="whitespace-nowrap">{isEn ? "Buy" : "Beli"}</span>
                               </a>
                             ) : (
-                              <button type="button" onClick={() => buyNow(product)} disabled={isOutOfStock} aria-label={`${isEn ? "Buy" : "Beli"} ${title}`} className="vt-btn vt-btn-pink min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold cursor-pointer disabled:opacity-40 inline-flex items-center">
+                              <button type="button" onClick={() => buyNow(product)} disabled={isOutOfStock} aria-label={`${isEn ? "Buy" : "Beli"} ${title}`} data-analytics-event="buy_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title} className="vt-btn vt-btn-pink min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold cursor-pointer disabled:opacity-40 inline-flex items-center">
                                 <span>{isEn ? "Buy" : "Beli"}</span>
                               </button>
                             )}
-                            <Link href={productUrl} aria-label={`${isEn ? "View details for" : "Lihat detail"} ${title}`} className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold inline-flex items-center justify-center gap-1 text-[var(--vt-ink)]">
+                            <Link href={productUrl} aria-label={`${isEn ? "View details for" : "Lihat detail"} ${title}`} data-analytics-event="open_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title} className="vt-btn vt-btn-chrome min-h-[44px] sm:min-h-[36px] px-2.5 py-1 text-[11px] font-bold inline-flex items-center justify-center gap-1 text-[var(--vt-ink)]">
                               <span>{isEn ? "Details" : "Detail"}</span><ArrowUpRight className="h-3 w-3" />
                             </Link>
                           </div>
@@ -549,12 +549,12 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
 
                         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                           {product.ctaUrl && (product.purchaseType === "affiliate" || product.purchaseType === "external" || product.purchaseType === "referral") ? (
-                            <a href={product.ctaUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" aria-label={`${isEn ? "Buy" : "Beli"} ${title}`} className="flex-1 min-w-0 vt-btn vt-btn-pink py-2 min-h-[44px] sm:min-h-0 px-2 text-[11px] sm:text-xs font-bold text-white justify-center items-center gap-1.5 cursor-pointer inline-flex whitespace-nowrap">
+                            <a href={product.ctaUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" aria-label={`${isEn ? "Buy" : "Beli"} ${title}`} data-analytics-event="buy_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title} className="flex-1 min-w-0 vt-btn vt-btn-pink py-2 min-h-[44px] sm:min-h-0 px-2 text-[11px] sm:text-xs font-bold text-white justify-center items-center gap-1.5 cursor-pointer inline-flex whitespace-nowrap">
                               <Zap className="h-3.5 w-3.5 shrink-0" />
                               <span className="whitespace-nowrap">{isEn ? "Buy" : "Beli"}</span>
                             </a>
                           ) : (
-                            <button type="button" onClick={() => buyNow(product)} disabled={isOutOfStock} aria-label={`${isEn ? "Buy" : "Beli"} ${title}`} className="flex-1 min-w-0 vt-btn vt-btn-pink py-2 min-h-[44px] sm:min-h-0 px-2 text-[11px] sm:text-xs font-bold text-white justify-center items-center gap-1.5 cursor-pointer disabled:opacity-40 whitespace-nowrap">
+                            <button type="button" onClick={() => buyNow(product)} disabled={isOutOfStock} aria-label={`${isEn ? "Buy" : "Beli"} ${title}`} data-analytics-event="buy_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title} className="flex-1 min-w-0 vt-btn vt-btn-pink py-2 min-h-[44px] sm:min-h-0 px-2 text-[11px] sm:text-xs font-bold text-white justify-center items-center gap-1.5 cursor-pointer disabled:opacity-40 whitespace-nowrap">
                               <Zap className="h-3.5 w-3.5 shrink-0" />
                               <span className="whitespace-nowrap">{isEn ? "Buy" : "Beli"}</span>
                             </button>
@@ -574,7 +574,7 @@ export function ProductsCatalogContent({ products: propProducts, profile }: Prod
                               )}
                             </button>
                           )}
-                          <Link href={productUrl} aria-label={`${isEn ? "View details for" : "Lihat detail"} ${title}`} className="vt-btn vt-btn-chrome px-2 py-2 min-h-[44px] sm:min-h-0 text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1 shrink-0 text-[var(--vt-ink)] whitespace-nowrap">
+                          <Link href={productUrl} aria-label={`${isEn ? "View details for" : "Lihat detail"} ${title}`} data-analytics-event="open_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title} className="vt-btn vt-btn-chrome px-2 py-2 min-h-[44px] sm:min-h-0 text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1 shrink-0 text-[var(--vt-ink)] whitespace-nowrap">
                             <span>{isEn ? "Details" : "Detail"}</span><ArrowUpRight className="h-4 w-4" />
                           </Link>
                         </div>

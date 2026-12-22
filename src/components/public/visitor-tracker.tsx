@@ -91,5 +91,53 @@ export default function VisitorTracker() {
     }
   }, [pathname]);
 
+
+  // Pencatatan klik berarti: Beli toko, CTA/email layanan, klik keluar
+  // artikel, membuka proyek/sertifikat. Server yang menentukan arti klik
+  // (classifyClick) agar aturan tidak dobel di klien.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      try {
+        const anchor = (event.target as HTMLElement | null)?.closest?.("a[href], [data-analytics-event]");
+        if (!anchor) return;
+        const href = anchor.getAttribute("href") || window.location.pathname;
+        if (!href || href.startsWith("#")) return;
+        if (window.location.pathname.startsWith("/admin")) return;
+        if (
+          hasAnalyticsOptOut(
+            window.localStorage.getItem(ANALYTICS_OPTOUT_KEY),
+            document.cookie
+          )
+        ) {
+          return;
+        }
+        const payload = JSON.stringify({
+          sourcePath: window.location.pathname,
+          href,
+          dataEvent: anchor.getAttribute("data-analytics-event") || undefined,
+          dataSection: anchor.getAttribute("data-analytics-section") || undefined,
+          dataItem: anchor.getAttribute("data-analytics-item") || undefined,
+          itemLabel: anchor.getAttribute("data-analytics-label") || undefined,
+        });
+        const blob = new Blob([payload], { type: "application/json" });
+        if (typeof navigator.sendBeacon === "function") {
+          navigator.sendBeacon("/api/analytics-event", blob);
+        } else {
+          fetch("/api/analytics-event", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: payload,
+            keepalive: true,
+            credentials: "omit",
+          }).catch(() => {});
+        }
+      } catch {
+        // Pencatatan tidak boleh mengganggu klik pengunjung.
+      }
+    };
+    document.addEventListener("click", onClick, { capture: true });
+    return () => document.removeEventListener("click", onClick, { capture: true });
+  }, []);
+
   return null;
 }

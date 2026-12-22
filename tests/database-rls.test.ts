@@ -16,6 +16,7 @@ import * as schema from "@/db/schema";
 dotenv.config({ path: ".env.local" });
 
 const EXPECTED_TABLES = [
+  "analytics_events",
   "articles",
   "audit_logs",
   "certificates",
@@ -32,11 +33,12 @@ const EXPECTED_TABLES = [
   "visitor_hits",
 ] as const;
 
-const MIGRATION_0013_TABLES = EXPECTED_TABLES.filter((t) => t !== "certificates");
+const MIGRATION_0013_TABLES = EXPECTED_TABLES.filter((t) => t !== "certificates" && t !== "analytics_events");
 
 describe("Database RLS Schema Definitions (Offline Gate)", () => {
-  it("seluruh 14 tabel di schema.ts memiliki Symbol(drizzle:EnableRLS)", () => {
+  it("seluruh 15 tabel di schema.ts memiliki Symbol(drizzle:EnableRLS)", () => {
     const tableKeys = [
+      "analyticsEvents",
       "articles",
       "auditLogs",
       "certificates",
@@ -91,6 +93,15 @@ describe("Database RLS Schema Definitions (Offline Gate)", () => {
     expect(
       content0014.includes("REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon, authenticated;"),
       "Migrasi 0014 harus mencabut hak akses tabel publik dari anon dan authenticated"
+    ).toBe(true);
+
+    const content0015 = readFileSync(
+      path.resolve(process.cwd(), "drizzle", "0015_analytics_events.sql"),
+      "utf8"
+    );
+    expect(
+      content0015.includes('ALTER TABLE "analytics_events" ENABLE ROW LEVEL SECURITY;'),
+      'Migrasi 0015 harus mengaktifkan RLS untuk tabel "analytics_events"'
     ).toBe(true);
   });
 });
