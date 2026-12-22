@@ -781,6 +781,15 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related" | "
       { href: "/integrasi-ai", labelId: "Integrasi AI & Bot Otomasi", labelEn: "AI Integration & Automation Bots", descId: "Tambahkan asisten AI dan otomasi ke aplikasi Anda.", descEn: "Add AI assistants and automation to your app." },
       { href: "/proyek/aryamarket", labelId: "Proyek AryaMarket", labelEn: "AryaMarket project", descId: "Demo toko fashion dengan katalog, checkout, dan konsol admin yang bisa dicoba langsung.", descEn: "A fashion store demo with catalogue, checkout, and an admin console you can try live." },
     ],
+    contextualLink: {
+      href: "/proyek/agency-hub",
+      beforeId: "Contoh paling dekatnya bukan mockup: ",
+      anchorId: "Agency Hub, portal klien yang saya pakai sendiri",
+      afterId: " untuk menerima permintaan proyek, menyusun proposal, dan menjalankan pekerjaan sampai dokumen serah terima — pola yang sama bisa disesuaikan dengan proses bisnis Anda.",
+      beforeEn: "The closest example is not a mockup: ",
+      anchorEn: "Agency Hub, the client portal I use myself",
+      afterEn: " to take project requests, prepare proposals, and run work through to the handover documents — the same pattern can be adapted to your business process.",
+    },
   },
   "pembuatan-website": {
     process: [
@@ -807,6 +816,15 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related" | "
       { href: "/keamanan-siber-umkm", labelId: "Keamanan Siber untuk UMKM", labelEn: "Cybersecurity for SMEs", descId: "Monitoring ramping plus audit dan awareness untuk usaha kecil.", descEn: "Lean monitoring plus audit and awareness for small businesses." },
       { href: "/artikel/linux-server-hardening-untuk-developer", labelId: "Artikel: Linux Server Hardening", labelEn: "Article: Linux Server Hardening", descId: "Checklist hardening server dari pengalaman praktik.", descEn: "A server-hardening checklist from hands-on practice." },
     ],
+    contextualLink: {
+      href: "/artikel/wazuh-vs-splunk-soc-kecil-indonesia",
+      beforeId: "Kalau pertanyaan awalnya justru memilih alat, saya bedah jujur di ",
+      anchorId: "perbandingan Wazuh dan Splunk untuk SOC kecil di Indonesia",
+      afterId: ": kapan open source sudah cukup, dan kapan lisensi berbayar memang layak dibayar.",
+      beforeEn: "If the first question is really which tool to pick, I break it down honestly in ",
+      anchorEn: "the Wazuh vs Splunk comparison for a small Indonesian SOC",
+      afterEn: ": when open source is enough, and when a paid licence is genuinely worth it.",
+    },
   },
   "pelatihan-prompt-engineering": {
     process: [

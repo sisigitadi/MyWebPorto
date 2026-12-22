@@ -4,6 +4,12 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: RSS Terbaru Dulu dan Tautan Kontekstual Klaster Penemuan
+
+- `/feed.xml` sebelumnya memotong 20 item dari urutan katalog `getArticles()` tanpa mengurutkan tanggal, jadi feed berisi artikel lama (terbaru tampil Oct 2026) dan artikel RAG/AI Agent/evaluasi LLM terbaru tidak masuk. Kini artikel terbit diurutkan menurun berdasarkan `publishAt || createdAt` sebelum dipotong 20 (`src/lib/feed-articles.ts`), `pubDate` memakai tanggal terbit yang sama, dan `lastBuildDate` dari `updatedAt`/publish terbaru. Autodiscovery RSS di metadata layout tetap.
+- Empat tautan kontekstual aditif (ID+EN, anchor bervariasi, tanpa slug/URL baru): artikel evaluasi LLM dan artikel prompt engineering kerja kantor menaut proyek Glosarium AI dari penyebutan glosarium yang sudah ada di isi; layanan pembuatan web app menaut proyek Agency Hub sebagai bukti portal klien yang dipakai sendiri; layanan konsultan Wazuh SIEM menaut artikel Wazuh vs Splunk. VoiceLab dan Job Hunter Pro sengaja tidak dipaksa karena tidak ada sumber relevan alami di kode.
+- Teruji `tests/feed-rss.test.ts` (urutan terbaru-dulu, publishAt menang, draft/terjadwal dibuang, artikel RAG 22 Des item pertama, autodiscovery) dan `tests/internal-links.test.ts` (empat tautan baru ID/EN).
+
 ### Added: Pencatatan Klik & Minat per Bagian di Admin Analytics
 
 - `/admin/analytics` kini punya bagian "Klik & Minat per Bagian" sebagai bahan review dan revisi: klik Beli toko per produk (termasuk dari katalog dan homepage), CTA/email/Agency per layanan, klik keluar artikel ke layanan/toko, dan membuka proyek/sertifikat. Digabung tayangan per item dari `visitor_hits`, rasio klik per 100 tayangan, klik Beli terakhir dengan tanggal dan halaman asal, serta filter periode yang sama dengan analitik kunjungan.
