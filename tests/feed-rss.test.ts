@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -104,5 +104,38 @@ describe("selectFeedArticles (RSS terbaru dulu)", () => {
     expect(route).not.toContain(".slice(0, 20)");
     const layout = read("src/app/layout.tsx");
     expect(layout).toContain('"application/rss+xml": `${appUrl}/feed.xml`');
+  });
+
+  it("tidak ada halaman publik yang menimpa alternates tanpa RSS autodiscovery", () => {
+    // Regresi 22 Des 2026: alternates halaman menimpa milik layout
+    // sepenuhnya (tanpa merge). Homepage menulis alternates manual dan
+    // localeAlternates() hanya membawa canonical, sehingga link RSS hilang
+    // dari HTML live walau layout memasangnya. Setiap alternates di
+    // halaman publik harus lewat localeAlternates() (yang membawa types
+    // rss) atau menyebut application/rss+xml sendiri.
+    const publicDir = join(process.cwd(), "src/app/(public)");
+    const files = readdirSync(publicDir, { recursive: true })
+      .map(String)
+      .filter((f) => f.endsWith("page.tsx"));
+    expect(files.length).toBeGreaterThan(10);
+    for (const file of files) {
+      const src = readFileSync(join(publicDir, file), "utf8");
+      for (const match of src.matchAll(/alternates:\s*([^\n]+)/g)) {
+        const rhs = match[1];
+        expect(
+          rhs.includes("localeAlternates(") ||
+            rhs.includes("application/rss+xml"),
+          `${file}: alternates tanpa RSS autodiscovery: ${rhs}`
+        ).toBe(true);
+      }
+    }
+    // Layanan memakai buildLandingMetadata → localeAlternates.
+    expect(read("src/lib/landing-page-seo.ts")).toContain(
+      "alternates: localeAlternates(pageUrl)"
+    );
+    // Helper pusatnya sendiri wajib membawa types rss.
+    expect(read("src/lib/seo.ts")).toContain(
+      'types: { "application/rss+xml": `${origin}/feed.xml` }'
+    );
   });
 });

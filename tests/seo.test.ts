@@ -245,12 +245,20 @@ describe("formatSeoTitle (optimasi batas panjang title SEO)", () => {
 });
 
 describe("localeAlternates (kebersihan kanonikal dari query dan fragment)", () => {
+  // Regresi 22 Des 2026: alternates per-halaman menimpa milik layout
+  // sepenuhnya, jadi helper ini wajib membawa RSS autodiscovery — kalau
+  // hanya canonical, <link rel="alternate" type="application/rss+xml">
+  // hilang dari head homepage, /artikel, detail artikel, dan layanan.
+  const rss = { types: { "application/rss+xml": "https://sigitadi.id/feed.xml" } };
+
   it("membersihkan query parameter ?lang=id dan ?lang=en", () => {
     expect(localeAlternates("https://sigitadi.id/?lang=id")).toEqual({
       canonical: "https://sigitadi.id/",
+      ...rss,
     });
     expect(localeAlternates("https://sigitadi.id/artikel/tips?lang=en")).toEqual({
       canonical: "https://sigitadi.id/artikel/tips",
+      ...rss,
     });
   });
 
@@ -261,13 +269,28 @@ describe("localeAlternates (kebersihan kanonikal dari query dan fragment)", () =
       )
     ).toEqual({
       canonical: "https://sigitadi.id/",
+      ...rss,
     });
   });
 
   it("membersihkan anchor fragment", () => {
     expect(localeAlternates("https://sigitadi.id/#kontak")).toEqual({
       canonical: "https://sigitadi.id/",
+      ...rss,
     });
+  });
+
+  it("selalu membawa RSS autodiscovery ke /feed.xml origin kanonik", () => {
+    for (const url of [
+      "https://sigitadi.id",
+      "https://sigitadi.id/artikel",
+      "https://sigitadi.id/artikel/kenapa-rag-tetap-salah-jawab-padahal-dokumen-ada",
+      "https://sigitadi.id/ai-trainer",
+    ]) {
+      expect(localeAlternates(url).types).toEqual({
+        "application/rss+xml": "https://sigitadi.id/feed.xml",
+      });
+    }
   });
 });
 
