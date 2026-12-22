@@ -186,3 +186,36 @@ describe("tautan kontekstual klaster penemuan (22 Des 2026)", () => {
     expect(wazuh.contextualLink?.anchorEn.length).toBeGreaterThan(0);
   });
 });
+
+/**
+ * Sprint penemuan 22 Des 2026 malam: produk toko yang baru ditemukan
+ * Google lewat sitemap (StoryFrame, TautinAja, BioQu) mendapat tautan
+ * kontekstual dari artikel klaster jualan, dan halaman konsultan Wazuh
+ * menjawab query peluang "contoh dashboard monitoring" secara konkret.
+ */
+describe("tautan klaster toko + contoh dashboard monitoring", () => {
+  it("artikel AI agent menaut tiga produk toko ID dan EN", () => {
+    const agent = article("ai-agent-untuk-digital-entrepreneur");
+    for (const href of [
+      "/toko/storyframe-ai-video-narasi",
+      "/toko/tautinaja-platform-toko-online",
+      "/toko/bioqu-biolink-toko-online",
+    ]) {
+      expect(agent.content).toContain(`](${href})`);
+      expect(agent.contentEn ?? "").toContain(`](${href})`);
+    }
+  });
+
+  it("halaman konsultan Wazuh memuat contoh dashboard monitoring", () => {
+    const wazuh = LANDING_PAGES.find((p) => p.slug === "konsultan-wazuh-siem")!;
+    expect(wazuh.metaDescription).toContain("contoh dashboard monitoring");
+    expect(
+      wazuh.topics.some((t) => t.descId.includes("Contoh dashboard monitoring"))
+    ).toBe(true);
+    expect(
+      wazuh.faq.some((f) =>
+        f.questionId.startsWith("Contoh dashboard monitoring Wazuh")
+      )
+    ).toBe(true);
+  });
+});
