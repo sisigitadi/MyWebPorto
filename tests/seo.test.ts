@@ -43,10 +43,19 @@ describe("buildLlmsTxt", () => {
       services: [],
       projects: [],
       articles: [],
-      products: [{ title: "Jasa Audit Web", slug: "audit-web", summary: "Audit keamanan." }],
+      products: [
+        {
+          title: "Jasa Audit Web",
+          slug: "audit-web",
+          summary: "Audit keamanan.",
+          price: "Rp97.000 sekali bayar",
+        },
+      ],
     });
     expect(out).toContain("## Toko");
+    expect(out).toContain("[Toko](https://sigitadi.id/toko)");
     expect(out).toContain("[Jasa Audit Web](https://sigitadi.id/toko/audit-web)");
+    expect(out).toContain("Rp97.000 sekali bayar. Audit keamanan.");
   });
 
   it("memuat semua produk toko di llms.txt tanpa batas 20", () => {
@@ -65,6 +74,21 @@ describe("buildLlmsTxt", () => {
     });
     expect(out.match(/\/toko\/produk-\d+/g)?.length).toBe(25);
     expect(out).toContain("[Produk 24](https://sigitadi.id/toko/produk-24)");
+  });
+
+  it("memotong ringkasan llms.txt di batas kata, bukan di tengah kata", () => {
+    const longSummary = Array.from({ length: 80 }, () => "platform").join(" ");
+    const out = buildLlmsTxt({
+      baseUrl: "https://sigitadi.id",
+      profile: { name: "Sigit Adi", headline: "AI Engineer", bio: "Membangun web.", skills: [] },
+      services: [],
+      projects: [],
+      articles: [],
+      products: [{ title: "Produk", slug: "produk", summary: longSummary, price: "Rp119.000 sekali bayar" }],
+    });
+    const line = out.split("\n").find((l) => l.includes("/toko/produk")) ?? "";
+    expect(line).toContain("Rp119.000 sekali bayar.");
+    expect(line.endsWith("platform…")).toBe(true);
   });
 
   it("tidak menampilkan section toko bila tidak ada produk", () => {

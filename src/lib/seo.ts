@@ -6,6 +6,7 @@ export interface LlmsEntry {
   title: string;
   slug: string;
   summary?: string | null;
+  price?: string | null;
 }
 
 export interface LlmsProfile {
@@ -53,8 +54,16 @@ export function buildLlmsTxt(input: {
   education?: LlmsEducationEntry[];
 }): string {
   const { baseUrl, profile, projects, articles, products, certificates, experience, education } = input;
-  const cleanSummary = (s?: string | null) =>
-    s ? s.replace(/\s+/g, " ").trim().slice(0, 240) : "";
+  // Potong di batas kata + elipsis: ringkasan panjang (deskripsi produk)
+  // tidak boleh berakhir di tengah kata di llms.txt.
+  const cleanSummary = (s?: string | null) => {
+    if (!s) return "";
+    const flat = s.replace(/\s+/g, " ").trim();
+    if (flat.length <= 240) return flat;
+    const cut = flat.slice(0, 240);
+    const lastSpace = cut.lastIndexOf(" ");
+    return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
+  };
   const lines: string[] = [
     `# ${normalizeDisplayName(profile.name)}`,
     "",
@@ -135,11 +144,14 @@ export function buildLlmsTxt(input: {
       ? [
           "## Toko",
           "",
+          `- [Toko](${baseUrl}/toko): Katalog produk rekomendasi afiliasi (belum diuji sendiri); tombol beli membuka toko online partner.`,
           // Semua produk tayang dimuat (tanpa batas 20) agar produk afiliasi
           // berikutnya tidak hilang dari llms.txt saat katalog membesar.
+          // Harga ditulis sebelum ringkasan agar tidak ikut terpotong.
           ...products.map((p) => {
               const sum = cleanSummary(p.summary);
-              return `- [${p.title}](${baseUrl}/toko/${p.slug})${sum ? `: ${sum}` : ""}`;
+              const detail = [p.price?.trim(), sum].filter(Boolean).join(". ");
+              return `- [${p.title}](${baseUrl}/toko/${p.slug})${detail ? `: ${detail}` : ""}`;
             }),
         ]
       : []),

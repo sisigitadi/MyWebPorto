@@ -404,7 +404,8 @@ export const CODE_PRODUCTS: ProductData[] = [
     category: "AI Tools",
     stock: null,
     gallery: [],
-    thumbnailUrl: "https://affiliateaja.biz.id/storyframe-ai/storyframe-mockup.png",
+    thumbnailUrl:
+      "https://affiliateaja.com/wp-content/uploads/2026/04/3d-mock-up-storyframe-ai.png",
     ctaUrl: "https://member.affiliateaja.com/aff/70741/14220/",
     purchaseType: "affiliate",
     customButtonLabel: "Beli",
