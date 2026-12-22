@@ -531,7 +531,7 @@ export const CODE_PRODUCTS: ProductData[] = [
     category: "Website",
     stock: null,
     gallery: [],
-    thumbnailUrl: "https://affiliateaja.com/wp-content/uploads/2026/05/BioQu-Box-3D-Mockup.webp",
+    thumbnailUrl: "https://sigitadi.id/images/products/bioqu-biolink-toko-online.svg",
     ctaUrl: "https://member.affiliateaja.com/aff/70741/552/",
     purchaseType: "affiliate",
     customButtonLabel: "Beli",
@@ -540,8 +540,8 @@ export const CODE_PRODUCTS: ProductData[] = [
       headlineEn: "BioQu: Bio Links, Promo Pages, and a Simple Online Store from Your Phone",
       metaTitle: "BioQu — Biolink dan Toko Online Sederhana untuk UMKM",
       metaDescription: "BioQu membantu UMKM membuat biolink, halaman promosi, katalog, dan toko online sederhana berbasis WhatsApp dari HP, tanpa coding.",
-      imageAlt: "Kemasan BioQu, aplikasi biolink halaman promosi dan toko online sederhana",
-      imageAltEn: "BioQu packaging, bio link promo page and simple online store app",
+      imageAlt: "Logo BioQu, aplikasi biolink halaman promosi dan toko online sederhana",
+      imageAltEn: "BioQu logo, bio link promo page and simple online store app",
       intro: [
         "Calon pembeli biasanya datang dari tautan yang pendek: bio Instagram, status WhatsApp, atau link yang dibagikan di grup. Kalau tautan itu membuka halaman yang rapi berisi produk, harga, dan tombol order, percakapan jualan jadi lebih mudah dimulai. BioQu dibuat untuk kebutuhan itu: aplikasi berbasis web untuk membuat link bio, halaman promosi, katalog sederhana, halaman affiliate, dan toko online berbasis WhatsApp, semuanya bisa dikelola dari HP.",
         "Model langganannya perlu dibaca sejak awal. Paket 3 bulan Rp47.000 cocok untuk mencoba, 6 bulan Rp69.000 untuk yang sudah rutin promosi, dan 1 tahun Rp119.000 yang ditampilkan di halaman ini. Selama langganan aktif Anda bisa membuat banyak halaman dan melihat statistik kunjungannya. Kalau nanti butuh domain sendiri, ongkir otomatis, atau sistem toko yang lebih lengkap, itu tanda kebutuhan Anda sudah naik kelas ke website custom."
