@@ -4,6 +4,12 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Tautan Klaster Produk Toko Baru + Contoh Dashboard Monitoring Wazuh
+
+- Artikel AI Agent untuk Digital Entrepreneur kini menaut kontekstual (ID+EN) tiga produk toko yang baru ditemukan Google lewat sitemap: StoryFrame AI, TautinAja, dan BioQu, dengan catatan jujur alat bantu bukan jaminan penjualan.
+- Halaman konsultan Wazuh SIEM diperkuat menjawab query peluang GSC "wazuh siem" dan "contoh dashboard monitoring": meta description menyebut contoh dashboard monitoring SOC, topik implementasi merinci panel dashboard yang biasa disusun, dan FAQ baru menjelaskan isi dashboard serta tiga pertanyaan yang harus dijawabnya. Tanpa janji ranking, URL tidak berubah.
+- Teruji `tests/internal-links.test.ts` (tiga tautan toko ID/EN + contoh dashboard di meta/topik/FAQ).
+
 ### Fixed: RSS Autodiscovery Tampil di Head Semua Halaman Publik
 
 - `<link rel="alternate" type="application/rss+xml" href="https://sigitadi.id/feed.xml">` sebelumnya hilang dari HTML live homepage, `/artikel`, detail artikel, dan halaman layanan: `alternates` per-halaman menimpa milik layout sepenuhnya (tanpa merge), homepage menulis alternates manual, dan `localeAlternates()` hanya mengembalikan canonical. Kini helper pusat itu selalu membawa `types: application/rss+xml` ke `/feed.xml` origin kanonik, dan homepage memakainya — tanpa mengubah URL atau konten.
