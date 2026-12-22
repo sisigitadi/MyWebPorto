@@ -388,6 +388,40 @@ export const visitorHits = pgTable(
 export type VisitorHit = typeof visitorHits.$inferSelect;
 export type NewVisitorHit = typeof visitorHits.$inferInsert;
 
+/** Peristiwa klik (Beli toko, CTA layanan, klik keluar artikel, buka proyek/sertifikat) */
+export const analyticsEvents = pgTable(
+  "analytics_events",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    eventType: text("event_type").notNull(),
+    section: text("section").notNull(),
+    itemSlug: text("item_slug"),
+    itemLabel: text("item_label"),
+    sourcePath: text("source_path").notNull(),
+    target: text("target"),
+    visitorClass: text("visitor_class").notNull().default("unknown"),
+    ipHash: text("ip_hash").notNull(),
+    userAgent: text("user_agent"),
+    asn: text("asn"),
+    network: text("network"),
+    country: text("country"),
+    city: text("city"),
+    isBot: boolean("is_bot").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("analytics_events_created_at_idx").on(table.createdAt),
+    index("analytics_events_section_item_idx").on(table.section, table.itemSlug),
+  ]
+).enableRLS();
+
+export type AnalyticsEvent = typeof analyticsEvents.$inferSelect;
+export type NewAnalyticsEvent = typeof analyticsEvents.$inferInsert;
+
 export type Setting = typeof settings.$inferSelect;
 export type NewSetting = typeof settings.$inferInsert;
 

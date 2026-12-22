@@ -289,7 +289,7 @@ export function ProductDetailContent({
                         href={product.ctaUrl}
                         target="_blank"
                         rel="noopener noreferrer nofollow sponsored"
-                        aria-label={`${isEn ? "Buy" : "Beli"} ${title}`}
+                        aria-label={`${isEn ? "Buy" : "Beli"} ${title}`} data-analytics-event="buy_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title}
                         className="vt-btn vt-btn-pink w-full justify-center items-center gap-2 py-3 px-4 text-xs font-bold font-mono text-white hover:brightness-110 cursor-pointer shadow-md flex whitespace-nowrap"
                       >
                         <ExternalLink className="h-4 w-4 shrink-0" />
@@ -308,7 +308,7 @@ export function ProductDetailContent({
                         <ArrowUpRight className="h-4 w-4" />
                       </a>
                     )}
-                    <a href="#deskripsi-produk" aria-label={`${isEn ? "View details for" : "Lihat detail"} ${title}`} className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2.5 px-4 text-xs font-bold font-mono text-[var(--vt-ink)] cursor-pointer flex min-h-[44px] sm:min-h-[36px]">
+                    <a href="#deskripsi-produk" aria-label={`${isEn ? "View details for" : "Lihat detail"} ${title}`} data-analytics-event="open_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title} className="vt-btn vt-btn-chrome w-full justify-center items-center gap-2 py-2.5 px-4 text-xs font-bold font-mono text-[var(--vt-ink)] cursor-pointer flex min-h-[44px] sm:min-h-[36px]">
                       <span>{isEn ? "Details" : "Detail"}</span>
                     </a>
                   </>
@@ -579,7 +579,7 @@ export function ProductDetailContent({
               href={product.ctaUrl}
               target="_blank"
               rel="noopener noreferrer nofollow sponsored"
-              aria-label={`${isEn ? "Buy" : "Beli"} ${title}`}
+              aria-label={`${isEn ? "Buy" : "Beli"} ${title}`} data-analytics-event="buy_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title}
               className="vt-btn vt-btn-pink min-h-[44px] px-3.5 text-xs font-bold font-mono text-white flex items-center gap-1.5 cursor-pointer shadow-md whitespace-nowrap shrink-0"
             >
               <span className="whitespace-nowrap">
@@ -639,7 +639,7 @@ export function ProductDetailContent({
                 type="button"
                 disabled={isOutOfStock}
                 onClick={() => buyNow(product)}
-                aria-label={`${isEn ? "Buy" : "Beli"} ${title}`}
+                aria-label={`${isEn ? "Buy" : "Beli"} ${title}`} data-analytics-event="buy_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title}
                 className="vt-btn vt-btn-pink min-h-[44px] px-3.5 text-xs font-bold font-mono text-white flex items-center gap-1.5 cursor-pointer shadow-md disabled:opacity-50"
               >
                 <Zap className="h-3.5 w-3.5" />
