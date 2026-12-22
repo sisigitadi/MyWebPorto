@@ -4,6 +4,12 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added: Artikel RAG Tetap Salah Jawab Padahal Dokumennya Ada
+
+- Artikel terkurasi baru 22 Des 2026 (`kenapa-rag-tetap-salah-jawab-padahal-dokumen-ada`, order 116, ID ±1.090 kata + EN) membedah lapisan kegagalan RAG: retrieval mengambil chunk mirip tapi salah, chunking memotong tabel/syarat, dokumen basi/bertentangan, model menyimpulkan sendiri, dan hak akses dokumen bocor — lengkap tabel gejala→lapisan→pemeriksaan pertama dan cara membuktikan perbaikan dengan set uji tetap. Sudut diagnosis ini sengaja dibedakan dari artikel integrasi RAG 15 Des agar tidak kanibalisasi.
+- Tautan kontekstual dua arah: artikel baru menaut artikel RAG lama, proyek Glosarium AI, `/integrasi-ai`, `/jasa-evaluasi-llm`, dan Agency Hub `?layanan=integrasi-ai` (email saja, tanpa WhatsApp); artikel RAG lama dan evaluasi LLM menaut balik, ID dan EN. CTA akhir artikel dipetakan eksplisit ke integrasi AI agar tag chatbot tidak membajak ke chatbot WhatsApp.
+- Cover retro-OS lokal 1200×630 di `public/artikel/kenapa-rag-tetap-salah-jawab-padahal-dokumen-ada.svg`. Teruji `tests/internal-links.test.ts` (tautan dua arah ID/EN, tanpa WhatsApp) dan `tests/code-articles.test.ts`.
+
 ### Fixed: Tautan Demo SCOPS dan A.R.Y.A. Sesuai Demo Terverifikasi
 
 - Demo SCOPS dan A.R.Y.A. diverifikasi langsung 20 Des 2026 malam. `demoUrl` SCOPS kini `https://socops.sigitadi.id/#/demo` (sebelumnya demo lama `sisigitadi.github.io/scops`), terbuka sebagai pengguna demo tanpa login; deskripsi ID/EN menyebut ruang yang terbukti ada (dashboard Pusat Komando Operasional, register notifikasi, ruang kerja triage, matriks MITRE ATT&CK, pusat laporan, false positive, otomasi SOAR, log forensik) dengan catatan jujur angka dashboard adalah data contoh dan halaman MITRE menampilkan 0 alert terpetakan.

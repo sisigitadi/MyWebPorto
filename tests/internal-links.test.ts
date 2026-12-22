@@ -115,3 +115,32 @@ describe("tautan kontekstual ke lima URL crawled-not-indexed", () => {
     );
   });
 });
+
+describe("tautan dua arah artikel RAG salah jawab (22 Des 2026)", () => {
+  const target = "/artikel/kenapa-rag-tetap-salah-jawab-padahal-dokumen-ada";
+  it("artikel baru menaut ke RAG lama, glosarium, integrasi, dan evaluasi", () => {
+    const source = article("kenapa-rag-tetap-salah-jawab-padahal-dokumen-ada");
+    for (const href of [
+      "/artikel/integrasi-ai-rag-ke-aplikasi-bisnis",
+      "/proyek/glosarium-ai-ml-data",
+      "/integrasi-ai",
+      "/jasa-evaluasi-llm",
+      "https://agency.sigitadi.id/?layanan=integrasi-ai",
+    ]) {
+      expect(source.content).toContain(`](${href})`);
+      expect(source.contentEn ?? "").toContain(`](${href})`);
+    }
+    expect(source.content).toContain("x@sigitadi.id");
+    expect(source.content).not.toMatch(/wa\.me|whatsapp\.com\/send/i);
+  });
+  it("artikel RAG lama dan evaluasi LLM menaut balik, ID dan EN", () => {
+    for (const slug of [
+      "integrasi-ai-rag-ke-aplikasi-bisnis",
+      "evaluasi-llm-bahasa-indonesia-cara-menilai-jawaban-ai",
+    ]) {
+      const source = article(slug);
+      expect(source.content).toContain(`](${target})`);
+      expect(source.contentEn ?? "").toContain(`](${target})`);
+    }
+  });
+});
