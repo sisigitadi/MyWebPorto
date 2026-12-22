@@ -144,3 +144,45 @@ describe("tautan dua arah artikel RAG salah jawab (22 Des 2026)", () => {
     }
   });
 });
+
+describe("tautan kontekstual klaster penemuan (22 Des 2026)", () => {
+  it("artikel evaluasi LLM dan prompt kantor menaut Glosarium AI, ID dan EN", () => {
+    const evaluasi = article(
+      "evaluasi-llm-bahasa-indonesia-cara-menilai-jawaban-ai"
+    );
+    expect(evaluasi.content).toContain(
+      "[Glosarium AI yang saya susun](/proyek/glosarium-ai-ml-data)"
+    );
+    expect(evaluasi.contentEn ?? "").toContain(
+      "[my AI glossary](/proyek/glosarium-ai-ml-data)"
+    );
+
+    const prompt = article("prompt-engineering-untuk-kerja-kantor");
+    expect(prompt.content).toContain(
+      "[Glosarium AI dengan 1.410 entri](/proyek/glosarium-ai-ml-data)"
+    );
+    expect(prompt.contentEn ?? "").toContain(
+      "[a 1,410-entry AI glossary](/proyek/glosarium-ai-ml-data)"
+    );
+  });
+
+  it("layanan pembuatan web app menaut bukti Agency Hub", () => {
+    const webApp = LANDING_PAGES.find((p) => p.slug === "pembuatan-web-app")!;
+    expect(webApp.contextualLink?.href).toBe("/proyek/agency-hub");
+    expect(webApp.contextualLink?.anchorId).toBe(
+      "Agency Hub, portal klien yang saya pakai sendiri"
+    );
+    expect(webApp.contextualLink?.anchorEn.length).toBeGreaterThan(0);
+  });
+
+  it("layanan konsultan Wazuh menaut artikel Wazuh vs Splunk", () => {
+    const wazuh = LANDING_PAGES.find((p) => p.slug === "konsultan-wazuh-siem")!;
+    expect(wazuh.contextualLink?.href).toBe(
+      "/artikel/wazuh-vs-splunk-soc-kecil-indonesia"
+    );
+    expect(wazuh.contextualLink?.anchorId).toBe(
+      "perbandingan Wazuh dan Splunk untuk SOC kecil di Indonesia"
+    );
+    expect(wazuh.contextualLink?.anchorEn.length).toBeGreaterThan(0);
+  });
+});

@@ -4,6 +4,11 @@ export const dynamic = "force-dynamic";
 
 import { getArticles } from "@/lib/actions";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
+import {
+  feedArticleDate,
+  feedLastBuildDate,
+  selectFeedArticles,
+} from "@/lib/feed-articles";
 
 function stripMarkdownToText(md: string): string {
   return (md || "")
@@ -31,21 +36,21 @@ export async function GET() {
 
   let articles: Awaited<ReturnType<typeof getArticles>> = [];
   try {
-    articles = (await getArticles()).filter((a) => a.published).slice(0, 20);
+    // Urut terbaru dulu (publishAt || createdAt) SEBELUM slice 20:
+    // getArticles() berurutan katalog, bukan urutan terbit.
+    articles = selectFeedArticles(await getArticles(), 20);
   } catch {
     articles = [];
   }
 
-  const latestTs = articles.reduce((max, a) => {
-    const t = new Date(a.updatedAt || a.createdAt || 0).getTime();
-    return Number.isFinite(t) && t > max ? t : max;
-  }, 0);
-  const lastBuildDate = new Date(latestTs || "2026-01-01T00:00:00Z").toUTCString();
+  const lastBuildDate = feedLastBuildDate(articles).toUTCString();
 
   const items = articles
     .map((a) => {
       const url = `${baseUrl}/artikel/${a.slug}`;
-      const pubDate = new Date(a.createdAt || "2026-01-01T00:00:00Z").toUTCString();
+      const pubDate = (
+        feedArticleDate(a) ?? new Date("2026-01-01T00:00:00Z")
+      ).toUTCString();
       const desc = (a.summary && a.summary.trim()) || stripMarkdownToText(a.content).slice(0, 240);
       return [
         "    <item>",
