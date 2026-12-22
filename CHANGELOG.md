@@ -4,6 +4,11 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: RSS Autodiscovery Tampil di Head Semua Halaman Publik
+
+- `<link rel="alternate" type="application/rss+xml" href="https://sigitadi.id/feed.xml">` sebelumnya hilang dari HTML live homepage, `/artikel`, detail artikel, dan halaman layanan: `alternates` per-halaman menimpa milik layout sepenuhnya (tanpa merge), homepage menulis alternates manual, dan `localeAlternates()` hanya mengembalikan canonical. Kini helper pusat itu selalu membawa `types: application/rss+xml` ke `/feed.xml` origin kanonik, dan homepage memakainya — tanpa mengubah URL atau konten.
+- Teruji `tests/seo.test.ts` (localeAlternates selalu membawa RSS) dan `tests/feed-rss.test.ts` (tidak ada halaman publik yang menimpa alternates tanpa RSS).
+
 ### Fixed: RSS Terbaru Dulu dan Tautan Kontekstual Klaster Penemuan
 
 - `/feed.xml` sebelumnya memotong 20 item dari urutan katalog `getArticles()` tanpa mengurutkan tanggal, jadi feed berisi artikel lama (terbaru tampil Oct 2026) dan artikel RAG/AI Agent/evaluasi LLM terbaru tidak masuk. Kini artikel terbit diurutkan menurun berdasarkan `publishAt || createdAt` sebelum dipotong 20 (`src/lib/feed-articles.ts`), `pubDate` memakai tanggal terbit yang sama, dan `lastBuildDate` dari `updatedAt`/publish terbaru. Autodiscovery RSS di metadata layout tetap.

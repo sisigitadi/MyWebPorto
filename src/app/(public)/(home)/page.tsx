@@ -15,6 +15,7 @@ import { resolveOSApps } from "@/lib/os-apps-config";
 import { getProductSlug } from "@/lib/product-link";
 import { draftMode } from "next/headers";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
+import { localeAlternates } from "@/lib/seo";
 import { isPublished } from "@/lib/public-catalog";
 
 // Dinamis per request (seperti halaman daftar /sertifikat, /proyek,
@@ -30,14 +31,13 @@ export const dynamic = "force-dynamic";
 // Kanonik root: URL bersih tanpa query. Varian "?lang=" sengaja tidak
 // diiklankan lagi (i18n 100% client-side → HTML-nya identik dengan kanonik;
 // Google menandainya "Crawled - currently not indexed"). Lihat
-// localeAlternates() di src/lib/seo.ts.
+// localeAlternates() di src/lib/seo.ts — helper itu juga membawa RSS
+// autodiscovery, karena alternates halaman menimpa milik layout sepenuhnya.
 export const metadata = {
   title: {
     absolute: "Sigit Adi Irianto — Artificial Intelligence & Cybersecurity",
   },
-  alternates: {
-    canonical: canonicalBaseUrl(),
-  },
+  alternates: localeAlternates(canonicalBaseUrl()),
 };
 
 export default async function HomePage() {

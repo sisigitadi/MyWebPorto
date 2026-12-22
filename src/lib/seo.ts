@@ -176,10 +176,28 @@ import { getProfile } from "@/lib/actions";
  * bahasa client-side (lihat src/lib/i18n.tsx). Helper ini tetap dipanggil
  * eksplisit per-halaman karena alternates di halaman menimpa milik layout
  * sepenuhnya (tidak ada merge) — tanpa ini kanonik hilang di /proyek & /artikel.
+ *
+ * Konsekuensi yang sama berlaku untuk RSS autodiscovery: `types` di layout
+ * ikut tertimpa begitu halaman menulis alternates-nya sendiri, jadi helper
+ * ini WAJIB ikut membawa `application/rss+xml` → /feed.xml. Regresi 22 Des
+ * 2026: helper hanya mengembalikan canonical, sehingga <link rel="alternate"
+ * type="application/rss+xml"> hilang dari HTML live homepage, /artikel,
+ * detail artikel, dan halaman layanan padahal layout sudah memasangnya.
  */
-export function localeAlternates(canonicalUrl: string): { canonical: string } {
+export function localeAlternates(canonicalUrl: string): {
+  canonical: string;
+  types: { "application/rss+xml": string };
+} {
+  const canonical = canonicalUrl.replace(/[?#].*$/, "");
+  let origin: string;
+  try {
+    origin = new URL(canonical).origin;
+  } catch {
+    origin = canonicalBaseUrl();
+  }
   return {
-    canonical: canonicalUrl.replace(/[?#].*$/, ""),
+    canonical,
+    types: { "application/rss+xml": `${origin}/feed.xml` },
   };
 }
 
@@ -342,7 +360,7 @@ export async function generateDynamicMetadata(): Promise<Metadata> {
     authors: [{ name: displayName, url: appUrl }],
     creator: displayName,
     publisher: displayName,
-    alternates: { ...localeAlternates(appUrl), types: { "application/rss+xml": `${appUrl}/feed.xml` } },
+    alternates: localeAlternates(appUrl),
     openGraph: {
       type: "website",
       // Locale default situs ini id_ID (domain .id dan rute kanonik Bahasa Indonesia).
