@@ -17,8 +17,7 @@ dotenv.config({ path: ".env.local" });
 
 const EXPECTED_TABLES = [
   "analytics_events",
-  "analyticsEvents",
-      "articles",
+  "articles",
   "audit_logs",
   "certificates",
   "customers",
@@ -39,6 +38,7 @@ const MIGRATION_0013_TABLES = EXPECTED_TABLES.filter((t) => t !== "certificates"
 describe("Database RLS Schema Definitions (Offline Gate)", () => {
   it("seluruh 15 tabel di schema.ts memiliki Symbol(drizzle:EnableRLS)", () => {
     const tableKeys = [
+      "analyticsEvents",
       "articles",
       "auditLogs",
       "certificates",
