@@ -23,7 +23,7 @@ export const CODE_PRODUCTS: ProductData[] = [
     stock: null,
     gallery: [],
     thumbnailUrl:
-      "https://affiliateaja.com/wp-content/uploads/2026/02/1a192a24-4e57-4602-aad1-42d27c3778ef-removebg-preview-1.png",
+      "https://sigitadi.id/images/products/infory.svg",
     ctaUrl: "https://member.affiliateaja.com/aff/70741/13565/",
     purchaseType: "affiliate",
     customButtonLabel: "Beli",
@@ -85,7 +85,7 @@ export const CODE_PRODUCTS: ProductData[] = [
     stock: null,
     gallery: [],
     thumbnailUrl:
-      "https://affiliateaja.com/wp-content/uploads/2026/05/c414a856-3ad0-419e-be41-4323508fca7e-1.png",
+      "https://sigitadi.id/images/products/visualads-ai.svg",
     ctaUrl: "https://member.affiliateaja.com/aff/70741/14402/",
     purchaseType: "affiliate",
     customButtonLabel: "Beli",
@@ -149,7 +149,7 @@ export const CODE_PRODUCTS: ProductData[] = [
     stock: null,
     gallery: [],
     thumbnailUrl:
-      "https://onenesiacom.swipepages.media/2026/6/6778e9f3a370740012f7906f/vps-next-gen-hero-v2.webp",
+      "https://sigitadi.id/images/products/vps-nextgen-4gb-singapura-onenesia.svg",
     ctaUrl: "https://member.onenesia.com/aff/2321/4921/",
     purchaseType: "affiliate",
     customButtonLabel: "Beli",
@@ -213,7 +213,7 @@ export const CODE_PRODUCTS: ProductData[] = [
     stock: null,
     gallery: [],
     thumbnailUrl:
-      "https://onenesiacom.swipepages.media/2026/6/6778e9f3a370740012f7906f/vps-next-gen-hero-v2.webp",
+      "https://sigitadi.id/images/products/vps-nextgen-2gb-singapura-onenesia.svg",
     ctaUrl: "https://member.onenesia.com/aff/2321/4916/",
     purchaseType: "affiliate",
     customButtonLabel: "Beli",
@@ -277,7 +277,7 @@ export const CODE_PRODUCTS: ProductData[] = [
     stock: null,
     gallery: [],
     thumbnailUrl:
-      "https://tautinaja.id/uploads/block_images/39143cf81bb147be3bfde90ca202fa96.jpeg",
+      "https://sigitadi.id/images/products/voicelab-voice-over-ai.svg",
     ctaUrl: "https://member.affiliateaja.com/aff/70741/12559/",
     purchaseType: "affiliate",
     customButtonLabel: "Beli",
@@ -341,7 +341,7 @@ export const CODE_PRODUCTS: ProductData[] = [
     stock: null,
     gallery: [],
     thumbnailUrl:
-      "https://affiliateaja.com/wp-content/uploads/2025/11/Desain-tanpa-judul-6-1-scaled.png",
+      "https://sigitadi.id/images/products/photolab-ai-foto-produk.svg",
     ctaUrl: "https://member.affiliateaja.com/aff/70741/12642/",
     purchaseType: "affiliate",
     customButtonLabel: "Beli",
@@ -405,7 +405,7 @@ export const CODE_PRODUCTS: ProductData[] = [
     stock: null,
     gallery: [],
     thumbnailUrl:
-      "https://affiliateaja.com/wp-content/uploads/2026/04/3d-mock-up-storyframe-ai.png",
+      "https://sigitadi.id/images/products/storyframe-ai-video-narasi.svg",
     ctaUrl: "https://member.affiliateaja.com/aff/70741/14220/",
     purchaseType: "affiliate",
     customButtonLabel: "Beli",
@@ -468,7 +468,7 @@ export const CODE_PRODUCTS: ProductData[] = [
     category: "Website",
     stock: null,
     gallery: [],
-    thumbnailUrl: "https://tautinaja.id/uploads/whitelabel/df18959e037fd687ff0089bffc912d75.png",
+    thumbnailUrl: "https://sigitadi.id/images/products/tautinaja-platform-toko-online.svg",
     ctaUrl: "https://member.affiliateaja.com/aff/70741/14800/",
     purchaseType: "affiliate",
     customButtonLabel: "Beli",
@@ -585,12 +585,17 @@ const AFFILIATE_BADGE_EN = "Affiliate recommendation — not tested by me yet";
  * Produk kode melengkapi katalog DB; baris DB dengan slug sama selalu menang
  * untuk isi, tetapi badgeEn dilengkapi dari produk kode ber-slug sama (baris
  * DB tidak menyimpan badgeEn) agar kartu hub/homepage/modal tidak jatuh ke
- * badge Indonesia di mode Inggris.
+ * badge Indonesia di mode Inggris. Thumbnail juga selalu dari produk kode:
+ * gambar resmi partner disimpan lokal di public/images/products/ karena URL
+ * remote partner pernah 404 (StoryFrame AI, BioQu) dan baris DB lama masih
+ * bisa menyimpan URL remote tersebut.
  */
 export function mergeCodeProducts(products: ProductData[]): ProductData[] {
   const codeBySlug = new Map(CODE_PRODUCTS.filter((p) => p.slug).map((p) => [p.slug, p]));
   const normalized = products.map((p) => ({
     ...p,
+    thumbnailUrl:
+      (p.slug ? codeBySlug.get(p.slug)?.thumbnailUrl : null) || p.thumbnailUrl,
     badgeEn:
       p.badgeEn ||
       (p.slug ? codeBySlug.get(p.slug)?.badgeEn : null) ||

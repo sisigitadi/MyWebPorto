@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CODE_PRODUCTS, mergeCodeProducts } from "@/lib/code-products";
 import { buildProductSchema } from "@/lib/product-schema";
@@ -22,7 +22,13 @@ describe("code products affiliate", () => {
       expect(p.titleEn?.trim().length).toBeGreaterThanOrEqual(3);
       expect(p.category?.trim().length).toBeGreaterThanOrEqual(3);
       expect(p.category?.trim().split(/\s+/).length).toBeLessThanOrEqual(2);
-      expect(p.thumbnailUrl).toMatch(/^https:\/\//);
+      // Thumbnail wajib lokal: gambar resmi partner disimpan di repo
+      // (public/images/products/<slug>.svg, 1200x630) karena URL remote
+      // partner pernah 404; jangan kembali ke host affiliateaja/tautinaja/dll.
+      expect(p.thumbnailUrl).toBe(
+        `https://sigitadi.id/images/products/${p.slug}.svg`,
+      );
+      expect(existsSync(`public/images/products/${p.slug}.svg`)).toBe(true);
       expect(p.priceAmount).toBeGreaterThan(0);
       expect(p.priceFormatted).toMatch(/^Rp[\d.]+/);
 
@@ -136,8 +142,15 @@ describe("code products affiliate", () => {
     expect(out.filter((p) => p.slug === first.slug)).toHaveLength(1);
     expect(out.find((p) => p.slug === first.slug)?.title).toBe("DB");
     const stale = mergeCodeProducts([
-      { ...first, category: "VPS dan Infrastruktur Server", customButtonLabel: "Beli Langsung" },
+      {
+        ...first,
+        category: "VPS dan Infrastruktur Server",
+        customButtonLabel: "Beli Langsung",
+        thumbnailUrl: "https://affiliateaja.com/wp-content/uploads/lama.png",
+      },
     ]);
+    // Baris DB lama ber-URL remote tidak boleh menghidupkan thumbnail remote.
+    expect(stale[0].thumbnailUrl).toBe(first.thumbnailUrl);
     expect(stale[0].category).toBe("Server");
     expect(stale[0].customButtonLabel).toBe("Beli");
     expect(CODE_PRODUCTS.filter((p) => p.category?.includes("VPS")).every((p) => p.category === "Server")).toBe(true);
