@@ -1006,6 +1006,9 @@ const ARTICLE_SERVICE_BY_SLUG: Record<string, ServiceLink> = {
   "linux-server-hardening-untuk-developer": SVC.audit,
   "windows-security-hardening-untuk-workstation-dan-server": SVC.audit,
   "macos-security-privacy-untuk-developer": SVC.audit,
+  // Artikel RAG 22 Des 2026: tag "chatbot dokumen" tidak boleh membajak
+  // CTA ke chatbot WhatsApp; layanan utamanya integrasi AI.
+  "kenapa-rag-tetap-salah-jawab-padahal-dokumen-ada": SVC.integrasi,
 };
 
 /**
