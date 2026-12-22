@@ -513,6 +513,69 @@ export const CODE_PRODUCTS: ProductData[] = [
     published: true,
     order: 108,
   },
+  {
+    id: "affiliate-bioqu",
+    slug: "bioqu-biolink-toko-online",
+    title: "BioQu",
+    titleEn: "BioQu",
+    description:
+      "Promosi online sering tersebar di banyak tempat: link bio di satu aplikasi, katalog di chat, halaman penawaran belum ada. BioQu menyatukan kebutuhan dasar itu dalam satu aplikasi berbasis web yang bisa dibuka dari HP atau laptop tanpa instalasi dan tanpa coding. Dari satu dashboard Anda bisa membuat link bio profesional, halaman promosi produk atau jasa, halaman affiliate, katalog sederhana, dan toko online berbasis WhatsApp dengan tombol order yang mengarah ke WhatsApp.\n\nBioQu dijual sebagai langganan: Rp47.000 untuk 3 bulan, Rp69.000 untuk 6 bulan, dan Rp119.000 untuk 1 tahun yang ditampilkan di halaman ini. Selama masa langganan aktif Anda bisa membuat banyak halaman, melihat statistik kunjungan, dan mengikuti video tutorial serta grup support. Batasnya juga jelas: belum ada custom domain, tidak ada hitung ongkir otomatis, dan tidak ada sistem garansi. Cocok untuk UMKM, kreator, dan affiliate pemula yang butuh etalase rapi sebelum membuat website sendiri." +
+      DISCLOSURE,
+    descriptionEn:
+      "Online promotion often ends up scattered: a bio link in one app, the catalog in chat, and no offer page at all. BioQu brings those basics into one web-based app you can open from a phone or laptop without installing anything or coding, covering professional bio links, product and service promo pages, affiliate pages, simple catalogs, and a WhatsApp-based online store. BioQu is a subscription: Rp47,000 for 3 months, Rp69,000 for 6 months, and Rp119,000 for the 1-year plan shown here. While the subscription is active you can create many pages, view visit statistics, and use video tutorials and support groups. The limits are clear too: no custom domain yet, no automatic shipping calculation, and no warranty system. Affiliate link — I have not tested this myself and may earn a commission at no extra cost to you.",
+    priceFormatted: "Rp119.000 per tahun",
+    priceLabelEn: "Rp119,000 per year",
+    priceAmount: 119000,
+    badge: "Rekomendasi afiliasi — belum saya uji sendiri",
+    badgeEn: "Affiliate recommendation — not tested by me yet",
+    category: "Website",
+    stock: null,
+    gallery: [],
+    thumbnailUrl: "https://affiliateaja.com/wp-content/uploads/2026/05/BioQu-Box-3D-Mockup.webp",
+    ctaUrl: "https://member.affiliateaja.com/aff/70741/552/",
+    purchaseType: "affiliate",
+    customButtonLabel: "Beli",
+    seoContent: {
+      headline: "BioQu: Biolink, Halaman Promosi, dan Toko Online Sederhana dari HP",
+      headlineEn: "BioQu: Bio Links, Promo Pages, and a Simple Online Store from Your Phone",
+      metaTitle: "BioQu — Biolink dan Toko Online Sederhana untuk UMKM",
+      metaDescription: "BioQu membantu UMKM membuat biolink, halaman promosi, katalog, dan toko online sederhana berbasis WhatsApp dari HP, tanpa coding.",
+      imageAlt: "Kemasan BioQu, aplikasi biolink halaman promosi dan toko online sederhana",
+      imageAltEn: "BioQu packaging, bio link promo page and simple online store app",
+      intro: [
+        "Calon pembeli biasanya datang dari tautan yang pendek: bio Instagram, status WhatsApp, atau link yang dibagikan di grup. Kalau tautan itu membuka halaman yang rapi berisi produk, harga, dan tombol order, percakapan jualan jadi lebih mudah dimulai. BioQu dibuat untuk kebutuhan itu: aplikasi berbasis web untuk membuat link bio, halaman promosi, katalog sederhana, halaman affiliate, dan toko online berbasis WhatsApp, semuanya bisa dikelola dari HP.",
+        "Model langganannya perlu dibaca sejak awal. Paket 3 bulan Rp47.000 cocok untuk mencoba, 6 bulan Rp69.000 untuk yang sudah rutin promosi, dan 1 tahun Rp119.000 yang ditampilkan di halaman ini. Selama langganan aktif Anda bisa membuat banyak halaman dan melihat statistik kunjungannya. Kalau nanti butuh domain sendiri, ongkir otomatis, atau sistem toko yang lebih lengkap, itu tanda kebutuhan Anda sudah naik kelas ke website custom."
+      ],
+      introEn: [
+        "Buyers usually arrive through a short link: an Instagram bio, a WhatsApp status, or a link shared in a group. BioQu is a web-based app for that moment, covering bio links, promo pages, simple catalogs, affiliate pages, and a WhatsApp-based online store, all manageable from a phone.",
+        "Read the subscription model first. Three months costs Rp47,000, six months Rp69,000, and the 1-year plan shown here Rp119,000. While active you can create many pages and view visit statistics. Needing your own domain or automatic shipping later means you have outgrown it and a custom website fits better."
+      ],
+      useCases: ["UMKM yang butuh katalog dan tombol order WhatsApp tanpa website", "Kreator yang menyatukan semua tautan penting dalam satu link bio", "Affiliate marketer yang ingin halaman promosi lebih rapi dari link mentah", "Penjual jasa yang membuat halaman penawaran sederhana untuk dibagikan"],
+      useCasesEn: ["Small businesses needing a catalog and WhatsApp order button without a website", "Creators gathering every important link into one bio link", "Affiliate marketers wanting promo pages tidier than raw links", "Service sellers making simple offer pages to share"],
+      features: ["Link bio profesional untuk media sosial dan WhatsApp", "Halaman promosi produk, jasa, dan affiliate tanpa coding", "Katalog produk sederhana dan toko online berbasis WhatsApp", "Banyak halaman selama masa langganan aktif, dikelola dari HP atau laptop", "Statistik kunjungan halaman untuk melihat performa promosi", "Video tutorial, grup support WhatsApp dan Telegram, bonus LandingPage GPT tercantum di halaman penjual"],
+      featuresEn: ["Professional bio links for social media and WhatsApp", "Product, service, and affiliate promo pages without coding", "Simple product catalogs and a WhatsApp-based online store", "Many pages while the subscription is active, managed from phone or laptop", "Page visit statistics to see promo performance", "Video tutorials, WhatsApp and Telegram support groups, LandingPage GPT bonus listed by the seller"],
+      limitations: ["Saya belum menguji BioQu sendiri; halaman ini rekomendasi afiliasi, bukan review hasil pemakaian", "BioQu belum memakai custom domain; halaman memakai link yang tersedia dari sistem BioQu", "Tidak ada hitung ongkir otomatis dan tidak ada sistem garansi; bantuan lewat tutorial dan grup support", "Halaman aktif selama masa langganan berjalan; harga, fitur, akses, dan refund mengikuti halaman resmi penjual partner"],
+      limitationsEn: ["I have not tested BioQu myself; this is an affiliate recommendation, not a hands-on review", "BioQu has no custom domain yet; pages use links provided by the BioQu system", "No automatic shipping calculation and no warranty system; help comes via tutorials and support groups", "Pages stay active while the subscription runs; price, features, access, and refunds follow the partner seller"],
+      faqs: [
+        { q: "Berapa harga BioQu dan berapa lama aktifnya?", a: "Menurut halaman penjual, BioQu langganan Rp47.000 untuk 3 bulan, Rp69.000 untuk 6 bulan, dan Rp119.000 untuk 1 tahun. Halaman yang dibuat aktif selama masa langganan berjalan." },
+        { q: "Apakah BioQu bisa memakai domain sendiri?", a: "Untuk saat ini belum. Penjual menyatakan BioQu tidak menggunakan fitur custom domain, jadi halaman memakai link yang tersedia dari sistem BioQu." },
+        { q: "Apakah ongkir dihitung otomatis?", a: "Tidak ada. BioQu difokuskan untuk halaman promosi, link bio, katalog sederhana, dan order berbasis WhatsApp, jadi ongkir dibicarakan langsung dengan pembeli." },
+        { q: "Apakah ini produk Sigit?", a: "Bukan. BioQu dibuat dan didukung penjual partner; tombol beli membuka toko online partner melalui link afiliasi." }
+      ],
+      faqsEn: [
+        { q: "How much is BioQu and how long does it last?", a: "According to the seller, BioQu costs Rp47,000 for 3 months, Rp69,000 for 6 months, and Rp119,000 for 1 year. Pages stay active while the subscription runs." },
+        { q: "Can BioQu use my own domain?", a: "Not yet. The seller states BioQu has no custom-domain feature, so pages use links provided by the BioQu system." },
+        { q: "Is shipping calculated automatically?", a: "No. BioQu focuses on promo pages, bio links, simple catalogs, and WhatsApp-based ordering, so shipping is discussed directly with the buyer." },
+        { q: "Is this Sigit's product?", a: "No. BioQu is made and supported by the partner seller, and the buy button opens the partner store through an affiliate link." }
+      ],
+      internalLinks: [
+        { href: "/pembuatan-website", label: "pembuatan website bisnis dengan domain sendiri", labelEn: "business website development with your own domain" },
+        { href: "/artikel/ai-agent-untuk-digital-entrepreneur", label: "AI agent untuk digital entrepreneur pemula", labelEn: "AI agents for beginner digital entrepreneurs" }
+      ],
+    },
+    published: true,
+    order: 109,
+  },
 ];
 
 const AFFILIATE_BADGE_ID = "Rekomendasi afiliasi — belum saya uji sendiri";
