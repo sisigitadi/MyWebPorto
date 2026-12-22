@@ -16,6 +16,13 @@ menyebut dokumen ini dan menjalankan tes tersebut sebelum merge.
   masa depan wajib sederhana, satu atau dua kata saja.
 - Gambar resmi penjual, harga dicek pada hari publish, link affiliate resmi
   dari member area (bukan link katalog biasa, bukan checkout langsung).
+- Gambar disimpan lokal di repo, bukan hotlink ke host partner (URL remote
+  pernah 404 untuk StoryFrame AI dan BioQu): optimalkan gambar resmi yang
+  sama ke 1200x630, simpan sebagai `public/images/products/<slug>.svg`
+  (SVG pembungkus WebP teroptimasi, pola BioQu), dan `thumbnailUrl` wajib
+  `https://sigitadi.id/images/products/<slug>.svg`. Alt ID/EN menyesuaikan
+  isi gambar final. `mergeCodeProducts` memaksa thumbnail lokal ini agar
+  baris DB lama ber-URL remote tidak menghidupkannya lagi.
 
 ## Copy wajib (ID + EN)
 
