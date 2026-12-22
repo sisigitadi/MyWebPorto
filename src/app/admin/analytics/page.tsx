@@ -26,6 +26,10 @@ import {
   type AnalyticsRange,
   type VisitorClass,
 } from "@/lib/visitor-analytics";
+import {
+  getAnalyticsEventsSummary,
+  type AnalyticsSection,
+} from "@/lib/analytics-events";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -54,7 +58,10 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
         ? "all"
         : "human";
 
-  const data = await getVisitorAnalytics(range, classFilter);
+  const [data, events] = await Promise.all([
+    getVisitorAnalytics(range, classFilter),
+    getAnalyticsEventsSummary(range),
+  ]);
 
   const classLabels: Record<AnalyticsClassFilter, string> = {
     human: "Manusia",
@@ -199,6 +206,114 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
           </CardContent>
         </Card>
       </div>
+
+
+      {/* Klik & minat per bagian: bahan review dan revisi konten */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-sm font-semibold flex items-center gap-2">
+            <Eye className="h-4 w-4 text-primary" /> Klik &amp; Minat per Bagian
+          </CardTitle>
+          <CardDescription>
+            Klik Beli toko, CTA/email layanan, klik keluar artikel, dan membuka
+            proyek/sertifikat ({rangeLabels[range]}). Angka utama manusia;
+            otomasi dan belum jelas dipisah. Klik bukan penjualan.
+            {events.dataSince
+              ? ` Pencatatan klik mulai ${new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short", year: "numeric" }).format(new Date(events.dataSince))}.`
+              : " Belum ada klik tercatat; pencatatan mulai sejak fitur ini live."}
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-5">
+          <div className="flex flex-wrap gap-2 text-xs">
+            <Badge variant="outline">Klik manusia: {events.totalClicksHuman.toLocaleString("id-ID")}</Badge>
+            <Badge variant="outline">Klik otomasi: {events.totalClicksAutomation.toLocaleString("id-ID")}</Badge>
+            <Badge variant="outline">Klik belum jelas: {events.totalClicksUnknown.toLocaleString("id-ID")}</Badge>
+          </div>
+          {(
+            [
+              ["toko", "Toko — klik Beli per produk"],
+              ["layanan", "Layanan — tayangan & klik CTA/email"],
+              ["artikel", "Artikel — pembaca & klik ke layanan/toko"],
+              ["proyek", "Proyek — dibuka"],
+              ["sertifikat", "Sertifikat — dibuka"],
+            ] as [AnalyticsSection, string][]
+          ).map(([section, label]) => (
+            <div key={section} className="space-y-1.5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{label}</h3>
+              {events.bySection[section].length === 0 ? (
+                <p className="text-xs text-muted-foreground">Belum ada data pada periode ini.</p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs">
+                    <thead>
+                      <tr className="text-left text-muted-foreground">
+                        <th className="py-1 pr-2 font-medium">Item</th>
+                        <th className="py-1 pr-2 font-medium text-right">Dilihat (manusia)</th>
+                        <th className="py-1 pr-2 font-medium text-right">Klik (manusia)</th>
+                        <th className="py-1 pr-2 font-medium text-right">Klik per 100 lihat</th>
+                        <th className="py-1 font-medium text-right">Otomasi / belum jelas</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {events.bySection[section].slice(0, 10).map((row) => (
+                        <tr key={row.itemSlug} className="border-t border-border/60">
+                          <td className="py-1.5 pr-2">
+                            <span className="font-medium">{row.itemLabel || row.itemSlug}</span>
+                            {row.itemLabel ? (
+                              <span className="block font-mono text-[10px] text-muted-foreground">{row.itemSlug}</span>
+                            ) : null}
+                          </td>
+                          <td className="py-1.5 pr-2 text-right font-mono">{row.viewsHuman.toLocaleString("id-ID")}</td>
+                          <td className="py-1.5 pr-2 text-right font-mono font-bold">{row.clicksHuman.toLocaleString("id-ID")}</td>
+                          <td className="py-1.5 pr-2 text-right font-mono">
+                            {row.clickRateHuman === null ? "—" : row.clickRateHuman.toLocaleString("id-ID")}
+                          </td>
+                          <td className="py-1.5 text-right font-mono text-muted-foreground">
+                            {row.clicksAutomation.toLocaleString("id-ID")} / {row.clicksUnknown.toLocaleString("id-ID")}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          ))}
+          {events.recentBuyClicks.length > 0 ? (
+            <div className="space-y-1.5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Klik Beli terakhir
+              </h3>
+              <ul className="space-y-1 text-xs text-muted-foreground">
+                {events.recentBuyClicks.map((click, idx) => (
+                  <li key={idx}>
+                    {new Intl.DateTimeFormat("id-ID", {
+                      timeZone: "Asia/Jakarta",
+                      day: "numeric",
+                      month: "short",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    }).format(new Date(click.createdAt))}{" "}
+                    WIB — {click.itemLabel || click.itemSlug || "produk"} dari{" "}
+                    <span className="font-mono">{click.sourcePath}</span> (
+                    {click.visitorClass === "human"
+                      ? "manusia"
+                      : click.visitorClass === "automation"
+                        ? "otomasi"
+                        : "belum jelas"}
+                    )
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          <p className="text-[11px] text-muted-foreground/80">
+            Cara membaca: ramai dilihat tapi sedikit diklik berarti ajakan atau
+            harga perlu direvisi. Sedikit dilihat tapi rasio klik tinggi berarti
+            tinggal dipromosikan. Penjualan affiliate tetap dilihat di partner.
+          </p>
+        </CardContent>
+      </Card>
 
       {/* Main Breakdown: Top Pages & Top Referrers */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

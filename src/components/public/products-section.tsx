@@ -424,17 +424,17 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                         <td className="py-2.5 px-3 text-right whitespace-nowrap">
                           <div className="inline-flex items-center gap-1.5">
                             {product.ctaUrl && (product.purchaseType === "affiliate" || product.purchaseType === "external" || product.purchaseType === "referral") ? (
-                              <a href={product.ctaUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" aria-label={`${language === "en" ? "Buy" : "Beli"} ${title}`} className="vt-btn vt-btn-pink px-2.5 py-1 text-[11px] font-bold cursor-pointer min-h-[44px] sm:min-h-0 inline-flex items-center text-white">
+                              <a href={product.ctaUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" aria-label={`${language === "en" ? "Buy" : "Beli"} ${title}`} data-analytics-event="buy_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title} className="vt-btn vt-btn-pink px-2.5 py-1 text-[11px] font-bold cursor-pointer min-h-[44px] sm:min-h-0 inline-flex items-center text-white">
                                 <span>{language === "en" ? "Buy" : "Beli"}</span>
                               </a>
                             ) : (
-                              <button type="button" onClick={() => buyNow(product)} disabled={isOutOfStock} aria-label={`${language === "en" ? "Buy" : "Beli"} ${title}`} className="vt-btn vt-btn-pink px-2.5 py-1 text-[11px] font-bold cursor-pointer disabled:opacity-40 min-h-[44px] sm:min-h-0">
+                              <button type="button" onClick={() => buyNow(product)} disabled={isOutOfStock} aria-label={`${language === "en" ? "Buy" : "Beli"} ${title}`} data-analytics-event="buy_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title} className="vt-btn vt-btn-pink px-2.5 py-1 text-[11px] font-bold cursor-pointer disabled:opacity-40 min-h-[44px] sm:min-h-0">
                                 <span>{language === "en" ? "Buy" : "Beli"}</span>
                               </button>
                             )}
                             <Link
                               href={productUrl}
-                              aria-label={`${language === "en" ? "View details for" : "Lihat detail"} ${title}`}
+                              aria-label={`${language === "en" ? "View details for" : "Lihat detail"} ${title}`} data-analytics-event="open_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title}
                               className="vt-btn vt-btn-chrome px-2.5 py-1 text-[11px] font-bold inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 text-[var(--vt-ink)]"
                             >
                               <span>{language === "en" ? "Details" : "Detail"}</span><ArrowUpRight className="h-3 w-3" />
@@ -559,7 +559,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                                 href={product.ctaUrl}
                                 target="_blank"
                                 rel="noopener noreferrer nofollow sponsored"
-                                aria-label={`${language === "en" ? "Buy" : "Beli"} ${title}`}
+                                aria-label={`${language === "en" ? "Buy" : "Beli"} ${title}`} data-analytics-event="buy_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title}
                                 className="vt-btn vt-btn-pink flex-1 min-w-0 py-2 px-2.5 font-bold justify-center items-center gap-1.5 cursor-pointer text-white shadow-xs hover:brightness-110 min-h-[44px] sm:min-h-0"
                               >
                                 <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -615,7 +615,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                               type="button"
                               disabled={isOutOfStock}
                               onClick={() => buyNow(product)}
-                              aria-label={`${language === "en" ? "Buy" : "Beli"} ${title}`}
+                              aria-label={`${language === "en" ? "Buy" : "Beli"} ${title}`} data-analytics-event="buy_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title}
                               className="vt-btn vt-btn-pink flex-1 min-w-0 py-2 px-2 font-bold justify-center items-center gap-1.5 cursor-pointer text-white shadow-xs hover:brightness-110 disabled:opacity-50 min-h-[44px] sm:min-h-0"
                               title={language === "en" ? "Express Checkout (Instant Buy)" : "Beli Langsung (Checkout Cepat)"}
                             >
@@ -665,7 +665,7 @@ export function ProductsSection({ products: propProducts, profile, compact = fal
                       <div className="flex items-center">
                         <Link
                           href={productUrl}
-                          aria-label={`${language === "en" ? "View full details for" : "Lihat spesifikasi & detail"} ${title}`}
+                          aria-label={`${language === "en" ? "View full details for" : "Lihat spesifikasi & detail"} ${title}`} data-analytics-event="open_click" data-analytics-section="toko" data-analytics-item={product.slug || undefined} data-analytics-label={title}
                           className="w-full vt-btn vt-btn-chrome py-1.5 px-3 text-xs font-bold text-[var(--vt-ink)] justify-between items-center group flex min-h-[44px] sm:min-h-0"
                         >
                           <span>{language === "en" ? "Details" : "Detail"}</span>

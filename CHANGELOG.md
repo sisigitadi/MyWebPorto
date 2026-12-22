@@ -4,6 +4,13 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added: Pencatatan Klik & Minat per Bagian di Admin Analytics
+
+- `/admin/analytics` kini punya bagian "Klik & Minat per Bagian" sebagai bahan review dan revisi: klik Beli toko per produk (termasuk dari katalog dan homepage), CTA/email/Agency per layanan, klik keluar artikel ke layanan/toko, dan membuka proyek/sertifikat. Digabung tayangan per item dari `visitor_hits`, rasio klik per 100 tayangan, klik Beli terakhir dengan tanggal dan halaman asal, serta filter periode yang sama dengan analitik kunjungan.
+- Manusia angka utama; otomasi dan belum jelas dipisah memakai klasifikasi yang sama persis dengan analitik kunjungan. Klik bukan penjualan — penjualan affiliate tetap di partner. Tanpa data pribadi (IP hanya hash bersalt) dan perangkat admin tetap tidak dicatat.
+- Tabel baru `analytics_events` (migrasi `0015`, RLS aktif) dibuat otomatis bila belum ada agar produksi tidak menunggu migrasi manual. Jenis peristiwa bebas teks sehingga nanti produk sendiri bisa menambah `order_started`/`payment_paid` tanpa ubah skema.
+- Teruji `tests/analytics-events.test.ts` (klasifikasi klik Beli/CTA/artikel/proyek-sertifikat, pemetaan path, label tombol semua permukaan toko).
+
 ### Fixed: Tautan Demo SCOPS dan A.R.Y.A. Sesuai Demo Terverifikasi
 
 - Demo SCOPS dan A.R.Y.A. diverifikasi langsung 20 Des 2026 malam. `demoUrl` SCOPS kini `https://socops.sigitadi.id/#/demo` (sebelumnya demo lama `sisigitadi.github.io/scops`), terbuka sebagai pengguna demo tanpa login; deskripsi ID/EN menyebut ruang yang terbukti ada (dashboard Pusat Komando Operasional, register notifikasi, ruang kerja triage, matriks MITRE ATT&CK, pusat laporan, false positive, otomasi SOAR, log forensik) dengan catatan jujur angka dashboard adalah data contoh dan halaman MITRE menampilkan 0 alert terpetakan.
