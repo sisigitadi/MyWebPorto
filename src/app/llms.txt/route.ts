@@ -55,7 +55,12 @@ export async function GET() {
       // Slug publik produk bisa jatuh ke id bila slug kosong (lihat getProductSlug).
       products: products
         .filter(isPublished)
-        .map((p) => ({ title: p.title, slug: getProductSlug(p), summary: p.description })),
+        .map((p) => ({
+          title: p.title,
+          slug: getProductSlug(p),
+          summary: p.description,
+          price: p.priceFormatted,
+        })),
     });
     return new Response(body, {
       headers: {
