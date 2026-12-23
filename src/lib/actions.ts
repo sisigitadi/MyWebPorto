@@ -87,7 +87,7 @@ import {
   curatedAnswerText,
   getCuratedKnowledge,
   matchCuratedKnowledge,
-  recordBotQa,
+  scheduleBotQa,
 } from "@/lib/bot-curation";
 import { headers, draftMode } from "next/headers";
 import {
@@ -2588,7 +2588,7 @@ export async function askSigitBot(
       if (hit) {
         const cLang = detectLanguage(clean, preferredLang === "en" ? "en" : "id");
         const text = annotateRupiahPrices(curatedAnswerText(hit, cLang));
-        void recordBotQa({ surface: "terminal", question: clean, answer: text, intent: "curated", confidence: 1, source: "curated", lang: cLang });
+        scheduleBotQa({ surface: "terminal", question: clean, answer: text, intent: "curated", confidence: 1, source: "curated", lang: cLang });
         return { text, intent: "curated", confidence: 1, source: "local" };
       }
     } catch { /* lanjut jalur biasa */ }
@@ -2596,7 +2596,7 @@ export async function askSigitBot(
   const result = await askSigitBotInner(rawInput, preferredLang);
   if (clean && !["empty", "disabled", "rate_limited"].includes(result.intent)) {
     const answer = result.intent === "order_status" ? "[status pesanan]" : result.text;
-    void recordBotQa({
+    scheduleBotQa({
       surface: "terminal",
       question: clean,
       answer,
