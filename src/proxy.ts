@@ -5,6 +5,11 @@ import { isAdminOwnerConfigured } from "@/lib/admin-auth";
 import { resolveSectionRedirect } from "@/lib/section-redirects";
 import { resolveHostRedirectUrl } from "@/lib/canonical-host";
 import { langCookieValue, parseLanguage } from "@/lib/lang-cookie";
+import {
+  parseStoredRedirects,
+  resolveConnectorRedirect,
+  type ConnectorRedirect,
+} from "@/lib/connector-redirects";
 
 // Next.js 16: middleware.ts di-rename menjadi proxy.ts (logika gate identik,
 // hanya nama file yang berubah — lihat docs Next 16 + clerkMiddleware Clerk).
@@ -137,12 +142,69 @@ export function consolidateHostAlias(req: NextRequest): NextResponse | null {
   return NextResponse.redirect(target, 308);
 }
 
-function proxyWithoutClerk(req: NextRequest): NextResponse {
+
+/**
+ * Redirect dinamis connector: daftar aktif dibaca dari endpoint publik
+ * situs sendiri dan di-cache 10 detik per instance, jadi menerapkan /
+ * mencabut redirect berlaku tanpa redeploy. Gagal baca = fail-open
+ * (halaman normal tetap jalan), tidak pernah mengarang redirect.
+ */
+let redirectCache: { at: number; list: ConnectorRedirect[] } | null = null;
+
+export async function consolidateConnectorRedirects(
+  req: NextRequest,
+  fetchImpl: typeof fetch = fetch
+): Promise<NextResponse | null> {
+  const { pathname } = req.nextUrl;
+  if (
+    pathname.startsWith("/api") ||
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/_next") ||
+    pathname.startsWith("/__clerk")
+  ) {
+    return null;
+  }
+  const now = Date.now();
+  if (!redirectCache || now - redirectCache.at > 10_000) {
+    try {
+      const res = await fetchImpl(
+        new URL("/api/connector/redirects", req.nextUrl.origin),
+        { signal: AbortSignal.timeout(1500), headers: { accept: "application/json" } }
+      );
+      if (res.ok) {
+        const data = (await res.json()) as { redirects?: unknown };
+        redirectCache = { at: now, list: parseStoredRedirects(data.redirects) };
+      } else if (!redirectCache) {
+        redirectCache = { at: now, list: [] };
+      }
+    } catch {
+      if (!redirectCache) redirectCache = { at: now, list: [] };
+    }
+  }
+  const match = resolveConnectorRedirect(pathname, redirectCache.list);
+  if (!match) return null;
+  const url = req.nextUrl.clone();
+  const [targetPath, targetSuffix] = match.to.split(/(?=[?#])/);
+  url.pathname = targetPath;
+  url.search = "";
+  url.hash = "";
+  if (targetSuffix?.startsWith("?")) {
+    const [query, hash] = targetSuffix.slice(1).split("#");
+    url.search = query ? `?${query}` : "";
+    if (hash) url.hash = hash;
+  } else if (targetSuffix?.startsWith("#")) {
+    url.hash = targetSuffix.slice(1);
+  }
+  return NextResponse.redirect(url, match.status);
+}
+
+async function proxyWithoutClerk(req: NextRequest): Promise<NextResponse> {
   const seoRedirect =
     consolidateHostAlias(req) ??
     consolidateSectionPaths(req) ??
     consolidateContactPrefill(req) ??
-    consolidateLangQuery(req);
+    consolidateLangQuery(req) ??
+    (await consolidateConnectorRedirects(req));
   if (seoRedirect) return seoRedirect;
 
   if (isAdminRoute(req) && isProduction()) {
@@ -160,7 +222,8 @@ const clerkProxy = clerkMiddleware(async (auth, req) => {
     consolidateHostAlias(req) ??
     consolidateSectionPaths(req) ??
     consolidateContactPrefill(req) ??
-    consolidateLangQuery(req);
+    consolidateLangQuery(req) ??
+    (await consolidateConnectorRedirects(req));
   if (seoRedirect) return seoRedirect;
 
   if (isAdminRoute(req)) {

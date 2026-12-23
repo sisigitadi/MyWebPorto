@@ -45,6 +45,8 @@ Perintah ini akan secara otomatis:
    # di <meta> + file statis; key IndexNow wajib bisa diambil crawler)
    INDEXNOW_KEY=ganti-key-indexnow-anda
 SIGITADI_CONNECTOR_API_KEY=
+# Search Console API read-only (JSON service account, Production saja, jangan commit)
+GSC_SERVICE_ACCOUNT_JSON=
    NEXT_PUBLIC_GOOGLE_VERIFICATION=
    NEXT_PUBLIC_BING_VERIFICATION=
    # Cloud AI Sigit_Bot (opsional — default OFF, mesin lokal)
