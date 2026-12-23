@@ -277,12 +277,9 @@ const needsClerk = (req: NextRequest): boolean => {
   );
 };
 
-export default async function proxy(
-  req: NextRequest,
-  event: NextFetchEvent
-): Promise<NextResponse> {
+export default async function proxy(req: NextRequest, event: NextFetchEvent) {
   if (!hasClerkPublishableKey()) return plainProxy(req);
-  if (needsClerk(req)) return clerkProxy(req, event) as Promise<NextResponse>;
+  if (needsClerk(req)) return clerkProxy(req, event);
   return plainProxy(req);
 }
 

@@ -26,8 +26,8 @@ import {
  */
 
 // Satu sumber slug layanan: click-filter (murni, aman diimpor klien).
-export { SERVICE_SLUGS } from "@/lib/click-filter";
 import { SERVICE_SLUGS } from "@/lib/click-filter";
+export { SERVICE_SLUGS };
 
 export type AnalyticsSection =
   | "toko"
