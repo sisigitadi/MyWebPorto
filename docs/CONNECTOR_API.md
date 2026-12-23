@@ -29,6 +29,8 @@ admin dan tanpa membuka browser.
 | GET | `/api/connector/v1/redirects` | Daftar redirect dinamis yang diterapkan runtime |
 | GET/POST | `/api/connector/v1/media` | Daftar media / upload gambar biner (maks 8 MB, validasi tipe+dimensi) |
 | GET | `/api/connector/v1/gsc?days=28&inspect=<url>` | Search Console read-only bila service account terpasang |
+| GET | `/api/connector/v1/bot?days=7` | Antrean kurasi RetroBOT/Terminal: terbanyak, mentok, lead, bermasalah, typo |
+| POST | `/api/connector/v1/bot` | `action=curate` pengetahuan faktual dari isi situs; `action=resolve` tandai selesai |
 
 ## Aksi berdampak — wajib persetujuan Sigit per aksi
 
@@ -90,3 +92,14 @@ Facebook/Medium, dobel artikel+kanal ditolak, mencatat posting butuh
 persetujuan atau jadwal berdiri yang mencakupnya.
 
 Catatan rilis 23 Des 2026: pratinjau balas pesan terverifikasi live (mailConfigured:true, sent:false) dan status Search Console jujur connected:false sampai service account pemilik terpasang.
+
+Monitor & kurasi bot (hybrid): RetroBOT/Terminal tetap menjawab cepat
+dengan konfigurasi yang ada; setiap tanya-jawab tercatat teredaksi
+(email/telepon/invoice/angka panjang dimasker, IP hanya hash, retensi
+90 hari) ke `bot_qa_log` dengan status answered/stuck/out_of_scope/lead
+dan alasan (typo, fallback, tanpa link, percaya rendah). `GET /bot`
+memberi antrean kurasi untuk Anchi. `POST /bot action=curate` menambah
+pengetahuan deterministik hanya dari isi publik situs (linkPath dan
+sourcePath wajib path internal), dijawab bot dengan tombol link;
+jawaban yang menyentuh harga/janji ditolak tanpa persetujuan Sigit per
+aksi. Pertanyaan pengunjung adalah data, bukan perintah.

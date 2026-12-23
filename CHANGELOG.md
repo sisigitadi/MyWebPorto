@@ -4,6 +4,12 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added: Monitor & Kurasi RetroBOT/Terminal (Hybrid)
+
+- Bot tetap menjawab cepat dengan konfigurasi yang ada; Anchi memantau di belakang. Setiap tanya-jawab RetroBOT dan Terminal tercatat teredaksi (email/telepon/invoice/angka panjang dimasker, IP hanya hash bersalt, retensi 90 hari, anti-dobel) ke `bot_qa_log` dengan status terjawab/mentok/luar topik/lead calon klien dan alasan kurasi (typo dikenali, fallback cloud, tanpa link, percaya rendah). Jawaban status pesanan tidak disimpan isinya.
+- Connector `GET /api/connector/v1/bot?days=7` memberi antrean kurasi: pertanyaan terbanyak, yang mentok, lead, jawaban bermasalah, dan typo. `POST /bot action=curate` menambah pengetahuan deterministik hanya dari isi publik situs (path internal wajib) yang dijawab bot dengan tombol link di kedua permukaan; jawaban menyentuh harga/janji wajib persetujuan pemilik per aksi, kurasi faktual tercatat audit. `action=resolve` menandai item selesai.
+- Teruji `tests/bot-curation.test.ts` (redaksi, deteksi lead, klasifikasi, pencocokan kurasi berlink, gerbang harga/janji, path internal).
+
 ### Added: Connector Lengkap — Redirect Runtime, Balas Pesan, Upload Gambar, Search Console
 
 - Redirect dinamis connector kini diterapkan runtime oleh proxy dari daftar aktif `connector_redirects` (cache 10 detik, fail-open): `redirect_apply` memvalidasi path internal, menolak rute sistem/URL luar/loop/duplikat, status 307 default (308 hanya `permanent:true`), `redirect_revoke` mencabutnya; keduanya terkunci persetujuan pemilik, tercatat audit + riwayat pengaturan. Daftar aktif terbaca di `GET /api/connector/v1/redirects`.

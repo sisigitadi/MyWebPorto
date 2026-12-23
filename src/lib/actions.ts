@@ -83,6 +83,12 @@ import { saveProfileCards } from "@/lib/profile-cards-config";
 import { sanitizeProfileCards } from "@/lib/profile-cards-meta";
 import { alignHomepageServices } from "@/lib/service-taxonomy";
 import { rateLimit, cleanupRateLimits } from "@/lib/rate-limit";
+import {
+  curatedAnswerText,
+  getCuratedKnowledge,
+  matchCuratedKnowledge,
+  recordBotQa,
+} from "@/lib/bot-curation";
 import { headers, draftMode } from "next/headers";
 import {
   getSetting,
@@ -2570,6 +2576,40 @@ export async function getCloudAIStatus(): Promise<{
 // Cloud AI dispatcher delegated to src/lib/aibot-cloud.ts.
 
 export async function askSigitBot(
+  rawInput: string,
+  preferredLang: "id" | "en" = "id"
+): Promise<{ text: string; intent: string; confidence: number; source: "local" | "cloud" }> {
+  const clean = (rawInput || "").trim().slice(0, 500);
+  // Pengetahuan kurasi Anchi didahulukan (faktual, deterministik, berlink).
+  if (clean) {
+    try {
+      const rows = await getCuratedKnowledge();
+      const hit = rows.length ? matchCuratedKnowledge(clean, rows) : null;
+      if (hit) {
+        const cLang = detectLanguage(clean, preferredLang === "en" ? "en" : "id");
+        const text = annotateRupiahPrices(curatedAnswerText(hit, cLang));
+        void recordBotQa({ surface: "terminal", question: clean, answer: text, intent: "curated", confidence: 1, source: "curated", lang: cLang });
+        return { text, intent: "curated", confidence: 1, source: "local" };
+      }
+    } catch { /* lanjut jalur biasa */ }
+  }
+  const result = await askSigitBotInner(rawInput, preferredLang);
+  if (clean && !["empty", "disabled", "rate_limited"].includes(result.intent)) {
+    const answer = result.intent === "order_status" ? "[status pesanan]" : result.text;
+    void recordBotQa({
+      surface: "terminal",
+      question: clean,
+      answer,
+      intent: result.intent,
+      confidence: result.confidence,
+      source: result.source,
+      lang: detectLanguage(clean, preferredLang === "en" ? "en" : "id"),
+    });
+  }
+  return result;
+}
+
+async function askSigitBotInner(
   rawInput: string,
   preferredLang: "id" | "en" = "id"
 ): Promise<{ text: string; intent: string; confidence: number; source: "local" | "cloud" }> {
