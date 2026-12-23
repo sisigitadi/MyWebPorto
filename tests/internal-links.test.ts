@@ -219,3 +219,33 @@ describe("tautan klaster toko + contoh dashboard monitoring", () => {
     ).toBe(true);
   });
 });
+
+/**
+ * Regresi 23 Des 2026: verifikasi klik live menemukan tautan BioQu dari
+ * artikel AI agent mendarat 404 karena slug tujuan tidak ada di katalog.
+ * Slug salah itu tidak pernah ada di repo (isi live bisa berasal dari DB
+ * admin), jadi penjaganya dibuat umum: setiap tautan /toko/<slug> di isi
+ * artikel kode (ID+EN) dan halaman layanan harus menunjuk slug produk
+ * yang benar-benar ada di katalog kode.
+ */
+describe("tautan toko di isi konten menunjuk slug katalog yang ada", () => {
+  it("semua /toko/<slug> di artikel dan landing page ada di CODE_PRODUCTS", () => {
+    const catalog = new Set(CODE_PRODUCTS.map((p) => p.slug));
+    const sources: Array<[string, string]> = [
+      ...articles.flatMap((a): Array<[string, string]> => [
+        [`artikel ${a.slug} (ID)`, a.content],
+        [`artikel ${a.slug} (EN)`, a.contentEn ?? ""],
+      ]),
+      ...LANDING_PAGES.map(
+        (p): [string, string] => [`landing ${p.slug}`, JSON.stringify(p)]
+      ),
+    ];
+    const broken: string[] = [];
+    for (const [label, text] of sources) {
+      for (const match of text.matchAll(/\]\(\/toko\/([a-z0-9-]+)\)/g)) {
+        if (!catalog.has(match[1])) broken.push(`${label} -> /toko/${match[1]}`);
+      }
+    }
+    expect(broken).toEqual([]);
+  });
+});
