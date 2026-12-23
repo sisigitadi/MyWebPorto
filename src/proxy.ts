@@ -1,5 +1,5 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { hasClerkPublishableKey, isProduction } from "@/lib/env";
 import { isAdminOwnerConfigured } from "@/lib/admin-auth";
 import { resolveSectionRedirect } from "@/lib/section-redirects";
@@ -165,7 +165,10 @@ export async function consolidateConnectorRedirects(
     return null;
   }
   const now = Date.now();
-  if (!redirectCache || now - redirectCache.at > 10_000) {
+  // Cache 60 detik (sebelumnya 10): self-fetch ini memanggil function lain
+  // di origin yang sama, jadi tiap kedaluwarsa = satu invokasi ekstra.
+  // Redirect connector yang baru diterapkan berlaku <=60 detik kemudian.
+  if (!redirectCache || now - redirectCache.at > 60_000) {
     try {
       const res = await fetchImpl(
         new URL("/api/connector/redirects", req.nextUrl.origin),
@@ -198,7 +201,7 @@ export async function consolidateConnectorRedirects(
   return NextResponse.redirect(url, match.status);
 }
 
-async function proxyWithoutClerk(req: NextRequest): Promise<NextResponse> {
+async function plainProxy(req: NextRequest): Promise<NextResponse> {
   const seoRedirect =
     consolidateHostAlias(req) ??
     consolidateSectionPaths(req) ??
@@ -253,7 +256,35 @@ const clerkProxy = clerkMiddleware(async (auth, req) => {
   return urlLang ? withLangCookie(res, urlLang) : res;
 });
 
-export default hasClerkPublishableKey() ? clerkProxy : proxyWithoutClerk;
+/**
+ * Clerk hanya dijalankan pada rute yang benar-benar membutuhkannya
+ * (admin, sign-in/up, __clerk, /api/indexnow yang memanggil auth()).
+ * Sebelumnya clerkMiddleware membungkus SETIAP halaman publik dan API
+ * (analitik, bot, connector) sehingga verifikasi sesi Clerk ikut memakan
+ * Fluid Active CPU pada request yang tidak pernah membaca auth. Rute
+ * publik cukup plainProxy: redirect host/section/lang/connector + cookie
+ * bahasa, tanpa handshake Clerk. Server Action admin tetap aman karena
+ * POST-nya masuk lewat path /admin/* (cabang Clerk).
+ */
+const needsClerk = (req: NextRequest): boolean => {
+  const { pathname } = req.nextUrl;
+  return (
+    isAdminRoute(req) ||
+    pathname.startsWith("/sign-in") ||
+    pathname.startsWith("/sign-up") ||
+    pathname.startsWith("/__clerk") ||
+    pathname === "/api/indexnow"
+  );
+};
+
+export default async function proxy(
+  req: NextRequest,
+  event: NextFetchEvent
+): Promise<NextResponse> {
+  if (!hasClerkPublishableKey()) return plainProxy(req);
+  if (needsClerk(req)) return clerkProxy(req, event) as Promise<NextResponse>;
+  return plainProxy(req);
+}
 
 export const config = {
   matcher: [
@@ -264,9 +295,13 @@ export const config = {
     // melaporkan "robots.txt unreachable" secara intermiten (terjadi 16-17 Des
     // 2026) padahal file-nya sendiri sehat. /admin tetap terproteksi karena
     // tidak berakhiran txt/xml dan matcher API di bawah tidak berubah.
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|txt|xml)).*)",
-    // Always run for API routes
-    "/(api|trpc)(.*)",
+    // api/ dikecualikan dari pola umum: endpoint publik (analitik, bot,
+    // connector, kontak) tidak butuh redirect/lang-cookie proxy, dan tiap
+    // invokasi proxy memakan Fluid Active CPU. Hanya API yang membaca
+    // auth Clerk yang tetap masuk matcher di bawah.
+    "/((?!_next|api/|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|txt|xml)).*)",
+    "/api/admin/:path*",
+    "/api/indexnow",
     "/__clerk/:path*",
   ],
 };

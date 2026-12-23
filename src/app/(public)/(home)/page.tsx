@@ -18,15 +18,16 @@ import { canonicalBaseUrl } from "@/lib/canonical-host";
 import { localeAlternates } from "@/lib/seo";
 import { isPublished } from "@/lib/public-catalog";
 
-// Dinamis per request (seperti halaman daftar /sertifikat, /proyek,
-// /artikel, /toko): prerender saat build bisa membekukan fallback kosong
-// bila DB tak terbaca — Sertifikat.exe di beranda tampil "[0 ITEM]" /
-// "Belum ada sertifikat yang dipublikasikan" sesudah deploy, padahal
-// /sertifikat membaca 13 sertifikat terpublikasi dari DB yang sama.
-// ISR 300 detik tidak cukup: tiap deploy membekukan render kosong baru.
-// Beranda harus selalu membaca DB live agar profil, statistik, dan
-// sertifikat terpublikasi tampil apa adanya.
-export const dynamic = "force-dynamic";
+// ISR 300 detik (hemat Fluid Active CPU Vercel Free, 24 Des 2026): halaman
+// ini sebelumnya force-dynamic sehingga SETIAP kunjungan/crawl me-render
+// ulang HTML penuh di function. Kini CDN menyajikan salinan 5 menit dan
+// render hanya terjadi saat regenerasi; mutasi admin tetap langsung
+// terlihat karena action memanggil revalidatePath halaman ini + bust tag
+// data-cache. Risiko lama "fallback kosong membeku saat build" dibatasi:
+// loader data-cache bersifat strict (fallback tidak ikut ter-cache) dan
+// salinan ISR menyegarkan diri <=300 detik sesudah deploy, bukan membeku
+// permanen. Artikel terjadwal tampil paling lambat 5 menit sesudah jadwal.
+export const revalidate = 300;
 
 // Kanonik root: URL bersih tanpa query. Varian "?lang=" sengaja tidak
 // diiklankan lagi (i18n 100% client-side → HTML-nya identik dengan kanonik;

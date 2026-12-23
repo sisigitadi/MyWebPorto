@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { ANALYTICS_OPTOUT_KEY, hasAnalyticsOptOut } from "@/lib/analytics-optout";
+import { isRecordableClick } from "@/lib/click-filter";
 
 /**
  * Pelacak kunjungan publik yang hemat resource (UU PDP Friendly, tanpa cookies).
@@ -102,6 +103,17 @@ export default function VisitorTracker() {
         if (!anchor) return;
         const href = anchor.getAttribute("href") || window.location.pathname;
         if (!href || href.startsWith("#")) return;
+        // Navigasi biasa tidak dikirim: server akan membuangnya juga,
+        // tetapi beacon-nya tetap memanggil function (Fluid Active CPU).
+        if (
+          !isRecordableClick({
+            sourcePath: window.location.pathname,
+            href,
+            dataEvent: anchor.getAttribute("data-analytics-event"),
+          })
+        ) {
+          return;
+        }
         if (window.location.pathname.startsWith("/admin")) return;
         if (
           hasAnalyticsOptOut(

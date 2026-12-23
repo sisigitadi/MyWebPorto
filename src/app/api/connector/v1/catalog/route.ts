@@ -24,7 +24,9 @@ export async function GET(req: NextRequest) {
     : [...SECTIONS];
 
   const out: Record<string, unknown[]> = {};
-  for (const section of wanted) {
+  // Bagian dibaca paralel: sebelumnya berurutan sehingga function aktif
+  // (dan tertagih CPU) selama jumlah semua baca katalog.
+  await Promise.all(wanted.map(async (section) => {
     if (section === "toko") {
       out.toko = (await getProducts()).map((p) => ({
         slug: p.slug, title: p.title, category: p.category ?? null,
@@ -53,7 +55,7 @@ export async function GET(req: NextRequest) {
         category: c.category, imageUrl: c.imageUrl ?? null,
       }));
     }
-  }
+  }));
   await auditConnector("connector.read", "catalog", wanted.join(","));
   return connectorJson({ ok: true, catalog: out });
 }

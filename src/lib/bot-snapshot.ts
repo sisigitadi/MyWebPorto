@@ -8,8 +8,16 @@ export function loadBotSnapshot(): BotSnapshot | null {
   try { const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) as BotSnapshot : null; } catch { return null; }
 }
 export async function refreshBotSnapshot(): Promise<BotSnapshot | null> {
+  // Snapshot lokal yang masih segar (<5 menit) tidak perlu fetch ulang:
+  // RetroBot mount di setiap halaman, dan fetch no-store sebelumnya
+  // memukul function pembangun katalog pada tiap kunjungan.
+  const existing = loadBotSnapshot();
+  if (existing && Date.now() - Date.parse(existing.updatedAt) < 5 * 60_000) {
+    return existing;
+  }
   try {
-    const res = await fetch("/api/retrobot/snapshot", { cache: "no-store" });
+    // Tanpa no-store: CDN boleh menyajikan salinan s-maxage snapshot.
+    const res = await fetch("/api/retrobot/snapshot");
     if (!res.ok) return loadBotSnapshot();
     const snap = await res.json() as BotSnapshot;
     saveBotSnapshot(snap.ctx, snap.updatedAt);

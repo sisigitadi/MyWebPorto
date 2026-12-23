@@ -34,11 +34,16 @@ export const metadata: Metadata = {
   },
 };
 
-// Dinamis per request (seperti llms.txt): prerender saat build bisa
-// membekukan fallback kosong bila DB tak terbaca, dan ISR tidak selalu
-// meregenerasi tepat waktu — halaman daftar harus selalu membaca DB live
-// agar konten terpublikasi tampil dan terindeks.
-export const dynamic = "force-dynamic";
+// ISR 300 detik (hemat Fluid Active CPU Vercel Free, 24 Des 2026): halaman
+// ini sebelumnya force-dynamic sehingga SETIAP kunjungan/crawl me-render
+// ulang HTML penuh di function. Kini CDN menyajikan salinan 5 menit dan
+// render hanya terjadi saat regenerasi; mutasi admin tetap langsung
+// terlihat karena action memanggil revalidatePath halaman ini + bust tag
+// data-cache. Risiko lama "fallback kosong membeku saat build" dibatasi:
+// loader data-cache bersifat strict (fallback tidak ikut ter-cache) dan
+// salinan ISR menyegarkan diri <=300 detik sesudah deploy, bukan membeku
+// permanen. Artikel terjadwal tampil paling lambat 5 menit sesudah jadwal.
+export const revalidate = 300;
 
 export default async function ProductsPage() {
   const [rawProducts, profile] = await Promise.all([getProducts(), getProfile()]);

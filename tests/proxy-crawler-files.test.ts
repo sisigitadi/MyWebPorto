@@ -45,15 +45,27 @@ describe("file crawler tidak melewati middleware Clerk", () => {
     }
   });
 
-  it("halaman publik, admin, dan API tetap menjalankan proxy", () => {
-    for (const path of ["/", "/admin", "/admin/seo", "/artikel/contoh", "/toko/infory", "/api/contact"]) {
+  it("halaman publik dan admin tetap menjalankan proxy", () => {
+    for (const path of ["/", "/admin", "/admin/seo", "/artikel/contoh", "/toko/infory"]) {
+      expect(runsProxy(path), path).toBe(true);
+    }
+  });
+
+  it("API publik tidak menjalankan proxy, API admin/indexnow tetap", () => {
+    // Hemat Fluid Active CPU: analitik/bot/connector/kontak tidak butuh
+    // redirect atau cookie bahasa proxy; yang membaca auth Clerk tetap.
+    for (const path of ["/api/contact", "/api/visitor-hit", "/api/analytics-event", "/api/retrobot", "/api/connector/v1/health"]) {
+      expect(runsProxy(path), path).toBe(false);
+    }
+    for (const path of ["/api/admin/whatsapp-bot/status", "/api/indexnow"]) {
       expect(runsProxy(path), path).toBe(true);
     }
   });
 
   it("matcher API dan proteksi admin tetap ada", () => {
     const src = read("src/proxy.ts");
-    expect(src).toContain('"/(api|trpc)(.*)"');
+    expect(src).toContain('"/api/admin/:path*"');
+    expect(src).toContain('"/api/indexnow"');
     expect(src).toContain('"/__clerk/:path*"');
     expect(src).toContain("auth.protect()");
   });

@@ -22,5 +22,5 @@ export async function GET() {
     testimonials: testimonials.filter(isPublished).slice(0, PUBLIC_AI_CONTEXT_LIMIT).map((t) => ({ clientName: t.clientName, clientRole: t.clientRole, content: t.content, rating: t.rating })),
     bankAccounts: (storeConfig?.bankAccounts || []).filter((b) => b.isActive !== false),
   };
-  return NextResponse.json({ updatedAt: new Date().toISOString(), ctx }, { headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=86400" } });
+  return NextResponse.json({ updatedAt: new Date().toISOString(), ctx }, { headers: { "Cache-Control": "public, max-age=0, s-maxage=900, stale-while-revalidate=86400" } });
 }

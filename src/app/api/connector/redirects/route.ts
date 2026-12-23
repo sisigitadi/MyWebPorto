@@ -15,6 +15,6 @@ export async function GET() {
   const stored = await getSetting("connector_redirects").catch(() => null);
   return NextResponse.json(
     { redirects: parseStoredRedirects(stored) },
-    { headers: { "Cache-Control": "public, s-maxage=10, stale-while-revalidate=30" } }
+    { headers: { "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300" } }
   );
 }
