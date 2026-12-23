@@ -4,6 +4,12 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Search Console Connector via OAuth Pemilik (Read-Only)
+
+- Jalur service account ditinggalkan: Search Console menolak menambahkan service account baru ("Failed to add user: email not found", bug Google yang dikenal) dan service account tanpa kunci tidak dijadikan verified owner. `GET /api/connector/v1/gsc` kini memakai OAuth akun Google pemilik sendiri dengan scope dikunci `webmasters.readonly`.
+- Pemilik memasang `GSC_OAUTH_CLIENT_ID` + `GSC_OAUTH_CLIENT_SECRET` (OAuth client web, redirect URI persis `https://sigitadi.id/api/admin/gsc-oauth/callback`) di Vercel Production, lalu menyetujui sekali dari admin Analitik > Hubungkan Search Console (sesi admin + state anti-CSRF). Refresh token disimpan terenkripsi AES-256-GCM di settings situs, tidak pernah ditampilkan; tombol Putuskan mencabut token di Google dan menghapus simpanan. Status jujur `connected:false` dengan alasan env belum terpasang / belum izin / token dicabut, tanpa data karangan.
+- Teruji `tests/connector-lengkap.test.ts` (auth URL read-only + state, enkripsi token, penolakan scope lebih luas).
+
 ### Added: Monitor & Kurasi RetroBOT/Terminal (Hybrid)
 
 - Bot tetap menjawab cepat dengan konfigurasi yang ada; Anchi memantau di belakang. Setiap tanya-jawab RetroBOT dan Terminal tercatat teredaksi (email/telepon/invoice/angka panjang dimasker, IP hanya hash bersalt, retensi 90 hari, anti-dobel) ke `bot_qa_log` dengan status terjawab/mentok/luar topik/lead calon klien dan alasan kurasi (typo dikenali, fallback cloud, tanpa link, percaya rendah). Jawaban status pesanan tidak disimpan isinya.
@@ -15,7 +21,7 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 - Redirect dinamis connector kini diterapkan runtime oleh proxy dari daftar aktif `connector_redirects` (cache 10 detik, fail-open): `redirect_apply` memvalidasi path internal, menolak rute sistem/URL luar/loop/duplikat, status 307 default (308 hanya `permanent:true`), `redirect_revoke` mencabutnya; keduanya terkunci persetujuan pemilik, tercatat audit + riwayat pengaturan. Daftar aktif terbaca di `GET /api/connector/v1/redirects`.
 - Balas pesan pengunjung: `POST /api/connector/v1/messages` mode `preview` menampilkan penerima/subjek/isi tanpa mengirim; mode `send` mengirim teks polos lewat Brevo yang sama dengan form kontak, hanya dengan persetujuan pemilik per kirim, anti-dobel kunci idempotensi (tanda terima hash saja tanpa data pribadi). Pesan masuk tetap di email pemilik, tidak dikarang sebagai database situs.
 - Upload gambar biner: `POST /api/connector/v1/media` (multipart, maks 8 MB) memvalidasi tipe dari magic bytes, ukuran, dan dimensi (maks 8000x8000/40MP), menyimpan ke tabel media Postgres yang sama dengan admin dan hanya mengaku sukses bila baris DB terbukti ada; URL `/api/media/<id>` dikembalikan, memasang/menghapus tetap terkunci persetujuan (`set_image`/`delete_media`).
-- Search Console API read-only: `GET /api/connector/v1/gsc` membaca Search Analytics, sitemap, dan inspeksi URL dengan scope `webmasters.readonly` begitu pemilik memasang `GSC_SERVICE_ACCOUNT_JSON` dan memberi service account akses user Restricted pada `sc-domain:sigitadi.id`; tanpa itu menjawab `connected:false` + langkah persis, tanpa data karangan.
+- Search Console API read-only: `GET /api/connector/v1/gsc` membaca Search Analytics, sitemap, dan inspeksi URL dengan scope `webmasters.readonly` awalnya dirancang via service account, lalu diganti OAuth pemilik read-only (lihat Changed di atas) karena Search Console menolak service account baru; tanpa koneksi menjawab `connected:false` + langkah persis, tanpa data karangan.
 - Perbaikan ikut: aksi connector tanpa kind/slug (redirect, toggle fitur, pulihkan pengaturan, segarkan bot, teks profil) sebelumnya tidak pernah tercapai karena gerbang kind/slug; kini hanya aksi konten yang mewajibkannya. Teruji `tests/connector-lengkap.test.ts`.
 
 ### Fixed: Penjaga Tautan Toko di Isi Artikel dan Landing Page
