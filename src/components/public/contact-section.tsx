@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
+import Link from "next/link";
 import { Send, CheckCircle2, AlertCircle, RefreshCw, Mail, ShieldCheck, Globe } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -381,6 +382,16 @@ export function ContactSection({ profile, compact = false, bare = false }: Conta
             )}
           </>
         )}
+
+        <footer className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-mono text-muted-foreground">
+          <span>{t.footer_rights}</span>
+          <Link
+            href="/privasi"
+            className="font-bold text-primary hover:underline inline-flex items-center min-h-[44px] md:min-h-[36px]"
+          >
+            {language === "en" ? "Privacy Policy" : "Kebijakan Privasi"}
+          </Link>
+        </footer>
       </div>
     </section>
   );

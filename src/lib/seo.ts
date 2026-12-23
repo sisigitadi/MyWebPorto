@@ -156,7 +156,7 @@ export function buildLlmsTxt(input: {
         ]
       : []),
     "",
-    `## Kontak\n\n- Email: x@sigitadi.id\n- Formulir kontak: ${baseUrl}/#kontak\n- Agency Hub: https://agency.sigitadi.id/`,
+    `## Kontak\n\n- Email: x@sigitadi.id\n- Formulir kontak: ${baseUrl}/#kontak\n- Agency Hub: https://agency.sigitadi.id/\n- Kebijakan Privasi: ${baseUrl}/privasi (analitik manusia vs otomasi, formulir kontak, log RetroBOT/Terminal dimasker retensi 90 hari, tautan afiliasi, cookie seperlunya, Search Console baca saja; data pengunjung tidak dijual)`,
     "",
   ];
   return lines.join("\n");

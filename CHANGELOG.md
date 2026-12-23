@@ -4,6 +4,11 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added: Halaman Kebijakan Privasi `/privasi`
+
+- Halaman privasi ID+EN jujur sesuai pemrosesan nyata situs: analitik kunjungan/klik mandiri dipisah manusia vs otomasi vs belum jelas (IP hanya hash bersalt), formulir kontak diteruskan ke email pemilik, log tanya-jawab RetroBOT/Terminal dimasker dengan retensi 90 hari, tautan afiliasi toko, cookie/local storage seperlunya, Search Console pemilik izin baca saja, kontak `x@sigitadi.id`, dan data pengunjung tidak dijual.
+- Ditautkan dari footer bagian kontak beranda, masuk sitemap dan llms.txt. Teruji `tests/privacy-content.test.ts`.
+
 ### Changed: Search Console Connector via OAuth Pemilik (Read-Only)
 
 - Jalur service account ditinggalkan: Search Console menolak menambahkan service account baru ("Failed to add user: email not found", bug Google yang dikenal) dan service account tanpa kunci tidak dijadikan verified owner. `GET /api/connector/v1/gsc` kini memakai OAuth akun Google pemilik sendiri dengan scope dikunci `webmasters.readonly`.
