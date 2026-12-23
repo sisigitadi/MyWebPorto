@@ -4,6 +4,11 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: Penjaga Tautan Toko di Isi Artikel dan Landing Page
+
+- Verifikasi klik live 23 Des 2026 menemukan tautan BioQu dari artikel AI Agent untuk Digital Entrepreneur mendarat "Produk Tidak Ditemukan" karena slug tujuan tidak ada di katalog. Slug salah itu tidak pernah ada di repo — isi artikel live dapat berasal dari database admin yang menimpa data kode — dan saat dicek ulang tautan live sudah menunjuk slug katalog yang benar (`bioqu-biolink-toko-online`).
+- Agar kelas kesalahan ini ketangkap sebelum live, `tests/internal-links.test.ts` kini memeriksa setiap tautan `/toko/<slug>` di isi artikel kode (ID+EN) dan halaman layanan harus menunjuk slug yang benar-benar ada di katalog `CODE_PRODUCTS`. Audit kelas yang sama: tautan StoryFrame AI dan TautinAja cocok dengan katalog, tidak ada tautan internal lain ke slug toko yang tidak ada (slug non-katalog lain hanya fixture tes/prosa). URL dan slug produk tidak berubah.
+
 ### Changed: Tautan Klaster Produk Toko Baru + Contoh Dashboard Monitoring Wazuh
 
 - Artikel AI Agent untuk Digital Entrepreneur kini menaut kontekstual (ID+EN) tiga produk toko yang baru ditemukan Google lewat sitemap: StoryFrame AI, TautinAja, dan BioQu, dengan catatan jujur alat bantu bukan jaminan penjualan.
