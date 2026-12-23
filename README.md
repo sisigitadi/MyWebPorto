@@ -19,7 +19,7 @@ Tampilan publik memakai konsep retro desktop "SigitOS" dengan window manager int
 - Katalog artikel di `/artikel`.
 - Default antarmuka multi-bahasa **EN (Bahasa Inggris)** dengan toggle instan EN/ID di taskbar dan header publik.
 - **Fitur Bagikan Konten & Media Sosial (Share Kit)**: tombol Bagikan pada setiap proyek, artikel, dan produk yang membuka modal share portal terpusat (bebas clipping). Mendukung 1-klik bagikan langsung ke WhatsApp, Telegram, Instagram (dengan salin tautan instan), LinkedIn, Facebook, format copas siap kirim Markdown tebal (**bold**), serta generator kode QR instan.
-- Detail artikel di `/artikel/[slug]` dengan reading progress, share modal, dan related articles berperingkat tag.
+- Detail artikel di `/artikel/[slug]` dengan kotak "Ringkasnya" (jawaban 1-2 kalimat, 3 poin kunci, buat siapa; ID+EN) untuk 34 artikel live (`src/lib/article-summary.ts`, menggantikan paragraf summary di halaman; summary tetap untuk meta/share), reading progress, share modal, dan related articles berperingkat tag. Artikel Tips Freelance sengaja tanpa CTA layanan karena pembacanya developer pemula, bukan calon pembeli aplikasi web.
 - **RetroBot & Terminal CRT (Universal Bot Engine)**: asisten AI melayang yang sadar halaman (tahu app SigitOS mana yang sedang dibuka), memandu lewat nav chip di dalam percakapan, efek visual (scan ring, radar ping, burst partikel), natural language chat, serta **sanitasi audio TTS** (membersihkan simbol format, emoji, dan URL sebelum diucapkan agar suara alami).
 - Metadata SEO, Open Graph, Twitter Card, sitemap, robots.txt, JSON-LD, **`llms.txt`** dinamis untuk AI crawler, dan **OG preview dinamis** per route/slug.
 - **PWA**: manifest, ikon avatar (192/512/maskable/Apple), halaman offline + service worker fallback, theme-color.
@@ -208,7 +208,7 @@ src/
 
 # Di luar src/:
 drizzle/                   # Migrasi SQL 0000–0015 + meta snapshot
-tests/                     # Unit test Vitest (86 file, 920 test)
+tests/                     # Unit test Vitest (87 file, 927 test)
 e2e/                       # E2E Playwright area publik
 scripts/                   # seed.mjs, package-deploy.mjs, dll
 data/                      # Local store: local-store.json, local-settings.json
@@ -364,7 +364,7 @@ npm run lint            # ESLint (flat config)
 npm run docs:check      # cek dokumentasi vs kode (angka README & daftar env var)
 ```
 
-Unit test Vitest mencakup **86 file / 920 test** (`npx vitest run`): AI engine (TF-IDF), provider & config Cloud AI, daftar model & quota Gemini, validasi env, IndexNow, helper slug & host produk, logika publish/schedule, validasi storage & audit URL media, stok keranjang, builder pesan WhatsApp, unsaved-changes guard, analyzer & remediator SEO/GEO, redaksi-draft & otomasi Redaksi, serta config God Mode (`settings.os_apps`, `ui_strings`, `features`, `settings_history`). Test yang butuh `DATABASE_URL` (audit URL media) otomatis di-skip tanpa DB, jadi CI tanpa DB tetap hijau; test metadata OG sengaja hermetik (fetch di-stub) sehingga tidak menyentuh jaringan. E2E `test:e2e:godmode` memverifikasi utas penuh config → props → DOM. CI (`.github/workflows/ci.yml`) menjalankan **lint + typecheck + unit test + build** otomatis di setiap PR ke `main` — jadikan *required status check* sebelum merge.
+Unit test Vitest mencakup **87 file / 927 test** (`npx vitest run`): AI engine (TF-IDF), provider & config Cloud AI, daftar model & quota Gemini, validasi env, IndexNow, helper slug & host produk, logika publish/schedule, validasi storage & audit URL media, stok keranjang, builder pesan WhatsApp, unsaved-changes guard, analyzer & remediator SEO/GEO, redaksi-draft & otomasi Redaksi, serta config God Mode (`settings.os_apps`, `ui_strings`, `features`, `settings_history`). Test yang butuh `DATABASE_URL` (audit URL media) otomatis di-skip tanpa DB, jadi CI tanpa DB tetap hijau; test metadata OG sengaja hermetik (fetch di-stub) sehingga tidak menyentuh jaringan. E2E `test:e2e:godmode` memverifikasi utas penuh config → props → DOM. CI (`.github/workflows/ci.yml`) menjalankan **lint + typecheck + unit test + build** otomatis di setiap PR ke `main` — jadikan *required status check* sebelum merge.
 
 ### Penjaga drift dokumentasi
 

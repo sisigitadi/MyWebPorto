@@ -4,6 +4,14 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Kotak "Ringkasnya" 34 Artikel + Perbaikan CTA dan Klaim
+
+- Semua artikel live (17 artikel terkurasi di kode + 17 artikel lama override `old-articles-fixed.ts`, cocok sitemap 23 Des 2026) kini punya kotak "Ringkasnya" (EN "In short") di kepala artikel: jawaban 1-2 kalimat, 3 poin kunci, dan buat siapa (ID+EN), diringkas dari badan artikel itu sendiri (`src/lib/article-summary.ts`, komponen `article-summary-box.tsx`). Kotak menggantikan paragraf summary lama di halaman agar tidak duplikasi; summary tetap dipakai meta/share. Artikel baru dari admin DB tanpa entri ringkasan tetap menampilkan summary apa adanya. URL, judul, meta, dan schema tidak berubah.
+- Artikel AI Agent untuk Digital Entrepreneur kini membuka dengan definisi satu kalimat di kalimat pertama (ID+EN) sebelum contoh calon pembeli malam hari.
+- Klaim angka pasangan prompt-respons dilembutkan tanpa angka di badan artikel evaluasi LLM dan chatbot UMKM, dan ternyata klaim yang sama juga ada di 4 artikel lain (integrasi RAG, prompt engineering kantor, otomasi workflow, cara menulis prompt) sehingga keenamnya diselaraskan ID+EN; meta/summary tidak diubah.
+- Klaim Sora bertanggal di artikel Video ChatGPT diverifikasi ke pengumuman resmi OpenAI (web/aplikasi ditutup 26 April 2026, API dimatikan 24 September 2026, cocok) dan kini tertaut ke sumber resminya di badan ID+EN.
+- CTA Tips Freelance Developer tidak lagi mengarah ke pembuatan aplikasi web: artikel karier untuk developer pemula itu sengaja tanpa CTA layanan (peta eksplisit null menang atas aturan generik, kata "freelance" dicabut dari aturan web-app). Teruji `tests/article-summary.test.ts` (penjaga 34 slug, format kotak, anti-duplikasi summary, definisi AI Agent, klaim terlarang, sumber Sora, CTA) dan penyesuaian `tests/landing-pages.test.ts`.
+
 ### Changed: Kotak Ringkasan 14 Proyek + Bersihkan Klaim Metrik 6 Proyek Lama
 
 - Semua detail proyek (7 proyek kode + 6 proyek lama DB + Glosarium AI) kini punya kotak ringkasan di bawah intro/CTA: Tentang, Tujuan, Tools, Peran saya (3 poin), Hasil terbukti (ID+EN), pola yang sama dengan kotak layanan (`src/lib/project-summary.ts`, komponen `project-summary-box.tsx`). Tools dirender dari `techStack` katalog yang sama dengan kartu dan baris tech stack detail, bukan daftar hardcode kedua. Hasil terbukti hanya menyebut yang bisa dibuka/dicek (demo live, 1.410 entri Glosarium, 10 modul + 10 lab Training WBK, nilai 85/B+ Job Hunter Pro); dampak belum terukur ditulis apa adanya. URL, judul, meta, dan schema tidak berubah.
