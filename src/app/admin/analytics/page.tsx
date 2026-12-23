@@ -32,6 +32,12 @@ import {
 } from "@/lib/analytics-events";
 import { getGscConnectionStatus } from "@/lib/gsc-oauth";
 import { GscConnectButton } from "@/components/admin/gsc-connect-button";
+import { withTimeout } from "@/lib/data-cache";
+
+// Admin membaca DB dingin; batas fungsi default bisa memotong render
+// menjadi halaman timeout. 60 detik memberi ruang query sah selesai,
+// sementara timeout query di src/db/index.ts mencegah gantung tanpa akhir.
+export const maxDuration = 60;
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -61,11 +67,38 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
         ? "all"
         : "human";
 
+  // Batas 15 detik per sumber: DB dingin/lambat tidak boleh menggantung
+  // halaman sampai timeout platform. Bila lewat, tampilkan pemberitahuan
+  // jujur + tombol coba lagi, bukan angka nol palsu.
   const [data, events, gscStatus] = await Promise.all([
-    getVisitorAnalytics(range, classFilter),
-    getAnalyticsEventsSummary(range),
-    getGscConnectionStatus(),
+    withTimeout(getVisitorAnalytics(range, classFilter), 15_000, "admin-analytics:visitor").catch(() => null),
+    withTimeout(getAnalyticsEventsSummary(range), 15_000, "admin-analytics:events").catch(() => null),
+    withTimeout(getGscConnectionStatus(), 15_000, "admin-analytics:gsc").catch(
+      () => ({ state: "belum-izin", connectedAt: null }) as const
+    ),
   ]);
+  if (!data || !events) {
+    return (
+      <div className="space-y-4">
+        <h1 className="text-xl sm:text-2xl font-bold font-heading tracking-tight">Visitor Analytics</h1>
+        <Card>
+          <CardHeader>
+            <CardTitle>Data analitik sedang lambat dimuat</CardTitle>
+            <CardDescription>
+              Database belum menjawab dalam 15 detik, jadi angka tidak ditampilkan
+              daripada menampilkan nol yang menyesatkan. Ini biasanya pulih sendiri
+              dalam semenit.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button asChild>
+              <Link href="/admin/analytics">Coba lagi</Link>
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
   const gscNotice: Record<string, string> = {
     terhubung: "Search Console terhubung (izin hanya membaca).",
     terputus: "Search Console diputuskan dan tokennya dicabut.",

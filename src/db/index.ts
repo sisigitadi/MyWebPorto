@@ -39,10 +39,17 @@ const client =
   globalThis.__db_client__ ??
   postgres(connectionString, {
     prepare: false,
-    max: 2,
+    max: 4,
     idle_timeout: 30,
     connect_timeout: 10,
     max_lifetime: 300,
+    // Query macet harus gagal cepat dan masuk jalur fallback halaman,
+    // bukan menggantung sampai batas fungsi platform (timeout admin
+    // 24 Des 2026). 10 detik jauh di atas query normal (<2 detik).
+    connection: {
+      statement_timeout: 10_000,
+      idle_in_transaction_session_timeout: 10_000,
+    },
   });
 
 // Selalu simpan di globalThis (termasuk produksi) agar evaluasi ulang
