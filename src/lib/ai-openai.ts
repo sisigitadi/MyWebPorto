@@ -161,6 +161,69 @@ async function readUpstreamError(res: Response, fallback: string): Promise<strin
 }
 
 /**
+ * Temukan model yang BENAR-BENAR dilayani gateway ini lewat GET /models
+ * dengan key yang sama. Laporan 24 Des 2026 membuktikan nama model tebakan
+ * (deepseek-v4.1-flash, bahkan deepseek-flash) bisa sama-sama ditolak
+ * model_not_found oleh relay custom — daftar provider adalah satu-satunya
+ * sumber kebenaran. Pilihan diutamakan model chat hemat keluarga yang sama,
+ * lalu flash/mini/lite; model embedding/gambar/audio disingkirkan.
+ * Cache per baseUrl 10 menit agar kegagalan beruntun tidak membanjiri
+ * provider. Tidak pernah throw; gagal → null (fallback lokal).
+ */
+const discoveredModelCache = new Map<string, { model: string | null; at: number }>();
+
+export function pickDiscoveredModel(ids: string[], exclude: string[]): string | null {
+  const banned = /embed|image|audio|whisper|tts|rerank|moderation|dall|flux|stable-diffusion/i;
+  const usable = ids
+    .map((id) => id.trim())
+    .filter((id) => id && !banned.test(id) && !exclude.includes(id));
+  if (!usable.length) return null;
+  const score = (id: string): number => {
+    const lower = id.toLowerCase();
+    let value = 0;
+    if (lower.includes("deepseek")) value += 40;
+    if (lower.includes("flash")) value += 25;
+    if (lower.includes("chat")) value += 20;
+    if (lower.includes("mini") || lower.includes("lite") || lower.includes("luna")) value += 15;
+    if (lower.includes("gemini")) value += 10;
+    if (lower.includes("llama") || lower.includes("qwen")) value += 5;
+    if (lower.includes("pro") || lower.includes("opus") || lower.includes("max")) value -= 20;
+    return value;
+  };
+  return [...usable].sort((a, b) => score(b) - score(a))[0];
+}
+
+async function discoverAvailableModel(
+  baseUrl: string,
+  apiKey: string,
+  exclude: string[]
+): Promise<string | null> {
+  const cached = discoveredModelCache.get(baseUrl);
+  if (cached && Date.now() - cached.at < 10 * 60_000) {
+    return cached.model && !exclude.includes(cached.model) ? cached.model : null;
+  }
+  let model: string | null = null;
+  try {
+    const res = await fetch(`${baseUrl}/models`, {
+      method: "GET",
+      headers: { Authorization: `Bearer ${apiKey}` },
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (res.ok) {
+      const data = (await res.json()) as { data?: { id?: string }[] };
+      model = pickDiscoveredModel(
+        (data.data || []).map((entry) => entry.id || ""),
+        exclude
+      );
+    }
+  } catch {
+    model = null;
+  }
+  discoveredModelCache.set(baseUrl, { model, at: Date.now() });
+  return model;
+}
+
+/**
  * Panggil chat completions non-streaming. Menerima prompt string (dibungkus
  * user tunggal) atau array ChatMessage (system + user + riwayat).
  * Tidak pernah throw.
@@ -260,7 +323,9 @@ export async function submitToOpenAI(
       !first.success &&
       (first.reason === "model_not_found" || first.reason === "status_404")
     ) {
+      const tried = [model];
       for (const candidate of cloudModelFallbacks(model)) {
+        tried.push(candidate);
         const retried = await runAttempt(false, candidate);
         if (retried.success) return retried;
         first = retried;
@@ -269,6 +334,18 @@ export async function submitToOpenAI(
           retried.reason !== "status_404"
         ) {
           break;
+        }
+      }
+      // Nama tebakan habis: tanya daftar model provider sendiri.
+      if (
+        first.reason === "model_not_found" ||
+        first.reason === "status_404"
+      ) {
+        const discovered = await discoverAvailableModel(baseUrl, apiKey, tried);
+        if (discovered) {
+          const retried = await runAttempt(false, discovered);
+          if (retried.success) return retried;
+          first = retried;
         }
       }
       return first;
@@ -350,13 +427,21 @@ export function submitToOpenAIStream(
             `status_${upstream.status}`
           );
           if (reason === "model_not_found" || upstream.status === 404) {
+            const tried = [model];
             for (const candidate of cloudModelFallbacks(model)) {
+              tried.push(candidate);
               const retried = await attempt(candidate);
-              if (retried.ok && retried.body) {
-                upstream = retried;
-                break;
-              }
               upstream = retried;
+              if (retried.ok && retried.body) break;
+            }
+            if (!upstream.ok) {
+              // Nama tebakan habis: tanya daftar model provider sendiri.
+              const discovered = await discoverAvailableModel(
+                baseUrl,
+                apiKey,
+                tried
+              );
+              if (discovered) upstream = await attempt(discovered);
             }
           }
         }

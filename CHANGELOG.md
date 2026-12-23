@@ -9,6 +9,7 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 - Laporan pemilik 24 Des 2026: badge kuning menampilkan error mentah "cloud gagal: model_not_found". Penyebab: konfigurasi Cloud AI menyimpan model `deepseek-v4.1-flash` yang tidak dilayani provider; nama resminya `deepseek-flash` (V4.1). Config lama kini dinormalisasi otomatis saat resolve/simpan (`normalizeCloudModel`), dan jalur OpenAI-compatible (stream RetroBOT + non-stream terminal) mencoba model cadangan keluarga yang sama (`deepseek-flash`, lalu `deepseek-chat`) bila provider membalas model_not_found/404 — key, provider, dan biaya tidak berubah.
 - Pengunjung tidak lagi melihat kode error mentah: badge fallback menjadi "Mode lokal"/"Local mode" dengan penjelasan ramah; alasan teknis tetap tercatat server-side di antrean kurasi bot untuk diagnosis admin. Jawaban lokal dari corpus situs tetap menjadi fallback.
 - Teruji `tests/ai-openai.test.ts` (retry stream + non-stream) dan `tests/cloud-ai-config.test.ts` (normalisasi alias).
+- Verifikasi live sesudahnya membuktikan gateway custom juga menolak `deepseek-flash`/`deepseek-chat`, jadi tebakan nama tidak cukup: bila semua kandidat ditolak model_not_found, server kini menanyakan daftar model provider sendiri (`GET /models`, key sama, cache 10 menit), memilih model chat hemat yang benar-benar dilayani, dan mencoba sekali lagi sebelum fallback lokal.
 
 ### Changed: Hemat Fluid Active CPU Vercel (Cache ISR/CDN, Clerk Seperlunya)
 
