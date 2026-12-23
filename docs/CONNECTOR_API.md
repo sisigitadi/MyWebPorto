@@ -63,3 +63,12 @@ Planned/untested jujur: redirect dinamis baru tercatat sebagai permintaan
 (belum diterapkan runtime), balas pesan pengunjung belum ada jalur kirim
 (pesan masuk email pemilik), upload biner gambar lewat connector belum
 ada (set_image menerima URL/path yang sudah ada).
+
+Domain/DNS/SSL: `GET /domain` (sertifikat + sisa hari, DNS, kedaluwarsa
+domain via RDAP, peringatan <21 hari SSL / <45 hari domain).
+Search Console: `GET /gsc` melaporkan status integrasi dengan jujur —
+belum terhubung sampai service account dipasang; data indexing sementara
+dari monitor terjadwal.
+Distribusi: `GET/POST /distribution` antrean satu pintu LinkedIn/Threads/
+Facebook/Medium, dobel artikel+kanal ditolak, mencatat posting butuh
+persetujuan atau jadwal berdiri yang mencakupnya.
