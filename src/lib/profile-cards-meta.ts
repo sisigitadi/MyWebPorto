@@ -159,8 +159,8 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
       roleEn: "AI Trainer & LLM Evaluator",
       company: "Freelance - Multiple AI Evaluation Platforms",
       companyEn: "Freelance - Multiple AI Evaluation Platforms",
-      description: "Evaluasi 1.000+ pasangan prompt-respons: faktualitas, instruction-following, dan keamanan.",
-      descriptionEn: "Evaluated 1,000+ prompt-response pairs for factuality, instruction-following, and safety.",
+      description: "Evaluasi pasangan prompt-respons sejak Juni 2024: faktualitas, instruction-following, dan keamanan.",
+      descriptionEn: "Evaluating prompt-response pairs since June 2024 for factuality, instruction-following, and safety.",
       badges: ["LLM Evaluation", "Prompt Engineering", "RLHF"],
     },
     {
