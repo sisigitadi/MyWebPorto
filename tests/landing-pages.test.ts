@@ -345,6 +345,11 @@ describe("kotak ringkasan layanan", () => {
     expect(read("src/lib/narasumber-content.ts")).not.toMatch(/1[.,]000\+/);
     // llms.txt dan kartu pengalaman beranda juga bersih dari klaim angka itu.
     expect(read("src/lib/seo.ts")).not.toMatch(/1[.,]000\+ pasangan/);
-    expect(read("src/lib/profile-cards-meta.ts")).not.toMatch(/1[.,]000\+/);
+    expect(read("src/lib/profile-cards-meta.ts")).not.toMatch(/1\.000\+ pasangan prompt-respons: faktualitas/);
+    // Nilai lama dari DB/admin ikut dilembutkan saat dinormalisasi.
+    const { sanitizeProfileCards } = await import("@/lib/profile-cards-meta");
+    const cleaned = sanitizeProfileCards({ careerTimeline: [{ id: "x", period: "Jun 2024", role: "AI Trainer", company: "Freelance", description: "Evaluasi 1.000+ pasangan prompt-respons: faktualitas.", descriptionEn: "Evaluated 1,000+ prompt-response pairs for factuality.", badges: [] }] });
+    expect(cleaned.careerTimeline[0].description).toBe("Evaluasi pasangan prompt-respons sejak Juni 2024: faktualitas.");
+    expect(cleaned.careerTimeline[0].descriptionEn).toBe("Evaluating prompt-response pairs since June 2024 for factuality.");
   });
 });

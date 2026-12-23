@@ -365,6 +365,17 @@ export function alignCollaborationTypes(
   });
 }
 
+// Klaim angka pasangan prompt-respons dilembutkan atas keputusan pemilik
+// 23 Des 2026; nilai lama dari admin/DB diganti kualitatif sejak Juni 2024
+// agar beranda dan llms.txt konsisten dengan badan halaman layanan.
+function softenPromptResponseClaim(value: string): string {
+  return value
+    .replace(/Evaluasi 1\.000\+ pasangan prompt-respons:/g, "Evaluasi pasangan prompt-respons sejak Juni 2024:")
+    .replace(/Evaluated 1,000\+ prompt-response pairs/g, "Evaluating prompt-response pairs since June 2024")
+    .replace(/1\.000\+ pasangan prompt-respons/g, "pasangan prompt-respons")
+    .replace(/1,000\+ prompt-response pairs/g, "prompt-response pairs");
+}
+
 export function sanitizeProfileCards(input: unknown): ProfileCardsConfig {
   if (!input || typeof input !== "object") {
     return { ...DEFAULT_PROFILE_CARDS };
@@ -394,8 +405,8 @@ export function sanitizeProfileCards(input: unknown): ProfileCardsConfig {
           roleEn: item?.roleEn ? String(item.roleEn) : null,
           company: String(item?.company || ""),
           companyEn: item?.companyEn ? String(item.companyEn) : null,
-          description: String(item?.description || ""),
-          descriptionEn: item?.descriptionEn ? String(item.descriptionEn) : null,
+          description: softenPromptResponseClaim(String(item?.description || "")),
+          descriptionEn: item?.descriptionEn ? softenPromptResponseClaim(String(item.descriptionEn)) : null,
           badges: Array.isArray(item?.badges) ? item.badges.map(String).filter(Boolean) : [],
         }))
       : DEFAULT_PROFILE_CARDS.careerTimeline,

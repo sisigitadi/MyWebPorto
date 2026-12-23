@@ -6,7 +6,7 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ### Changed: Lembutkan Klaim 1.000+ Prompt-Respons di Meta, llms, Beranda
 
-- Keputusan pemilik 23 Des 2026: klaim angka pasangan prompt-respons dilembutkan jadi kualitatif sejak Juni 2024 di semua permukaan tersisa agar konsisten dengan badan halaman: meta description/schema/OG subtitle `/ai-trainer`, tiga baris `llms.txt`, dan kartu pengalaman profil beranda ID+EN. Kata kunci meta dipertahankan, tidak ada angka pengganti yang dikarang. Dataset SmartExpenseML 1.000+ kata adalah klaim berbeda dan tidak disentuh. Teruji penjaga di `tests/landing-pages.test.ts`.
+- Keputusan pemilik 23 Des 2026: klaim angka pasangan prompt-respons dilembutkan jadi kualitatif sejak Juni 2024 di semua permukaan tersisa agar konsisten dengan badan halaman: meta description/schema/OG subtitle `/ai-trainer`, tiga baris `llms.txt`, dan kartu pengalaman profil beranda ID+EN. Kata kunci meta dipertahankan, tidak ada angka pengganti yang dikarang. Nilai lama kartu pengalaman dari admin/DB ikut dilembutkan saat normalisasi profil agar beranda dan llms.txt bersih. Dataset SmartExpenseML 1.000+ kata adalah klaim berbeda dan tidak disentuh. Teruji penjaga di `tests/landing-pages.test.ts`.
 
 ### Changed: Kotak "Ringkasnya" 34 Artikel + Perbaikan CTA dan Klaim
 
