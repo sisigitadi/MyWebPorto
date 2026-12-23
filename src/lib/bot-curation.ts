@@ -1,4 +1,5 @@
 import { sql } from "drizzle-orm";
+import { after } from "next/server";
 import { db, isDbConnected } from "@/db";
 import { hashIp } from "@/lib/visitor-analytics";
 
@@ -392,4 +393,18 @@ export async function resolveBotQaItems(ids: string[]): Promise<number> {
     n += 1;
   }
   return n;
+}
+
+/**
+ * Jadwalkan pencatatan sesudah respons terkirim. Di serverless, promise
+ * lepas (void) bisa dibekukan sebelum insert selesai — terbukti live:
+ * sebagian log hilang. after() menjamin tugas jalan tanpa menambah
+ * latensi jawaban.
+ */
+export function scheduleBotQa(rec: BotQaRecord): void {
+  try {
+    after(() => recordBotQa(rec));
+  } catch {
+    void recordBotQa(rec);
+  }
 }

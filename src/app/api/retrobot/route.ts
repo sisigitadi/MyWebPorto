@@ -20,7 +20,7 @@ import {
   curatedAnswerText,
   getCuratedKnowledge,
   matchCuratedKnowledge,
-  recordBotQa,
+  scheduleBotQa,
 } from "@/lib/bot-curation";
 import {
   getWhatsAppBotFaqs,
@@ -202,7 +202,7 @@ export async function POST(req: NextRequest) {
   // 1. Cek Deteksi Nomor Invoice / Lacak Pesanan Langsung
   const invoiceReply = await timeoutValue(detectAndLookupInvoice(text), 1500, null);
   if (invoiceReply) {
-    void recordBotQa({ surface: "retrobot", question: text, answer: "[status pesanan]", intent: "order_status", confidence: 1, source: "order", lang, ip });
+    scheduleBotQa({ surface: "retrobot", question: text, answer: "[status pesanan]", intent: "order_status", confidence: 1, source: "order", lang, ip });
     const encoder = new TextEncoder();
     const stream = new ReadableStream<Uint8Array>({
       start(controller) {
@@ -232,7 +232,7 @@ export async function POST(req: NextRequest) {
   if (faqs.length) {
     const directFAQ = findDirectFAQMatch(text, faqs);
     if (directFAQ) {
-      void recordBotQa({ surface: "retrobot", question: text, answer: directFAQ, intent: "faq", confidence: 0.95, source: "faq", lang, ip });
+      scheduleBotQa({ surface: "retrobot", question: text, answer: directFAQ, intent: "faq", confidence: 0.95, source: "faq", lang, ip });
       const encoder = new TextEncoder();
       const stream = new ReadableStream<Uint8Array>({
         start(controller) {
@@ -265,7 +265,7 @@ export async function POST(req: NextRequest) {
   if (curatedHit) {
     const cLang = detectLanguage(text, lang);
     const cText = annotateRupiahPrices(curatedAnswerText(curatedHit, cLang));
-    void recordBotQa({ surface: "retrobot", question: text, answer: cText, intent: "curated", confidence: 1, source: "curated", lang: cLang, ip });
+    scheduleBotQa({ surface: "retrobot", question: text, answer: cText, intent: "curated", confidence: 1, source: "curated", lang: cLang, ip });
     const encoder = new TextEncoder();
     const stream = new ReadableStream<Uint8Array>({
       start(controller) {
@@ -430,7 +430,7 @@ export async function POST(req: NextRequest) {
           fallback: !deterministic && !cloudConfigured,
           fallbackReason: !deterministic && !cloudConfigured ? cloudReason : undefined,
         });
-        void recordBotQa({ surface: "retrobot", question: text, answer: local.text, intent: local.intent, confidence: local.confidence, source: "local", lang: effectiveLang, ip, fallbackReason: !deterministic && !cloudConfigured ? cloudReason : undefined });
+        scheduleBotQa({ surface: "retrobot", question: text, answer: local.text, intent: local.intent, confidence: local.confidence, source: "local", lang: effectiveLang, ip, fallbackReason: !deterministic && !cloudConfigured ? cloudReason : undefined });
         const words = local.text.split(/(\s+)/);
         for (const w of words) {
           emit("delta", { t: w });
@@ -527,7 +527,7 @@ export async function POST(req: NextRequest) {
           // bacaan katanya. Emit sesudah annotate agar selalu benar.
           sentAny = true;
           const finalCloudText = appendPortfolioLink(annotateRupiahPrices(cloudText), text, ctx, effectiveLang, local.intent);
-          void recordBotQa({ surface: "retrobot", question: text, answer: finalCloudText, intent: local.intent, confidence: local.confidence, source: "cloud", lang: effectiveLang, ip });
+          scheduleBotQa({ surface: "retrobot", question: text, answer: finalCloudText, intent: local.intent, confidence: local.confidence, source: "cloud", lang: effectiveLang, ip });
           for (const w of finalCloudText.split(/(\s+)/)) emit("delta", { t: w });
         } else {
           // Gemini & Anthropic tidak menyediakan SSE OpenAI-compatible:
@@ -589,7 +589,7 @@ export async function POST(req: NextRequest) {
           }
           sentAny = true;
           const finalCloudText = appendPortfolioLink(annotateRupiahPrices(answer.text), text, ctx, effectiveLang, local.intent);
-          void recordBotQa({ surface: "retrobot", question: text, answer: finalCloudText, intent: local.intent, confidence: local.confidence, source: "cloud", lang: effectiveLang, ip });
+          scheduleBotQa({ surface: "retrobot", question: text, answer: finalCloudText, intent: local.intent, confidence: local.confidence, source: "cloud", lang: effectiveLang, ip });
           for (const w of finalCloudText.split(/(\s+)/)) emit("delta", { t: w });
         }
         emit("done", {});
@@ -612,7 +612,7 @@ export async function POST(req: NextRequest) {
             // "network", "unconfigured", "empty_stream", dsb.
             fallbackReason: cloudError || "unknown",
           });
-          void recordBotQa({ surface: "retrobot", question: text, answer: fallback, intent: local.intent, confidence: local.confidence, source: "local", lang: effectiveLang, ip, fallbackReason: cloudError || "unknown" });
+          scheduleBotQa({ surface: "retrobot", question: text, answer: fallback, intent: local.intent, confidence: local.confidence, source: "local", lang: effectiveLang, ip, fallbackReason: cloudError || "unknown" });
           for (const w of fallback.split(/(\s+)/)) emit("delta", { t: w });
         } else {
           // Sudah ada sebagian → cukup tutup, jangan campur jawaban.
