@@ -544,7 +544,7 @@ export function RetroBot() {
       ]);
       setIsStreaming(true);
       setSource(null);
-      setFallbackNote(null);
+      setFallbackNote(false);
 
       const controller = new AbortController();
       abortRef.current = controller;
