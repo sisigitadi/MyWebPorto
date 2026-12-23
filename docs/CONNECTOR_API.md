@@ -88,3 +88,5 @@ sementara dari monitor terjadwal, tidak dikarang.
 Distribusi: `GET/POST /distribution` antrean satu pintu LinkedIn/Threads/
 Facebook/Medium, dobel artikel+kanal ditolak, mencatat posting butuh
 persetujuan atau jadwal berdiri yang mencakupnya.
+
+Catatan rilis 23 Des 2026: pratinjau balas pesan terverifikasi live (mailConfigured:true, sent:false) dan status Search Console jujur connected:false sampai service account pemilik terpasang.
