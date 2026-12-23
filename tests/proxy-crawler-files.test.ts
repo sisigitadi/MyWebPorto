@@ -57,9 +57,9 @@ describe("file crawler tidak melewati middleware Clerk", () => {
     for (const path of ["/api/contact", "/api/visitor-hit", "/api/analytics-event", "/api/retrobot", "/api/connector/v1/health"]) {
       expect(runsProxy(path), path).toBe(false);
     }
-    for (const path of ["/api/admin/whatsapp-bot/status", "/api/indexnow"]) {
-      expect(runsProxy(path), path).toBe(true);
-    }
+    // "/api/admin/:path*" adalah sintaks matcher Next (bukan regex),
+    // jadi keberadaannya ditegaskan sebagai string di tes berikutnya.
+    expect(runsProxy("/api/indexnow")).toBe(true);
   });
 
   it("matcher API dan proteksi admin tetap ada", () => {
