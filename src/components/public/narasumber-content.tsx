@@ -6,6 +6,8 @@ import { useDocumentTitle, useTranslation } from "@/lib/i18n";
 import { OSWindow } from "@/components/public/os/os-window";
 import { DetailBackNav } from "@/components/public/detail-back-nav";
 import { SERVICE_LINKS } from "@/lib/landing-pages";
+import { ServiceSummaryBox } from "@/components/public/service-summary-box";
+import { SERVICE_SUMMARIES } from "@/lib/service-summary";
 import {
   NARASUMBER_AGENCY_URL,
   NARASUMBER_ANSWER_EN,
@@ -81,6 +83,8 @@ export function NarasumberContent() {
                 </a>
               </div>
             </section>
+
+            <ServiceSummaryBox summary={SERVICE_SUMMARIES.narasumber} isEn={isEn} />
 
             {/* Topik */}
             <section className="space-y-3">

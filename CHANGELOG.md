@@ -4,6 +4,13 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Kotak Ringkasan 12 Halaman Layanan
+
+- Semua halaman layanan (11 landing + `/narasumber`) kini punya kotak ringkasan di bawah intro: Masalah, Yang Anda terima, Proses singkat, Bukti, Batasan (ID+EN), diringkas dari topik/bukti/proses/FAQ batasan halaman itu sendiri (`src/lib/service-summary.ts`, komponen bersama `service-summary-box.tsx`). Intro dipangkas agar tidak mengulang isi kotak; URL, judul, meta, dan schema tidak berubah.
+- Tautan kontekstual badan dilengkapi di 7 landing yang belum punya (audit, AI Trainer, pembuatan website, pelatihan prompt, chatbot WhatsApp, keamanan UMKM, jasa evaluasi LLM), sehingga semua 12 halaman layanan punya tautan kontekstual internal.
+- Pembeda ditegaskan di kotak: AI Trainer = profil/keahlian orangnya, Jasa Evaluasi LLM = jasa pengerjaan evaluasi mengikuti rubrik klien.
+- Klaim angka pasangan prompt-respons dilembutkan di badan halaman (intro, detail bukti, topik narasumber) menjadi tanpa angka karena catatan yang ada hanya klaim profil sendiri; meta/OG/llms sengaja tidak diubah pada perubahan ini dan menunggu konfirmasi pemilik. Teruji `tests/landing-pages.test.ts` (penjaga pola kotak).
+
 ### Added: Halaman Kebijakan Privasi `/privasi`
 
 - Halaman privasi ID+EN jujur sesuai pemrosesan nyata situs: analitik kunjungan/klik mandiri dipisah manusia vs otomasi vs belum jelas (IP hanya hash bersalt), formulir kontak diteruskan ke email pemilik, log tanya-jawab RetroBOT/Terminal dimasker dengan retensi 90 hari, tautan afiliasi toko, cookie/local storage seperlunya, Search Console pemilik izin baca saja, kontak `x@sigitadi.id`, dan data pengunjung tidak dijual.

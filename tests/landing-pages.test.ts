@@ -78,8 +78,12 @@ describe("SEO/GEO halaman layanan", () => {
       expect(page.introEn).not.toContain("Sigit Adi Irianto");
       expect(page.introId).not.toMatch(/Bukti (pengalaman|kemampuan|resmi) saya:/);
       expect(page.introEn).not.toMatch(/^(I am|I provide)\b/);
-      expect(page.introId.length).toBeGreaterThan(280);
-      expect(page.introEn.length).toBeGreaterThan(280);
+      // Intro dipangkas (kotak ringkasan memuat sisanya): tetap substansial,
+      // tidak lagi mengulang bukti/proses yang ada di kotak.
+      expect(page.introId.length).toBeGreaterThan(200);
+      expect(page.introEn.length).toBeGreaterThan(200);
+      expect(page.introId.length).toBeLessThan(420);
+      expect(page.introEn.length).toBeLessThan(460);
       expect(page.process?.length).toBe(3);
       expect(page.related?.length).toBeGreaterThanOrEqual(3);
       expect(page.faq.length).toBeGreaterThanOrEqual(6);
@@ -288,5 +292,53 @@ describe("CTA 17 artikel lama", () => {
     expect(serviceForArticle("integrasi-gemini-aman", ["security"])?.href).toBe("/integrasi-ai");
     expect(serviceForArticle("mading-sekolah", ["keamanan"])?.href).toBe("/pembuatan-web-app");
     expect(serviceForArticle("dashboard-presensi", ["prompt"])?.href).toBe("/pembuatan-web-app");
+  });
+});
+
+describe("kotak ringkasan layanan", () => {
+  it("12 halaman punya lima baris ID+EN, tautan kontekstual, tanpa klaim angka di badan", async () => {
+    const { SERVICE_SUMMARIES } = await import("@/lib/service-summary");
+    const { readFileSync } = await import("node:fs");
+    const read = (f: string) => readFileSync(f, "utf8");
+    expect(Object.keys(SERVICE_SUMMARIES)).toHaveLength(12);
+    for (const page of LANDING_PAGES) {
+      const sum = page.summary;
+      expect(sum, page.slug).toBeDefined();
+      for (const v of Object.values(sum!)) {
+        expect(v.length, page.slug).toBeGreaterThan(30);
+        expect(v).not.toContain("6285117616631");
+        expect(v).not.toContain("wa.me");
+      }
+      // Proses singkat di kotak = tiga langkah proses halaman (anti-duplikasi data).
+      expect(sum!.processId.split("→")).toHaveLength(3);
+      // Semua landing kini punya tautan kontekstual badan internal.
+      expect(page.contextualLink?.href.startsWith("/"), page.slug).toBe(true);
+      expect(page.contextualLink?.anchorId.length).toBeGreaterThan(10);
+      expect(page.contextualLink?.anchorEn.length).toBeGreaterThan(10);
+      // Klaim angka pasangan prompt-respons dilembutkan di badan/intro/bukti;
+      // meta/og/llms tidak diubah di perubahan ini.
+      expect(page.introId).not.toMatch(/1\.000\+/);
+      expect(page.introEn).not.toMatch(/1,000\+/);
+      expect(JSON.stringify(page.proof)).not.toMatch(/1[.,]000\+/);
+      expect(JSON.stringify(sum)).not.toMatch(/1[.,]000\+/);
+    }
+    expect(getLandingPage("chatbot-whatsapp-ai").contextualLink?.href).toBe(
+      "/artikel/chatbot-whatsapp-ai-untuk-umkm-cara-kerja-batasan"
+    );
+    // Pembeda AI Trainer (profil orangnya) vs Jasa Evaluasi LLM (pengerjaan).
+    expect(getLandingPage("ai-trainer").summary?.deliverableId).toContain("profil");
+    expect(getLandingPage("ai-trainer").summary?.deliverableId).toContain("Jasa Evaluasi LLM");
+    expect(getLandingPage("jasa-evaluasi-llm").summary?.deliverableId).toContain("pengerjaannya");
+    expect(getLandingPage("jasa-evaluasi-llm").summary?.deliverableId).toContain("AI Trainer");
+    // Narasumber memakai kotak yang sama; komponen bersama, label lima baris.
+    expect(SERVICE_SUMMARIES.narasumber.limitsId).toContain("Jakarta/Tangerang");
+    const box = read("src/components/public/service-summary-box.tsx");
+    for (const label of ["Masalah", "Yang Anda terima", "Proses singkat", "Bukti", "Batasan", "Problem", "What you receive", "Short process", "Proof", "Limits"]) {
+      expect(box).toContain(label);
+    }
+    expect(read("src/components/public/landing-page-content.tsx")).toContain("<ServiceSummaryBox");
+    expect(read("src/components/public/narasumber-content.tsx")).toContain("<ServiceSummaryBox");
+    // Badan narasumber juga tanpa klaim angka.
+    expect(read("src/lib/narasumber-content.ts")).not.toMatch(/1[.,]000\+/);
   });
 });

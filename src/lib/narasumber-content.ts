@@ -39,9 +39,9 @@ export const NARASUMBER_TOPICS: NarasumberTopic[] = [
     titleId: "AI Trainer & LLM Evaluator: Di Balik Layar",
     titleEn: "AI Trainer & LLM Evaluator: Behind the Scenes",
     descId:
-      "Pengalaman mengevaluasi 1.000+ pasangan prompt-respons sejak Juni 2024: bagaimana kualitas jawaban AI dinilai, dan apa yang membuat prompt berhasil atau gagal.",
+      "Pengalaman mengevaluasi pasangan prompt-respons sejak Juni 2024: bagaimana kualitas jawaban AI dinilai, dan apa yang membuat prompt berhasil atau gagal.",
     descEn:
-      "Experience evaluating 1,000+ prompt-response pairs since June 2024: how AI answer quality is judged, and what makes a prompt succeed or fail.",
+      "Experience evaluating prompt-response pairs since June 2024: how AI answer quality is judged, and what makes a prompt succeed or fail.",
   },
   {
     titleId: "SOC & Wazuh SIEM untuk Pemula",
@@ -79,9 +79,9 @@ export const NARASUMBER_PROOF: NarasumberProof[] = [
 ];
 
 export const NARASUMBER_ANSWER_ID =
-  "Saya membawakan materi dan training AI tools, prompt engineering, dan IT security awareness untuk perusahaan, kampus, dan institusi — onsite di Jakarta dan Tangerang, atau online via Zoom. Sehari-hari saya bekerja sebagai AI Trainer & LLM Evaluator sejak Juni 2024 dengan pengalaman SOC Analyst memakai Wazuh SIEM, jadi materinya datang dari praktik, bukan cuma teori. Dua sertifikat narasumber resmi mencatatnya: PT. Sainstara Media Edukasi (Jakarta, November 2026) dan PLATINDO (Zoom, November 2025).";
+  "Saya membawakan materi dan training AI tools, prompt engineering, dan IT security awareness untuk perusahaan, kampus, dan institusi — onsite di Jakarta dan Tangerang, atau online via Zoom. Materinya datang dari praktik sebagai AI Trainer & LLM Evaluator sejak Juni 2024 dan SOC Analyst memakai Wazuh SIEM, bukan cuma teori.";
 export const NARASUMBER_ANSWER_EN =
-  "I speak and train on AI tools, prompt engineering, and IT security awareness for companies, campuses, and institutions — onsite in Jakarta and Tangerang, or online via Zoom. Day to day I work as an AI Trainer & LLM Evaluator (since June 2024) with SOC Analyst experience on Wazuh SIEM, so the material comes from practice, not just theory. Two official speaker certificates record it: PT. Sainstara Media Edukasi (Jakarta, November 2026) and PLATINDO (Zoom, November 2025).";
+  "I speak and train on AI tools, prompt engineering, and IT security awareness for companies, campuses, and institutions — onsite in Jakarta and Tangerang, or online via Zoom. The material comes from practice as an AI Trainer & LLM Evaluator since June 2024 and a SOC Analyst using Wazuh SIEM, not just theory.";
 
 export const NARASUMBER_PROCESS = [
   { titleId: "1. Diskusi kebutuhan", titleEn: "1. Discuss your needs", descId: "Topik, audiens, tanggal, dan format dibahas via email agar materi tepat sasaran.", descEn: "Topic, audience, date, and format are discussed by email so the material fits." },
