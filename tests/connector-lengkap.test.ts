@@ -116,6 +116,24 @@ describe("Search Console API connector (OAuth pemilik, read-only)", () => {
     expect(callback).toContain("timingSafeEqual");
   });
 
+  it("tombol Hubungkan adalah tautan, bukan form (CSP form-action 'self' memblokir redirect form ke Google)", () => {
+    const page = readFileSync("src/app/admin/analytics/page.tsx", "utf8");
+    expect(page).not.toContain('action="/api/admin/gsc-oauth/start"');
+    expect(page).toContain("GscConnectButton");
+    const button = readFileSync(
+      "src/components/admin/gsc-connect-button.tsx",
+      "utf8"
+    );
+    expect(button).toContain('href="/api/admin/gsc-oauth/start"');
+    expect(button).toContain("Membuka layar izin Google");
+    expect(button).toContain('role="alert"');
+    const start = readFileSync(
+      "src/app/api/admin/gsc-oauth/start/route.ts",
+      "utf8"
+    );
+    expect(start).toContain("/admin/analytics?gsc=gagal");
+  });
+
   it("refresh token tersimpan terenkripsi dan hanya terbuka dengan secret yang sama", () => {
     const stored = encryptGscRefreshToken("refresh-token-rahasia", config.clientSecret);
     expect(JSON.stringify(stored)).not.toContain("refresh-token-rahasia");
