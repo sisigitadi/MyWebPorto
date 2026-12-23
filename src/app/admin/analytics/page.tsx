@@ -31,6 +31,7 @@ import {
   type AnalyticsSection,
 } from "@/lib/analytics-events";
 import { getGscConnectionStatus } from "@/lib/gsc-oauth";
+import { GscConnectButton } from "@/components/admin/gsc-connect-button";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -725,11 +726,7 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
                 </Button>
               </form>
             ) : (
-              <form method="get" action="/api/admin/gsc-oauth/start">
-                <Button type="submit" variant="outline" size="sm" className="min-h-11">
-                  Hubungkan Search Console
-                </Button>
-              </form>
+              <GscConnectButton />
             )}
             <span className="text-muted-foreground">
               Izin Google hanya membaca data Search Console; bisa dicabut

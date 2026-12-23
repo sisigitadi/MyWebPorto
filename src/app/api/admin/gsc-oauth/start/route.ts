@@ -20,7 +20,11 @@ export async function GET(req: NextRequest) {
   try {
     await verifyAdmin();
   } catch {
-    return NextResponse.json({ ok: false, error: "Akses ditolak." }, { status: 403 });
+    // Navigasi tautan dari admin: kegagalan tampil sebagai pesan di
+    // halaman Analitik, bukan JSON mentah atau diam.
+    return NextResponse.redirect(
+      new URL("/admin/analytics?gsc=gagal", req.nextUrl.origin)
+    );
   }
   const config = getGscOAuthConfig();
   if (!config) {
