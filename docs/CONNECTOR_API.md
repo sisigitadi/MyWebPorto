@@ -45,3 +45,21 @@ jadi endpoint messages hanya melaporkan itu, tidak mengarang isi.
 - Rate limit per IP: baca 60/menit, health 30/menit, draft 10/menit.
 - Audit log mencatat aksi + slug saja (actor `connector`), tanpa IP/kunci/
   data pribadi. Kunci dibandingkan constant-time.
+
+## Cakupan kemampuan
+
+Langsung (baca): analitik, katalog, health, insights (SEO meta/schema,
+sitemap/llms, duplikat judul, saran tautan internal, kecepatan/uptime,
+sinkron bot, monitor afiliasi, konten basi, ID/EN, aksesibilitas dasar,
+header keamanan/paparan admin, ringkasan mingguan + klik), ekspor CSV,
+agregat order/stok produk sendiri.
+Draft: artikel/produk, selalu tidak tayang.
+Terkunci persetujuan per aksi: publish/unpublish, soft-delete/restore,
+harga/tautan Beli, gambar, jadwal tayang, teks profil/layanan/testimoni,
+pengaturan non-rahasia, pengumuman, bahasa/tema/tampilan (setting),
+toggle fitur, pulihkan pengaturan dari riwayat, segarkan pengetahuan bot,
+baca pesan pengunjung.
+Planned/untested jujur: redirect dinamis baru tercatat sebagai permintaan
+(belum diterapkan runtime), balas pesan pengunjung belum ada jalur kirim
+(pesan masuk email pemilik), upload biner gambar lewat connector belum
+ada (set_image menerima URL/path yang sudah ada).

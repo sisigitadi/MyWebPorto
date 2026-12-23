@@ -20,7 +20,7 @@ export const dynamic = "force-dynamic";
  * false) sehingga bisa dipulihkan lewat action restore.
  */
 
-const SETTINGS_ALLOWLIST = ["os_apps", "ui_strings", "features"];
+const SETTINGS_ALLOWLIST = ["os_apps", "ui_strings", "features", "announcement", "display", "language_theme", "connector_redirects"];
 const TABLES = {
   article: schema.articles,
   product: schema.products,
@@ -137,6 +137,111 @@ export async function POST(req: NextRequest) {
       bustSiteDataCache();
       await auditConnector("connector.set_price", "product", slug);
       return connectorJson({ ok: true, action, slug, priceLabel: priceLabel || undefined, priceAmount, ctaUrl: ctaUrl || undefined });
+    }
+
+
+    if (action === "set_image" || action === "schedule_publish") {
+      if (!(kind in TABLES) || !slug) return connectorJson({ ok: false, error: "kind dan slug wajib." }, 400);
+      const table = TABLES[kind] as typeof schema.articles;
+      const patch: Record<string, unknown> = { updatedAt: new Date() };
+      if (action === "set_image") {
+        const imageUrl = str(body.imageUrl, 500);
+        if (!imageUrl.startsWith("https://") && !imageUrl.startsWith("/"))
+          return connectorJson({ ok: false, error: "imageUrl harus https atau path lokal." }, 400);
+        patch.imageUrl = imageUrl;
+      } else {
+        if (kind !== "article" && kind !== "project")
+          return connectorJson({ ok: false, error: "Jadwal tayang hanya artikel/proyek." }, 400);
+        const publishAt = str(body.publishAt, 40);
+        const when = new Date(publishAt);
+        if (!publishAt || Number.isNaN(when.getTime()))
+          return connectorJson({ ok: false, error: "publishAt harus tanggal ISO valid." }, 400);
+        patch.publishAt = when; patch.published = true;
+      }
+      const rows = await db.update(table).set(patch as never)
+        .where(eq(table.slug, slug)).returning({ slug: table.slug });
+      if (!rows.length) return connectorJson({ ok: false, error: "Konten tidak ditemukan." }, 404);
+      bustSiteDataCache();
+      await auditConnector(`connector.${action}`, kind, slug);
+      return connectorJson({ ok: true, action, kind, slug });
+    }
+
+    if (action === "update_text") {
+      const target = str(body.target, 30);
+      const fields = (body.fields && typeof body.fields === "object" ? body.fields : {}) as Record<string, unknown>;
+      const clean = (keys: string[]) => Object.fromEntries(
+        keys.filter((k) => typeof fields[k] === "string").map((k) => [k, str(fields[k], 2000)]));
+      if (target === "profile") {
+        const patch = clean(["headline", "headlineEn", "bio", "bioEn", "location", "availabilityBadge", "availabilityBadgeEn"]);
+        if (!Object.keys(patch).length) return connectorJson({ ok: false, error: "Tidak ada field profil valid." }, 400);
+        await db.update(schema.profiles).set({ ...patch, updatedAt: new Date() } as never)
+          .where(eq(schema.profiles.id, "owner"));
+      } else if (target === "service" || target === "testimonial") {
+        const id = str(body.id, 80);
+        if (!id) return connectorJson({ ok: false, error: "id wajib." }, 400);
+        const table = target === "service" ? schema.services : schema.testimonials;
+        const patch = clean(target === "service"
+          ? ["title", "titleEn", "description", "descriptionEn"]
+          : ["clientName", "clientRole", "clientRoleEn", "content", "contentEn"]);
+        if (!Object.keys(patch).length) return connectorJson({ ok: false, error: "Tidak ada field valid." }, 400);
+        const rows = await db.update(table).set({ ...patch, updatedAt: new Date() } as never)
+          .where(eq(table.id, id)).returning({ id: table.id });
+        if (!rows.length) return connectorJson({ ok: false, error: "Tidak ditemukan." }, 404);
+      } else {
+        return connectorJson({ ok: false, error: "target harus profile, service, atau testimonial." }, 400);
+      }
+      bustSiteDataCache();
+      await auditConnector("connector.update_text", target, str(body.id, 80) || "owner");
+      return connectorJson({ ok: true, action, target });
+    }
+
+    if (action === "toggle_feature") {
+      const flag = str(body.flag, 60);
+      if (!flag || typeof body.enabled !== "boolean")
+        return connectorJson({ ok: false, error: "flag dan enabled (boolean) wajib." }, 400);
+      const current = (await getSetting("features")) as Record<string, unknown> | null;
+      await setSetting("features", { ...(current || {}), [flag]: body.enabled });
+      bustSiteDataCache();
+      await auditConnector("connector.toggle_feature", "features", flag);
+      return connectorJson({ ok: true, action, flag, enabled: body.enabled });
+    }
+
+    if (action === "restore_setting") {
+      const historyId = str(body.historyId, 80);
+      if (!historyId) return connectorJson({ ok: false, error: "historyId wajib." }, 400);
+      const rows = await db.select().from(schema.settingsHistory)
+        .where(eq(schema.settingsHistory.id, historyId)).limit(1);
+      if (!rows.length) return connectorJson({ ok: false, error: "Riwayat tidak ditemukan." }, 404);
+      if (!SETTINGS_ALLOWLIST.includes(rows[0].key))
+        return connectorJson({ ok: false, error: "Pengaturan itu tidak boleh dipulihkan lewat connector." }, 403);
+      await setSetting(rows[0].key, rows[0].value);
+      bustSiteDataCache();
+      await auditConnector("connector.restore_setting", "settings", rows[0].key);
+      return connectorJson({ ok: true, action, key: rows[0].key });
+    }
+
+    if (action === "bot_knowledge_refresh") {
+      // Pengetahuan Sigit_Bot diturunkan dari katalog terbit; menyegarkan
+      // cache katalog = menyegarkan pengetahuan bot tanpa data baru.
+      bustSiteDataCache();
+      await auditConnector("connector.bot_refresh", "bot", "catalog");
+      return connectorJson({ ok: true, action, note: "Cache katalog dibuang; bot membaca katalog terbaru." });
+    }
+
+    if (action === "redirect_request") {
+      const from = str(body.from, 200); const to = str(body.to, 200);
+      if (!from.startsWith("/") || !to.startsWith("/"))
+        return connectorJson({ ok: false, error: "from dan to harus path lokal diawali /." }, 400);
+      const current = (await getSetting("connector_redirects")) as unknown[] | null;
+      await setSetting("connector_redirects", [...(Array.isArray(current) ? current : []), { from, to }]);
+      await auditConnector("connector.redirect_request", "redirects", from);
+      return connectorJson({ ok: true, action, from, to, applied: false,
+        note: "Tercatat sebagai permintaan; redirect dinamis belum diterapkan runtime (planned)." });
+    }
+
+    if (action === "reply_message") {
+      return connectorJson({ ok: false,
+        error: "Balas pesan pengunjung lewat email pemilik; situs tidak menyimpan pesan (planned, belum ada jalur kirim connector)." }, 501);
     }
 
     return connectorJson({ ok: false, error: "action tidak dikenal." }, 400);
