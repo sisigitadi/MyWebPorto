@@ -4,6 +4,12 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed: RetroBOT "cloud gagal: model not found"
+
+- Laporan pemilik 24 Des 2026: badge kuning menampilkan error mentah "cloud gagal: model_not_found". Penyebab: konfigurasi Cloud AI menyimpan model `deepseek-v4.1-flash` yang tidak dilayani provider; nama resminya `deepseek-flash` (V4.1). Config lama kini dinormalisasi otomatis saat resolve/simpan (`normalizeCloudModel`), dan jalur OpenAI-compatible (stream RetroBOT + non-stream terminal) mencoba model cadangan keluarga yang sama (`deepseek-flash`, lalu `deepseek-chat`) bila provider membalas model_not_found/404 — key, provider, dan biaya tidak berubah.
+- Pengunjung tidak lagi melihat kode error mentah: badge fallback menjadi "Mode lokal"/"Local mode" dengan penjelasan ramah; alasan teknis tetap tercatat server-side di antrean kurasi bot untuk diagnosis admin. Jawaban lokal dari corpus situs tetap menjadi fallback.
+- Teruji `tests/ai-openai.test.ts` (retry stream + non-stream) dan `tests/cloud-ai-config.test.ts` (normalisasi alias).
+
 ### Changed: Hemat Fluid Active CPU Vercel (Cache ISR/CDN, Clerk Seperlunya)
 
 - Latar: email Vercel 24 Des 2026, tim gratis memakai 75% kuota Fluid Active CPU 4 jam; melewati kuota membuat proyek di-pause. Tanpa upgrade berbayar, penyebab terbesar dipangkas: beranda + daftar artikel/proyek/toko/sertifikat sebelumnya `force-dynamic` (render HTML penuh tiap kunjungan, beranda terukur ~813 KB) kini ISR 300 detik; mutasi admin tetap langsung terlihat lewat `revalidatePath` + bust tag data-cache, artikel terjadwal tampil <=5 menit sesudah jadwal.

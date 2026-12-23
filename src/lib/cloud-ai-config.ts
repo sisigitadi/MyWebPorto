@@ -93,6 +93,43 @@ const FALLBACK_BASE_URL = "https://api.openai.com/v1";
 // env), konstanta ini hanya jaring terakhir bila keduanya kosong.
 const FALLBACK_MODEL = "gemini-flash-lite-latest";
 
+/**
+ * Alias model yang dikenal salah nama di provider-nya → nama resmi yang
+ * benar-benar dilayani. Laporan 24 Des 2026: konfigurasi admin menyimpan
+ * "deepseek-v4.1-flash" dan provider membalas model_not_found, padahal nama
+ * resminya "deepseek-flash" (V4.1, lihat hint registry ai-providers.ts).
+ * Normalisasi di resolve+save membuat config lama sembuh tanpa admin harus
+ * membuka panel dan tanpa mengganti key/provider/biaya.
+ */
+const MODEL_ALIASES: Record<string, string> = {
+  "deepseek-v4.1-flash": "deepseek-flash",
+  "deepseek-v4-flash": "deepseek-flash",
+};
+
+export function normalizeCloudModel(model: string): string {
+  const trimmed = model.trim();
+  return MODEL_ALIASES[trimmed.toLowerCase()] ?? trimmed;
+}
+
+/**
+ * Kandidat model cadangan bila provider membalas model_not_found/404:
+ * alias resmi dulu, lalu model hemat keluarga yang sama. Dipakai jalur
+ * OpenAI-compatible (stream + non-stream) agar satu nama model basi tidak
+ * menjatuhkan bot ke lokal padahal provider yang sama masih melayani
+ * model saudaranya dengan key yang sama.
+ */
+export function cloudModelFallbacks(model: string): string[] {
+  const normalized = normalizeCloudModel(model);
+  const candidates: string[] = [];
+  if (normalized !== model.trim()) candidates.push(normalized);
+  if (/^deepseek/i.test(normalized)) {
+    candidates.push("deepseek-flash", "deepseek-chat");
+  }
+  return [...new Set(candidates)].filter(
+    (m) => m.toLowerCase() !== model.trim().toLowerCase()
+  );
+}
+
 function envProvider(): CloudProvider {
   const p = (process.env.AI_PROVIDER || "off").toLowerCase();
   return isCloudProvider(p) ? p : "off";
@@ -158,12 +195,12 @@ export async function resolveCloudAIConfig(
   )
     .trim()
     .replace(/\/+$/, "");
-  const model = (
+  const model = normalizeCloudModel(
     stored?.model ||
-    (meta?.envModel ? process.env[meta.envModel] : "") ||
-    meta?.defaultModel ||
-    FALLBACK_MODEL
-  ).trim();
+      (meta?.envModel ? process.env[meta.envModel] : "") ||
+      meta?.defaultModel ||
+      FALLBACK_MODEL
+  );
   const authMode: "api_key" | "oauth" = stored?.authMode === "oauth" ? "oauth" : "api_key";
   
   const systemPrompt = (stored?.systemPrompt || "").trim();
@@ -243,7 +280,7 @@ export async function getCloudAIConfigForAdmin(): Promise<AdminCloudAIView> {
 export async function saveCloudAIConfig(input: StoredCloudAIConfig): Promise<void> {
   const provider: CloudProvider = isCloudProvider(input.provider) ? input.provider : "off";
   const meta = getProviderMeta(provider);
-  let model = (input.model || "").trim().slice(0, 64);
+  let model = normalizeCloudModel((input.model || "").trim().slice(0, 64));
 
   // Model kosong → pakai default hemat provider. Sengaja TIDAK memaksa
   // heuristik prefix (mis. "provider openai harus gpt-*"): provider `openai`
