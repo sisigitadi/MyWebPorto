@@ -12,7 +12,7 @@ Tampilan publik memakai konsep retro desktop "SigitOS" dengan window manager int
 - Pengalaman desktop retro **SigitOS**: window manager interaktif (minimize/restore, double-click maximize, drag), taskbar dengan indikator, command palette **Ctrl+K**, search start menu, dan **4 tema** (Retro 90s default, Dark, Tokyo Night, VS Code) yang dipilih lewat theme selector dan dipertahankan di `localStorage`.
 - Boot screen sekali per sesi (`sessionStorage`) agar animasi tidak berulang saat navigasi antar halaman; hash `#proyek` dsb. langsung membuka app yang dimaksud sebelum first paint.
 - Katalog proyek di `/proyek`.
-- Detail proyek di `/proyek/[slug]`.
+- Detail proyek di `/proyek/[slug]` dengan kotak ringkasan Tentang/Tujuan/Tools (dari tech stack katalog)/Peran saya/Hasil terbukti ID+EN untuk 14 proyek (`src/lib/project-summary.ts`); badan 6 proyek lama dibersihkan dari klaim metrik template tak terbukti lewat override `src/lib/old-projects-fixed.ts` (edit admin pada badan 6 slug itu tidak tampil sampai override diperbarui/dihapus; judul/summary/meta tidak berubah).
 - Katalog Store.zip pada section `#produk`, dengan **Express Checkout 1-Klik ("BELI LANGSUNG")**, keranjang belanja (persisten di `localStorage`), isolasi bypass tautan affiliate & referral langsung, opsi pesanan khusus chat WhatsApp (`whatsapp_custom`), rincian transfer multi-bank/QRIS, unggah bukti transfer interaktif sekali-unggah dengan kontrol penghematan storage, dan nomor invoice format `INV-DDMMYYYY-XXXXXX`.
 - Pelacakan pesanan publik di `/order` dan modal Lacak Pesanan pada header toko & cart dialog untuk verifikasi status pengiriman dan transaksi.
 - Detail produk shareable di `/toko/[slug]`.
@@ -208,7 +208,7 @@ src/
 
 # Di luar src/:
 drizzle/                   # Migrasi SQL 0000–0015 + meta snapshot
-tests/                     # Unit test Vitest (85 file, 913 test)
+tests/                     # Unit test Vitest (86 file, 920 test)
 e2e/                       # E2E Playwright area publik
 scripts/                   # seed.mjs, package-deploy.mjs, dll
 data/                      # Local store: local-store.json, local-settings.json
@@ -364,7 +364,7 @@ npm run lint            # ESLint (flat config)
 npm run docs:check      # cek dokumentasi vs kode (angka README & daftar env var)
 ```
 
-Unit test Vitest mencakup **85 file / 913 test** (`npx vitest run`): AI engine (TF-IDF), provider & config Cloud AI, daftar model & quota Gemini, validasi env, IndexNow, helper slug & host produk, logika publish/schedule, validasi storage & audit URL media, stok keranjang, builder pesan WhatsApp, unsaved-changes guard, analyzer & remediator SEO/GEO, redaksi-draft & otomasi Redaksi, serta config God Mode (`settings.os_apps`, `ui_strings`, `features`, `settings_history`). Test yang butuh `DATABASE_URL` (audit URL media) otomatis di-skip tanpa DB, jadi CI tanpa DB tetap hijau; test metadata OG sengaja hermetik (fetch di-stub) sehingga tidak menyentuh jaringan. E2E `test:e2e:godmode` memverifikasi utas penuh config → props → DOM. CI (`.github/workflows/ci.yml`) menjalankan **lint + typecheck + unit test + build** otomatis di setiap PR ke `main` — jadikan *required status check* sebelum merge.
+Unit test Vitest mencakup **86 file / 920 test** (`npx vitest run`): AI engine (TF-IDF), provider & config Cloud AI, daftar model & quota Gemini, validasi env, IndexNow, helper slug & host produk, logika publish/schedule, validasi storage & audit URL media, stok keranjang, builder pesan WhatsApp, unsaved-changes guard, analyzer & remediator SEO/GEO, redaksi-draft & otomasi Redaksi, serta config God Mode (`settings.os_apps`, `ui_strings`, `features`, `settings_history`). Test yang butuh `DATABASE_URL` (audit URL media) otomatis di-skip tanpa DB, jadi CI tanpa DB tetap hijau; test metadata OG sengaja hermetik (fetch di-stub) sehingga tidak menyentuh jaringan. E2E `test:e2e:godmode` memverifikasi utas penuh config → props → DOM. CI (`.github/workflows/ci.yml`) menjalankan **lint + typecheck + unit test + build** otomatis di setiap PR ke `main` — jadikan *required status check* sebelum merge.
 
 ### Penjaga drift dokumentasi
 

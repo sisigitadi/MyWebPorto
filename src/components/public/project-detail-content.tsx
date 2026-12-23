@@ -14,6 +14,8 @@ import { FormattedText } from "@/components/public/formatted-text";
 import { prefillContact, CONTACT_SECTION_HREF } from "@/lib/contact-link";
 import { ShareButton } from "@/components/public/share-button";
 import { servicesForProject, agencyUrlForService, inviteLabelForService } from "@/lib/landing-pages";
+import { PROJECT_SUMMARIES } from "@/lib/project-summary";
+import { ProjectSummaryBox } from "@/components/public/project-summary-box";
 
 function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -186,6 +188,16 @@ export function ProjectDetailContent({
                 </Button>
               </div>
             </div>
+
+            {/* Kotak ringkasan proyek: Tentang/Tujuan/Tools/Peran/Hasil,
+                pola yang sama dengan kotak ringkasan layanan. */}
+            {PROJECT_SUMMARIES[project.slug] && (
+              <ProjectSummaryBox
+                summary={PROJECT_SUMMARIES[project.slug]}
+                techStack={project.techStack}
+                isEn={isEnglish}
+              />
+            )}
 
             {/* Media Frame */}
             <div className="relative aspect-[16/9] md:aspect-[16/9] w-full rounded border-2 border-border overflow-hidden bg-black/60 shadow-inner">
