@@ -11,6 +11,11 @@ import { getSeoConfigForAdmin } from "@/lib/seo-config";
 import { getIndexNowBaseUrl, getIndexNowKey } from "@/lib/indexnow";
 import { SeoConfigForm } from "@/components/admin/seo-config-form";
 
+// Admin membaca DB dingin; batas fungsi default bisa memotong render
+// menjadi halaman timeout. 60 detik memberi ruang query sah selesai,
+// sementara timeout query di src/db/index.ts mencegah gantung tanpa akhir.
+export const maxDuration = 60;
+
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 

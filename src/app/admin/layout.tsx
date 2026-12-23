@@ -37,7 +37,7 @@ async function probeDb(): Promise<boolean> {
   try {
     await Promise.race([
       db.query.profiles.findFirst({ columns: { id: true } }),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("timeout 6s")), 6000)),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("timeout 3s")), 3000)),
     ]);
     return true;
   } catch (err) {
@@ -68,7 +68,7 @@ export default async function AdminLayout({
     // Profil hanya untuk nama/avatar header: jangan tahan seluruh admin
     // bila baca DB macet (getProfile sendiri berlapis cache+fallback,
     // tetapi antrean pool tetap bisa melewati batasnya).
-    withTimeout(getProfile(), 8_000, "admin-layout:profile").catch(() => ({
+    withTimeout(getProfile(), 4_000, "admin-layout:profile").catch(() => ({
       name: "Admin",
       avatarUrl: "",
     })),

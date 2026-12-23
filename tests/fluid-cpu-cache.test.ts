@@ -61,4 +61,26 @@ describe("hemat Fluid Active CPU", () => {
     expect(isRecordableClick({ sourcePath: "/artikel/contoh", href: "/toko" })).toBe(true);
     expect(isRecordableClick({ sourcePath: "/", href: "https://example.com/" })).toBe(false);
   });
+  it("semua halaman admin punya maxDuration 60 dan kerangka muat", () => {
+    // Hanya halaman server: halaman "use client" tidak boleh mengekspor
+    // segment config; mereka dilindungi layout + statement_timeout DB.
+    const adminPages = [
+      "analytics", "appearance", "cloud-ai", "features", "media",
+      "redaksi", "redaksi/otomasi", "seo", "strings", "system",
+    ];
+    for (const slug of adminPages) {
+      const src = read(`src/app/admin/${slug}/page.tsx`);
+      expect(src, slug).toContain("export const maxDuration = 60;");
+    }
+    expect(read("src/app/admin/loading.tsx")).toContain("Memuat data admin");
+  });
+
+  it("query DB macet gagal cepat dan analitik admin tidak menggantung", () => {
+    const db = read("src/db/index.ts");
+    expect(db).toContain("statement_timeout: 10_000");
+    expect(db).toContain("max: 4,");
+    const analytics = read("src/app/admin/analytics/page.tsx");
+    expect(analytics).toContain('withTimeout(getVisitorAnalytics(range, classFilter), 15_000');
+    expect(analytics).toContain("Data analitik sedang lambat dimuat");
+  });
 });
