@@ -109,6 +109,12 @@ export async function buildSitemapEntries(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.9,
     },
+    {
+      url: `${baseUrl}/privasi`,
+      lastModified: new Date("2026-12-23T00:00:00+07:00"),
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
+    },
   ];
 
   const projectRoutes: MetadataRoute.Sitemap = projects
