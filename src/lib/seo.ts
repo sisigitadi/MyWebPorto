@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { normalizeDisplayName, resolveOgMeta, resolveVerification } from "@/lib/seo-config";
 import { canonicalBaseUrl } from "@/lib/canonical-host";
+import { softenPromptResponseClaim } from "@/lib/profile-cards-meta";
 
 export interface LlmsEntry {
   title: string;
@@ -77,7 +78,7 @@ export function buildLlmsTxt(input: {
           "",
           ...experience.slice(0, 12).map((e) => {
             const periodText = e.period ? ` (${e.period})` : "";
-            const desc = cleanSummary(e.description);
+            const desc = cleanSummary(e.description ? softenPromptResponseClaim(e.description) : e.description);
             return `- ${e.role} — ${e.company}${periodText}${desc ? `: ${desc}` : ""}`;
           }),
           "",
