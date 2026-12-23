@@ -673,6 +673,27 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
           )}
         </CardContent>
       </Card>
+
+      {/* Status connector agent — ringkas, satu kartu, tanpa kunci ditampilkan */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Connector Agent (Anchi)</CardTitle>
+          <CardDescription>
+            Jalur resmi agent membaca analitik/katalog dan membuat draft.
+            Aksi berdampak (publish, hapus, harga, pengaturan) terkunci
+            persetujuan Anda per aksi dan tercatat di audit log.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-wrap items-center gap-2 text-sm">
+          <Badge variant="outline" className={process.env.SIGITADI_CONNECTOR_API_KEY ? "text-emerald-800 border-emerald-500/40" : "text-amber-800 border-amber-500/40"}>
+            {process.env.SIGITADI_CONNECTOR_API_KEY ? "Aktif" : "Belum diaktifkan (env kunci kosong)"}
+          </Badge>
+          <span className="text-muted-foreground">
+            Baca: analitik, katalog, kesehatan, domain/SSL, distribusi.
+            Draft selalu tidak tayang.
+          </span>
+        </CardContent>
+      </Card>
     </div>
   );
 }

@@ -44,6 +44,7 @@ Perintah ini akan secara otomatis:
    # SEO / SEM (opsional — token verifikasi BUKAN rahasia, sengaja dipublikasikan
    # di <meta> + file statis; key IndexNow wajib bisa diambil crawler)
    INDEXNOW_KEY=ganti-key-indexnow-anda
+SIGITADI_CONNECTOR_API_KEY=
    NEXT_PUBLIC_GOOGLE_VERIFICATION=
    NEXT_PUBLIC_BING_VERIFICATION=
    # Cloud AI Sigit_Bot (opsional — default OFF, mesin lokal)
