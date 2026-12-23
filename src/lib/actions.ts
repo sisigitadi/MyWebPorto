@@ -41,6 +41,7 @@ import { CODE_ARTICLES } from "@/lib/code-articles";
 import { mergeCodeProjects } from "@/lib/code-projects";
 import { mergeCodeProducts } from "@/lib/code-products";
 import { OLD_ARTICLES_FIXED } from "@/lib/old-articles-fixed";
+import { applyOldProjectFixes } from "@/lib/old-projects-fixed";
 import { resolveArticleImageUrl } from "@/lib/article-covers";
 import { translateText, isExternalTranslateEnabled, isTranslationErrorPayload } from "@/lib/translate";
 import { getProductSlug, normalizePurchaseType, slugifyProduct } from "@/lib/product-link";
@@ -627,7 +628,11 @@ const getProjectsCached = cache(async (includeScheduled: boolean, fresh = false)
     lastResort: DUMMY_PROJECTS,
     fresh,
   });
-  return mergeCodeProjects(list);
+  // Badan 6 proyek lama diganti versi bersih dari kode (klaim metrik
+  // template tak terbukti dibuang); judul/summary/meta/demo DB tetap.
+  // Edit admin pada badan 6 slug itu tidak tampil sampai override di
+  // old-projects-fixed.ts diperbarui/dihapus.
+  return mergeCodeProjects(applyOldProjectFixes(list));
 });
 
 export async function getProjects(
