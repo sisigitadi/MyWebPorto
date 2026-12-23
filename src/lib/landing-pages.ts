@@ -10,6 +10,8 @@
  * Kontak hanya email + Agency Hub — tanpa nomor WhatsApp/telepon.
  */
 
+import { SERVICE_SUMMARIES, type ServiceSummary } from "@/lib/service-summary";
+
 export const LANDING_CONTACT_EMAIL = "x@sigitadi.id";
 export const LANDING_AGENCY_URL = "https://agency.sigitadi.id/";
 
@@ -87,6 +89,8 @@ export interface LandingPage {
   jobTitle: string;
   llmsLine: string;
   process?: LandingStep[];
+  /** Kotak ringkasan di bawah intro (dari service-summary.ts). */
+  summary?: ServiceSummary;
   related?: LandingRelated[];
   contextualLink?: LandingContextualLink;
 }
@@ -122,9 +126,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Jasa Audit Keamanan Website & Hardening Server di Indonesia",
     h1En: "Website Security Audit & Server Hardening in Indonesia",
     introId:
-      "Kebanyakan celah website baru ketahuan setelah ada yang masuk. Saya memeriksa keamanan website, mengeraskan (hardening) server Linux, dan memasang monitoring Wazuh SIEM untuk perusahaan dan institusi di Indonesia, onsite Jakarta/Tangerang atau remote. Latar belakangnya dari lapangan: SOC Analyst di PT. Prospera Consulting Engineers (2025), koordinator penanganan insiden siber di Kementerian Dalam Negeri (2024), plus sertifikat SOC Analyst dari Cyber Academy Indonesia — jadi laporan auditnya berupa urutan perbaikan yang bisa dikerjakan tim, bukan daftar celah mentah.",
+      "Kebanyakan celah website baru ketahuan setelah ada yang masuk. Saya memeriksa keamanan website, mengeraskan (hardening) server Linux, dan memasang monitoring Wazuh SIEM untuk perusahaan dan institusi di Indonesia, onsite Jakarta/Tangerang atau remote — laporannya berupa urutan perbaikan yang bisa dikerjakan tim, bukan daftar celah mentah.",
     introEn:
-      "Most website holes are only found after someone has already got in. I audit website security, harden Linux servers, and set up Wazuh SIEM monitoring for companies and institutions in Indonesia, onsite in Jakarta/Tangerang or remote. The background is operational: SOC Analyst at PT. Prospera Consulting Engineers (2025), cyber incident handling coordinator at the Ministry of Home Affairs (2024), and a SOC Analyst certificate from Cyber Academy Indonesia — so the audit report reads as a fix order a team can actually work through, not a raw list of holes.",
+      "Most website holes are only found after someone has already got in. I audit website security, harden Linux servers, and set up Wazuh SIEM monitoring for companies and institutions in Indonesia, onsite in Jakarta/Tangerang or remote — the report reads as a fix order a team can work through, not a raw list of holes.",
     topicsHeadingId: "Layanan yang Dikerjakan",
     topicsHeadingEn: "Services Offered",
     topics: [
@@ -177,9 +181,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "AI Trainer & LLM Evaluator Bahasa Indonesia",
     h1En: "Indonesian AI Trainer & LLM Evaluator",
     introId:
-      "Sejak Juni 2024 pekerjaan harian saya menilai jawaban AI: 1.000+ pasangan prompt–respons untuk platform evaluasi, dicek faktualitasnya, kepatuhan instruksinya, keamanan, dan kewajaran bahasa Indonesianya. Tim yang membangun atau memakai LLM berbahasa Indonesia biasanya datang dengan masalah yang sama — jawabannya lancar, tapi kadang salah dengan percaya diri. Di situlah pengalaman ini dipakai, ditambah PromptMatrix 2.0 yang saya bangun untuk benchmarking prompt multi-LLM dan sesi bimtek Mastering AI Tools and Prompt Engineering (PLATINDO, 2025).",
+      "Sejak Juni 2024 pekerjaan harian saya menilai jawaban AI untuk platform evaluasi: faktualitas, kepatuhan instruksi, keamanan, dan kewajaran bahasa Indonesianya. Tim yang membangun atau memakai LLM berbahasa Indonesia biasanya datang dengan masalah yang sama — jawabannya lancar, tapi kadang salah dengan percaya diri.",
     introEn:
-      "Since June 2024 my day job has been judging AI answers: 1,000+ prompt–response pairs for evaluation platforms, scored on factuality, instruction-following, safety, and natural Indonesian. Teams building or using Indonesian-language LLMs tend to arrive with the same problem — the answers read fluently, but are sometimes confidently wrong. That is where this experience gets used, alongside PromptMatrix 2.0, the multi-LLM prompt benchmarking platform I built, and the Mastering AI Tools and Prompt Engineering technical-guidance sessions (PLATINDO, 2025).",
+      "Since June 2024 my day job has been judging AI answers for evaluation platforms: factuality, instruction-following, safety, and natural Indonesian. Teams building or using Indonesian-language LLMs tend to arrive with the same problem — the answers read fluently, but are sometimes confidently wrong.",
     topicsHeadingId: "Bidang Kerja Sama",
     topicsHeadingEn: "Collaboration Areas",
     topics: [
@@ -191,7 +195,7 @@ export const LANDING_PAGES: LandingPage[] = [
     proofHeadingId: "Rekam Jejak Terverifikasi",
     proofHeadingEn: "Verified Track Record",
     proof: [
-      { titleId: "AI Trainer & LLM Evaluator — Freelance", titleEn: "AI Trainer & LLM Evaluator — Freelance", issuer: "Multiple AI Evaluation Platforms", detailId: "Jun 2024–sekarang · 1.000+ pasangan prompt-respons", detailEn: "Jun 2024–present · 1,000+ prompt-response pairs" },
+      { titleId: "AI Trainer & LLM Evaluator — Freelance", titleEn: "AI Trainer & LLM Evaluator — Freelance", issuer: "Multiple AI Evaluation Platforms", detailId: "Jun 2024–sekarang · menilai pasangan prompt-respons untuk platform evaluasi", detailEn: "Jun 2024–present · judging prompt-response pairs for evaluation platforms" },
       { titleId: "Narasumber Bimtek Mastering AI Tools and Prompt Engineering", titleEn: "Speaker, Mastering AI Tools and Prompt Engineering Guidance", issuer: "PLATINDO Pusat Pelatihan", detailId: "Zoom · 26–27 November 2025 · No. 11.127/ZOOM/PLATINDO/XI/2025", detailEn: "Zoom · 26–27 November 2025 · No. 11.127/ZOOM/PLATINDO/XI/2025" },
       { titleId: "Proyek PromptMatrix 2.0", titleEn: "PromptMatrix 2.0 Project", issuer: "sigitadi.id/proyek", detailId: "Platform benchmarking prompt multi-LLM", detailEn: "Multi-LLM prompt benchmarking platform" },
     ],
@@ -232,9 +236,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Jasa Integrasi AI & Bot Otomasi untuk Bisnis di Indonesia",
     h1En: "AI Integration & Automation Bot Services for Businesses in Indonesia",
     introId:
-      "AI yang cuma jadi demo biasanya mati di bulan kedua. Saya menghubungkan AI ke proses yang memang jalan tiap hari — menjawab pelanggan, merapikan alur kerja, mengotomasi tugas berulang, termasuk sistem WhatsApp untuk bisnis — untuk UMKM dan institusi di Indonesia. Karena latar belakang saya juga cybersecurity dan evaluasi LLM sejak 2024, integrasinya dirancang dengan batas data yang jelas dan serah-terima ke admin manusia, bukan asal jalan lalu ditinggal.",
+      "AI yang cuma jadi demo biasanya mati di bulan kedua. Saya menghubungkan AI ke proses yang memang jalan tiap hari — menjawab pelanggan, merapikan alur kerja, mengotomasi tugas berulang, termasuk sistem WhatsApp untuk bisnis — untuk UMKM dan institusi di Indonesia, dengan batas data yang jelas dan serah-terima ke admin manusia.",
     introEn:
-      "AI that only works as a demo usually dies in month two. I connect AI to processes that actually run every day — answering customers, tidying workflows, automating repetitive tasks, including WhatsApp systems for business — for SMEs and institutions in Indonesia. With a background in cybersecurity and LLM evaluation since 2024, the integration is designed with clear data boundaries and human handover, not just switched on and left alone.",
+      "AI that only works as a demo usually dies in month two. I connect AI to processes that already run every day — answering customers, tidying workflows, automating repetitive tasks, including business WhatsApp systems — for SMEs and institutions in Indonesia, with clear data limits and handover to a human admin.",
     topicsHeadingId: "Layanan yang Dikerjakan",
     topicsHeadingEn: "Services Offered",
     topics: [
@@ -288,9 +292,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Jasa Pembuatan Aplikasi Web di Indonesia",
     h1En: "Web Application Development in Indonesia",
     introId:
-      "Kalau kebutuhannya login, peran pengguna, data yang diolah, dashboard, dan laporan, itu aplikasi web — bukan website. Saya membangunnya dengan teknologi yang disesuaikan kebutuhan proyek — antara lain Next.js dan TypeScript yang saya kuasai — untuk UMKM dan institusi di Jakarta/Tangerang maupun remote se-Indonesia, dengan ukuran paket MVP, Standar, atau Lengkap. Contoh yang bisa langsung dicoba: sigitadi.id dengan CMS sendiri, Glosarium AI 1.410 entri, SmartCV, dan Sentinel SOC. Integrasi AI bisa ditambah bila memang berguna, dan keamanan dipikirkan sejak awal, bukan ditempel di akhir.",
+      "Kalau kebutuhannya login, peran pengguna, data yang diolah, dashboard, dan laporan, itu aplikasi web — bukan website. Saya membangunnya untuk UMKM dan institusi di Jakarta/Tangerang maupun remote se-Indonesia, dengan ukuran paket MVP, Standar, atau Lengkap, dan keamanan dipikirkan sejak awal, bukan ditempel di akhir.",
     introEn:
-      "If the need involves login, user roles, processed data, dashboards, and reports, that is a web application — not a website. I build those with technology matched to each project — including Next.js and TypeScript, which I work with daily — for SMEs and institutions in Jakarta/Tangerang or remotely across Indonesia, in MVP, Standard, or Complete package sizes. Work you can try right now: sigitadi.id with its own CMS, the 1,410-entry AI Glossary, SmartCV, and Sentinel SOC. AI integration can be added where it genuinely helps, and security is considered from the start, not bolted on at the end.",
+      "If the need is login, user roles, processed data, dashboards, and reports, that is a web application — not a website. I build them for SMEs and institutions in Jakarta/Tangerang and remotely across Indonesia, in MVP, Standard, or Complete scope, with security considered from the start, not bolted on at the end.",
     topicsHeadingId: "Layanan yang Dikerjakan",
     topicsHeadingEn: "Services Offered",
     topics: [
@@ -345,9 +349,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Jasa Pembuatan Website untuk UMKM & Bisnis di Indonesia",
     h1En: "Website Development for SMEs & Businesses in Indonesia",
     introId:
-      "Website itu etalase: profil perusahaan, landing page, portofolio, sampai toko online yang membuat orang percaya lalu menghubungi. Saya membuat website untuk UMKM, profesional, dan organisasi di Indonesia dengan CMS yang bisa dikelola sendiri tanpa paham teknis — sigitadi.id dan Glosarium AI adalah contoh yang bisa dibuka sekarang. Dibangun cepat, rapi di HP, dan aman sejak awal. Kalau yang dibutuhkan sistem login, data, dan dashboard, itu layanan terpisah: pembuatan aplikasi web.",
+      "Website itu etalase: profil perusahaan, landing page, portofolio, sampai toko online yang membuat orang percaya lalu menghubungi. Saya membuat website untuk UMKM, profesional, dan organisasi di Indonesia dengan CMS yang bisa dikelola sendiri tanpa paham teknis, cepat, dan rapi dibuka di HP.",
     introEn:
-      "A website is the storefront: company profiles, landing pages, portfolios, and online stores that make people trust you enough to get in touch. I build websites for SMEs, professionals, and organizations in Indonesia with a CMS you can manage yourself, no technical skill required — sigitadi.id and the AI Glossary are examples you can open right now. Built fast, tidy on phones, and secure from day one. If what you need is login, data, and dashboards, that is the separate service: web application development.",
+      "A website is a storefront: company profile, landing page, portfolio, through to an online store that makes people trust you and reach out. I build websites for SMEs, professionals, and organizations in Indonesia with a CMS you can manage without technical skills — fast, and tidy on phones.",
     topicsHeadingId: "Jenis Website yang Dikerjakan",
     topicsHeadingEn: "Website Types Offered",
     topics: [
@@ -401,9 +405,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Konsultan Wazuh SIEM & Monitoring Keamanan SOC di Indonesia",
     h1En: "Wazuh SIEM Consultant & SOC Security Monitoring in Indonesia",
     introId:
-      "Kebanyakan organisasi baru tahu servernya diserang setelah kejadian, karena log-nya memang tidak ada yang membaca. Saya pasang Wazuh — monitoring keamanan open source — dari agen di server sampai alur triage yang sanggup dijalankan tim kecil, bukan tim SOC 24 jam. Ini kerjaan yang saya jalani sebagai koordinator penanganan insiden di Kemendagri (2024, Wazuh + FortiWeb) dan SOC Analyst di PT. Prospera (2025), onsite Jakarta/Tangerang atau remote.",
+      "Kebanyakan organisasi baru tahu servernya diserang setelah kejadian, karena log-nya memang tidak ada yang membaca. Saya pasang Wazuh — monitoring keamanan open source — dari agen di server sampai alur triage yang sanggup dijalankan tim kecil, bukan tim SOC 24 jam, onsite Jakarta/Tangerang atau remote.",
     introEn:
-      "Most organizations only learn their server was attacked after the fact, because nobody actually reads the logs. I deploy Wazuh — open-source security monitoring — from server agents to a triage flow a small team can run, not a 24-hour SOC. This is work I have done as incident handling coordinator at Kemendagri (2024, Wazuh + FortiWeb) and SOC Analyst at PT. Prospera (2025), onsite in Jakarta/Tangerang or remote.",
+      "Most organizations learn their server was attacked only after the fact, because nobody reads the logs. I deploy Wazuh — open-source security monitoring — from server agents to a triage flow a small team can actually run, not a 24-hour SOC, onsite in Jakarta/Tangerang or remote.",
     topicsHeadingId: "Layanan yang Dikerjakan",
     topicsHeadingEn: "Services Offered",
     topics: [
@@ -457,9 +461,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Pelatihan Prompt Engineering & AI Tools untuk Perusahaan",
     h1En: "Prompt Engineering & AI Tools Training for Companies",
     introId:
-      "Karyawan yang asal bertanya ke AI akan mendapat jawaban asal — itu hampir selalu titik mulainya. Saya melatih tim perusahaan, instansi, dan komunitas di Indonesia memakai prompt engineering dan AI tools secara praktis, onsite Jakarta/Tangerang atau online via Zoom: menyusun instruksi yang jelas, memeriksa kebenaran hasil, dan menjaga data perusahaan tetap aman. Materinya datang dari dua sisi yang jarang ketemu: narasumber bimtek Mastering AI Tools and Prompt Engineering (PLATINDO, November 2025) dan pekerjaan harian mengevaluasi 1.000+ pasangan prompt–respons sejak Juni 2024, jadi tahu persis di mana AI sering salah.",
+      "Karyawan yang asal bertanya ke AI akan mendapat jawaban asal — itu hampir selalu titik mulainya. Saya melatih tim perusahaan, instansi, dan komunitas di Indonesia memakai prompt engineering dan AI tools secara praktis, onsite Jakarta/Tangerang atau online via Zoom: menyusun instruksi yang jelas, memeriksa kebenaran hasil, dan menjaga data perusahaan tetap aman.",
     introEn:
-      "Employees who ask AI carelessly get careless answers — that is almost always where it starts. I train teams from companies, agencies, and communities in Indonesia in practical prompt engineering and AI tools, onsite in Jakarta/Tangerang or online via Zoom: writing clear instructions, verifying output, and keeping company data safe. The material comes from two sides that rarely meet: speaking at the Mastering AI Tools and Prompt Engineering technical guidance (PLATINDO, November 2025) and the daily work of evaluating 1,000+ prompt–response pairs since June 2024, so I know exactly where AI tends to go wrong.",
+      "Employees who ask AI carelessly get careless answers — that is almost always where it starts. I train teams from companies, agencies, and communities in Indonesia in practical prompt engineering and AI tools, onsite in Jakarta/Tangerang or online via Zoom: writing clear instructions, verifying output, and keeping company data safe.",
     topicsHeadingId: "Materi Pelatihan",
     topicsHeadingEn: "Training Material",
     topics: [
@@ -472,7 +476,7 @@ export const LANDING_PAGES: LandingPage[] = [
     proofHeadingEn: "Verified Track Record",
     proof: [
       { titleId: "Narasumber Bimtek Mastering AI Tools and Prompt Engineering", titleEn: "Speaker, Mastering AI Tools and Prompt Engineering Guidance", issuer: "PLATINDO Pusat Pelatihan", detailId: "Zoom · 26–27 November 2025 · sertifikat resmi", detailEn: "Zoom · 26–27 November 2025 · official certificate" },
-      { titleId: "AI Trainer & LLM Evaluator — Freelance", titleEn: "AI Trainer & LLM Evaluator — Freelance", issuer: "Multiple AI Evaluation Platforms", detailId: "Jun 2024–sekarang · 1.000+ pasangan prompt-respons dievaluasi", detailEn: "Jun 2024–present · 1,000+ prompt-response pairs evaluated" },
+      { titleId: "AI Trainer & LLM Evaluator — Freelance", titleEn: "AI Trainer & LLM Evaluator — Freelance", issuer: "Multiple AI Evaluation Platforms", detailId: "Jun 2024–sekarang · mengevaluasi pasangan prompt-respons", detailEn: "Jun 2024–present · evaluating prompt-response pairs" },
       { titleId: "Proyek PromptMatrix 2.0", titleEn: "PromptMatrix 2.0 Project", issuer: "sigitadi.id/proyek", detailId: "Platform benchmarking prompt multi-LLM untuk pengujian prompt", detailEn: "Multi-LLM prompt benchmarking platform for prompt testing" },
     ],
     proofLinkHref: "/sertifikat",
@@ -513,9 +517,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Jasa Chatbot WhatsApp AI untuk UMKM & Bisnis di Indonesia",
     h1En: "WhatsApp AI Chatbot Services for SMEs & Businesses in Indonesia",
     introId:
-      "Harga berapa, stok ada, buka jam berapa — pertanyaan yang sama masuk ke WhatsApp usaha setiap hari. Saya membangun chatbot WhatsApp berbasis AI untuk UMKM dan bisnis di Indonesia yang menjawab dari data usaha sendiri, bukan karangan, lalu meneruskan pertanyaan rumit atau sensitif ke admin manusia. Bot seperti ini saya bangun juga untuk bisnis saya sendiri, dan karena sehari-hari saya menilai faktualitas jawaban AI sebagai AI Trainer & LLM Evaluator sejak 2024, botnya dijaga supaya tidak asal menjawab; data pelanggan pun diperlakukan dengan latar belakang cybersecurity.",
+      "Harga berapa, stok ada, buka jam berapa — pertanyaan yang sama masuk ke WhatsApp usaha setiap hari. Saya membangun chatbot WhatsApp berbasis AI untuk UMKM dan bisnis di Indonesia yang menjawab dari data usaha sendiri, bukan karangan, lalu meneruskan pertanyaan rumit atau sensitif ke admin manusia.",
     introEn:
-      "How much, is it in stock, what time do you open — the same questions land in a business WhatsApp every day. I build AI WhatsApp chatbots for SMEs and businesses in Indonesia that answer from the business's own data, not made-up text, and hand complex or sensitive questions to a human admin. I built a bot system like this for my own business, and since my day job is judging AI answer factuality as an AI Trainer & LLM Evaluator since 2024, the bot is kept from answering carelessly; customer data gets the same cybersecurity-minded treatment.",
+      "How much, is it in stock, when do you open — the same questions land on a business WhatsApp every day. I build AI WhatsApp chatbots for SMEs and businesses in Indonesia that answer from your own business data, not made-up text, and escalate complex or sensitive questions to a human admin.",
     topicsHeadingId: "Yang Dibangun",
     topicsHeadingEn: "What Gets Built",
     topics: [
@@ -568,9 +572,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Keamanan Siber untuk UMKM di Indonesia",
     h1En: "Cybersecurity for SMEs in Indonesia",
     introId:
-      "UMKM diserang bukan karena kecil, tapi karena dianggap mudah: kata sandi lemah, karyawan gampang tertipu phishing, website tidak pernah diperiksa. Saya membantu menutup celah paling berisiko dulu — audit keamanan website dan akun bisnis, pelatihan security awareness karyawan, monitoring Wazuh yang ramping tanpa tim SOC sendiri — remote atau onsite Jakarta/Tangerang, dengan bahasa pemilik usaha, bukan jargon SOC perusahaan besar. Pengalaman di baliknya: narasumber Training IT Security Awareness and Cybersecurity Protection (PT. Sainstara Media Edukasi, 2026), SOC Analyst di PT. Prospera (2025), dan koordinator penanganan insiden siber Kemendagri (2024).",
+      "UMKM diserang bukan karena kecil, tapi karena dianggap mudah: kata sandi lemah, karyawan gampang tertipu phishing, website tidak pernah diperiksa. Saya membantu menutup celah paling berisiko dulu — audit keamanan website dan akun bisnis, pelatihan security awareness karyawan, monitoring Wazuh yang ramping — remote atau onsite Jakarta/Tangerang, dengan bahasa pemilik usaha.",
     introEn:
-      "SMEs get attacked not because they are small, but because they look easy: weak passwords, employees who fall for phishing, websites nobody ever checks. I help close the riskiest gaps first — website and business-account security audits, employee security-awareness training, and lean Wazuh monitoring without an in-house SOC — remotely or onsite in Jakarta/Tangerang, in language business owners understand, not big-company SOC jargon. Behind it: IT Security Awareness and Cybersecurity Protection training speaker (PT. Sainstara Media Edukasi, 2026), SOC Analyst at PT. Prospera (2025), and Ministry of Home Affairs cyber incident handling coordinator (2024).",
+      "SMEs are attacked not for being small, but for looking easy: weak passwords, staff easily phished, websites never checked. I help close the riskiest gaps first — website and business-account security audits, employee security awareness training, lean Wazuh monitoring — remotely or onsite in Jakarta/Tangerang, in business-owner language.",
     topicsHeadingId: "Yang Dikerjakan untuk UMKM",
     topicsHeadingEn: "What SMEs Get",
     topics: [
@@ -623,9 +627,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Otomasi Workflow AI untuk Bisnis & Tim Operasional",
     h1En: "AI Workflow Automation for Businesses & Operations Teams",
     introId:
-      "Pekerjaan yang paling menguras tim biasanya bukan yang sulit, tapi yang berulang: menyalin data antar-sistem, menyusun laporan yang sama, memilah dokumen masuk. Saya mengotomasi workflow seperti itu untuk UMKM dan institusi di Indonesia — dokumen dibaca dan dirangkum, data berpindah antar-aplikasi, permintaan masuk terklasifikasi — dengan validasi manusia di titik yang tidak boleh salah. Bekalnya sertifikat AI Workflow Automation Mastery From 0 (Coding Studio, Desember 2026), pengalaman menilai hasil LLM sejak 2024, dan portal Agency Hub yang alur proyeknya sendiri terotomasi.",
+      "Pekerjaan yang paling menguras tim biasanya bukan yang sulit, tapi yang berulang: menyalin data antar-sistem, menyusun laporan yang sama, memilah dokumen masuk. Saya mengotomasi workflow seperti itu untuk UMKM dan institusi di Indonesia, dengan validasi manusia di titik yang tidak boleh salah.",
     introEn:
-      "The work that drains teams most is rarely the hard work — it is the repetitive work: copying data between systems, assembling the same report, sorting incoming documents. I automate workflows like that for SMEs and institutions in Indonesia — documents read and summarized, data moved between apps, incoming requests classified — with human validation where errors are not acceptable. The grounding: an AI Workflow Automation Mastery From 0 certificate (Coding Studio, December 2026), LLM output evaluation experience since 2024, and the Agency Hub portal whose own project flow is automated.",
+      "The work that drains a team most is usually not the hard work, but the repetitive kind: copying data between systems, assembling the same reports, sorting incoming documents. I automate workflows like that for SMEs and institutions in Indonesia, with human validation where mistakes are not allowed.",
     topicsHeadingId: "Workflow yang Diotomasi",
     topicsHeadingEn: "Workflows Automated",
     topics: [
@@ -678,9 +682,9 @@ export const LANDING_PAGES: LandingPage[] = [
     h1Id: "Jasa Evaluasi LLM & RLHF Bahasa Indonesia",
     h1En: "Indonesian LLM Evaluation & RLHF Services",
     introId:
-      "Model AI yang menjawab bahasa Indonesia dengan lancar belum tentu benar — dan kelancaran itu yang sering menipu. Saya menyediakan jasa evaluasi LLM dan pekerjaan gaya RLHF bahasa Indonesia untuk platform AI dan tim produk, secara remote: faktualitas, kepatuhan instruksi, keamanan jawaban, kewajaran bahasa, sampai pemeriksaan kualitas anotasi data. Sejak Juni 2024 ada 1.000+ pasangan prompt–respons yang sudah saya nilai untuk platform evaluasi AI, dan PromptMatrix 2.0 saya bangun untuk benchmarking prompt multi-LLM.",
+      "Model AI yang menjawab bahasa Indonesia dengan lancar belum tentu benar — dan kelancaran itu yang sering menipu. Saya menyediakan jasa evaluasi LLM dan pekerjaan gaya RLHF bahasa Indonesia untuk platform AI dan tim produk, secara remote: faktualitas, kepatuhan instruksi, keamanan jawaban, kewajaran bahasa, sampai pemeriksaan kualitas anotasi data.",
     introEn:
-      "An AI model that answers Indonesian fluently is not necessarily correct — and that fluency is exactly what fools people. I provide Indonesian LLM evaluation and RLHF-style services for AI platforms and product teams, remotely: factuality, instruction-following, answer safety, language naturalness, and data-annotation quality checks. Since June 2024 I have evaluated 1,000+ prompt–response pairs for AI evaluation platforms, and I built PromptMatrix 2.0 for multi-LLM prompt benchmarking.",
+      "An AI model that answers Indonesian fluently is not necessarily correct — and that fluency is exactly what fools people. I provide Indonesian LLM evaluation and RLHF-style services for AI platforms and product teams, remotely: factuality, instruction-following, answer safety, language naturalness, and data-annotation quality checks.",
     topicsHeadingId: "Layanan Evaluasi",
     topicsHeadingEn: "Evaluation Services",
     topics: [
@@ -692,7 +696,7 @@ export const LANDING_PAGES: LandingPage[] = [
     proofHeadingId: "Rekam Jejak Terverifikasi",
     proofHeadingEn: "Verified Track Record",
     proof: [
-      { titleId: "AI Trainer & LLM Evaluator — Freelance", titleEn: "AI Trainer & LLM Evaluator — Freelance", issuer: "Multiple AI Evaluation Platforms", detailId: "Jun 2024–sekarang · 1.000+ pasangan prompt-respons", detailEn: "Jun 2024–present · 1,000+ prompt-response pairs" },
+      { titleId: "AI Trainer & LLM Evaluator — Freelance", titleEn: "AI Trainer & LLM Evaluator — Freelance", issuer: "Multiple AI Evaluation Platforms", detailId: "Jun 2024–sekarang · menilai pasangan prompt-respons untuk platform evaluasi", detailEn: "Jun 2024–present · judging prompt-response pairs for evaluation platforms" },
       { titleId: "Proyek PromptMatrix 2.0", titleEn: "PromptMatrix 2.0 Project", issuer: "sigitadi.id/proyek", detailId: "Platform benchmarking prompt multi-LLM untuk perbandingan jawaban model", detailEn: "Multi-LLM prompt benchmarking platform for comparing model answers" },
       { titleId: "Glosarium AI, ML dan Data 1.410 Entri", titleEn: "AI, ML and Data Glossary, 1,410 Entries", issuer: "sigitadi.id/proyek", detailId: "Ketepatan istilah AI bahasa Indonesia yang terpublikasi", detailEn: "Published precision in Indonesian AI terminology" },
     ],
@@ -905,7 +909,79 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related" | "
 
 for (const page of LANDING_PAGES) {
   Object.assign(page, LANDING_EXTRAS[page.slug]);
+  page.summary = SERVICE_SUMMARIES[page.slug];
 }
+/** Tautan kontekstual badan untuk halaman yang belum punya (audit 23 Des 2026). */
+const LANDING_CONTEXTUAL_LINKS: Record<string, LandingContextualLink> = {
+  "audit-keamanan-website": {
+    href: "/artikel/checklist-audit-keamanan-website",
+    beforeId: "Sebelum memesan audit, gambaran pemeriksaannya bisa dibaca di ",
+    anchorId: "checklist audit keamanan website: apa saja yang diperiksa",
+    afterId: " — dari konfigurasi dan autentikasi sampai paparan data, supaya Anda tahu apa yang akan dicari.",
+    beforeEn: "Before ordering an audit, see what gets examined in ",
+    anchorEn: "the website security audit checklist",
+    afterEn: " — from configuration and authentication to data exposure, so you know what will be looked for.",
+  },
+  "ai-trainer": {
+    href: "/artikel/cara-menulis-prompt-yang-baik-contoh-praktis",
+    beforeId: "Sisi prompt-nya saya tunjukkan dengan contoh nyata di ",
+    anchorId: "cara menulis prompt yang baik, dari buruk jadi siap pakai",
+    afterId: ": perubahan kecil pada instruksi yang membuat jawaban model jauh lebih bisa dinilai dan dipakai.",
+    beforeEn: "The prompting side is shown with real examples in ",
+    anchorEn: "how to write a good prompt, from bad to ready-to-use",
+    afterEn: ": small instruction changes that make model answers far easier to judge and use.",
+  },
+  "pembuatan-website": {
+    href: "/proyek/glosarium-ai-ml-data",
+    beforeId: "Contoh website konten yang hidup dan terus diperbarui adalah ",
+    anchorId: "Glosarium AI dengan 1.410 entri",
+    afterId: " — pola yang sama dipakai untuk website profil atau katalog yang isinya Anda kelola sendiri.",
+    beforeEn: "A living, continuously updated content website example is ",
+    anchorEn: "the AI Glossary with 1,410 entries",
+    afterEn: " — the same pattern used for profile or catalog sites whose content you manage yourself.",
+  },
+  "pelatihan-prompt-engineering": {
+    href: "/artikel/prompt-engineering-untuk-kerja-kantor",
+    beforeId: "Gambaran materi latihannya sejalan dengan ",
+    anchorId: "prompt engineering untuk kerja kantor tanpa hasil asal-asalan",
+    afterId: ": prompt untuk menulis, merangkum, dan menganalisis, lengkap dengan cara memeriksa hasilnya.",
+    beforeEn: "The training material follows the lines of ",
+    anchorEn: "prompt engineering for office work without sloppy results",
+    afterEn: ": prompts for writing, summarizing, and analyzing, plus how to verify the output.",
+  },
+  "chatbot-whatsapp-ai": {
+    href: "/artikel/chatbot-whatsapp-ai-untuk-umkm-cara-kerja-batasan",
+    beforeId: "Cara kerja dan batas jujurnya saya bedah di ",
+    anchorId: "chatbot WhatsApp AI untuk UMKM: cara kerja dan batasannya",
+    afterId: " — kapan bot menjawab sendiri, kapan harus meneruskan ke admin, dan data apa yang perlu disiapkan.",
+    beforeEn: "How it works and its honest limits are broken down in ",
+    anchorEn: "AI WhatsApp chatbots for small businesses: how they work and their limits",
+    afterEn: " — when the bot answers alone, when it must escalate to an admin, and what data to prepare.",
+  },
+  "keamanan-siber-umkm": {
+    href: "/artikel/keamanan-siber-umkm-langkah-pertama",
+    beforeId: "Untuk yang baru mulai, urutan paling berdampaknya ada di ",
+    anchorId: "keamanan siber UMKM: langkah pertama yang paling berdampak",
+    afterId: " — mulai dari akun dan kebiasaan karyawan sebelum bicara alat monitoring.",
+    beforeEn: "For those just starting, the highest-impact order is in ",
+    anchorEn: "cybersecurity for small businesses: the first steps that matter most",
+    afterEn: " — starting with accounts and employee habits before monitoring tools.",
+  },
+  "jasa-evaluasi-llm": {
+    href: "/artikel/evaluasi-llm-bahasa-indonesia-cara-menilai-jawaban-ai",
+    beforeId: "Metode penilaiannya saya tulis terbuka di ",
+    anchorId: "evaluasi LLM bahasa Indonesia: cara menilai jawaban AI secara adil dan terukur",
+    afterId: " — rubrik faktualitas, instruksi, bahasa, dan keamanan yang jadi dasar kerja sama ini.",
+    beforeEn: "The judging method is written openly in ",
+    anchorEn: "evaluating Indonesian LLMs fairly and measurably",
+    afterEn: " — the factuality, instruction, language, and safety rubric behind this service.",
+  },
+};
+
+for (const page of LANDING_PAGES) {
+  if (!page.contextualLink) page.contextualLink = LANDING_CONTEXTUAL_LINKS[page.slug];
+}
+
 
 /** FAQ tambahan per halaman: pertanyaan nyata pencari jasa. */
 const LANDING_EXTRA_FAQ: Record<string, LandingFaq[]> = {

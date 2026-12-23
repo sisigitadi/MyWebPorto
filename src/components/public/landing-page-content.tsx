@@ -5,6 +5,7 @@ import { Award, Globe, Mail, MonitorSmartphone, Users } from "lucide-react";
 import { useDocumentTitle, useTranslation } from "@/lib/i18n";
 import { OSWindow } from "@/components/public/os/os-window";
 import { DetailBackNav } from "@/components/public/detail-back-nav";
+import { ServiceSummaryBox } from "@/components/public/service-summary-box";
 import {
   agencyUrlForService,
   inviteLabelForService,
@@ -62,6 +63,8 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
                 </a>
               </div>
             </section>
+
+            {page.summary && <ServiceSummaryBox summary={page.summary} isEn={isEn} />}
 
             <section className="space-y-3">
               <h2 className="text-lg font-bold font-heading text-[var(--vt-ink)]">
