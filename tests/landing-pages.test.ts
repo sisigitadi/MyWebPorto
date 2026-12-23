@@ -262,9 +262,9 @@ describe("CTA Agency & Profil aksesibel", () => {
 });
 
 describe("CTA 17 artikel lama", () => {
-  it("slug eksplisit menang atas tag dan semua dapat CTA", async () => {
+  it("slug eksplisit menang atas tag; Tips Freelance sengaja tanpa CTA layanan", async () => {
     const { serviceForArticle } = await import("@/lib/landing-pages");
-    const expected: Record<string, string> = {
+    const expected: Record<string, string | null> = {
       "panduan-ssh-untuk-mengamankan-akses-server": "/audit-keamanan-website",
       "anatomi-malware-worm-replikasi-dan-mitigasi": "/audit-keamanan-website",
       "arsitektur-retro-os-nextjs-15": "/pembuatan-web-app",
@@ -272,7 +272,7 @@ describe("CTA 17 artikel lama", () => {
       "membuat-gambar-di-gemini-panduan-teknis-integrasi-api": "/integrasi-ai",
       "anatomi-serangan-siber-web-dan-mitigasi": "/audit-keamanan-website",
       "optimasi-server-actions-drizzle-orm": "/pembuatan-web-app",
-      "tips-freelance-developer-pemula": "/pembuatan-web-app",
+      "tips-freelance-developer-pemula": null,
       "membangun-dashboard-halaqah-digitalisasi-presensi-santri-dan-evaluasi-kurikulum-taklim": "/otomasi-workflow-ai",
       "studi-kasus-pojok-baca-digital-nextjs-postgresql": "/pembuatan-web-app",
       "studi-kasus-mading-online-sekolah-cms-editorial": "/pembuatan-web-app",
@@ -286,7 +286,7 @@ describe("CTA 17 artikel lama", () => {
     expect(Object.keys(expected)).toHaveLength(17);
     for (const [slug, href] of Object.entries(expected)) {
       // Tag keamanan generik tidak boleh membajak CTA artikel non-audit.
-      expect(serviceForArticle(slug, ["Cybersecurity", "keamanan"])?.href, slug).toBe(href);
+      expect(serviceForArticle(slug, ["Cybersecurity", "keamanan"])?.href ?? null, slug).toBe(href);
     }
     // Aturan generik terurut: integrasi/web-app sebelum keamanan generik.
     expect(serviceForArticle("integrasi-gemini-aman", ["security"])?.href).toBe("/integrasi-ai");

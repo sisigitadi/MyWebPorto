@@ -22,6 +22,8 @@ import { ShareButton } from "@/components/public/share-button";
 import { DetailBackNav } from "@/components/public/detail-back-nav";
 import { agencyUrlForService, inviteLabelForService, serviceForArticle } from "@/lib/landing-pages";
 import { formatHashtag } from "@/lib/hashtag";
+import { ARTICLE_SUMMARIES } from "@/lib/article-summary";
+import { ArticleSummaryBox } from "@/components/public/article-summary-box";
 export interface RelatedArticlePreview {
   id: string;
   slug: string;
@@ -179,9 +181,13 @@ export function ArticleDetailContent({
                 {title}
               </h1>
 
-              <p className="text-xs sm:text-sm font-mono text-[var(--vt-ink)] leading-relaxed bg-[var(--vt-card)] p-3 rounded border border-[var(--vt-edge-lo-2)] mobile-safe-text">
-                {summary}
-              </p>
+              {ARTICLE_SUMMARIES[article.slug] ? (
+                <ArticleSummaryBox summary={ARTICLE_SUMMARIES[article.slug]} isEn={isEn} />
+              ) : (
+                <p className="text-xs sm:text-sm font-mono text-[var(--vt-ink)] leading-relaxed bg-[var(--vt-card)] p-3 rounded border border-[var(--vt-edge-lo-2)] mobile-safe-text">
+                  {summary}
+                </p>
+              )}
 
               {/* Tags */}
               {article.tags && article.tags.length > 0 && (

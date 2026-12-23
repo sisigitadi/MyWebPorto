@@ -1081,9 +1081,12 @@ const SVC = {
  * code-articles.ts). Slug persis menang atas tag: tag keamanan generik
  * sebelumnya menyeret artikel Gemini/integrasi/mading ke audit, dan
  * artikel dashboard halaqah ke AI trainer, sementara tiga artikel
- * web-app tidak dapat CTA sama sekali.
+ * web-app tidak dapat CTA sama sekali. Nilai null berarti sengaja
+ * tanpa CTA layanan: Tips Freelance dibaca developer yang memulai
+ * karier, bukan calon pembeli aplikasi web, jadi CTA pembuatan
+ * aplikasi web di sana longgar dan menyesatkan (23 Des 2026).
  */
-const ARTICLE_SERVICE_BY_SLUG: Record<string, ServiceLink> = {
+const ARTICLE_SERVICE_BY_SLUG: Record<string, ServiceLink | null> = {
   "panduan-ssh-untuk-mengamankan-akses-server": SVC.audit,
   "anatomi-malware-worm-replikasi-dan-mitigasi": SVC.audit,
   "arsitektur-retro-os-nextjs-15": SVC.webApp,
@@ -1091,7 +1094,7 @@ const ARTICLE_SERVICE_BY_SLUG: Record<string, ServiceLink> = {
   "membuat-gambar-di-gemini-panduan-teknis-integrasi-api": SVC.integrasi,
   "anatomi-serangan-siber-web-dan-mitigasi": SVC.audit,
   "optimasi-server-actions-drizzle-orm": SVC.webApp,
-  "tips-freelance-developer-pemula": SVC.webApp,
+  "tips-freelance-developer-pemula": null,
   "membangun-dashboard-halaqah-digitalisasi-presensi-santri-dan-evaluasi-kurikulum-taklim": SVC.otomasi,
   "studi-kasus-pojok-baca-digital-nextjs-postgresql": SVC.webApp,
   "studi-kasus-mading-online-sekolah-cms-editorial": SVC.webApp,
@@ -1114,8 +1117,8 @@ const ARTICLE_SERVICE_BY_SLUG: Record<string, ServiceLink> = {
  * kata keamanan/prompt generik, agar tag pendamping tidak membajak CTA.
  */
 export function serviceForArticle(slug: string, tags: string[] = []): ServiceLink | null {
-  const exact = ARTICLE_SERVICE_BY_SLUG[slug.toLowerCase()];
-  if (exact) return exact;
+  const key = slug.toLowerCase();
+  if (key in ARTICLE_SERVICE_BY_SLUG) return ARTICLE_SERVICE_BY_SLUG[key];
   const hay = `${slug} ${tags.join(" ")}`.toLowerCase();
   if (/(narasumber|seminar|webinar|pembicara)/.test(hay)) return SVC.narasumber;
   if (/(keamanan.*umkm|umkm.*keamanan|security-awareness|phishing)/.test(hay)) return SVC.umkm;
@@ -1125,7 +1128,7 @@ export function serviceForArticle(slug: string, tags: string[] = []): ServiceLin
   if (/(rlhf|anotasi|evaluasi-llm)/.test(hay)) return SVC.evaluasi;
   if (/(prompt-engineering|pelatihan-ai|training-ai|bimtek)/.test(hay)) return SVC.pelatihan;
   if (/(gemini|chatgpt|integrasi-ai|generatif)/.test(hay)) return SVC.integrasi;
-  if (/(nextjs|retro-os|web-app|saas|portofolio|drizzle|server-actions|mading|kasir|freelance|dashboard|pojok-baca|cms)/.test(hay)) return SVC.webApp;
+  if (/(nextjs|retro-os|web-app|saas|portofolio|drizzle|server-actions|mading|kasir|dashboard|pojok-baca|cms)/.test(hay)) return SVC.webApp;
   if (/(ssh|hardening|malware|serangan-siber|cybersecurity|keamanan|security)/.test(hay)) return SVC.audit;
   if (/(prompt|llm|evaluasi|ai-trainer)/.test(hay)) return SVC.aiTrainer;
   return null;
