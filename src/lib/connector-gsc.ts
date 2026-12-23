@@ -354,7 +354,7 @@ export async function fetchGscReport(
 /** Langkah persis yang hanya pemilik bisa lakukan (OAuth, bukan service account). */
 export const GSC_SETUP_STEPS = [
   "Google Cloud Console > project FreelanceOps > APIs & Services > Credentials > Create credentials > OAuth client ID > Application type: Web application > nama: sigitadi.id Search Console (read-only).",
-  `Authorized redirect URIs > Add URI > isi persis ${GSC_REDIRECT_URI} > Create. Bila diminta OAuth consent screen: External, nama aplikasi sigitadi.id, email pemilik, scope cukup webmasters.readonly, tambahkan akun pemilik sebagai test user bila statusnya Testing.`,
+  `Authorized redirect URIs > Add URI > isi persis ${GSC_REDIRECT_URI} > Create. Bila diminta OAuth consent screen: External, nama aplikasi sigitadi.id, email pemilik, scope cukup webmasters.readonly, lalu Publish app sampai statusnya In production (mode Testing membuat refresh token kedaluwarsa 7 hari; layar peringatan aplikasi belum terverifikasi boleh dilanjutkan pemilik).`,
   "Catat Client ID dan Client secret yang tampil (jangan kirim lewat chat).",
   "Vercel project my-web-porto > Settings > Environment Variables > tambahkan GSC_OAUTH_CLIENT_ID dan GSC_OAUTH_CLIENT_SECRET, environment Production saja, tipe Secret > Save > Deployments > Redeploy.",
   "Login admin sigitadi.id > Analitik > kartu Connector Agent > tombol Hubungkan Search Console > setujui layar izin Google dengan akun pemilik properti (izinnya hanya membaca).",
