@@ -45,8 +45,11 @@ Perintah ini akan secara otomatis:
    # di <meta> + file statis; key IndexNow wajib bisa diambil crawler)
    INDEXNOW_KEY=ganti-key-indexnow-anda
 SIGITADI_CONNECTOR_API_KEY=
-# Search Console API read-only (JSON service account, Production saja, jangan commit)
-GSC_SERVICE_ACCOUNT_JSON=
+# Search Console API read-only via OAuth akun pemilik (Production saja, jangan commit)
+# OAuth client web di Google Cloud, redirect URI persis:
+# https://sigitadi.id/api/admin/gsc-oauth/callback
+GSC_OAUTH_CLIENT_ID=
+GSC_OAUTH_CLIENT_SECRET=
    NEXT_PUBLIC_GOOGLE_VERIFICATION=
    NEXT_PUBLIC_BING_VERIFICATION=
    # Cloud AI Sigit_Bot (opsional — default OFF, mesin lokal)
@@ -203,19 +206,16 @@ menodong Bing, Yandex, Seznam, dan Naver. **Google tidak ada di sini.**
 
 Google Search Console tidak punya API submit terbuka yang bisa dipakai
 otomatis dari aplikasi ini: Google Publishing/Indexing API hanya berlaku
-untuk halaman Job Posting/BroadcastEvent, dan API Search Console lain
-membutuhkan OAuth service account yang diberi akses ke properti
-tersebut. Proyek ini **tidak punya kredensial OAuth itu** (hanya ada
-`INDEXNOW_KEY`, dan itu bukan rahasia). Jadi:
+untuk halaman Job Posting/BroadcastEvent. API Search Console untuk
+membaca data (Search Analytics, sitemap, inspeksi URL) tersedia lewat
+OAuth akun pemilik read-only di connector (`GET /api/connector/v1/gsc`),
+tetapi itu bukan jalur submit indeks. Jadi:
 
 1. Ping IndexNow dari `/admin/seo` untuk Bing dan sekutunya.
 2. Untuk Google, kirim ulang indeks secara manual lewat
    **Search Console → Inspeksi URL → Minta indeks** untuk URL yang berubah.
 
-Menambahkannya jadi otomatis butuh dua hal yang belum ada: service
-account Google yang punya akses ke properti `sigitadi.id`, lalu token OAuth
-yang disimpan di `/admin/system`. Tanpa itu, jangan andalkan Google
-menyusul cepat hanya karena IndexNow diklik.
+Jangan andalkan Google menyusul cepat hanya karena IndexNow diklik.
 
 ---
 ## Keamanan Pra-Deploy (Hardening v2)

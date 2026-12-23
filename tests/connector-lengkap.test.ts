@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { generateKeyPairSync } from "node:crypto";
 import { readFileSync } from "node:fs";
 import {
   parseStoredRedirects,
@@ -7,9 +6,13 @@ import {
   validateRedirectInput,
 } from "@/lib/connector-redirects";
 import {
-  buildGscJwt,
+  buildGscAuthUrl,
+  decryptGscRefreshToken,
+  encryptGscRefreshToken,
+  exchangeGscCode,
+  getGscOAuthConfig,
+  GSC_REDIRECT_URI,
   GSC_SCOPE,
-  parseGscServiceAccount,
 } from "@/lib/connector-gsc";
 import {
   findReceipt,
@@ -74,33 +77,75 @@ describe("redirect dinamis connector", () => {
   });
 });
 
-describe("Search Console API connector", () => {
-  it("tanpa env valid statusnya belum terhubung, bukan data karangan", () => {
-    expect(parseGscServiceAccount(undefined)).toBeNull();
-    expect(parseGscServiceAccount("bukan json")).toBeNull();
-    expect(parseGscServiceAccount(JSON.stringify({ client_email: "a@b.com" }))).toBeNull();
+describe("Search Console API connector (OAuth pemilik, read-only)", () => {
+  const config = {
+    clientId: "123-abc.apps.googleusercontent.com",
+    clientSecret: "secret-tes-panjang",
+  };
+
+  it("tanpa env OAuth lengkap statusnya belum terhubung, bukan data karangan", () => {
+    expect(getGscOAuthConfig({})).toBeNull();
+    expect(getGscOAuthConfig({ GSC_OAUTH_CLIENT_ID: "bukan-client-id" })).toBeNull();
+    expect(
+      getGscOAuthConfig({
+        GSC_OAUTH_CLIENT_ID: config.clientId,
+        GSC_OAUTH_CLIENT_SECRET: config.clientSecret,
+      })
+    ).toEqual(config);
     const route = readFileSync("src/app/api/connector/v1/gsc/route.ts", "utf8");
     expect(route).toContain("connected: false");
     expect(route).toContain("GSC_SETUP_STEPS");
+    expect(route).not.toContain("GSC_SERVICE_ACCOUNT_JSON");
   });
 
-  it("JWT service account memakai scope read-only saja", () => {
-    const { privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
-    const pem = privateKey.export({ type: "pkcs8", format: "pem" }).toString();
-    const account = parseGscServiceAccount(
-      JSON.stringify({
-        client_email: "gsc@proyek.iam.gserviceaccount.com",
-        private_key: pem,
-      })
+  it("URL persetujuan hanya meminta scope read-only + state anti-CSRF", () => {
+    const url = new URL(buildGscAuthUrl(config, "state-tes"));
+    expect(url.searchParams.get("scope")).toBe(GSC_SCOPE);
+    expect(url.searchParams.get("scope")).toContain("readonly");
+    expect(url.searchParams.get("redirect_uri")).toBe(GSC_REDIRECT_URI);
+    expect(url.searchParams.get("access_type")).toBe("offline");
+    expect(url.searchParams.get("state")).toBe("state-tes");
+    const start = readFileSync("src/app/api/admin/gsc-oauth/start/route.ts", "utf8");
+    expect(start).toContain("verifyAdmin");
+    expect(start).toContain("httpOnly: true");
+    const callback = readFileSync(
+      "src/app/api/admin/gsc-oauth/callback/route.ts",
+      "utf8"
     );
-    expect(account).not.toBeNull();
-    const jwt = buildGscJwt(account!, 1_700_000_000);
-    const claims = JSON.parse(
-      Buffer.from(jwt.split(".")[1], "base64url").toString("utf8")
+    expect(callback).toContain("verifyAdmin");
+    expect(callback).toContain("timingSafeEqual");
+  });
+
+  it("refresh token tersimpan terenkripsi dan hanya terbuka dengan secret yang sama", () => {
+    const stored = encryptGscRefreshToken("refresh-token-rahasia", config.clientSecret);
+    expect(JSON.stringify(stored)).not.toContain("refresh-token-rahasia");
+    expect(decryptGscRefreshToken(stored, config.clientSecret)).toBe(
+      "refresh-token-rahasia"
     );
-    expect(claims.scope).toBe(GSC_SCOPE);
-    expect(claims.scope).toContain("readonly");
-    expect(claims.iss).toBe("gsc@proyek.iam.gserviceaccount.com");
+    expect(decryptGscRefreshToken(stored, "secret-lain-panjang")).toBeNull();
+    expect(decryptGscRefreshToken(null, config.clientSecret)).toBeNull();
+  });
+
+  it("tukar code menolak izin lebih luas dari read-only", async () => {
+    const fetchImpl = async () =>
+      new Response(
+        JSON.stringify({
+          refresh_token: "token",
+          scope: "https://www.googleapis.com/auth/webmasters",
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    await expect(
+      exchangeGscCode(config, "code-tes", fetchImpl as typeof fetch)
+    ).rejects.toThrow(/read-only/);
+    const okFetch = async () =>
+      new Response(
+        JSON.stringify({ refresh_token: "token-ok", scope: GSC_SCOPE }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    await expect(
+      exchangeGscCode(config, "code-tes", okFetch as typeof fetch)
+    ).resolves.toBe("token-ok");
   });
 });
 

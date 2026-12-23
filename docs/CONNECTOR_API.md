@@ -28,7 +28,7 @@ admin dan tanpa membuka browser.
 | POST | `/api/connector/v1/messages` | Balas pesan: mode `preview` tanpa kirim, mode `send` terkunci persetujuan per kirim + anti-dobel |
 | GET | `/api/connector/v1/redirects` | Daftar redirect dinamis yang diterapkan runtime |
 | GET/POST | `/api/connector/v1/media` | Daftar media / upload gambar biner (maks 8 MB, validasi tipe+dimensi) |
-| GET | `/api/connector/v1/gsc?days=28&inspect=<url>` | Search Console read-only bila service account terpasang |
+| GET | `/api/connector/v1/gsc?days=28&inspect=<url>` | Search Console read-only bila OAuth pemilik terhubung |
 | GET | `/api/connector/v1/bot?days=7` | Antrean kurasi RetroBOT/Terminal: terbanyak, mentok, lead, bermasalah, typo |
 | POST | `/api/connector/v1/bot` | `action=curate` pengetahuan faktual dari isi situs; `action=resolve` tandai selesai |
 
@@ -81,17 +81,23 @@ Domain/DNS/SSL: `GET /domain` (sertifikat + sisa hari, DNS, kedaluwarsa
 domain via RDAP, peringatan <21 hari SSL / <45 hari domain).
 Search Console: `GET /gsc` membaca Search Analytics (klik/impresi/CTR/
 posisi, query & halaman teratas), daftar sitemap, dan inspeksi URL
-(`?inspect=`) dengan scope `webmasters.readonly` begitu pemilik
-memasang env `GSC_SERVICE_ACCOUNT_JSON` (JSON service account tanpa
-role IAM) dan menambahkan `client_email`-nya sebagai user Restricted
-pada properti `sc-domain:sigitadi.id`, lalu redeploy. Tanpa itu
-endpoint menjawab `connected:false` + langkah persisnya; data indexing
-sementara dari monitor terjadwal, tidak dikarang.
+(`?inspect=`) dengan scope `webmasters.readonly` lewat OAuth akun
+pemilik sendiri. Pemilik memasang env `GSC_OAUTH_CLIENT_ID` +
+`GSC_OAUTH_CLIENT_SECRET` (OAuth client web, redirect URI persis
+`https://sigitadi.id/api/admin/gsc-oauth/callback`) di Vercel
+Production, redeploy, lalu menyetujui sekali dari admin Analitik >
+Hubungkan Search Console. Refresh token disimpan terenkripsi dan tidak
+pernah ditampilkan; pencabutan lewat tombol Putuskan di kartu yang sama
+atau myaccount.google.com. Jalur service account ditinggalkan karena
+Search Console menolak service account baru ("email not found"). Tanpa
+konfigurasi/persetujuan itu endpoint menjawab `connected:false` +
+langkah persisnya; data indexing sementara dari monitor terjadwal,
+tidak dikarang.
 Distribusi: `GET/POST /distribution` antrean satu pintu LinkedIn/Threads/
 Facebook/Medium, dobel artikel+kanal ditolak, mencatat posting butuh
 persetujuan atau jadwal berdiri yang mencakupnya.
 
-Catatan rilis 23 Des 2026: pratinjau balas pesan terverifikasi live (mailConfigured:true, sent:false) dan status Search Console jujur connected:false sampai service account pemilik terpasang.
+Catatan rilis 23 Des 2026: pratinjau balas pesan terverifikasi live (mailConfigured:true, sent:false) dan status Search Console jujur connected:false sampai OAuth pemilik terhubung.
 
 Monitor & kurasi bot (hybrid): RetroBOT/Terminal tetap menjawab cepat
 dengan konfigurasi yang ada; setiap tanya-jawab tercatat teredaksi

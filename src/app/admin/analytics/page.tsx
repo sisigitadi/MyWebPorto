@@ -30,12 +30,14 @@ import {
   getAnalyticsEventsSummary,
   type AnalyticsSection,
 } from "@/lib/analytics-events";
+import { getGscConnectionStatus } from "@/lib/gsc-oauth";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 interface PageProps {
   searchParams: Promise<{
+    gsc?: string;
     range?: string;
     bots?: string;
     class?: string;
@@ -58,10 +60,19 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
         ? "all"
         : "human";
 
-  const [data, events] = await Promise.all([
+  const [data, events, gscStatus] = await Promise.all([
     getVisitorAnalytics(range, classFilter),
     getAnalyticsEventsSummary(range),
+    getGscConnectionStatus(),
   ]);
+  const gscNotice: Record<string, string> = {
+    terhubung: "Search Console terhubung (izin hanya membaca).",
+    terputus: "Search Console diputuskan dan tokennya dicabut.",
+    ditolak: "Persetujuan Search Console dibatalkan; belum terhubung.",
+    gagal: "Persetujuan Search Console gagal; coba lagi dari tombol di bawah.",
+    "env-belum":
+      "Env GSC_OAUTH_CLIENT_ID/GSC_OAUTH_CLIENT_SECRET belum terpasang di Vercel Production.",
+  };
 
   const classLabels: Record<AnalyticsClassFilter, string> = {
     human: "Manusia",
@@ -692,6 +703,42 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
             Baca: analitik, katalog, kesehatan, domain/SSL, distribusi.
             Draft selalu tidak tayang.
           </span>
+          <div className="flex w-full flex-wrap items-center gap-2 border-t pt-3">
+            <Badge
+              variant="outline"
+              className={
+                gscStatus.state === "terhubung"
+                  ? "text-emerald-800 border-emerald-500/40"
+                  : "text-amber-800 border-amber-500/40"
+              }
+            >
+              {gscStatus.state === "terhubung"
+                ? "Search Console terhubung (read-only)"
+                : gscStatus.state === "env-belum"
+                  ? "Search Console: env OAuth belum terpasang"
+                  : "Search Console: tinggal persetujuan Anda"}
+            </Badge>
+            {gscStatus.state === "terhubung" ? (
+              <form method="post" action="/api/admin/gsc-oauth/disconnect">
+                <Button type="submit" variant="outline" size="sm" className="min-h-11">
+                  Putuskan Search Console
+                </Button>
+              </form>
+            ) : (
+              <form method="get" action="/api/admin/gsc-oauth/start">
+                <Button type="submit" variant="outline" size="sm" className="min-h-11">
+                  Hubungkan Search Console
+                </Button>
+              </form>
+            )}
+            <span className="text-muted-foreground">
+              Izin Google hanya membaca data Search Console; bisa dicabut
+              kapan saja dari tombol ini atau akun Google Anda.
+            </span>
+            {params.gsc && gscNotice[params.gsc] ? (
+              <span className="w-full font-medium">{gscNotice[params.gsc]}</span>
+            ) : null}
+          </div>
         </CardContent>
       </Card>
     </div>
