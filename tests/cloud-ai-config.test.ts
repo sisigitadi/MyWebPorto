@@ -93,6 +93,16 @@ describe("resolveCloudAIConfig (fallback env)", () => {
     expect(cfg.baseUrl).toBe("https://api.deepseek.com/v1");
   });
 
+  it("alias model basi dinormalisasi: deepseek-v4.1-flash → deepseek-flash", async () => {
+    // Laporan 24 Des 2026: config admin menyimpan nama yang tidak dilayani
+    // provider (model_not_found). Resolve harus menyembuhkannya sendiri.
+    process.env.AI_PROVIDER = "openai";
+    process.env.OPENAI_API_KEY = "<redacted>";
+    process.env.OPENAI_MODEL = "deepseek-v4.1-flash";
+    const cfg = await resolveCloudAIConfig();
+    expect(cfg.model).toBe("deepseek-flash");
+  });
+
   it("provider tidak dikenal jatuh ke off (fail-closed)", async () => {
     process.env.AI_PROVIDER = "claude";
     expect((await resolveCloudAIConfig()).provider).toBe("off");

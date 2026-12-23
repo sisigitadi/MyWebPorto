@@ -209,10 +209,11 @@ export function RetroBot() {
   // katalog memang lokal deterministik walau cloud aktif, jadi badge
   // tidak boleh selalu terbaca LOKAL. null = status belum diketahui.
   const [cloudReady, setCloudReady] = useState<boolean | null>(null);
-  // Alasan kegagalan cloud dari meta SSE kedua (fallback:true + fallbackReason,
-  // mis. "model_not_found"/"status_429") — ditampilkan sebagai badge kecil agar
-  // admin tahu kenapa jawaban jatuh ke lokal tanpa membuka devtools.
-  const [fallbackNote, setFallbackNote] = useState<string | null>(null);
+  // Jawaban terakhir jatuh ke mesin lokal (meta fallback:true). Pengunjung
+  // hanya melihat badge ramah "Mode lokal" — alasan teknis mentah
+  // (model_not_found, status_429, dsb.) tidak pernah ditampilkan; diagnosis
+  // admin lewat antrean kurasi bot yang mencatat fallbackReason server-side.
+  const [fallbackNote, setFallbackNote] = useState<boolean>(false);
   const [showGreeting, setShowGreeting] = useState(false);
   const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
   /** Aplikasi SigitOS yang sedang aktif (untuk prompt & jawaban sadar halaman). */
@@ -619,12 +620,10 @@ export function RetroBot() {
                 setCloudReady(payload.cloudEnabled);
               }
               setMood("talking");
-              if (
-                payload.fallback === true &&
-                typeof payload.fallbackReason === "string" &&
-                payload.fallbackReason
-              ) {
-                setFallbackNote(payload.fallbackReason);
+              if (payload.fallback === true) {
+                setFallbackNote(true);
+              } else if (payload.source === "cloud") {
+                setFallbackNote(false);
               }
             } else if (eventName === "delta") {
               const chunk = typeof payload.t === "string" ? payload.t : "";
@@ -1121,7 +1120,7 @@ export function RetroBot() {
                   title={t.retrobot_fallback_hint}
                   className="font-mono text-[8px] font-bold px-1.5 py-0.5 bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40"
                 >
-                  ⚠ {t.retrobot_fallback}: {fallbackNote}
+                  {t.retrobot_fallback}
                 </span>
               )}
               <span className="font-mono text-[8px] text-[var(--vt-ink)] opacity-80 text-right">

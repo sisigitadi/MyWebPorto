@@ -15,7 +15,10 @@
 
 import { isPlaceholderKey } from "@/lib/env";
 import { sanitizeProviderError } from "@/lib/ai-provider";
-import type { ResolvedCloudAIConfig } from "@/lib/cloud-ai-config";
+import {
+  cloudModelFallbacks,
+  type ResolvedCloudAIConfig,
+} from "@/lib/cloud-ai-config";
 
 export interface ChatMessage {
   role: "system" | "user" | "assistant";
@@ -192,9 +195,12 @@ export async function submitToOpenAI(
           ...prompt.filter((m) => m.role !== "system").slice(-9),
         ];
 
-  const runAttempt = async (withStream: boolean): Promise<OpenAIResult> => {
+  const runAttempt = async (
+    withStream: boolean,
+    tryModel: string = model
+  ): Promise<OpenAIResult> => {
     const payloadBody: Record<string, unknown> = {
-      model,
+      model: tryModel,
       messages,
       max_tokens: maxTokens,
       temperature: 0.4,
@@ -212,8 +218,23 @@ export async function submitToOpenAI(
     });
 
     if (!response.ok) {
-      const detail = sanitizeProviderError(await response.text().catch(() => ""), apiKey);
-      return { success: false, text: "", reason: `status_${response.status}`, detail };
+      const raw = await response.text().catch(() => "");
+      const detail = sanitizeProviderError(raw, apiKey);
+      // Utamakan error.code provider (model_not_found dsb.) agar retry
+      // model cadangan dan diagnosis admin akurat.
+      let code = "";
+      try {
+        const parsed = JSON.parse(raw) as { error?: { code?: unknown } };
+        if (typeof parsed.error?.code === "string") code = parsed.error.code.trim();
+      } catch {
+        // body bukan JSON — jatuh ke status HTTP di bawah.
+      }
+      return {
+        success: false,
+        text: "",
+        reason: code || `status_${response.status}`,
+        detail,
+      };
     }
 
     const extracted = extractChatContent(await response.text());
@@ -231,7 +252,27 @@ export async function submitToOpenAI(
   };
 
   try {
-    const first = await runAttempt(false);
+    let first = await runAttempt(false);
+    // Model terkonfigurasi tidak dikenal provider (nama basi/alias salah):
+    // coba model cadangan keluarga yang sama dengan key yang sama sebelum
+    // menyerah ke jawaban lokal.
+    if (
+      !first.success &&
+      (first.reason === "model_not_found" || first.reason === "status_404")
+    ) {
+      for (const candidate of cloudModelFallbacks(model)) {
+        const retried = await runAttempt(false, candidate);
+        if (retried.success) return retried;
+        first = retried;
+        if (
+          retried.reason !== "model_not_found" &&
+          retried.reason !== "status_404"
+        ) {
+          break;
+        }
+      }
+      return first;
+    }
     if (first.success) return first;
     // Sejumlah relay OpenAI-compatible (mis. gateway SSE-only) membalas HTTP 200
     // dengan `choices: []` / completion_tokens 0 jika `stream: true` tidak dikirim.
@@ -277,16 +318,15 @@ export function submitToOpenAIStream(
         return;
       }
 
-      let upstream: Response;
-      try {
-        upstream = await fetch(`${baseUrl}/chat/completions`, {
+      const attempt = (tryModel: string) =>
+        fetch(`${baseUrl}/chat/completions`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${apiKey}`,
           },
           body: JSON.stringify({
-            model,
+            model: tryModel,
             // System prompt selalu di depan; riwayat percakapan menyusul.
             messages: [
               ...messages.filter((m) => m.role === "system"),
@@ -298,6 +338,28 @@ export function submitToOpenAIStream(
           }),
           signal: options.signal,
         });
+
+      let upstream: Response;
+      try {
+        upstream = await attempt(model);
+        // Model tidak dikenal provider: coba model cadangan keluarga yang
+        // sama (key sama, tanpa biaya/provider baru) sebelum fallback lokal.
+        if (!upstream.ok) {
+          const reason = await readUpstreamError(
+            upstream.clone(),
+            `status_${upstream.status}`
+          );
+          if (reason === "model_not_found" || upstream.status === 404) {
+            for (const candidate of cloudModelFallbacks(model)) {
+              const retried = await attempt(candidate);
+              if (retried.ok && retried.body) {
+                upstream = retried;
+                break;
+              }
+              upstream = retried;
+            }
+          }
+        }
       } catch {
         controller.enqueue(
           encoder.encode(`data: ${JSON.stringify({ error: "network" })}\n\n`)

@@ -229,3 +229,49 @@ describe("submitToOpenAIStream (streaming)", () => {
     fetchMock.mockRestore();
   });
 });
+
+describe("model_not_found → retry model cadangan keluarga sama", () => {
+  const NOT_FOUND = () =>
+    new Response(
+      JSON.stringify({ error: { code: "model_not_found", message: "model not found" } }),
+      { status: 404, headers: { "Content-Type": "application/json" } }
+    );
+  const DS_CFG = { ...CFG, model: "deepseek-v4.1-flash" };
+
+  it("non-stream: deepseek-v4.1-flash gagal → deepseek-flash menjawab", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(NOT_FOUND())
+      .mockResolvedValueOnce(OK({ choices: [{ message: { content: "Halo dari flash." } }] }));
+    const res = await submitToOpenAI("halo", { config: DS_CFG });
+    expect(res.success).toBe(true);
+    expect(res.text).toContain("Halo dari flash");
+    const models = fetchMock.mock.calls.map(
+      (c) => JSON.parse(String((c[1] as RequestInit).body)).model
+    );
+    expect(models).toEqual(["deepseek-v4.1-flash", "deepseek-flash"]);
+    fetchMock.mockRestore();
+  });
+
+  it("stream: deepseek-v4.1-flash gagal → deepseek-flash mengalir", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(NOT_FOUND())
+      .mockResolvedValueOnce(
+        new Response('data: {"choices":[{"delta":{"content":"ok"}}]}\n\n', {
+          status: 200,
+          headers: { "Content-Type": "text/event-stream" },
+        })
+      );
+    const out = await drain(
+      submitToOpenAIStream([{ role: "user", content: "halo" }], { config: DS_CFG })
+    );
+    expect(out).toContain('"ok"');
+    expect(out).not.toContain("model_not_found");
+    const models = fetchMock.mock.calls.map(
+      (c) => JSON.parse(String((c[1] as RequestInit).body)).model
+    );
+    expect(models).toEqual(["deepseek-v4.1-flash", "deepseek-flash"]);
+    fetchMock.mockRestore();
+  });
+});
