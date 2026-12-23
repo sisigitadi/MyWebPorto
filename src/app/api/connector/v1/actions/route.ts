@@ -5,6 +5,11 @@ import * as schema from "@/db/schema";
 import { auditConnector, connectorJson, guardConnector } from "@/lib/connector-api";
 import { bustSiteDataCache } from "@/lib/data-cache";
 import { getSetting, setSetting } from "@/lib/settings";
+import {
+  parseStoredRedirects,
+  validateRedirectInput,
+} from "@/lib/connector-redirects";
+import { deleteMediaRow, isMediaId } from "@/lib/storage";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,7 +25,7 @@ export const dynamic = "force-dynamic";
  * false) sehingga bisa dipulihkan lewat action restore.
  */
 
-const SETTINGS_ALLOWLIST = ["os_apps", "ui_strings", "features", "announcement", "display", "language_theme", "connector_redirects"];
+const SETTINGS_ALLOWLIST = ["os_apps", "ui_strings", "features", "announcement", "display", "language_theme"];
 const TABLES = {
   article: schema.articles,
   product: schema.products,
@@ -75,7 +80,12 @@ export async function POST(req: NextRequest) {
       return connectorJson({ ok: true, action, key, note: "Tersimpan, versi lama di riwayat pengaturan." });
     }
 
-    if (!(kind in TABLES) || !slug) {
+    const NO_KIND_ACTIONS = [
+      "redirect_apply", "redirect_request", "redirect_revoke",
+      "delete_media", "reply_message", "toggle_feature",
+      "restore_setting", "bot_knowledge_refresh", "update_text",
+    ];
+    if (!NO_KIND_ACTIONS.includes(action) && (!(kind in TABLES) || !slug)) {
       return connectorJson({ ok: false, error: "kind dan slug wajib." }, 400);
     }
     const table = TABLES[kind] as typeof schema.articles;
@@ -228,20 +238,55 @@ export async function POST(req: NextRequest) {
       return connectorJson({ ok: true, action, note: "Cache katalog dibuang; bot membaca katalog terbaru." });
     }
 
-    if (action === "redirect_request") {
-      const from = str(body.from, 200); const to = str(body.to, 200);
-      if (!from.startsWith("/") || !to.startsWith("/"))
-        return connectorJson({ ok: false, error: "from dan to harus path lokal diawali /." }, 400);
-      const current = (await getSetting("connector_redirects")) as unknown[] | null;
-      await setSetting("connector_redirects", [...(Array.isArray(current) ? current : []), { from, to }]);
-      await auditConnector("connector.redirect_request", "redirects", from);
-      return connectorJson({ ok: true, action, from, to, applied: false,
-        note: "Tercatat sebagai permintaan; redirect dinamis belum diterapkan runtime (planned)." });
+    if (action === "redirect_apply" || action === "redirect_request") {
+      const current = parseStoredRedirects(await getSetting("connector_redirects"));
+      const checked = validateRedirectInput(
+        { from: body.from, to: body.to, permanent: body.permanent },
+        current
+      );
+      if (!checked.ok) return connectorJson({ ok: false, error: checked.error }, 400);
+      await db.insert(schema.settingsHistory).values({
+        key: "connector_redirects", value: current as never,
+        label: "sebelum redirect connector", actor: "connector",
+      }).catch(() => undefined);
+      await setSetting("connector_redirects", [...current, checked.redirect]);
+      await auditConnector("connector.redirect_apply", "redirects", checked.redirect.from);
+      return connectorJson({
+        ok: true, action: "redirect_apply", ...checked.redirect, applied: true,
+        note: "Diterapkan runtime oleh proxy (cache daftar maks 10 detik). Cabut dengan action redirect_revoke.",
+      });
+    }
+
+    if (action === "redirect_revoke") {
+      const from = str(body.from, 200).replace(/\/+$/, "") || "/";
+      const current = parseStoredRedirects(await getSetting("connector_redirects"));
+      const next = current.filter((r) => r.from !== from);
+      if (next.length === current.length)
+        return connectorJson({ ok: false, error: `Redirect untuk ${from} tidak ditemukan.` }, 404);
+      await db.insert(schema.settingsHistory).values({
+        key: "connector_redirects", value: current as never,
+        label: "sebelum cabut redirect connector", actor: "connector",
+      }).catch(() => undefined);
+      await setSetting("connector_redirects", next);
+      await auditConnector("connector.redirect_revoke", "redirects", from);
+      return connectorJson({
+        ok: true, action, from, applied: false, remaining: next.length,
+        note: "Dicabut; proxy berhenti menerapkannya dalam maks 10 detik (cache daftar).",
+      });
+    }
+
+    if (action === "delete_media") {
+      const id = str(body.id, 80);
+      if (!isMediaId(id))
+        return connectorJson({ ok: false, error: "id media harus UUID dari hasil upload." }, 400);
+      await deleteMediaRow(id);
+      await auditConnector("connector.delete_media", "media", id);
+      return connectorJson({ ok: true, action, id, note: "Media dihapus dari penyimpanan situs." });
     }
 
     if (action === "reply_message") {
       return connectorJson({ ok: false,
-        error: "Balas pesan pengunjung lewat email pemilik; situs tidak menyimpan pesan (planned, belum ada jalur kirim connector)." }, 501);
+        error: "Balas pesan lewat POST /api/connector/v1/messages mode preview lalu send, dengan persetujuan Sigit per kirim." }, 400);
     }
 
     return connectorJson({ ok: false, error: "action tidak dikenal." }, 400);

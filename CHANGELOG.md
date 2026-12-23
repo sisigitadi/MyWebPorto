@@ -4,6 +4,14 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added: Connector Lengkap — Redirect Runtime, Balas Pesan, Upload Gambar, Search Console
+
+- Redirect dinamis connector kini diterapkan runtime oleh proxy dari daftar aktif `connector_redirects` (cache 10 detik, fail-open): `redirect_apply` memvalidasi path internal, menolak rute sistem/URL luar/loop/duplikat, status 307 default (308 hanya `permanent:true`), `redirect_revoke` mencabutnya; keduanya terkunci persetujuan pemilik, tercatat audit + riwayat pengaturan. Daftar aktif terbaca di `GET /api/connector/v1/redirects`.
+- Balas pesan pengunjung: `POST /api/connector/v1/messages` mode `preview` menampilkan penerima/subjek/isi tanpa mengirim; mode `send` mengirim teks polos lewat Brevo yang sama dengan form kontak, hanya dengan persetujuan pemilik per kirim, anti-dobel kunci idempotensi (tanda terima hash saja tanpa data pribadi). Pesan masuk tetap di email pemilik, tidak dikarang sebagai database situs.
+- Upload gambar biner: `POST /api/connector/v1/media` (multipart, maks 8 MB) memvalidasi tipe dari magic bytes, ukuran, dan dimensi (maks 8000x8000/40MP), menyimpan ke tabel media Postgres yang sama dengan admin dan hanya mengaku sukses bila baris DB terbukti ada; URL `/api/media/<id>` dikembalikan, memasang/menghapus tetap terkunci persetujuan (`set_image`/`delete_media`).
+- Search Console API read-only: `GET /api/connector/v1/gsc` membaca Search Analytics, sitemap, dan inspeksi URL dengan scope `webmasters.readonly` begitu pemilik memasang `GSC_SERVICE_ACCOUNT_JSON` dan memberi service account akses user Restricted pada `sc-domain:sigitadi.id`; tanpa itu menjawab `connected:false` + langkah persis, tanpa data karangan.
+- Perbaikan ikut: aksi connector tanpa kind/slug (redirect, toggle fitur, pulihkan pengaturan, segarkan bot, teks profil) sebelumnya tidak pernah tercapai karena gerbang kind/slug; kini hanya aksi konten yang mewajibkannya. Teruji `tests/connector-lengkap.test.ts`.
+
 ### Fixed: Penjaga Tautan Toko di Isi Artikel dan Landing Page
 
 - Verifikasi klik live 23 Des 2026 menemukan tautan BioQu dari artikel AI Agent untuk Digital Entrepreneur mendarat "Produk Tidak Ditemukan" karena slug tujuan tidak ada di katalog. Slug salah itu tidak pernah ada di repo — isi artikel live dapat berasal dari database admin yang menimpa data kode — dan saat dicek ulang tautan live sudah menunjuk slug katalog yang benar (`bioqu-biolink-toko-online`).

@@ -25,6 +25,10 @@ admin dan tanpa membuka browser.
 
 | POST | `/api/connector/v1/actions` | Aksi berdampak, terkunci persetujuan (lihat bawah) |
 | GET | `/api/connector/v1/messages` | Status pesan pengunjung (terkunci persetujuan) |
+| POST | `/api/connector/v1/messages` | Balas pesan: mode `preview` tanpa kirim, mode `send` terkunci persetujuan per kirim + anti-dobel |
+| GET | `/api/connector/v1/redirects` | Daftar redirect dinamis yang diterapkan runtime |
+| GET/POST | `/api/connector/v1/media` | Daftar media / upload gambar biner (maks 8 MB, validasi tipe+dimensi) |
+| GET | `/api/connector/v1/gsc?days=28&inspect=<url>` | Search Console read-only bila service account terpasang |
 
 ## Aksi berdampak — wajib persetujuan Sigit per aksi
 
@@ -59,16 +63,28 @@ harga/tautan Beli, gambar, jadwal tayang, teks profil/layanan/testimoni,
 pengaturan non-rahasia, pengumuman, bahasa/tema/tampilan (setting),
 toggle fitur, pulihkan pengaturan dari riwayat, segarkan pengetahuan bot,
 baca pesan pengunjung.
-Planned/untested jujur: redirect dinamis baru tercatat sebagai permintaan
-(belum diterapkan runtime), balas pesan pengunjung belum ada jalur kirim
-(pesan masuk email pemilik), upload biner gambar lewat connector belum
-ada (set_image menerima URL/path yang sudah ada).
+Redirect dinamis diterapkan runtime oleh proxy dari daftar aktif
+(`connector_redirects`, cache 10 detik): action `redirect_apply`
+(validasi path internal, anti-loop, status 307 default / 308 bila
+`permanent:true`) dan `redirect_revoke`, keduanya terkunci persetujuan
+dan tercatat audit + riwayat pengaturan. Balas pesan pengunjung lewat
+POST messages: pratinjau penerima/subjek/isi dulu, kirim via Brevo hanya
+dengan persetujuan per kirim, anti-dobel kunci idempotensi (tanda terima
+hash saja, tanpa PII). Upload gambar biner lewat POST media ke tabel
+media yang sama dengan admin; memasangnya ke konten tetap `set_image`
+terkunci persetujuan, menghapusnya action `delete_media` terkunci
+persetujuan.
 
 Domain/DNS/SSL: `GET /domain` (sertifikat + sisa hari, DNS, kedaluwarsa
 domain via RDAP, peringatan <21 hari SSL / <45 hari domain).
-Search Console: `GET /gsc` melaporkan status integrasi dengan jujur —
-belum terhubung sampai service account dipasang; data indexing sementara
-dari monitor terjadwal.
+Search Console: `GET /gsc` membaca Search Analytics (klik/impresi/CTR/
+posisi, query & halaman teratas), daftar sitemap, dan inspeksi URL
+(`?inspect=`) dengan scope `webmasters.readonly` begitu pemilik
+memasang env `GSC_SERVICE_ACCOUNT_JSON` (JSON service account tanpa
+role IAM) dan menambahkan `client_email`-nya sebagai user Restricted
+pada properti `sc-domain:sigitadi.id`, lalu redeploy. Tanpa itu
+endpoint menjawab `connected:false` + langkah persisnya; data indexing
+sementara dari monitor terjadwal, tidak dikarang.
 Distribusi: `GET/POST /distribution` antrean satu pintu LinkedIn/Threads/
 Facebook/Medium, dobel artikel+kanal ditolak, mencatat posting butuh
 persetujuan atau jadwal berdiri yang mencakupnya.
