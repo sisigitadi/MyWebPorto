@@ -15,7 +15,8 @@ export async function GET(req: NextRequest) {
   if (denied) return denied;
   const issues: { kind: string; slug: string; problem: string }[] = [];
 
-  for (const p of await getProducts()) {
+  const [products, articles] = await Promise.all([getProducts(), getArticles()]);
+  for (const p of products) {
     const slug = p.slug || p.title;
     if (!p.thumbnailUrl) issues.push({ kind: "toko", slug, problem: "gambar kosong" });
     else if (!p.thumbnailUrl.startsWith("https://") && !p.thumbnailUrl.startsWith("/"))
@@ -25,7 +26,7 @@ export async function GET(req: NextRequest) {
       issues.push({ kind: "toko", slug, problem: "tautan Beli bukan https" });
     if (!p.priceFormatted) issues.push({ kind: "toko", slug, problem: "harga kosong" });
   }
-  for (const a of await getArticles()) {
+  for (const a of articles) {
     if (!a.imageUrl) issues.push({ kind: "artikel", slug: a.slug, problem: "gambar kosong" });
     if (!a.summary) issues.push({ kind: "artikel", slug: a.slug, problem: "ringkasan kosong" });
   }

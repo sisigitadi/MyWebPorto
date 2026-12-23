@@ -49,6 +49,10 @@ export async function auditConnector(
   entity: string,
   entityId?: string
 ): Promise<void> {
+  // Baca biasa tidak diaudit: monitor/dashboard membaca connector tiap
+  // jam dan tiap baris audit = satu tulis DB + CPU function. Aksi yang
+  // mengubah data dan pembacaan pesan pengunjung tetap diaudit penuh.
+  if (action === "connector.read" && entity !== "messages") return;
   if (!isDbConnected) return;
   try {
     await db.insert(schema.auditLogs).values({

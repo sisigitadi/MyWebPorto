@@ -22,6 +22,18 @@
     "src/app/api/contact/route.ts": {
       "memory": 256,
       "maxDuration": 10
+    },
+    "src/app/api/analytics-event/route.ts": {
+      "memory": 256,
+      "maxDuration": 5
+    },
+    "src/app/api/retrobot/snapshot/route.ts": {
+      "memory": 256,
+      "maxDuration": 10
+    },
+    "src/app/api/connector/redirects/route.ts": {
+      "memory": 256,
+      "maxDuration": 5
     }
   }
 }

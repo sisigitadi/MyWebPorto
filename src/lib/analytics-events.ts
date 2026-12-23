@@ -25,20 +25,9 @@ import {
  * tanpa mengubah skema.
  */
 
-export const SERVICE_SLUGS = [
-  "narasumber",
-  "audit-keamanan-website",
-  "ai-trainer",
-  "integrasi-ai",
-  "pembuatan-website",
-  "pembuatan-web-app",
-  "konsultan-wazuh-siem",
-  "pelatihan-prompt-engineering",
-  "chatbot-whatsapp-ai",
-  "keamanan-siber-umkm",
-  "otomasi-workflow-ai",
-  "jasa-evaluasi-llm",
-] as const;
+// Satu sumber slug layanan: click-filter (murni, aman diimpor klien).
+import { SERVICE_SLUGS } from "@/lib/click-filter";
+export { SERVICE_SLUGS };
 
 export type AnalyticsSection =
   | "toko"

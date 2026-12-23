@@ -4,6 +4,14 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Hemat Fluid Active CPU Vercel (Cache ISR/CDN, Clerk Seperlunya)
+
+- Latar: email Vercel 24 Des 2026, tim gratis memakai 75% kuota Fluid Active CPU 4 jam; melewati kuota membuat proyek di-pause. Tanpa upgrade berbayar, penyebab terbesar dipangkas: beranda + daftar artikel/proyek/toko/sertifikat sebelumnya `force-dynamic` (render HTML penuh tiap kunjungan, beranda terukur ~813 KB) kini ISR 300 detik; mutasi admin tetap langsung terlihat lewat `revalidatePath` + bust tag data-cache, artikel terjadwal tampil <=5 menit sesudah jadwal.
+- Proxy: Clerk hanya berjalan untuk admin/sign-in/up/`__clerk`/`/api/indexnow`; halaman publik memakai proxy polos (redirect host/section/lang/connector) dan API publik (analitik/bot/connector/kontak) tidak lagi melewati proxy sama sekali. Cache daftar redirect connector 10 -> 60 detik, jadi redirect yang baru diterapkan berlaku <=60 detik kemudian.
+- Cache CDN endpoint publik diperbaiki: rule `no-store` `/api/:path*` sebelumnya mengalahkan header route sehingga `llms.txt` dan `/api/connector/redirects` selalu MISS; kini ada pengecualian eksplisit untuk `llms.txt`/`feed.xml` (s-maxage 3600), snapshot bot (900), dan redirect connector (60).
+- Snapshot Sigit_Bot tidak lagi di-fetch `no-store` tiap mount RetroBot dan dilewati bila salinan lokal <5 menit. Klik navigasi biasa tidak lagi mengirim beacon analitik (saringan klien mencerminkan `classifyClick`; server tetap penentu akhir). Baca connector biasa tidak lagi menulis baris audit (aksi ubah data dan baca pesan pengunjung tetap diaudit); health/catalog connector membaca katalog paralel.
+- Teruji penjaga `tests/fluid-cpu-cache.test.ts` dan penyesuaian `tests/proxy-crawler-files.test.ts`.
+
 ### Changed: Lembutkan Klaim 1.000+ Prompt-Respons di Meta, llms, Beranda
 
 - Keputusan pemilik 23 Des 2026: klaim angka pasangan prompt-respons dilembutkan jadi kualitatif sejak Juni 2024 di semua permukaan tersisa agar konsisten dengan badan halaman: meta description/schema/OG subtitle `/ai-trainer`, tiga baris `llms.txt`, dan kartu pengalaman profil beranda ID+EN. Kata kunci meta dipertahankan, tidak ada angka pengganti yang dikarang. Nilai lama kartu pengalaman dari admin/DB ikut dilembutkan saat normalisasi profil agar beranda dan llms.txt bersih. Dataset SmartExpenseML 1.000+ kata adalah klaim berbeda dan tidak disentuh. Teruji penjaga di `tests/landing-pages.test.ts`.

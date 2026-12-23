@@ -323,6 +323,47 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // Pengecualian cache publik di bawah rule /api/:path* no-store di
+      // atas (urutan akhir menang): tanpa ini header route kalah dan CDN
+      // menjawab MISS terus (terukur 24 Des 2026 pada llms.txt dan
+      // /api/connector/redirects) sehingga tiap fetch crawler/proxy
+      // memukul function + DB. Isi ketiganya memang publik.
+      {
+        source: "/llms.txt",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
+        source: "/feed.xml",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
+        source: "/api/retrobot/snapshot",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, s-maxage=900, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
+        source: "/api/connector/redirects",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
+          },
+        ],
+      },
     ];
   },
 };
