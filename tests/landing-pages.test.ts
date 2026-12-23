@@ -351,5 +351,9 @@ describe("kotak ringkasan layanan", () => {
     const cleaned = sanitizeProfileCards({ careerTimeline: [{ id: "x", period: "Jun 2024", role: "AI Trainer", company: "Freelance", description: "Evaluasi 1.000+ pasangan prompt-respons: faktualitas.", descriptionEn: "Evaluated 1,000+ prompt-response pairs for factuality.", badges: [] }] });
     expect(cleaned.careerTimeline[0].description).toBe("Evaluasi pasangan prompt-respons sejak Juni 2024: faktualitas.");
     expect(cleaned.careerTimeline[0].descriptionEn).toBe("Evaluating prompt-response pairs since June 2024 for factuality.");
+    const { buildLlmsTxt } = await import("@/lib/seo");
+    const llms = buildLlmsTxt({ baseUrl: "https://sigitadi.id", profile: { name: "Sigit", headline: "AI", bio: "Bio", skills: [] }, services: [], projects: [], articles: [], experience: [{ role: "AI Trainer", company: "Freelance", period: "Jun 2024", description: "Evaluasi 1.000+ pasangan prompt-respons: faktualitas." }] });
+    expect(llms).not.toMatch(/1\.000\+/);
+    expect(llms).toContain("Evaluasi pasangan prompt-respons sejak Juni 2024");
   });
 });
