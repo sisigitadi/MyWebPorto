@@ -315,12 +315,15 @@ describe("kotak ringkasan layanan", () => {
       expect(page.contextualLink?.href.startsWith("/"), page.slug).toBe(true);
       expect(page.contextualLink?.anchorId.length).toBeGreaterThan(10);
       expect(page.contextualLink?.anchorEn.length).toBeGreaterThan(10);
-      // Klaim angka pasangan prompt-respons dilembutkan di badan/intro/bukti;
-      // meta/og/llms tidak diubah di perubahan ini.
+      // Klaim angka pasangan prompt-respons dilembutkan di semua permukaan:
+      // badan/intro/bukti dan meta/og/llms (keputusan pemilik 23 Des 2026).
       expect(page.introId).not.toMatch(/1\.000\+/);
       expect(page.introEn).not.toMatch(/1,000\+/);
       expect(JSON.stringify(page.proof)).not.toMatch(/1[.,]000\+/);
       expect(JSON.stringify(sum)).not.toMatch(/1[.,]000\+/);
+      expect(page.metaDescription).not.toMatch(/1[.,]000\+/);
+      expect(page.ogSubtitle).not.toMatch(/1[.,]000\+/);
+      expect(page.llmsLine).not.toMatch(/1[.,]000\+/);
     }
     expect(getLandingPage("chatbot-whatsapp-ai").contextualLink?.href).toBe(
       "/artikel/chatbot-whatsapp-ai-untuk-umkm-cara-kerja-batasan"
@@ -340,5 +343,8 @@ describe("kotak ringkasan layanan", () => {
     expect(read("src/components/public/narasumber-content.tsx")).toContain("<ServiceSummaryBox");
     // Badan narasumber juga tanpa klaim angka.
     expect(read("src/lib/narasumber-content.ts")).not.toMatch(/1[.,]000\+/);
+    // llms.txt dan kartu pengalaman beranda juga bersih dari klaim angka itu.
+    expect(read("src/lib/seo.ts")).not.toMatch(/1[.,]000\+ pasangan/);
+    expect(read("src/lib/profile-cards-meta.ts")).not.toMatch(/1[.,]000\+/);
   });
 });

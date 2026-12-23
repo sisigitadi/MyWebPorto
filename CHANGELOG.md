@@ -4,6 +4,10 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Lembutkan Klaim 1.000+ Prompt-Respons di Meta, llms, Beranda
+
+- Keputusan pemilik 23 Des 2026: klaim angka pasangan prompt-respons dilembutkan jadi kualitatif sejak Juni 2024 di semua permukaan tersisa agar konsisten dengan badan halaman: meta description/schema/OG subtitle `/ai-trainer`, tiga baris `llms.txt`, dan kartu pengalaman profil beranda ID+EN. Kata kunci meta dipertahankan, tidak ada angka pengganti yang dikarang. Dataset SmartExpenseML 1.000+ kata adalah klaim berbeda dan tidak disentuh. Teruji penjaga di `tests/landing-pages.test.ts`.
+
 ### Changed: Kotak "Ringkasnya" 34 Artikel + Perbaikan CTA dan Klaim
 
 - Semua artikel live (17 artikel terkurasi di kode + 17 artikel lama override `old-articles-fixed.ts`, cocok sitemap 23 Des 2026) kini punya kotak "Ringkasnya" (EN "In short") di kepala artikel: jawaban 1-2 kalimat, 3 poin kunci, dan buat siapa (ID+EN), diringkas dari badan artikel itu sendiri (`src/lib/article-summary.ts`, komponen `article-summary-box.tsx`). Kotak menggantikan paragraf summary lama di halaman agar tidak duplikasi; summary tetap dipakai meta/share. Artikel baru dari admin DB tanpa entri ringkasan tetap menampilkan summary apa adanya. URL, judul, meta, dan schema tidak berubah.

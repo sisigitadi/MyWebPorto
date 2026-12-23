@@ -171,10 +171,10 @@ export const LANDING_PAGES: LandingPage[] = [
     metaTitle: "AI Trainer & LLM Evaluator Indonesia",
     metaTitleEn: "AI Trainer & LLM Evaluator in Indonesia",
     metaDescription:
-      "Sigit Adi Irianto, AI Trainer & LLM Evaluator sejak Juni 2024 dengan 1.000+ pasangan prompt-respons dievaluasi: evaluasi LLM bahasa Indonesia, prompt engineering, dan pelatihan AI tools.",
+      "Sigit Adi Irianto, AI Trainer & LLM Evaluator sejak Juni 2024: evaluasi LLM bahasa Indonesia dan pasangan prompt-respons, prompt engineering, dan pelatihan AI tools.",
     keywords: ["AI trainer Indonesia", "LLM evaluator Indonesia", "jasa evaluasi LLM bahasa Indonesia", "prompt engineering", "Indonesian LLM evaluator", "RLHF evaluator"],
     ogTitle: "AI Trainer & LLM Evaluator",
-    ogSubtitle: "Evaluasi LLM bahasa Indonesia dan prompt engineering — 1.000+ pasangan prompt-respons sejak Juni 2024.",
+    ogSubtitle: "Evaluasi LLM bahasa Indonesia dan prompt engineering — menilai pasangan prompt-respons sejak Juni 2024.",
     ogBadge: "SIGITOS // AI TRAINER",
     eyebrowId: "Artificial Intelligence // Evaluasi LLM",
     eyebrowEn: "Artificial Intelligence // LLM Evaluation",
@@ -218,7 +218,7 @@ export const LANDING_PAGES: LandingPage[] = [
     serviceNameEn: "AI Trainer & LLM Evaluator",
     serviceType: "Evaluasi LLM bahasa Indonesia, prompt engineering, pelatihan AI tools",
     jobTitle: "AI Trainer & LLM Evaluator, SOC Analyst",
-    llmsLine: "AI Trainer & LLM Evaluator sejak Jun 2024, 1.000+ pasangan prompt-respons; evaluasi LLM bahasa Indonesia dan prompt engineering.",
+    llmsLine: "AI Trainer & LLM Evaluator sejak Jun 2024, menilai pasangan prompt-respons; evaluasi LLM bahasa Indonesia dan prompt engineering.",
   },
   {
     slug: "integrasi-ai",
@@ -719,7 +719,7 @@ export const LANDING_PAGES: LandingPage[] = [
     serviceNameEn: "Indonesian LLM Evaluation & RLHF Services",
     serviceType: "Evaluasi LLM, pekerjaan gaya RLHF, dan pemeriksaan kualitas anotasi bahasa Indonesia",
     jobTitle: "AI Trainer & LLM Evaluator, SOC Analyst",
-    llmsLine: "Jasa evaluasi LLM & RLHF bahasa Indonesia: faktualitas, instruksi, keamanan, kualitas anotasi; 1.000+ pasangan prompt-respons sejak Jun 2024.",
+    llmsLine: "Jasa evaluasi LLM & RLHF bahasa Indonesia: faktualitas, instruksi, keamanan, kualitas anotasi; menilai pasangan prompt-respons sejak Jun 2024.",
   },
 ];
 
