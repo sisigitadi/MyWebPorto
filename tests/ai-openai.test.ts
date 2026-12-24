@@ -318,3 +318,20 @@ describe("model_not_found → temukan model dari daftar provider", () => {
     fetchMock.mockRestore();
   });
 });
+
+describe("pemberitahuan kuota provider bukan jawaban", () => {
+  it("stream: teks kuota → event error quota_exceeded, teks tidak diteruskan", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        'data: {"choices":[{"delta":{"content":"⚠ Individual quota reached. Please upgrade your subscription to increase your limits."}}]}\n\n',
+        { status: 200, headers: { "Content-Type": "text/event-stream" } }
+      )
+    );
+    const out = await drain(
+      submitToOpenAIStream([{ role: "user", content: "halo" }], { config: CFG })
+    );
+    expect(out).toContain("quota_exceeded");
+    expect(out).not.toContain("upgrade your subscription");
+    fetchMock.mockRestore();
+  });
+});
