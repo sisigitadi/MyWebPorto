@@ -275,3 +275,46 @@ describe("model_not_found → retry model cadangan keluarga sama", () => {
     fetchMock.mockRestore();
   });
 });
+
+describe("model_not_found → temukan model dari daftar provider", () => {
+  it("stream: tebakan habis → GET /models → model tersedia menjawab", async () => {
+    const NOT_FOUND = () =>
+      new Response(
+        JSON.stringify({ error: { code: "model_not_found", message: "model not found" } }),
+        { status: 404, headers: { "Content-Type": "application/json" } }
+      );
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(NOT_FOUND())
+      .mockResolvedValueOnce(NOT_FOUND())
+      .mockResolvedValueOnce(NOT_FOUND())
+      .mockResolvedValueOnce(
+        OK({
+          data: [
+            { id: "text-embedding-3-small" },
+            { id: "relay-chat-flash" },
+            { id: "relay-pro-max" },
+          ],
+        })
+      )
+      .mockResolvedValueOnce(
+        new Response('data: {"choices":[{"delta":{"content":"dari model relay"}}]}\n\n', {
+          status: 200,
+          headers: { "Content-Type": "text/event-stream" },
+        })
+      );
+    const out = await drain(
+      submitToOpenAIStream([{ role: "user", content: "halo" }], {
+        config: { ...CFG, model: "deepseek-v4.1-flash", baseUrl: "https://relay.example.test/v1" },
+      })
+    );
+    expect(out).toContain("dari model relay");
+    const urls = fetchMock.mock.calls.map((c) => String(c[0]));
+    expect(urls).toContain("https://relay.example.test/v1/models");
+    const lastBodyModel = JSON.parse(
+      String((fetchMock.mock.calls.at(-1)?.[1] as RequestInit).body)
+    ).model;
+    expect(lastBodyModel).toBe("relay-chat-flash");
+    fetchMock.mockRestore();
+  });
+});
