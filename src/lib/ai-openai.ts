@@ -94,6 +94,22 @@ function readContentField(content: unknown): string {
 }
 
 /**
+ * Beberapa relay membalas HTTP 200 dengan pemberitahuan kuota sebagai isi
+ * jawaban ("Individual quota reached. Please upgrade your subscription…").
+ * Itu bukan jawaban untuk pengunjung: perlakukan sebagai kegagalan cloud
+ * agar route jatuh ke jawaban lokal yang jujur.
+ */
+export function isProviderNoticeText(text: string): boolean {
+  const t = text.trim().toLowerCase();
+  return (
+    t.includes("quota reached") ||
+    t.includes("upgrade your subscription") ||
+    t.includes("insufficient_quota") ||
+    t.includes("rate limit reached. please")
+  );
+}
+
+/**
  * Ekstrak teks jawaban dari respons /v1/chat/completions. Mendukung TIGA bentuk:
  *  1. JSON utuh: choices[].message.content (string atau array blok teks).
  *  2. SSE `data: {...}` per baris berisi choices[].delta.content — beberapa
@@ -301,6 +317,9 @@ export async function submitToOpenAI(
     }
 
     const extracted = extractChatContent(await response.text());
+    if (isProviderNoticeText(extracted.text)) {
+      return { success: false, text: "", reason: "quota_exceeded" };
+    }
     if (!extracted.text.trim()) {
       return {
         success: false,
@@ -469,13 +488,50 @@ export function submitToOpenAIStream(
       }
 
       const reader = upstream.body.getReader();
+      // Tahan chunk awal sampai teks delta cukup untuk memastikan ini bukan
+      // pemberitahuan kuota provider yang menyamar jadi jawaban. Bila iya,
+      // kirim event error agar route jatuh ke jawaban lokal.
+      const decoder = new TextDecoder();
+      let held: Uint8Array[] = [];
+      let heldText = "";
+      let released = false;
       try {
         for (;;) {
           const { done, value } = await reader.read();
           if (done) break;
-          // Teruskan chunk mentah; parsing SSE dilakukan di route handler
-          // (satu tempat saja, konsisten dengan format event yang diemit).
-          controller.enqueue(value);
+          if (released) {
+            controller.enqueue(value);
+            continue;
+          }
+          held.push(value);
+          heldText += extractChatContent(decoder.decode(value, { stream: true })).text;
+          if (isProviderNoticeText(heldText)) {
+            controller.enqueue(
+              encoder.encode(
+                `data: ${JSON.stringify({ error: "quota_exceeded" })}\n\n`
+              )
+            );
+            held = [];
+            released = true;
+            await reader.cancel().catch(() => undefined);
+            break;
+          }
+          if (heldText.trim().length >= 80) {
+            for (const chunk of held) controller.enqueue(chunk);
+            held = [];
+            released = true;
+          }
+        }
+        if (!released) {
+          if (isProviderNoticeText(heldText)) {
+            controller.enqueue(
+              encoder.encode(
+                `data: ${JSON.stringify({ error: "quota_exceeded" })}\n\n`
+              )
+            );
+          } else {
+            for (const chunk of held) controller.enqueue(chunk);
+          }
         }
       } catch {
         controller.enqueue(
