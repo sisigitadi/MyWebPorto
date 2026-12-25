@@ -63,6 +63,7 @@ import {
 import { submitToSigitBotCloud } from "@/lib/aibot-cloud";
 import {
   getSeoConfigForAdmin,
+  normalizeDisplayName,
   saveSeoConfig,
   type AdminSeoView,
   type StoredSeoConfig,
@@ -374,7 +375,11 @@ const getProfileCached = cache(async (fresh: boolean): Promise<ProfileData> =>
 );
 
 export async function getProfile(opts: { fresh?: boolean } = {}): Promise<ProfileData> {
-  return getProfileCached(Boolean(opts.fresh));
+  const profile = await getProfileCached(Boolean(opts.fresh));
+  // Nama tampil tanpa gelar menempel di SEMUA permukaan (hero, footer,
+  // byline, meta/schema, llms.txt, corpus bot, admin) walau nilai lama di
+  // DB/admin masih menyimpannya. Pendidikan tetap fakta terpisah.
+  return { ...profile, name: normalizeDisplayName(profile.name) };
 }
 
 export async function updateProfile(data: unknown) {
@@ -411,6 +416,8 @@ export async function updateProfile(data: unknown) {
   const payload: ProfileData = {
     ...DUMMY_PROFILE,
     ...parsed.data,
+    // Simpan nama tanpa gelar menempel agar nilai DB/admin ikut bersih.
+    name: normalizeDisplayName(parsed.data.name),
     id: "owner",
     headlineEn: headlineEn || null,
     bioEn: bioEn || null,

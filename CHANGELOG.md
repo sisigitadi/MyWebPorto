@@ -4,6 +4,13 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Gelar Dihapus dari Nama Tampil Web Porto
+
+- Keputusan pemilik 24 Des 2026 ("hapus gelar dari tampilan web porto"): nama tampil/judul/byline cukup "Sigit Adi Irianto" tanpa gelar menempel di semua permukaan sigitadi.id — hero/profil, header/footer, title/meta/OG, schema Person/author, byline artikel, layanan, proyek, sertifikat, toko, llms.txt, RSS, dan corpus RetroBOT/Terminal.
+- `normalizeDisplayName` (`src/lib/seo-config.ts`) kini membuang semua varian gelar S.Kom di akhir nama (", S.Kom", ". S,Kom", ", S. Kom", kapitalisasi/spasi lain) dari nilai lama admin/DB, bukan lagi merapikannya; `stripNameDegree` membersihkan gelar menempel di override judul/alt OG admin. `getProfile` menerapkannya untuk semua konsumen dan `updateProfile` menyimpan nama bersih agar nilai DB ikut bersih saat admin menyimpan; seed awal `scripts/seed.mjs` ikut tanpa gelar.
+- Pendidikan tetap fakta terpisah dan tidak dihapus: S1 Universitas Budi Luhur di bagian Pendidikan/CV, llms.txt bagian Pendidikan, serta schema `alumniOf`/`hasCredential` dipertahankan. URL/slug dan kata kunci SEO tidak berubah; Agency Hub dan dokumen formal/tender tidak disentuh.
+- Teruji `tests/seo-config.test.ts` (varian gelar + pendidikan tidak tersentuh).
+
 ### Fixed: RetroBOT "cloud gagal: model not found"
 
 - Laporan pemilik 24 Des 2026: badge kuning menampilkan error mentah "cloud gagal: model_not_found". Penyebab: konfigurasi Cloud AI menyimpan model `deepseek-v4.1-flash` yang tidak dilayani provider; nama resminya `deepseek-flash` (V4.1). Config lama kini dinormalisasi otomatis saat resolve/simpan (`normalizeCloudModel`), dan jalur OpenAI-compatible (stream RetroBOT + non-stream terminal) mencoba model cadangan keluarga yang sama (`deepseek-flash`, lalu `deepseek-chat`) bila provider membalas model_not_found/404 — key, provider, dan biaya tidak berubah.
