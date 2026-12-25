@@ -7,6 +7,8 @@ import {
   resolveOgMeta,
   saveSeoConfig,
   maskToken,
+  normalizeDisplayName,
+  stripNameDegree,
 } from "@/lib/seo-config";
 
 /**
@@ -172,5 +174,30 @@ describe("maskToken", () => {
 
   it("string kosong tetap kosong", () => {
     expect(maskToken("")).toBe("");
+  });
+});
+
+describe("normalizeDisplayName (nama tampil tanpa gelar menempel)", () => {
+  it("membuang semua varian gelar S.Kom di akhir nama", () => {
+    for (const raw of [
+      "Sigit Adi Irianto, S.Kom",
+      "Sigit Adi Irianto. S,Kom",
+      "Sigit Adi Irianto, S. Kom",
+      "Sigit Adi Irianto, S.Kom.",
+      "Sigit Adi Irianto S.KOM",
+      "Sigit Adi Irianto, s.kom",
+      "Sigit Adi Irianto",
+    ]) {
+      expect(normalizeDisplayName(raw)).toBe("Sigit Adi Irianto");
+    }
+  });
+
+  it("stripNameDegree membersihkan judul/meta tanpa menyentuh pendidikan", () => {
+    expect(stripNameDegree("Sigit Adi Irianto, S.Kom — Artificial Intelligence")).toBe(
+      "Sigit Adi Irianto — Artificial Intelligence"
+    );
+    expect(stripNameDegree("Sarjana Komputer (S.Kom), Akuntansi dan Ilmu Komputer")).toBe(
+      "Sarjana Komputer (S.Kom), Akuntansi dan Ilmu Komputer"
+    );
   });
 });

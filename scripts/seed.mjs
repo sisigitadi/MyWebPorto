@@ -58,7 +58,7 @@ async function seed() {
     // 3. Profil
     const p = store?.profile || {
       id: "owner",
-      name: "Sigit Adi Irianto, S.Kom",
+      name: "Sigit Adi Irianto",
       headline: "Artificial Intelligence | Cybersecurity",
       headlineEn: "Artificial Intelligence | Cybersecurity",
       bio: "Saya membantu personal, UMKM dan institusi membangun kebutuhan digitalisasi yang aman, reliable dan mudah digunakan.",

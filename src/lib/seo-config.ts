@@ -186,13 +186,14 @@ export async function resolveOgMeta(input: {
   bio?: string | null;
 }): Promise<OgMeta> {
   const cfg = await resolveSeoConfig();
-  const defaultTitle = `${input.name} — ${input.headline || "Web Developer"}`;
+  const displayName = normalizeDisplayName(input.name);
+  const defaultTitle = `${displayName} — ${input.headline || "Web Developer"}`;
   const defaultDescription = input.bio || "";
   return {
-    title: cfg.ogTitle || defaultTitle,
+    title: stripNameDegree(cfg.ogTitle) || defaultTitle,
     description: cfg.ogDescription || defaultDescription,
     imageUrl: cfg.ogImageUrl || "/opengraph-image",
-    imageAlt: cfg.ogImageAlt || `${input.name} — Portofolio`,
+    imageAlt: stripNameDegree(cfg.ogImageAlt) || `${displayName} — Portofolio`,
     overridden: Boolean(cfg.ogTitle || cfg.ogDescription || cfg.ogImageUrl),
   };
 }
@@ -298,10 +299,32 @@ export async function saveSeoConfig(input: StoredSeoConfig): Promise<void> {
   await setSetting(SETTING_KEY, next);
 }
 
-/** Rapikan penulisan nama+gelar dari data admin (mis. "Nama. S,Kom" -> "Nama, S.Kom"). */
+/**
+ * Nama tampil tanpa gelar akademik menempel (keputusan pemilik 24 Des 2026:
+ * "hapus gelar dari tampilan web porto"). Data admin/DB lama bisa menyimpan
+ * "Nama, S.Kom", "Nama. S,Kom", "Nama, S. Kom", "Nama S.KOM" dsb — semua
+ * varian kapitalisasi/spasi/tanda baca gelar S.Kom di akhir nama dibuang.
+ * Riwayat pendidikan adalah fakta terpisah (bagian Pendidikan, schema
+ * alumniOf/hasCredential) dan TIDAK disentuh fungsi ini.
+ */
 export function normalizeDisplayName(name: string): string {
-  return name
-    .replace(/\.\s*S,Kom\b/g, ", S.Kom")
-    .replace(/\bS,Kom\b/g, "S.Kom")
+  const cleaned = stripNameDegree(name)
+    .replace(/[\s,;.]+$/g, "")
+    .trim();
+  return cleaned || name.trim();
+}
+
+/**
+ * Buang gelar S.Kom yang menempel pada nama di dalam teks judul/meta
+ * (mis. override OG admin "Nama, S.Kom — Headline" -> "Nama — Headline").
+ * Hanya pola gelar sesudah koma/titik/spasi nama yang dibuang; penyebutan
+ * pendidikan seperti "Sarjana Komputer (S.Kom)" tidak tersentuh.
+ */
+export function stripNameDegree(text: string): string {
+  return text
+    .replace(/,\s*S[.,]\s*Kom\.?(?=\s*(?:—|–|-|\||$))/gi, "")
+    .replace(/\.\s*S,\s*Kom\.?(?=\s*(?:—|–|-|\||$))/gi, "")
+    .replace(/\s+S[.,]\s*Kom\.?(?=\s*(?:—|–|-|\||$))/gi, "")
+    .replace(/\s{2,}/g, " ")
     .trim();
 }
