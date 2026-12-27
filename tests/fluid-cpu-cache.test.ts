@@ -5,7 +5,7 @@ import { isRecordableClick } from "@/lib/click-filter";
 
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 
-// Penjaga hemat Fluid Active CPU (24 Des 2026 75%, 27 Des 2026 90% kuota gratis
+// Penjaga hemat Fluid Active CPU (24 Des 2026 75%, 27 Des 2026 sebesar 90% kuota gratis
 // 4 jam): halaman publik teramai tidak boleh kembali force-dynamic, Clerk
 // tidak boleh membungkus rute publik/API, dan cache CDN endpoint publik
 // tidak boleh kalah oleh rule no-store /api.
