@@ -20,7 +20,7 @@ vi.mock("next/cache", () => ({
       if (cacheStore.has(key)) return cacheStore.get(key);
       const value = await fn();
       cacheStore.set(key, value);
-      expect(options.revalidate).toBe(300);
+      expect(options.revalidate).toBe(3600);
       expect(options.tags).toContain("site-data");
       return value;
     };

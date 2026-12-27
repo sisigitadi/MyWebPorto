@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 // loader data-cache bersifat strict (fallback tidak ikut ter-cache) dan
 // salinan ISR menyegarkan diri <=300 detik sesudah deploy, bukan membeku
 // permanen. Artikel terjadwal tampil paling lambat 5 menit sesudah jadwal.
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export default async function ProjectsPage() {
   const projects = await getProjects();

@@ -27,7 +27,7 @@ import { isPublished } from "@/lib/public-catalog";
 // loader data-cache bersifat strict (fallback tidak ikut ter-cache) dan
 // salinan ISR menyegarkan diri <=300 detik sesudah deploy, bukan membeku
 // permanen. Artikel terjadwal tampil paling lambat 5 menit sesudah jadwal.
-export const revalidate = 300;
+export const revalidate = 3600;
 
 // Kanonik root: URL bersih tanpa query. Varian "?lang=" sengaja tidak
 // diiklankan lagi (i18n 100% client-side → HTML-nya identik dengan kanonik;

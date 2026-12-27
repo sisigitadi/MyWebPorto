@@ -28,6 +28,13 @@ export async function GET(
     return new NextResponse("Not found", { status: 404 });
   }
 
+  const ipEarly = extractClientIp(req.headers, "unknown");
+  const rlEarly = rateLimit(`media-transform:${ipEarly}`, MEDIA_TRANSFORM_LIMIT, MEDIA_TRANSFORM_WINDOW_MS);
+  cleanupRateLimits();
+  if (!rlEarly.allowed) {
+    return new NextResponse("Too Many Requests", { status: 429 });
+  }
+
   const row = await getMedia(id);
   if (!row) {
     return new NextResponse("Not found", { status: 404 });
@@ -67,16 +74,15 @@ export async function GET(
     });
   }
 
-  const ip = extractClientIp(req.headers, "unknown");
-  const rl = rateLimit(`media-transform:${ip}`, MEDIA_TRANSFORM_LIMIT, MEDIA_TRANSFORM_WINDOW_MS);
-  cleanupRateLimits();
-  if (!rl.allowed) {
-    return new NextResponse("Too Many Requests", { status: 429 });
-  }
-
   try {
-    const width = widthParam ? Math.min(Math.max(parseInt(widthParam, 10) || 0, 16), 2560) : undefined;
-    const quality = qualityParam ? Math.min(Math.max(parseInt(qualityParam, 10) || 80, 20), 100) : 80;
+    // Bucket lebar + kualitas tetap: variasi ?w=&q= bebas adalah cache-bust
+    // yang memaksa transform sharp baru tiap URL (Fluid Active CPU).
+    const WIDTH_BUCKETS = [192, 384, 640, 960, 1280, 1920];
+    const requested = widthParam ? parseInt(widthParam, 10) || 0 : 0;
+    const width = requested
+      ? WIDTH_BUCKETS.find((b) => b >= requested) ?? 1920
+      : undefined;
+    const quality = 80;
 
     let pipeline = sharp(Buffer.from(row.buffer), { animated: true });
 
