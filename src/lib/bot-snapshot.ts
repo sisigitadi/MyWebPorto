@@ -12,7 +12,7 @@ export async function refreshBotSnapshot(): Promise<BotSnapshot | null> {
   // RetroBot mount di setiap halaman, dan fetch no-store sebelumnya
   // memukul function pembangun katalog pada tiap kunjungan.
   const existing = loadBotSnapshot();
-  if (existing && Date.now() - Date.parse(existing.updatedAt) < 5 * 60_000) {
+  if (existing && Date.now() - Date.parse(existing.updatedAt) < 15 * 60_000) {
     return existing;
   }
   try {

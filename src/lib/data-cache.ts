@@ -12,7 +12,7 @@
  *
  * Pola di sini:
  *  1. Hasil baca DB yang SUKSES disimpan di Data Cache Next
- *     (`unstable_cache`, revalidate 300 detik, tag `site-data`), jadi
+ *     (`unstable_cache`, revalidate 3600 detik, tag `site-data`), jadi
  *     request berikutnya tidak menyentuh DB sama sekali.
  *  2. Loader yang di-cache bersifat STRICT: error/timeout DB MELEMPAR,
  *     sehingga fallback lokal/dummy TIDAK PERNAH ikut ter-cache (itu akar
@@ -31,7 +31,7 @@ import { revalidateTag, unstable_cache, updateTag } from "next/cache";
 import { isDbConnected } from "@/db";
 
 export const SITE_DATA_TAG = "site-data";
-export const SITE_DATA_REVALIDATE_SECONDS = 300;
+export const SITE_DATA_REVALIDATE_SECONDS = 3600;
 /** Batas tunggu satu baca DB sebelum dianggap macet (query normal <2 dtk). */
 export const SITE_DATA_TIMEOUT_MS = 8_000;
 /** Batas tunggu fallback lama (ia membaca DB lagi, bisa ikut macet). */
@@ -106,7 +106,7 @@ export interface CachedSiteDataOptions<T> {
   lastResort: T;
   timeoutMs?: number;
   fallbackTimeoutMs?: number;
-  /** Bot: baca sumber terbaru tiap jawaban, lewati Data Cache 300 detik. */
+  /** Bot: baca sumber terbaru tiap jawaban, lewati Data Cache 3600 detik. */
   fresh?: boolean;
 }
 
@@ -115,7 +115,7 @@ export interface CachedSiteDataOptions<T> {
  *
  * `loadStrict` WAJIB melempar bila DB gagal/macet — jangan kembalikan
  * fallback dari dalamnya, karena apa pun yang ia kembalikan akan di-cache
- * 300 detik. Fallback hanya boleh datang dari `options.fallback`, yang
+ * 3600 detik. Fallback hanya boleh datang dari `options.fallback`, yang
  * hasilnya tidak pernah di-cache.
  */
 export async function getCachedSiteData<T>(
@@ -188,7 +188,7 @@ export async function getCachedSiteData<T>(
  * menunggu data segar). Di luar Server Action ia melempar, jadi jatuh ke
  * `revalidateTag(tag, { expire: 0 })` (Next 16 mewajibkan argumen profil;
  * expire 0 = tanpa jendela stale). Kegagalan bust tidak boleh menggagalkan
- * mutasi yang sudah tersimpan — cache tetap kedaluwarsa sendiri ≤300 detik.
+ * mutasi yang sudah tersimpan — cache tetap kedaluwarsa sendiri ≤3600 detik.
  */
 export function bustSiteDataCache(): void {
   try {
@@ -204,6 +204,6 @@ export function bustSiteDataCache(): void {
       revalidateTag(SITE_DATA_TAG, { expire: 0 });
     }
   } catch (err) {
-    console.warn("bustSiteDataCache gagal (cache kedaluwarsa sendiri ≤300 dtk):", err);
+    console.warn("bustSiteDataCache gagal (cache kedaluwarsa sendiri ≤3600 dtk):", err);
   }
 }

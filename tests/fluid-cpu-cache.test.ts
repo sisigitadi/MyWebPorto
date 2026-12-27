@@ -5,12 +5,12 @@ import { isRecordableClick } from "@/lib/click-filter";
 
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 
-// Penjaga hemat Fluid Active CPU (24 Des 2026, pemakaian 75% kuota gratis
+// Penjaga hemat Fluid Active CPU (24 Des 2026 75%, 27 Des 2026 90% kuota gratis
 // 4 jam): halaman publik teramai tidak boleh kembali force-dynamic, Clerk
 // tidak boleh membungkus rute publik/API, dan cache CDN endpoint publik
 // tidak boleh kalah oleh rule no-store /api.
 describe("hemat Fluid Active CPU", () => {
-  it("beranda dan halaman daftar memakai ISR 300 detik", () => {
+  it("beranda dan halaman daftar memakai ISR 3600 detik", () => {
     for (const p of [
       "src/app/(public)/(home)/page.tsx",
       "src/app/(public)/artikel/page.tsx",
@@ -19,7 +19,7 @@ describe("hemat Fluid Active CPU", () => {
       "src/app/(public)/sertifikat/page.tsx",
     ]) {
       const src = read(p);
-      expect(src, p).toContain("export const revalidate = 300;");
+      expect(src, p).toContain("export const revalidate = 3600;");
       expect(src, p).not.toContain('export const dynamic = "force-dynamic";');
     }
   });
@@ -29,7 +29,7 @@ describe("hemat Fluid Active CPU", () => {
     expect(src).toContain("needsClerk");
     expect(src).toContain('pathname === "/api/indexnow"');
     expect(src).toContain("return plainProxy(req);");
-    expect(src).toContain("60_000");
+    expect(src).toContain("300_000");
   });
 
   it("cache CDN endpoint publik menang atas no-store /api", () => {
@@ -37,14 +37,14 @@ describe("hemat Fluid Active CPU", () => {
     for (const source of ["/llms.txt", "/feed.xml", "/api/retrobot/snapshot", "/api/connector/redirects"]) {
       expect(config).toContain(`source: "${source}"`);
     }
-    expect(config).toContain("s-maxage=900");
+    expect(config).toContain("s-maxage=3600");
     expect(config).toContain("s-maxage=3600");
   });
 
   it("snapshot bot tidak fetch no-store dan menghormati kesegaran lokal", () => {
     const src = read("src/lib/bot-snapshot.ts");
     expect(src).not.toContain('cache: "no-store"');
-    expect(src).toContain("5 * 60_000");
+    expect(src).toContain("15 * 60_000");
   });
 
   it("baca connector biasa tidak menulis audit, pesan tetap diaudit", () => {

@@ -165,10 +165,10 @@ export async function consolidateConnectorRedirects(
     return null;
   }
   const now = Date.now();
-  // Cache 60 detik (sebelumnya 10): self-fetch ini memanggil function lain
-  // di origin yang sama, jadi tiap kedaluwarsa = satu invokasi ekstra.
-  // Redirect connector yang baru diterapkan berlaku <=60 detik kemudian.
-  if (!redirectCache || now - redirectCache.at > 60_000) {
+  // Cache 300 detik: self-fetch ini memanggil function lain di origin
+  // yang sama, jadi tiap kedaluwarsa = satu invokasi ekstra (Fluid CPU).
+  // Redirect connector yang baru diterapkan berlaku <=5 menit kemudian.
+  if (!redirectCache || now - redirectCache.at > 300_000) {
     try {
       const res = await fetchImpl(
         new URL("/api/connector/redirects", req.nextUrl.origin),
