@@ -45,7 +45,7 @@ describe("serializeSitemap", () => {
     const source = read("src/lib/sitemap-entries.ts");
     // Layanan/narasumber tanpa timestamp per halaman: lastmod dikosongkan,
     // bukan diisi latestGlobalDate/latestCertificateDate (audit 28 Des 2026).
-    expect(source).not.toContain("lastModified: latestCertificateDate,\n      changeFrequency: \"monthly\"");
+    expect(source.match(/lastModified: latestCertificateDate/g)).toHaveLength(1); // hanya /sertifikat
     expect(source).not.toContain("Date.now()");
   });
 
