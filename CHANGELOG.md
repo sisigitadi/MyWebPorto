@@ -4,6 +4,12 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Perkuat Halaman Prioritas + lastmod Sitemap Jujur
+
+- Audit 28 Des 2026 (5 terindeks/134 belum, data GSC 25 Des): artikel data AI 25 Des belum punya tautan masuk kontekstual, VoiceLab/PhotoLab juga, dan StoryFrame/TautinAja/BioQu masih belum dikenal Google. Tautan isi ditambah dari artikel prompt kantor + halaman pelatihan prompt dan keamanan siber UMKM ke artikel data AI; dari layanan integrasi AI dan chatbot WhatsApp ke artikel diagnosis RAG; dari artikel video ChatGPT ke StoryFrame AI dan VoiceLab; dari artikel gambar Gemini ke PhotoLab AI (ID+EN, label afiliasi di dekat tautan produk). Halaman layanan kini mendukung tautan kontekstual tambahan (`contextualLinks`).
+- `lastmod` sitemap halaman layanan dan narasumber tidak lagi meminjam tanggal konten terbaru situs/sertifikat, yang membuat semuanya terlihat baru diubah setiap ada artikel atau produk baru; tanpa timestamp per halaman, `lastmod` dikosongkan. Fallback `Date.now()` pada proyek/artikel tanpa tanggal juga dihapus. URL, slug, harga, dan isi halaman prioritas tidak diubah; tidak ada Request Indexing ulang untuk URL yang sudah antre.
+- Teruji penjaga baru di `tests/internal-links.test.ts` dan `tests/sitemap-xml.test.ts`.
+
 ### Changed: Gelar Dihapus dari Nama Tampil Web Porto
 
 - Keputusan pemilik 24 Des 2026 ("hapus gelar dari tampilan web porto"): nama tampil/judul/byline cukup "Sigit Adi Irianto" tanpa gelar menempel di semua permukaan sigitadi.id — hero/profil, header/footer, title/meta/OG, schema Person/author, byline artikel, layanan, proyek, sertifikat, toko, llms.txt, RSS, dan corpus RetroBOT/Terminal.

@@ -41,6 +41,14 @@ describe("serializeSitemap", () => {
     expect(xml).not.toContain("&amp;amp;");
   });
 
+  it("lastmod halaman layanan tidak meminjam tanggal konten terbaru", () => {
+    const source = read("src/lib/sitemap-entries.ts");
+    // Layanan/narasumber tanpa timestamp per halaman: lastmod dikosongkan,
+    // bukan diisi latestGlobalDate/latestCertificateDate (audit 28 Des 2026).
+    expect(source.match(/lastModified: latestCertificateDate/g)).toHaveLength(1); // hanya /sertifikat
+    expect(source).not.toContain("Date.now()");
+  });
+
   it("route sitemap.xml mengendalikan cache CDN sendiri", () => {
     const route = read("src/app/sitemap.xml/route.ts");
     expect(route).toContain(
