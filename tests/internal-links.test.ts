@@ -249,3 +249,37 @@ describe("tautan toko di isi konten menunjuk slug katalog yang ada", () => {
     expect(broken).toEqual([]);
   });
 });
+
+describe("tautan halaman prioritas audit 28 Des 2026", () => {
+  it("artikel data AI ditaut dari artikel prompt kantor dan dua halaman layanan", () => {
+    const target = "/artikel/data-yang-tidak-boleh-dimasukkan-ke-chatgpt-gemini";
+    const prompt = article("prompt-engineering-untuk-kerja-kantor");
+    expect(prompt.content).toContain(`](${target})`);
+    expect(prompt.contentEn ?? "").toContain(`](${target})`);
+    for (const slug of ["pelatihan-prompt-engineering", "keamanan-siber-umkm"]) {
+      const page = LANDING_PAGES.find((p) => p.slug === slug)!;
+      const link = page.contextualLinks?.find((l) => l.href === target);
+      expect(link?.anchorId.length).toBeGreaterThan(0);
+      expect(link?.anchorEn.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("artikel RAG ditaut dari layanan integrasi AI dan chatbot WhatsApp", () => {
+    const target = "/artikel/kenapa-rag-tetap-salah-jawab-padahal-dokumen-ada";
+    for (const slug of ["integrasi-ai", "chatbot-whatsapp-ai"]) {
+      const page = LANDING_PAGES.find((p) => p.slug === slug)!;
+      expect(page.contextualLinks?.some((l) => l.href === target)).toBe(true);
+    }
+  });
+
+  it("produk video/suara/foto ditaut kontekstual dari artikel klasternya", () => {
+    const video = article("membuat-video-di-chatgpt");
+    expect(video.content).toContain("](/toko/storyframe-ai-video-narasi)");
+    expect(video.content).toContain("](/toko/voicelab-voice-over-ai)");
+    expect(video.contentEn ?? "").toContain("](/toko/storyframe-ai-video-narasi)");
+    expect(video.contentEn ?? "").toContain("](/toko/voicelab-voice-over-ai)");
+    const gambar = article("membuat-gambar-di-gemini-panduan-teknis-integrasi-api");
+    expect(gambar.content).toContain("](/toko/photolab-ai-foto-produk)");
+    expect(gambar.contentEn ?? "").toContain("](/toko/photolab-ai-foto-produk)");
+  });
+});

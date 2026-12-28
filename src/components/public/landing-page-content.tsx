@@ -80,15 +80,17 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
               </div>
             </section>
 
-            {page.contextualLink && (
-              <p className="text-sm leading-relaxed text-muted-foreground max-w-3xl">
-                {isEn ? page.contextualLink.beforeEn : page.contextualLink.beforeId}
-                <Link href={page.contextualLink.href} className="font-bold text-primary underline decoration-2 underline-offset-4 hover:brightness-125">
-                  {isEn ? page.contextualLink.anchorEn : page.contextualLink.anchorId}
-                </Link>
-                {isEn ? page.contextualLink.afterEn : page.contextualLink.afterId}
-              </p>
-            )}
+            {[page.contextualLink, ...(page.contextualLinks ?? [])]
+              .filter((link) => link !== undefined)
+              .map((link) => (
+                <p key={link.href} className="text-sm leading-relaxed text-muted-foreground max-w-3xl">
+                  {isEn ? link.beforeEn : link.beforeId}
+                  <Link href={link.href} className="font-bold text-primary underline decoration-2 underline-offset-4 hover:brightness-125">
+                    {isEn ? link.anchorEn : link.anchorId}
+                  </Link>
+                  {isEn ? link.afterEn : link.afterId}
+                </p>
+              ))}
 
             <section className="space-y-3">
               <h2 className="text-lg font-bold font-heading text-[var(--vt-ink)] flex items-center gap-2">

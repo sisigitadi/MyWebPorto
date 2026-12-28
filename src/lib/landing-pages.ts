@@ -93,6 +93,8 @@ export interface LandingPage {
   summary?: ServiceSummary;
   related?: LandingRelated[];
   contextualLink?: LandingContextualLink;
+  /** Tautan kontekstual badan tambahan (audit halaman prioritas 28 Des 2026). */
+  contextualLinks?: LandingContextualLink[];
 }
 
 const contactFaq = (needId: string, needEn: string): LandingFaq => ({
@@ -725,7 +727,7 @@ export const LANDING_PAGES: LandingPage[] = [
 
 
 /** Jawaban langsung, proses, dan tautan terkait per halaman (SEO/GEO). */
-const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related" | "contextualLink">> = {
+const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related" | "contextualLink" | "contextualLinks">> = {
   "audit-keamanan-website": {
     process: [
       { titleId: "1. Pemetaan aset & risiko", titleEn: "1. Asset & risk mapping", descId: "Menentukan website/server yang diaudit, data yang dilindungi, dan ancaman yang paling relevan.", descEn: "Defining the websites/servers in scope, the data to protect, and the most relevant threats." },
@@ -773,6 +775,17 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related" | "
       anchorEn: "AI agent that helps digital entrepreneurs sell",
       afterEn: ": answering prospective buyers, helping with keyword research, and preparing promotional material, while pricing and promises stay with humans.",
     },
+    contextualLinks: [
+      {
+        href: "/artikel/kenapa-rag-tetap-salah-jawab-padahal-dokumen-ada",
+        beforeId: "Satu kegagalan yang paling sering saya temui pada chatbot dokumen bukan modelnya, melainkan bahan yang diambil sistem sebelum menjawab; bedahnya ada di ",
+        anchorId: "kenapa RAG tetap salah jawab padahal dokumennya ada",
+        afterId: " — dari potongan dokumen yang salah ambil sampai hak akses yang bocor lewat jawaban.",
+        beforeEn: "The failure I see most often in document chatbots is not the model but the material retrieved before answering; the breakdown is in ",
+        anchorEn: "why RAG still answers wrongly even when the documents exist",
+        afterEn: " — from wrongly retrieved chunks to access rights leaking through answers.",
+      },
+    ],
   },
   "pembuatan-web-app": {
     process: [
@@ -843,6 +856,17 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related" | "
       { href: "/proyek/promptmatrix-2-0", labelId: "Proyek PromptMatrix 2.0", labelEn: "PromptMatrix 2.0 project", descId: "Benchmarking prompt dengan perbandingan multi-LLM paralel.", descEn: "Prompt benchmarking with parallel multi-LLM comparison." },
       { href: "/jasa-evaluasi-llm", labelId: "Jasa Evaluasi LLM & RLHF", labelEn: "LLM Evaluation & RLHF Services", descId: "Standar pemeriksaan jawaban AI yang diajarkan berasal dari praktik evaluasi LLM.", descEn: "The AI-answer checking standards taught come from LLM evaluation practice." },
     ],
+    contextualLinks: [
+      {
+        href: "/artikel/data-yang-tidak-boleh-dimasukkan-ke-chatgpt-gemini",
+        beforeId: "Materi yang selalu saya selipkan sebelum peserta berlatih dengan dokumen kantor mereka sendiri adalah batas datanya: ",
+        anchorId: "data apa yang tidak boleh dimasukkan ke ChatGPT dan Gemini",
+        afterId: ", lengkap dengan cara menyamarkan nama, nomor, dan angka supaya tugasnya tetap terbantu tanpa membuka rahasia perusahaan.",
+        beforeEn: "One topic I always cover before participants practise on their own office documents is the data boundary: ",
+        anchorEn: "what data must not go into ChatGPT and Gemini",
+        afterEn: ", including how to mask names, numbers, and figures so the task still gets help without exposing company secrets.",
+      },
+    ],
   },
   "chatbot-whatsapp-ai": {
     process: [
@@ -856,6 +880,17 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related" | "
       { href: "/artikel/integrasi-ai-generatif-aman-untuk-aplikasi-bisnis", labelId: "Artikel: Integrasi AI Generatif yang Aman", labelEn: "Article: Safe Generative AI Integration", descId: "Prompt injection, data sensitif, dan validasi hasil AI.", descEn: "Prompt injection, sensitive data, and AI output validation." },
       { href: "/pembuatan-web-app", labelId: "Pembuatan Aplikasi Web", labelEn: "Web application development", descId: "Butuh katalog/sistem pemesanan sekalian? Aplikasi web untuk bisnis Anda.", descEn: "Need a catalog/ordering system too? A web application for your business." },
     ],
+    contextualLinks: [
+      {
+        href: "/artikel/kenapa-rag-tetap-salah-jawab-padahal-dokumen-ada",
+        beforeId: "Kalau bot Anda sudah jalan tetapi jawabannya sering meleset padahal katalog dan SOP sudah dimasukkan, jangan buru-buru ganti model; periksa dulu lapisan kegagalannya seperti di ",
+        anchorId: "diagnosis RAG salah jawab untuk chatbot dokumen",
+        afterId: ", karena obat untuk dokumen basi berbeda dari obat untuk potongan yang salah ambil.",
+        beforeEn: "If your bot already runs but answers often miss even though the catalog and SOPs are loaded, do not rush to swap models; check the failure layer first, as in ",
+        anchorEn: "diagnosing wrong RAG answers in a document chatbot",
+        afterEn: ", because the fix for stale documents differs from the fix for wrongly retrieved chunks.",
+      },
+    ],
   },
   "keamanan-siber-umkm": {
     process: [
@@ -868,6 +903,17 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related" | "
       { href: "/konsultan-wazuh-siem", labelId: "Konsultan Wazuh SIEM", labelEn: "Wazuh SIEM Consultant", descId: "Implementasi monitoring keamanan open source yang ramping.", descEn: "Lean open-source security monitoring implementation." },
       { href: "/narasumber", labelId: "Narasumber AI & Cybersecurity", labelEn: "AI & Cybersecurity Speaker", descId: "Training security awareness untuk acara dan tim Anda.", descEn: "Security awareness training for your events and team." },
       { href: "/sertifikat", labelId: "Sertifikat narasumber & SOC", labelEn: "Speaker & SOC certificates", descId: "Bukti sertifikat security awareness dan SOC Analyst.", descEn: "Proof of security awareness and SOC Analyst certificates." },
+    ],
+    contextualLinks: [
+      {
+        href: "/artikel/data-yang-tidak-boleh-dimasukkan-ke-chatgpt-gemini",
+        beforeId: "Risiko yang sekarang ikut masuk daftar periksa usaha kecil adalah karyawan menempel data pelanggan ke AI publik; aturan praktisnya saya tulis di ",
+        anchorId: "data pelanggan dan rahasia usaha yang jangan ditempel ke AI publik",
+        afterId: ", termasuk langkah pertama bila sudah terlanjur terkirim.",
+        beforeEn: "A risk now on the small-business checklist is staff pasting customer data into public AI; the practical rules are in ",
+        anchorEn: "customer data and business secrets that must not be pasted into public AI",
+        afterEn: ", including the first steps if it has already been sent.",
+      },
     ],
   },
   "otomasi-workflow-ai": {

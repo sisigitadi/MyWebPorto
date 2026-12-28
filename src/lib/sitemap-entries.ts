@@ -83,7 +83,6 @@ export async function buildSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/narasumber`,
-      lastModified: latestCertificateDate,
       changeFrequency: "monthly" as const,
       priority: 0.9,
       images: [`${baseUrl}/narasumber/opengraph-image`],
@@ -91,7 +90,10 @@ export async function buildSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     ...["/audit-keamanan-website", "/ai-trainer", "/integrasi-ai", "/pembuatan-web-app", "/pembuatan-website", "/konsultan-wazuh-siem", "/pelatihan-prompt-engineering", "/chatbot-whatsapp-ai", "/keamanan-siber-umkm", "/otomasi-workflow-ai", "/jasa-evaluasi-llm"].map(
       (path) => ({
         url: `${baseUrl}${path}`,
-        lastModified: latestGlobalDate,
+        // Isi halaman layanan ada di kode tanpa timestamp per halaman.
+        // lastmod sengaja dikosongkan daripada meminjam tanggal konten
+        // terbaru situs, yang membuat semua layanan terlihat baru diubah
+        // setiap ada artikel/produk baru (audit 28 Des 2026).
         changeFrequency: "monthly" as const,
         priority: 0.9,
         images: [`${baseUrl}${path}/opengraph-image`],
@@ -121,7 +123,7 @@ export async function buildSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     .filter(isPublished)
     .map((p) => ({
       url: `${baseUrl}/proyek/${p.slug}`,
-      lastModified: new Date(p.updatedAt || p.createdAt || Date.now()),
+      lastModified: p.updatedAt || p.createdAt ? new Date(p.updatedAt || p.createdAt) : undefined,
       changeFrequency: "weekly" as const,
       priority: p.featured ? 0.85 : 0.75,
       images: p.thumbnailUrl ? [toAbsoluteImageUrl(p.thumbnailUrl)] : undefined,
@@ -131,7 +133,7 @@ export async function buildSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     .filter(isPublished)
     .map((a) => ({
       url: `${baseUrl}/artikel/${a.slug}`,
-      lastModified: new Date(a.updatedAt || a.createdAt || Date.now()),
+      lastModified: a.updatedAt || a.createdAt ? new Date(a.updatedAt || a.createdAt) : undefined,
       changeFrequency: "weekly" as const,
       priority: a.featured ? 0.85 : 0.75,
       images: a.imageUrl ? [toAbsoluteImageUrl(a.imageUrl)] : undefined,
