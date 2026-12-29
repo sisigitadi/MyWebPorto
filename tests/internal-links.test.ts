@@ -145,6 +145,37 @@ describe("tautan dua arah artikel RAG salah jawab (22 Des 2026)", () => {
   });
 });
 
+describe("tautan dua arah artikel LLM-as-a-judge (29 Des 2026)", () => {
+  const target = "/artikel/llm-as-a-judge-itu-apa-kapan-penilai-ai-menyesatkan";
+  it("artikel baru menaut ke evaluasi, RAG, glosarium, dan jasa evaluasi, ID dan EN", () => {
+    const source = article("llm-as-a-judge-itu-apa-kapan-penilai-ai-menyesatkan");
+    for (const href of [
+      "/artikel/evaluasi-llm-bahasa-indonesia-cara-menilai-jawaban-ai",
+      "/artikel/kenapa-rag-tetap-salah-jawab-padahal-dokumen-ada",
+      "/proyek/glosarium-ai-ml-data",
+      "/jasa-evaluasi-llm",
+      "https://agency.sigitadi.id/?layanan=jasa-evaluasi-llm",
+    ]) {
+      expect(source.content).toContain(`](${href})`);
+      expect(source.contentEn ?? "").toContain(`](${href})`);
+    }
+    expect(source.content).toContain("x@sigitadi.id");
+    expect(source.content).not.toMatch(/wa\.me|whatsapp\.com\/send/i);
+  });
+  it("artikel evaluasi, RAG, dan layanan jasa evaluasi menaut balik", () => {
+    for (const slug of [
+      "evaluasi-llm-bahasa-indonesia-cara-menilai-jawaban-ai",
+      "kenapa-rag-tetap-salah-jawab-padahal-dokumen-ada",
+    ]) {
+      const source = article(slug);
+      expect(source.content).toContain(`](${target})`);
+      expect(source.contentEn ?? "").toContain(`](${target})`);
+    }
+    const jasa = LANDING_PAGES.find((p) => p.slug === "jasa-evaluasi-llm")!;
+    expect(jasa.contextualLinks?.map((l) => l.href)).toContain(target);
+  });
+});
+
 describe("tautan kontekstual klaster penemuan (22 Des 2026)", () => {
   it("artikel evaluasi LLM dan prompt kantor menaut Glosarium AI, ID dan EN", () => {
     const evaluasi = article(
