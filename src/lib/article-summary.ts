@@ -7,7 +7,7 @@
  * lama apa adanya, jadi tidak ada kotak kosong atau karangan.
  *
  * Kunci = slug artikel live. 17 artikel lama mengikuti versi override
- * old-articles-fixed.ts, 17 artikel terkurasi mengikuti code-articles.ts.
+ * old-articles-fixed.ts, 18 artikel terkurasi mengikuti code-articles.ts.
  */
 
 export interface ArticleSummary {
@@ -20,6 +20,26 @@ export interface ArticleSummary {
 }
 
 export const ARTICLE_SUMMARIES: Record<string, ArticleSummary> = {
+  "llm-as-a-judge-itu-apa-kapan-penilai-ai-menyesatkan": {
+    answerId:
+      "LLM-as-a-judge adalah AI yang menilai keluaran AI lain berdasarkan rubrik, berguna untuk menyaring jawaban dalam jumlah besar. Ia menyesatkan bila skornya dipercaya tanpa menguji bias posisi, panjang, swadiri, dan bahasa terhadap penilaian manusia.",
+    answerEn:
+      "LLM-as-a-judge is an AI grading another AI's output against a rubric, useful for screening answers at volume. It misleads when its scores are trusted without testing position, length, self-preference, and language bias against human judgment.",
+    pointsId: [
+      "Judge tanpa referensi menilai kesan bahasa, bukan kebenaran: jawaban panjang dan sopan dengan harga salah bisa tetap lolos.",
+      "Biasnya bisa diuji: tukar posisi jawaban, sisipkan jawaban panjang yang sengaja salah, dan pakai judge dari keluarga model berbeda.",
+      "Validasi dengan golden set dan sampel manusia berkala; kunci versi rubrik dan model judge selama satu periode pengukuran.",
+    ],
+    pointsEn: [
+      "A judge without references grades language impressions, not truth: a long, polite answer with a wrong price can still pass.",
+      "Its biases are testable: swap answer positions, plant a deliberately wrong long answer, and use a judge from a different model family.",
+      "Validate with a golden set and periodic human sampling; lock the rubric and judge model version for one measurement period.",
+    ],
+    audienceId:
+      "Tim produk dan pemilik chatbot AI yang sudah atau berencana memakai AI lain untuk memeriksa kualitas jawaban otomatis.",
+    audienceEn:
+      "Product teams and AI chatbot owners who already use, or plan to use, another AI to check answer quality automatically.",
+  },
   "kenapa-rag-tetap-salah-jawab-padahal-dokumen-ada": {
     answerId:
       "RAG salah jawab biasanya bukan karena modelnya bodoh, melainkan karena potongan dokumen yang diambil keliru, sumbernya basi atau bertentangan, atau hak aksesnya bocor. Diagnosisnya harus per lapisan, dari retrieval sampai generasi, bukan ganti model dulu.",

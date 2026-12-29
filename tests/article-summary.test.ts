@@ -5,13 +5,12 @@ import { CODE_ARTICLES } from "@/lib/code-articles";
 import { OLD_ARTICLES_FIXED } from "@/lib/old-articles-fixed";
 import { serviceForArticle } from "@/lib/landing-pages";
 
-// 34 artikel live (sitemap sigitadi.id, 23 Des 2026):
-// 17 artikel terkurasi di kode + 17 artikel lama override.
+// 35 artikel live: 18 artikel terkurasi di kode + 17 artikel lama override.
 const ALL_ARTICLES = [...CODE_ARTICLES, ...OLD_ARTICLES_FIXED];
 
 describe("kotak Ringkasnya artikel", () => {
-  it("34 artikel live semua terisi kotak lengkap, tidak ada slug yatim", () => {
-    expect(ALL_ARTICLES).toHaveLength(34);
+  it("35 artikel live semua terisi kotak lengkap, tidak ada slug yatim", () => {
+    expect(ALL_ARTICLES).toHaveLength(35);
     expect(Object.keys(ARTICLE_SUMMARIES).sort()).toEqual(
       ALL_ARTICLES.map((a) => a.slug).sort()
     );
