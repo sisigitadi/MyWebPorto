@@ -944,6 +944,17 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related" | "
       { titleId: "2. Evaluasi konsisten", titleEn: "2. Consistent evaluation", descId: "Pasangan prompt-respons dinilai dengan ketelitian faktualitas dan nuansa bahasa Indonesia.", descEn: "Prompt-response pairs judged with factuality rigor and Indonesian nuance." },
       { titleId: "3. Pola kesalahan dilaporkan", titleEn: "3. Error patterns reported", descId: "Selain skor, pola kesalahan model/anotasi dirangkum agar perbaikan berikutnya terarah.", descEn: "Beyond scores, model/annotation error patterns are summarized so fixes are targeted." },
     ],
+    contextualLinks: [
+      {
+        href: "/artikel/llm-as-a-judge-itu-apa-kapan-penilai-ai-menyesatkan",
+        beforeId: "Bila tim Anda berencana memakai AI untuk menilai AI, baca dulu ",
+        anchorId: "LLM-as-a-judge itu apa dan kapan penilai AI menyesatkan",
+        afterId: " — bias posisi, panjang, dan swadiri yang harus diuji sebelum skornya dipercaya.",
+        beforeEn: "If your team plans to use AI to judge AI, first read ",
+        anchorEn: "what LLM-as-a-judge is and when an AI judge misleads",
+        afterEn: " — the position, length, and self-preference biases to test before trusting its scores.",
+      },
+    ],
     related: [
       { href: "/narasumber", labelId: "Undang Narasumber AI & Cybersecurity", labelEn: "Invite an AI & Cybersecurity Speaker", descId: "Seminar dan bimtek AI tools serta prompt engineering untuk acara Anda.", descEn: "AI tools and prompt engineering seminars and guidance for your event." },
       { href: "/pelatihan-prompt-engineering", labelId: "Pelatihan Prompt Engineering", labelEn: "Prompt Engineering Training", descId: "Latih tim Anda menyusun prompt yang teruji, bukan asal.", descEn: "Train your team to write tested prompts, not guesswork." },

@@ -76,9 +76,9 @@ describe("selectFeedArticles (RSS terbaru dulu)", () => {
     ]);
   });
 
-  it("artikel kode terbaru (RAG 22 Des) jadi item pertama feed", () => {
+  it("artikel kode terbaru (LLM-as-a-judge 29 Des) jadi item pertama feed", () => {
     const feed = selectFeedArticles(CODE_ARTICLES, 20, NOW);
-    expect(feed[0].slug).toBe("kenapa-rag-tetap-salah-jawab-padahal-dokumen-ada");
+    expect(feed[0].slug).toBe("llm-as-a-judge-itu-apa-kapan-penilai-ai-menyesatkan");
     expect(feed.map((a) => a.slug)).toContain("ai-agent-untuk-digital-entrepreneur");
     const dates = feed.map((a) => feedArticleDate(a)?.getTime() ?? 0);
     expect(dates).toEqual([...dates].sort((x, y) => y - x));
