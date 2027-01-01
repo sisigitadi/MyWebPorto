@@ -4,6 +4,13 @@ Format: `Added / Changed / Fixed / Security`. Tag rilis: `git tag -a vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed: Hemat CPU Lanjutan Sesudah Kuota Gratis 100% Terpakai
+
+- Keputusan pemilik 1 Jan 2027: hemat saja dan terima risiko pause, tanpa upgrade berbayar. Email Vercel 1 Jan 2027 menyatakan Fluid Active CPU gratis 4 jam sudah 100% terpakai dan proyek bisa di-pause sekitar 2 Jan 2027; optimasi ini tidak membatalkan pause itu, hanya memperlambat pemakaian sesudah pemakaian lama bergeser keluar jendela 30 hari.
+- ISR beranda + daftar artikel/proyek/toko/sertifikat 3600 -> 21600 detik (6 jam). Mutasi admin tetap langsung terlihat lewat `revalidatePath` + bust tag data-cache dan deploy baru menyegarkan salinan; konsekuensi jujur: konten terjadwal `publishAt` tanpa mutasi/deploy tampil paling lambat 6 jam sesudah jadwal.
+- Cache CDN `sitemap.xml` 300 -> 3600 detik (route + header `next.config.ts` selaras). Cache daftar redirect connector di proxy 300 -> 900 detik dan header endpoint-nya `s-maxage` 300 -> 900; redirect yang baru diterapkan/dicabut berlaku paling lambat 15 menit kemudian, fail-open tetap.
+- Harga, slug, isi publik, dan analitik tidak diubah. Teruji penjaga `tests/fluid-cpu-cache.test.ts`, `tests/sitemap-xml.test.ts`, `tests/proxy-crawler-files.test.ts`.
+
 ### Changed: Perkuat Halaman Prioritas + lastmod Sitemap Jujur
 
 - Audit 28 Des 2026 (5 terindeks/134 belum, data GSC 25 Des): artikel data AI 25 Des belum punya tautan masuk kontekstual, VoiceLab/PhotoLab juga, dan StoryFrame/TautinAja/BioQu masih belum dikenal Google. Tautan isi ditambah dari artikel prompt kantor + halaman pelatihan prompt dan keamanan siber UMKM ke artikel data AI; dari layanan integrasi AI dan chatbot WhatsApp ke artikel diagnosis RAG; dari artikel video ChatGPT ke StoryFrame AI dan VoiceLab; dari artikel gambar Gemini ke PhotoLab AI (ID+EN, label afiliasi di dekat tautan produk). Halaman layanan kini mendukung tautan kontekstual tambahan (`contextualLinks`).

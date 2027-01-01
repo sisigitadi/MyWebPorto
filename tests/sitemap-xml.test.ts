@@ -52,7 +52,7 @@ describe("serializeSitemap", () => {
   it("route sitemap.xml mengendalikan cache CDN sendiri", () => {
     const route = read("src/app/sitemap.xml/route.ts");
     expect(route).toContain(
-      '"Cache-Control": "public, max-age=0, s-maxage=300, stale-while-revalidate=86400"',
+      '"Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"',
     );
     expect(route).toContain('"Content-Type": "application/xml"');
   });

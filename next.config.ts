@@ -302,7 +302,7 @@ const nextConfig: NextConfig = {
       // setiap fetch Googlebot. Tanpa ini metadata route Next menjawab
       // max-age=0, must-revalidate sehingga live test GSC bisa melihat
       // "robots.txt unreachable" saat function/DB sedang lambat, padahal
-      // isi file sehat. Sitemap cukup 5 menit di edge (selaras data cache
+      // isi file sehat. Sitemap cukup 1 jam di edge (selaras data cache
       // katalog) dan stale-while-revalidate menjaga salinan terakhir tetap
       // tersedia bila origin melambat; robots berubah sangat jarang.
       {
@@ -319,7 +319,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=0, s-maxage=300, stale-while-revalidate=86400",
+            value: "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
           },
         ],
       },
@@ -360,7 +360,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
+            value: "public, max-age=0, s-maxage=900, stale-while-revalidate=3600",
           },
         ],
       },
