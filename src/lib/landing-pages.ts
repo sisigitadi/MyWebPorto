@@ -914,6 +914,15 @@ const LANDING_EXTRAS: Record<string, Pick<LandingPage, "process" | "related" | "
         anchorEn: "customer data and business secrets that must not be pasted into public AI",
         afterEn: ", including the first steps if it has already been sent.",
       },
+      {
+        href: "/artikel/mfa-backup-hak-akses-urutan-keamanan-akun-bisnis",
+        beforeId: "Urutan pengerjaan akunnya saya rinci di ",
+        anchorId: "MFA, backup, dan hak akses: urutan mengamankan akun bisnis untuk pemula",
+        afterId: " — email utama dulu, lalu akun uang, backup yang diuji pulih, dan pencabutan akses yang sudah tidak berhak.",
+        beforeEn: "The account working order is detailed in ",
+        anchorEn: "MFA, backups, and access rights: the order for securing business accounts",
+        afterEn: " — main email first, then money accounts, a restore-tested backup, and revoking access that should no longer exist.",
+      },
     ],
   },
   "otomasi-workflow-ai": {

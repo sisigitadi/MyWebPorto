@@ -7,7 +7,7 @@
  * lama apa adanya, jadi tidak ada kotak kosong atau karangan.
  *
  * Kunci = slug artikel live. 17 artikel lama mengikuti versi override
- * old-articles-fixed.ts, 18 artikel terkurasi mengikuti code-articles.ts.
+ * old-articles-fixed.ts, 19 artikel terkurasi mengikuti code-articles.ts.
  */
 
 export interface ArticleSummary {
@@ -20,6 +20,26 @@ export interface ArticleSummary {
 }
 
 export const ARTICLE_SUMMARIES: Record<string, ArticleSummary> = {
+  "mfa-backup-hak-akses-urutan-keamanan-akun-bisnis": {
+    answerId:
+      "Urutan mengamankan akun bisnis dimulai dari email utama karena email itu bisa mereset akun lain, lalu akun uang dan toko dengan MFA. Setelah itu backup dibuktikan lewat uji pulih, dan terakhir hak akses dirapikan supaya mantan admin tidak menyisakan pintu.",
+    answerEn:
+      "Securing business accounts starts with the main email because it can reset other accounts, then money and shop accounts with MFA. After that the backup is proven with a restore test, and finally access rights are tidied so former admins leave no door behind.",
+    pointsId: [
+      "Email utama dikunci dulu: kata sandi unik, MFA, kode pemulihan tersimpan terpisah dari HP, dan sesi perangkat asing dicabut.",
+      "Backup dianggap selesai hanya setelah uji pulih sungguhan membuka datanya; sinkronisasi cloud saja bukan backup berversi.",
+      "Akun per orang dengan hak seminimal tugasnya, dan akses karyawan keluar atau vendor selesai dicabut hari itu juga.",
+    ],
+    pointsEn: [
+      "Lock the main email first: unique password, MFA, recovery codes stored away from the phone, and unknown-device sessions revoked.",
+      "A backup counts as finished only after a real restore test opens its data; cloud sync alone is not a versioned backup.",
+      "Per-person accounts with minimum rights for each job, and access for departing staff or finished vendors revoked the same day.",
+    ],
+    audienceId:
+      "Pemilik usaha kecil yang akun bisnisnya masih bersama dan ingin urutan pengerjaan yang jelas dalam satu sore sampai satu minggu.",
+    audienceEn:
+      "Small business owners whose business accounts are still shared and who want a clear working order for one afternoon to one week.",
+  },
   "llm-as-a-judge-itu-apa-kapan-penilai-ai-menyesatkan": {
     answerId:
       "LLM-as-a-judge adalah AI yang menilai keluaran AI lain berdasarkan rubrik, berguna untuk menyaring jawaban dalam jumlah besar. Ia menyesatkan bila skornya dipercaya tanpa menguji bias posisi, panjang, swadiri, dan bahasa terhadap penilaian manusia.",

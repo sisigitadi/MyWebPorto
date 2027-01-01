@@ -76,9 +76,9 @@ describe("selectFeedArticles (RSS terbaru dulu)", () => {
     ]);
   });
 
-  it("artikel kode terbaru (LLM-as-a-judge 29 Des) jadi item pertama feed", () => {
+  it("artikel kode terbaru (MFA backup hak akses 1 Jan) jadi item pertama feed", () => {
     const feed = selectFeedArticles(CODE_ARTICLES, 20, NOW);
-    expect(feed[0].slug).toBe("llm-as-a-judge-itu-apa-kapan-penilai-ai-menyesatkan");
+    expect(feed[0].slug).toBe("mfa-backup-hak-akses-urutan-keamanan-akun-bisnis");
     expect(feed.map((a) => a.slug)).toContain("ai-agent-untuk-digital-entrepreneur");
     const dates = feed.map((a) => feedArticleDate(a)?.getTime() ?? 0);
     expect(dates).toEqual([...dates].sort((x, y) => y - x));
