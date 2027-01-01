@@ -165,8 +165,8 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
     },
     {
       id: "role-web-admin-klh",
-      period: "Mar - Okt 2026",
-      periodEn: "Mar - Oct 2026",
+      period: "Mar - Des 2026",
+      periodEn: "Mar - Dec 2026",
       role: "Web Administrator",
       roleEn: "Web Administrator",
       company: "Kementerian Lingkungan Hidup RI",
@@ -183,8 +183,8 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
       roleEn: "SOC Analyst",
       company: "PT. Prospera Consulting Engineers",
       companyEn: "PT. Prospera Consulting Engineers",
-      description: "10+ playbook Incident Response, baseline keamanan Wazuh, MTTA turun 55%.",
-      descriptionEn: "10+ Incident Response playbooks, Wazuh security baselines, MTTA reduced by 55%.",
+      description: "10+ playbook Incident Response dan baseline keamanan Wazuh untuk mempercepat triage dan eskalasi.",
+      descriptionEn: "10+ Incident Response playbooks and Wazuh security baselines to speed up triage and escalation.",
       badges: ["SOC", "Wazuh SIEM", "Incident Response"],
     },
     {
@@ -195,8 +195,8 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
       roleEn: "Incident Handling Operational Coordinator",
       company: "Kementerian Dalam Negeri RI",
       companyEn: "Ministry of Home Affairs, Indonesia",
-      description: "Triage 500+ alert per hari (Wazuh SIEM dan FortiWeb WAF), respons di bawah 15 menit.",
-      descriptionEn: "Triaged 500+ alerts per day (Wazuh SIEM and FortiWeb WAF), response under 15 minutes.",
+      description: "Triage 500+ alert per hari (Wazuh SIEM dan FortiWeb WAF) dengan eskalasi insiden terstruktur.",
+      descriptionEn: "Triaged 500+ alerts per day (Wazuh SIEM and FortiWeb WAF) with structured incident escalation.",
       badges: ["Wazuh SIEM", "FortiWeb WAF", "Triage"],
     },
     {
@@ -207,8 +207,8 @@ export const DEFAULT_PROFILE_CARDS: ProfileCardsConfig = {
       roleEn: "IT & Operations Manager",
       company: "ACE Limited (Associated Consulting Engineers)",
       companyEn: "ACE Limited (Associated Consulting Engineers)",
-      description: "Uptime infrastruktur IT 99%+ untuk tim 50+ orang.",
-      descriptionEn: "99%+ IT infrastructure uptime for a 50+ person team.",
+      description: "Operasional infrastruktur IT untuk tim 50+ orang dengan pemantauan dan pemeliharaan berkala.",
+      descriptionEn: "IT infrastructure operations for a 50+ person team with monitoring and scheduled maintenance.",
       badges: ["IT Operations", "Infrastructure"],
     },
   ],
@@ -376,6 +376,20 @@ export function softenPromptResponseClaim(value: string): string {
     .replace(/1,000\+ prompt-response pairs/g, "prompt-response pairs");
 }
 
+// Penyelarasan CV final 1 Jan 2027: nilai lama dari admin/DB tidak boleh
+// menampilkan KLH berakhir Okt 2026 atau angka hasil yang belum terbukti.
+export function alignCareerFact(value: string): string {
+  return value
+    .replace(/Mar\s*-\s*Okt\s*2026/g, "Mar - Des 2026")
+    .replace(/Mar\s*-\s*Oct\s*2026/g, "Mar - Dec 2026")
+    .replace(/, MTTA turun 55%/g, " untuk mempercepat triage dan eskalasi")
+    .replace(/, MTTA reduced by 55%/g, " to speed up triage and escalation")
+    .replace(/, respons di bawah 15 menit/g, " dengan eskalasi insiden terstruktur")
+    .replace(/, response under 15 minutes/g, " with structured incident escalation")
+    .replace(/Uptime infrastruktur IT 99%\+ untuk tim 50\+ orang\./g, "Operasional infrastruktur IT untuk tim 50+ orang dengan pemantauan dan pemeliharaan berkala.")
+    .replace(/99%\+ IT infrastructure uptime for a 50\+ person team\./g, "IT infrastructure operations for a 50+ person team with monitoring and scheduled maintenance.");
+}
+
 export function sanitizeProfileCards(input: unknown): ProfileCardsConfig {
   if (!input || typeof input !== "object") {
     return { ...DEFAULT_PROFILE_CARDS };
@@ -399,14 +413,14 @@ export function sanitizeProfileCards(input: unknown): ProfileCardsConfig {
     careerTimeline: Array.isArray(raw.careerTimeline) && raw.careerTimeline.length > 0
       ? raw.careerTimeline.map((item, idx) => ({
           id: String(item?.id || `career-${idx}`),
-          period: String(item?.period || ""),
-          periodEn: item?.periodEn ? String(item.periodEn) : null,
+          period: alignCareerFact(String(item?.period || "")),
+          periodEn: item?.periodEn ? alignCareerFact(String(item.periodEn)) : null,
           role: String(item?.role || "Software Engineer"),
           roleEn: item?.roleEn ? String(item.roleEn) : null,
           company: String(item?.company || ""),
           companyEn: item?.companyEn ? String(item.companyEn) : null,
-          description: softenPromptResponseClaim(String(item?.description || "")),
-          descriptionEn: item?.descriptionEn ? softenPromptResponseClaim(String(item.descriptionEn)) : null,
+          description: alignCareerFact(softenPromptResponseClaim(String(item?.description || ""))),
+          descriptionEn: item?.descriptionEn ? alignCareerFact(softenPromptResponseClaim(String(item.descriptionEn))) : null,
           badges: Array.isArray(item?.badges) ? item.badges.map(String).filter(Boolean) : [],
         }))
       : DEFAULT_PROFILE_CARDS.careerTimeline,
