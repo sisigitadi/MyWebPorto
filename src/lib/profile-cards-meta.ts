@@ -380,8 +380,8 @@ export function softenPromptResponseClaim(value: string): string {
 // menampilkan KLH berakhir Okt 2026 atau angka hasil yang belum terbukti.
 export function alignCareerFact(value: string): string {
   return value
-    .replace(/Mar\s*-\s*Okt\s*2026/g, "Mar - Des 2026")
-    .replace(/Mar\s*-\s*Oct\s*2026/g, "Mar - Dec 2026")
+    .replace(/Mar\s*[-–—]\s*Okt\s*2026/g, "Mar–Des 2026")
+    .replace(/Mar\s*[-–—]\s*Oct\s*2026/g, "Mar–Dec 2026")
     .replace(/, MTTA turun 55%/g, " untuk mempercepat triage dan eskalasi")
     .replace(/, MTTA reduced by 55%/g, " to speed up triage and escalation")
     .replace(/, respons di bawah 15 menit/g, " dengan eskalasi insiden terstruktur")
