@@ -7,7 +7,7 @@ import { canonicalBaseUrl } from "@/lib/canonical-host";
 import { getProductSlug } from "@/lib/product-link";
 import { buildLlmsTxt } from "@/lib/seo";
 import { resolveProfileCards } from "@/lib/profile-cards-config";
-import { EDUCATION, isPublicCareerItem } from "@/lib/profile-cards-meta";
+import { EDUCATION, alignCareerFact, isPublicCareerItem } from "@/lib/profile-cards-meta";
 import { isPublished } from "@/lib/public-catalog";
 
 /** llms.txt dinamis untuk AI crawler — GET /llms.txt (diizinkan di robots.ts). */
@@ -36,8 +36,8 @@ export async function GET() {
       experience: (cards?.careerTimeline || []).filter(isPublicCareerItem).map((c) => ({
         role: c.role,
         company: c.company,
-        period: c.period,
-        description: c.description,
+        period: alignCareerFact(c.period),
+        description: alignCareerFact(c.description),
       })),
       education: EDUCATION,
       services: services.filter(isPublished).map((s) => s.title),
