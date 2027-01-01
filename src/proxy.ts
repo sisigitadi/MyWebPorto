@@ -145,7 +145,7 @@ export function consolidateHostAlias(req: NextRequest): NextResponse | null {
 
 /**
  * Redirect dinamis connector: daftar aktif dibaca dari endpoint publik
- * situs sendiri dan di-cache 10 detik per instance, jadi menerapkan /
+ * situs sendiri dan di-cache 15 menit per instance, jadi menerapkan /
  * mencabut redirect berlaku tanpa redeploy. Gagal baca = fail-open
  * (halaman normal tetap jalan), tidak pernah mengarang redirect.
  */
@@ -165,10 +165,11 @@ export async function consolidateConnectorRedirects(
     return null;
   }
   const now = Date.now();
-  // Cache 300 detik: self-fetch ini memanggil function lain di origin
-  // yang sama, jadi tiap kedaluwarsa = satu invokasi ekstra (Fluid CPU).
-  // Redirect connector yang baru diterapkan berlaku <=5 menit kemudian.
-  if (!redirectCache || now - redirectCache.at > 300_000) {
+  // Cache 900 detik (1 Jan 2027, kuota CPU gratis 100% terpakai):
+  // self-fetch ini memanggil function lain di origin yang sama, jadi
+  // tiap kedaluwarsa = satu invokasi ekstra (Fluid CPU). Redirect
+  // connector yang baru diterapkan/dicabut berlaku <=15 menit kemudian.
+  if (!redirectCache || now - redirectCache.at > 900_000) {
     try {
       const res = await fetchImpl(
         new URL("/api/connector/redirects", req.nextUrl.origin),

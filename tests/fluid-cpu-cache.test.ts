@@ -10,7 +10,7 @@ const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 // tidak boleh membungkus rute publik/API, dan cache CDN endpoint publik
 // tidak boleh kalah oleh rule no-store /api.
 describe("hemat Fluid Active CPU", () => {
-  it("beranda dan halaman daftar memakai ISR 3600 detik", () => {
+  it("beranda dan halaman daftar memakai ISR 21600 detik (6 jam)", () => {
     for (const p of [
       "src/app/(public)/(home)/page.tsx",
       "src/app/(public)/artikel/page.tsx",
@@ -19,7 +19,7 @@ describe("hemat Fluid Active CPU", () => {
       "src/app/(public)/sertifikat/page.tsx",
     ]) {
       const src = read(p);
-      expect(src, p).toContain("export const revalidate = 3600;");
+      expect(src, p).toContain("export const revalidate = 21600;");
       expect(src, p).not.toContain('export const dynamic = "force-dynamic";');
     }
   });
@@ -29,7 +29,7 @@ describe("hemat Fluid Active CPU", () => {
     expect(src).toContain("needsClerk");
     expect(src).toContain('pathname === "/api/indexnow"');
     expect(src).toContain("return plainProxy(req);");
-    expect(src).toContain("300_000");
+    expect(src).toContain("900_000");
   });
 
   it("cache CDN endpoint publik menang atas no-store /api", () => {

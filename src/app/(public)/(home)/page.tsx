@@ -18,16 +18,18 @@ import { canonicalBaseUrl } from "@/lib/canonical-host";
 import { localeAlternates } from "@/lib/seo";
 import { isPublished } from "@/lib/public-catalog";
 
-// ISR 300 detik (hemat Fluid Active CPU Vercel Free, 24 Des 2026): halaman
-// ini sebelumnya force-dynamic sehingga SETIAP kunjungan/crawl me-render
-// ulang HTML penuh di function. Kini CDN menyajikan salinan 5 menit dan
-// render hanya terjadi saat regenerasi; mutasi admin tetap langsung
-// terlihat karena action memanggil revalidatePath halaman ini + bust tag
-// data-cache. Risiko lama "fallback kosong membeku saat build" dibatasi:
-// loader data-cache bersifat strict (fallback tidak ikut ter-cache) dan
-// salinan ISR menyegarkan diri <=300 detik sesudah deploy, bukan membeku
-// permanen. Artikel terjadwal tampil paling lambat 5 menit sesudah jadwal.
-export const revalidate = 3600;
+// ISR 6 jam (hemat Fluid Active CPU Vercel Free; 24 Des 2026 300 detik,
+// 27 Des 3600 detik, 1 Jan 2027 kuota 100% terpakai jadi 21600 detik):
+// halaman ini sebelumnya force-dynamic sehingga SETIAP kunjungan/crawl
+// me-render ulang HTML penuh di function. Kini CDN menyajikan salinan
+// 6 jam dan render hanya terjadi saat regenerasi; mutasi admin tetap
+// langsung terlihat karena action memanggil revalidatePath halaman ini +
+// bust tag data-cache, dan deploy baru ikut menyegarkan salinan. Risiko
+// lama "fallback kosong membeku saat build" dibatasi: loader data-cache
+// bersifat strict (fallback tidak ikut ter-cache). Konsekuensi jujur:
+// konten terjadwal lewat publishAt tanpa mutasi/deploy tampil paling
+// lambat 6 jam sesudah jadwal.
+export const revalidate = 21600;
 
 // Kanonik root: URL bersih tanpa query. Varian "?lang=" sengaja tidak
 // diiklankan lagi (i18n 100% client-side → HTML-nya identik dengan kanonik;

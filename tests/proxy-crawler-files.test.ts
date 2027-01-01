@@ -78,7 +78,7 @@ describe("file crawler tidak melewati middleware Clerk", () => {
     );
     expect(config).toContain('source: "/sitemap.xml"');
     expect(config).toContain(
-      "public, max-age=0, s-maxage=300, stale-while-revalidate=86400",
+      "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
     );
   });
 });

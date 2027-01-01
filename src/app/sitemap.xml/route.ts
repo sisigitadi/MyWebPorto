@@ -11,7 +11,7 @@ import { buildSitemapEntries, serializeSitemap } from "@/lib/sitemap-entries";
  * benar-benar terkendali: metadata route Next menimpa Cache-Control menjadi
  * max-age=0, must-revalidate, sehingga setiap fetch Googlebot memukul
  * function + DB dan cold start bisa terbaca "unreachable" di GSC. Di sini
- * CDN menyimpan salinan 5 menit dan menyajikan stale sampai 1 hari sambil
+ * CDN menyimpan salinan 1 jam dan menyajikan stale sampai 1 hari sambil
  * revalidasi, jadi origin lambat tidak membuat sitemap gagal diambil.
  * Matcher proxy sudah mengecualikan .xml dari clerkMiddleware.
  */
@@ -21,7 +21,7 @@ export async function GET() {
     return new Response(serializeSitemap(entries), {
       headers: {
         "Content-Type": "application/xml",
-        "Cache-Control": "public, max-age=0, s-maxage=300, stale-while-revalidate=86400",
+        "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
       },
     });
   } catch {
