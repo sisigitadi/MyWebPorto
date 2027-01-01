@@ -314,3 +314,28 @@ describe("tautan halaman prioritas audit 28 Des 2026", () => {
     expect(gambar.contentEn ?? "").toContain("](/toko/photolab-ai-foto-produk)");
   });
 });
+
+describe("tautan dua arah artikel MFA backup hak akses (1 Jan 2027)", () => {
+  const target = "/artikel/mfa-backup-hak-akses-urutan-keamanan-akun-bisnis";
+  it("artikel baru menaut ke artikel UMKM lama, layanan UMKM, audit, dan CTA agency, ID dan EN", () => {
+    const source = article("mfa-backup-hak-akses-urutan-keamanan-akun-bisnis");
+    for (const href of [
+      "/artikel/keamanan-siber-umkm-langkah-pertama",
+      "/keamanan-siber-umkm",
+      "/audit-keamanan-website",
+      "https://agency.sigitadi.id/?layanan=keamanan-siber-umkm",
+    ]) {
+      expect(source.content).toContain(`](${href})`);
+      expect(source.contentEn ?? "").toContain(`](${href})`);
+    }
+    expect(source.content).toContain("x@sigitadi.id");
+    expect(source.content).not.toMatch(/wa\.me|whatsapp\.com\/send/i);
+  });
+  it("artikel UMKM lama dan layanan keamanan UMKM menaut balik", () => {
+    const lama = article("keamanan-siber-umkm-langkah-pertama");
+    expect(lama.content).toContain(`](${target})`);
+    expect(lama.contentEn ?? "").toContain(`](${target})`);
+    const layanan = LANDING_PAGES.find((p) => p.slug === "keamanan-siber-umkm")!;
+    expect(layanan.contextualLinks?.map((l) => l.href)).toContain(target);
+  });
+});

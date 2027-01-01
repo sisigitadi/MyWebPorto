@@ -5,12 +5,12 @@ import { CODE_ARTICLES } from "@/lib/code-articles";
 import { OLD_ARTICLES_FIXED } from "@/lib/old-articles-fixed";
 import { serviceForArticle } from "@/lib/landing-pages";
 
-// 35 artikel live: 18 artikel terkurasi di kode + 17 artikel lama override.
+// 36 artikel live: 19 artikel terkurasi di kode + 17 artikel lama override.
 const ALL_ARTICLES = [...CODE_ARTICLES, ...OLD_ARTICLES_FIXED];
 
 describe("kotak Ringkasnya artikel", () => {
-  it("35 artikel live semua terisi kotak lengkap, tidak ada slug yatim", () => {
-    expect(ALL_ARTICLES).toHaveLength(35);
+  it("36 artikel live semua terisi kotak lengkap, tidak ada slug yatim", () => {
+    expect(ALL_ARTICLES).toHaveLength(36);
     expect(Object.keys(ARTICLE_SUMMARIES).sort()).toEqual(
       ALL_ARTICLES.map((a) => a.slug).sort()
     );
